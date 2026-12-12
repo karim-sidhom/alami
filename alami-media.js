@@ -207,7 +207,11 @@
         { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
         { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
         { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
-        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]],
+      ['تاريخ', [
+        { n: 'الجزيرة الوثائقية', vod: 'UC0LSnqrwqtMwl2YwfUpO66g', site: 'https://doc.aljazeera.net/', c: '#c8932c' },
+        { n: 'الدحيح', vod: 'UCqW7G8SmyeEeQYzLOk5tdSg', site: 'https://www.youtube.com/channel/UCqW7G8SmyeEeQYzLOk5tdSg', c: '#5f3dc4' },
+        { n: 'DW وثائقية', vod: 'UCET6sWl4Xcu-U8Ka9PJPrwA', site: 'https://www.dw.com/ar/', c: '#0c8599' }]]
     ],
     fr: [
       ['Info', [
@@ -237,7 +241,11 @@
         { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
         { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
         { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
-        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]],
+      ['Histoire', [
+        { n: 'Nota Bene', vod: 'UCP46_MXP_WG_auH88FnfS1A', site: 'https://www.youtube.com/channel/UCP46_MXP_WG_auH88FnfS1A', c: '#7f1d1d' },
+        { n: 'Histony', vod: 'UCt8ctlakIflnSG0ebFps7cw', site: 'https://www.youtube.com/channel/UCt8ctlakIflnSG0ebFps7cw', c: '#a0522d' },
+        { n: 'Imineo Documentaires', vod: 'UCJ9tHJbCa8ZoMbapfJLy0ZQ', site: 'https://www.youtube.com/channel/UCJ9tHJbCa8ZoMbapfJLy0ZQ', c: '#7048e8' }]]
     ],
     en: [
       ['News', [
@@ -269,7 +277,13 @@
         { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
         { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
         { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
-        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]],
+      ['History', [
+        { n: 'HISTORY', vod: 'UC9MAhZQQd9egwWCxrwSIsJQ', site: 'https://www.history.com/', c: '#212529' },
+        { n: 'Timeline – World History', vod: 'UC88lvyJe7aHZmcvzvubDFRg', site: 'https://www.youtube.com/channel/UC88lvyJe7aHZmcvzvubDFRg', c: '#7f1d1d' },
+        { n: 'Kings and Generals', vod: 'UCMmaBzfCCwZ2KqaBJjkj0fw', site: 'https://www.youtube.com/channel/UCMmaBzfCCwZ2KqaBJjkj0fw', c: '#a0522d' },
+        { n: 'History Hit', vod: 'UCZwU2G-KVl-P-O-B35chZOQ', site: 'https://www.historyhit.com/', c: '#c92a2a' },
+        { n: 'The History Guy', vod: 'UC4sEmXUuWIFlxRIFBRV6VXQ', site: 'https://www.youtube.com/channel/UC4sEmXUuWIFlxRIFBRV6VXQ', c: '#1c3d6e' }]]
     ],
     zh: [
       ['新闻', [
@@ -297,7 +311,9 @@
         { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
         { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
         { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
-        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]],
+      ['历史', [
+        { n: 'CCTV纪录', vod: 'UCAYkj2Fz9EvAe2fGJEGMXnQ', site: 'https://tv.cctv.com/live/cctv9/', c: '#d6336c' }]]
     ]
   };
   function ini(n) { return String(n).trim().split(/\s+/).map(function (w) { var m = w.replace(/^ال(?=\S{2})/, '').match(/[\p{L}\d]/u); return m ? m[0] : ''; }).filter(Boolean).slice(0, 2).join('').toUpperCase(); }

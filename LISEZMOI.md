@@ -63,7 +63,8 @@ Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sou
   *العربية* : الجزيرة, العربية, الحدث, سكاي نيوز عربية, فرانس 24, DW عربية, BBC عربي, TRT عربي ; الجزيرة الوثائقية, DW وثائقية ; الوطنية الأولى et الثانية (site officiel). *Français* : France 24, franceinfo, euronews, BFM2, TV5MONDE Info, LCI ; TV5MONDE, Documentaire Société, Imineo. *English* : Al Jazeera English, DW News, France 24 English, Sky News, euronews, CGTN, ABC News, NBC News NOW ; DW Documentary, CGTN Documentary, FRONTLINE. *中文* : 凤凰卫视, TVBS新闻, 东森新闻, 寰宇新闻, CCTV中文国际, DW 中文 ; CCTV纪录.
   *Golf* (dans toutes les langues) : Golf Channel, PGA TOUR, DP World Tour, LPGA, Golf Digest, The Masters, Ryder Cup. 
   *Bateau* (dans toutes les langues) : SailGP, America's Cup, Vendée Globe, The Ocean Race, World Sailing TV, Golden Globe Race, Yachting World, Yachting Monthly.
-  Les chaînes de golf et de bateau n'ont pas de direct permanent : leur écran joue leurs dernières vidéos, et « Site officiel » mène à leur site.
+  *Histoire* : الجزيرة الوثائقية, الدحيح, DW وثائقية (arabe) ; Nota Bene, Histony, Imineo Documentaires (français) ; HISTORY, Timeline, Kings and Generals, History Hit, The History Guy (anglais) ; CCTV纪录 (chinois).
+  Les chaînes de golf, de bateau et d'histoire n'ont pas de direct permanent : leur écran joue leurs dernières vidéos, et « Site officiel » mène à leur site.
 - **Santé** : BBC Health, NYT Health, Le Monde Santé.
 
 Les posts des membres apparaissent dans « À la une ». La colonne de gauche propose trois filtres : « Tout le fil », « Posts des membres » et « Hors posts des membres » (toutes les actualités, sans les posts des membres). Une rubrique ne charge ses sources que quand on l'ouvre.
