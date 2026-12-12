@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="aalami-lang.js"></script>
 <title>Aalami · عالمي</title>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +21,7 @@ header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;displa
 .logo{display:flex;align-items:center;gap:8px;font:800 24px 'Schibsted Grotesk',sans-serif}
 .logo .ar{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:700;font-size:20px;opacity:.85;margin-inline-start:6px}
 .logo svg{width:34px;height:34px}
-.search{flex:1;max-width:360px;background:#ffffff26;border:0;border-radius:22px;padding:9px 16px;font-size:16px;color:#fff}
+.search{flex:1;margin-inline-end:auto;max-width:360px;background:#ffffff26;border:0;border-radius:22px;padding:9px 16px;font-size:16px;color:#fff}
 .search::placeholder{color:#ffffffb3}
 .me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-weight:600}
 
@@ -80,7 +81,8 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .toast.show{opacity:1}
 .join{padding:20px}.join h2{margin:0 0 6px;font:800 22px 'Schibsted Grotesk',sans-serif}.join p{margin:0 0 14px;color:var(--mute)}
 .join .pub{display:inline-flex;align-items:center;text-decoration:none;margin:0}
-.msgbtn{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;text-decoration:none;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
+.langbtn{margin-inline-start:auto;border:0;background:#ffffff26;color:#fff;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
+.msgbtn{display:flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;text-decoration:none;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
 .msgbtn svg{width:20px;height:20px}
 .me{margin-inline-start:4px}
 @media(max-width:600px){.msgbtn span{display:none}.search{display:none}}
@@ -109,8 +111,9 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#fff"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0b6e69" stroke-width="3.5"/><circle cx="17" cy="17" r="3" fill="#ff6b3d"/></svg>Aalami<span class="ar" lang="ar" dir="rtl">عالمي</span></div>
+  <div class="logo" data-notr><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#fff"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0b6e69" stroke-width="3.5"/><circle cx="17" cy="17" r="3" fill="#ff6b3d"/></svg>Aalami<span class="ar" lang="ar" dir="rtl">عالمي</span></div>
   <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
+  <button class="langbtn" id="langBtn" type="button" data-notr aria-label="Langue · اللغة · Language · 语言"></button>
   <a class="msgbtn" id="msgBtn" href="messagerie.html?code=aalami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span></a>
   <a class="me" id="me" href="memoire.html" title="Mon parcours" hidden></a>
 </header>
@@ -150,9 +153,48 @@ const COLORS=['#0b6e69','#7a4fd6','#d6336c','#1c7ed6','#e8590c','#2b8a3e','#ff6b
 const colorOf=n=>COLORS[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
 const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const isImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u||'');
-const av=(name,col,photo)=>`<div class="av" style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
+const av=(name,col,photo)=>`<div class="av" data-notr style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
 const fullName=u=>u?[u.first,u.last].filter(Boolean).join(' '):'Membre';
 const A=window.AalamiStore;
+/* ---------- traductions de l'interface ---------- */
+const T=window.AalamiLang;
+T.addDict({
+ "Rechercher dans le fil":{ar:"ابحث في الأخبار",en:"Search the feed",zh:"搜索动态"},
+ "Rechercher":{ar:"بحث",en:"Search",zh:"搜索"},
+ "Messagerie":{ar:"الرسائل",en:"Messages",zh:"消息"},
+ "Fil":{ar:"الأخبار",en:"Feed",zh:"动态"},
+ "Tout le fil":{ar:"كل الأخبار",en:"Everything",zh:"全部动态"},
+ "Posts des membres":{ar:"منشورات الأعضاء",en:"Members' posts",zh:"成员动态"},
+ "Flux indisponible":{ar:"المصدر غير متاح",en:"Feed unavailable",zh:"来源暂不可用"},
+ "Rejoins Aalami":{ar:"انضم إلى عالمي",en:"Join Aalami",zh:"加入 Aalami"},
+ "Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.":{ar:"للتسجيل، املأ مسار حياتك: الأماكن التي كانت مهمة لك، على الخريطة، مع صورك. يصبح هذا المسار ملفك الشخصي.",en:"To sign up, fill in your life story: the places that mattered to you, on the map, with your photos. It becomes your profile.",zh:"注册方法：填写你的人生轨迹——在地图上标出对你重要的地方，并配上照片。它就是你的个人主页。"},
+ "Remplir mon parcours":{ar:"املأ مساري",en:"Fill in my life story",zh:"填写我的人生轨迹"},
+ "Photo":{ar:"صورة",en:"Photo",zh:"照片"},
+ "Publier":{ar:"نشر",en:"Post",zh:"发布"},
+ "Écrire un post":{ar:"اكتب منشورًا",en:"Write a post",zh:"写动态"},
+ "Retirer l'image":{ar:"إزالة الصورة",en:"Remove image",zh:"移除图片"},
+ "Chargement du fil…":{ar:"جارٍ تحميل الأخبار…",en:"Loading the feed…",zh:"正在加载动态…"},
+ "J'aime":{ar:"أعجبني",en:"Like",zh:"赞"},
+ "Commenter":{ar:"تعليق",en:"Comment",zh:"评论"},
+ "Partager":{ar:"مشاركة",en:"Share",zh:"分享"},
+ "Supprimer":{ar:"حذف",en:"Delete",zh:"删除"},
+ "Écrire un commentaire…":{ar:"اكتب تعليقًا…",en:"Write a comment…",zh:"写评论…"},
+ "Écrire un commentaire":{ar:"اكتب تعليقًا",en:"Write a comment",zh:"写评论"},
+ "Voir son parcours":{ar:"عرض مساره",en:"See their life story",zh:"查看其人生轨迹"},
+ "Toi":{ar:"أنت",en:"You",zh:"你"},
+ "Publié":{ar:"تم النشر",en:"Posted",zh:"已发布"},
+ "Lien copié":{ar:"تم نسخ الرابط",en:"Link copied",zh:"链接已复制"},
+ "Copie impossible":{ar:"تعذّر النسخ",en:"Could not copy",zh:"无法复制"},
+ "Post supprimé":{ar:"تم حذف المنشور",en:"Post deleted",zh:"动态已删除"},
+ "Remplis ton parcours de vie pour rejoindre Aalami":{ar:"املأ مسار حياتك للانضمام إلى عالمي",en:"Fill in your life story to join Aalami",zh:"填写你的人生轨迹即可加入 Aalami"},
+ "Aucun article reçu pour l’instant.":{ar:"لم تصل أي أخبار حتى الآن.",en:"No articles yet.",zh:"暂时还没有文章。"},
+ "Aucun post pour l’instant. Publie le premier !":{ar:"لا توجد منشورات بعد. انشر أول منشور!",en:"No posts yet. Be the first!",zh:"还没有动态，来发第一条吧！"},
+ "À l'instant":{ar:"الآن",en:"Just now",zh:"刚刚"},
+ "Hier":{ar:"أمس",en:"Yesterday",zh:"昨天"},
+});
+$('langBtn').textContent=T.info?T.info.n:'Langue';
+$('langBtn').onclick=()=>T.picker();
+
 
 /* ---------- sources d'actualité (lues directement dans le navigateur) ---------- */
 // Reuters n'a plus de flux RSS public : passage par Google News, limité à reuters.com
@@ -176,18 +218,25 @@ function parseXml(src,xml){
     return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:strip(g('description')?.textContent).slice(0,400),
       image:media?.getAttribute('url')||null,t:Date.parse(g('pubDate')?.textContent||'')||Date.now()}});
 }
-async function fetchFeed(src){
-  try{const c=JSON.parse(localStorage.getItem('aalami-feed-'+src.id)||'null');if(c&&Date.now()-c.at<CACHE_MIN*6e4)return c}catch(e){}
-  let items;
-  try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(src.url),{cache:'no-store'});
-    if(!r.ok)throw new Error(r.status);items=parseXml(src,await r.text())}
-  catch(e){ // relais de secours
-    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url));
-    const j=await r.json();if(j.status!=='ok')throw new Error(j.message||'erreur');
-    items=j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
+const withTimeout=(url,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t))};
+const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
+  async src=>{const r=await withTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url),8000);
+    const j=await r.json();if(j.status!=='ok'||!j.items?.length)throw new Error(j.message||'vide');
+    return j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
       title:src.id==='reuters'?x.title.replace(/\s+-\s+Reuters$/,''):x.title,link:x.link,summary:strip(x.description).slice(0,400),
-      image:x.thumbnail||x.enclosure?.link||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}));
-  }
+      image:x.thumbnail||x.enclosure?.link||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}))},
+  async src=>{const r=await withTimeout('https://api.allorigins.win/get?url='+encodeURIComponent(src.url),10000);
+    const j=await r.json();let c=j.contents||'';
+    if(c.startsWith('data:')){const b=atob(c.slice(c.indexOf(',')+1));c=new TextDecoder().decode(Uint8Array.from(b,x=>x.charCodeAt(0)))}
+    return parseXml(src,c)},
+  async src=>{const r=await withTimeout('https://api.allorigins.win/raw?url='+encodeURIComponent(src.url),10000);
+    if(!r.ok)throw new Error(r.status);return parseXml(src,await r.text())},
+];
+async function fetchFeed(src){
+  try{const c=JSON.parse(localStorage.getItem('aalami-feed-'+src.id)||'null');if(c&&c.items?.length&&Date.now()-c.at<CACHE_MIN*6e4)return c}catch(e){}
+  let items=null,err;
+  for(const R of RELAYS){try{items=await R(src);if(items.length)break}catch(e){err=e}}
+  if(!items||!items.length)throw err||new Error('vide');
   const c={at:Date.now(),items};try{localStorage.setItem('aalami-feed-'+src.id,JSON.stringify(c))}catch(e){}
   return c;
 }
@@ -222,7 +271,7 @@ function setMe(u){me=u;const n=fullName(u);
   $('meav').innerHTML=av(n,null,u.photo);$('join').hidden=true;$('comp').hidden=false;
   $('txt').placeholder=`Quoi de neuf, ${u.first||n} ?`;syncMessagerie();compose()}
 async function loadUsers(){try{users=await A.users();
-  $('members').innerHTML=users.length?`<h3>Membres (${users.length})</h3>`+users.map(u=>`<button class="mem" data-u="${esc(u.id)}">${av(fullName(u),null,u.photo)}<span>${esc(fullName(u))}<small>Voir son parcours</small></span></button>`).join(''):''}catch(e){}}
+  $('members').innerHTML=users.length?`<h3>Membres (${users.length})</h3>`+users.map(u=>`<button class="mem" data-u="${esc(u.id)}">${av(fullName(u),null,u.photo)}<span><span data-notr>${esc(fullName(u))}</span><small>Voir son parcours</small></span></button>`).join(''):''}catch(e){}}
 $('members').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)location.href='memoire.html?u='+encodeURIComponent(b.dataset.u)});
 
 const toastEl=$('toast');let tt;
@@ -252,7 +301,7 @@ function card(it){
       ${it.summary?`<div class="nsum">${esc(it.summary)}</div>`:''}
       ${it.image?`<img class="pic" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
       <a class="read" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Lire l'article sur ${esc(src?.name||'le site')} ↗</a>`
-    :`<header>${uav(it.userId)}<div><a class="who" style="color:inherit;text-decoration:none" href="memoire.html?u=${encodeURIComponent(it.userId)}">${esc(fullName(U(it.userId)))}</a><div class="when">${ago(it.t)}</div></div>
+    :`<header>${uav(it.userId)}<div><a class="who" data-notr style="color:inherit;text-decoration:none" href="memoire.html?u=${encodeURIComponent(it.userId)}">${esc(fullName(U(it.userId)))}</a><div class="when">${ago(it.t)}</div></div>
       ${me&&it.userId===me.id?`<button class="menu" data-a="del">Supprimer</button>`:''}</header>
       ${it.text?`<div class="body">${esc(it.text)}</div>`:''}
       ${it.image?`<img class="pic" src="${esc(it.image)}" alt="">`:''}`;
@@ -266,7 +315,7 @@ function card(it){
   </div>
   <div class="cmts">
     ${it.comments.length>2&&!showAll?`<button class="more" data-a="all">Voir les ${it.comments.length-2} autres commentaires</button>`:''}
-    ${list.map(c=>`<div class="cm">${uav(c.userId)}<div class="bub"><b>${esc(fullName(U(c.userId)))}</b>${esc(c.text)}</div></div>`).join('')}
+    ${list.map(c=>`<div class="cm">${uav(c.userId)}<div class="bub"><b data-notr>${esc(fullName(U(c.userId)))}</b>${esc(c.text)}</div></div>`).join('')}
     ${me?`<form class="cform">${av(fullName(me),null,me.photo)}<input name="c" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" autocomplete="off"></form>`:''}
   </div></article>`;
 }

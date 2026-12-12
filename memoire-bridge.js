@@ -107,8 +107,12 @@
     var txt = !myId && !params.get('u') ? 'Bienvenue sur Aalami : pour vous inscrire, remplissez votre parcours de vie. Commencez par votre prénom.'
       : mine() ? 'Votre parcours de vie est votre profil Aalami.'
       : 'Vous visitez le parcours d’un membre. Vous pouvez y ajouter des photos et une fiche dans « Proches ».';
-    b.innerHTML = '<a href="./" style="color:#fff;text-decoration:none;background:#ffffff26;border-radius:18px;padding:6px 12px;flex:none">← Aalami</a><span style="flex:1;min-width:0"></span>';
+    b.innerHTML = '<a href="./" data-notr style="color:#fff;text-decoration:none;background:#ffffff26;border-radius:18px;padding:6px 12px;flex:none">← Aalami</a><span style="flex:1;min-width:0"></span><button type="button" data-notr id="aalamiLangBtn" style="flex:none;border:0;background:#ffffff26;color:#fff;border-radius:18px;padding:6px 12px;font:600 14px system-ui,sans-serif;cursor:pointer"></button>';
+    var lb = b.querySelector('#aalamiLangBtn'); lb.textContent = window.AalamiLang && AalamiLang.info ? AalamiLang.info.n : 'Langue';
+    lb.onclick = function () { if (window.AalamiLang) AalamiLang.picker(); };
     b.querySelector('span').textContent = txt;
+    var ln = window.AalamiLang && AalamiLang.lang;
+    b.querySelector('a').textContent = ln === 'ar' ? '→ عالمي' : ln === 'zh' ? '← Aalami 首页' : '← Aalami';
   }
 
   window.claude = {
