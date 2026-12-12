@@ -1,6 +1,6 @@
-/* Branche l'appli « Retrouver la mémoire » sur Aalami, sans toucher à son code.
+/* Branche l'appli « Retrouver la mémoire » sur Alami, sans toucher à son code.
    L'appli enregistre ses données via claude.use('db') / claude.use('assets') :
-   ce fichier fournit ces deux objets, reliés à la base Supabase d'Aalami.
+   ce fichier fournit ces deux objets, reliés à la base Supabase d'Alami.
    - memoire.html          → mon parcours (inscription si je n'ai pas encore de compte)
    - memoire.html?u=<id>   → le parcours d'un autre membre                                  */
 (function () {
@@ -49,7 +49,7 @@
         onSnapshot: function (cb) { listen(col, cb); return function () {}; },
         add: async function (d) {
           if (!myId && !params.get('u')) await ensureAccount();
-          if (!myId) throw new Error('Inscrivez-vous d’abord sur Aalami (remplissez votre propre parcours).');
+          if (!myId) throw new Error('Inscrivez-vous d’abord sur Alami (remplissez votre propre parcours).');
           if (col === 'places') ownerOnly();
           d = Object.assign({}, d, { by: myId });
           if (col === 'media' && d.assetId && pending[d.assetId]) { d.url = pending[d.assetId]; delete pending[d.assetId]; delete d.assetId; }
@@ -96,7 +96,7 @@
     }
   };
 
-  /* barre Aalami en haut de l'appli */
+  /* barre Alami en haut de l'appli */
   function banner() {
     var b = document.getElementById('aalamiBar');
     if (!b) {
@@ -104,15 +104,15 @@
       b.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 16px;background:#0b6e69;color:#fff;font:600 14px system-ui,sans-serif';
       document.body.insertBefore(b, document.body.firstChild);
     }
-    var txt = !myId && !params.get('u') ? 'Bienvenue sur Aalami : pour vous inscrire, remplissez votre parcours de vie. Commencez par votre prénom.'
-      : mine() ? 'Votre parcours de vie est votre profil Aalami.'
+    var txt = !myId && !params.get('u') ? 'Bienvenue sur Alami : pour vous inscrire, remplissez votre parcours de vie. Commencez par votre prénom.'
+      : mine() ? 'Votre parcours de vie est votre profil Alami.'
       : 'Vous visitez le parcours d’un membre. Vous pouvez y ajouter des photos et une fiche dans « Proches ».';
-    b.innerHTML = '<a href="./" data-notr style="color:#fff;text-decoration:none;background:#ffffff26;border-radius:18px;padding:6px 12px;flex:none">← Aalami</a><span style="flex:1;min-width:0"></span><button type="button" data-notr id="aalamiLangBtn" style="flex:none;border:0;background:#ffffff26;color:#fff;border-radius:18px;padding:6px 12px;font:600 14px system-ui,sans-serif;cursor:pointer"></button>';
+    b.innerHTML = '<a href="./" data-notr style="color:#fff;text-decoration:none;background:#ffffff26;border-radius:18px;padding:6px 12px;flex:none">← Alami</a><span style="flex:1;min-width:0"></span><button type="button" data-notr id="aalamiLangBtn" style="flex:none;border:0;background:#ffffff26;color:#fff;border-radius:18px;padding:6px 12px;font:600 14px system-ui,sans-serif;cursor:pointer"></button>';
     var lb = b.querySelector('#aalamiLangBtn'); lb.textContent = window.AalamiLang && AalamiLang.info ? AalamiLang.info.n : 'Langue';
     lb.onclick = function () { if (window.AalamiLang) AalamiLang.picker(); };
     b.querySelector('span').textContent = txt;
     var ln = window.AalamiLang && AalamiLang.lang;
-    b.querySelector('a').textContent = ln === 'ar' ? '→ عالمي' : ln === 'zh' ? '← Aalami 首页' : '← Aalami';
+    b.querySelector('a').textContent = ln === 'ar' ? '→ عالمي' : ln === 'zh' ? '← Alami 首页' : '← Alami';
   }
 
   window.claude = {

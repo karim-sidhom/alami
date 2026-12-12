@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="aalami-lang.js"></script>
-<title>Aalami · عالمي</title>
+<title>Alami · عالمي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b6e69">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alami">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1f0,#0e1513);--card:light-dark(#fff,#18211f);--ink:light-dark(#14201d,#e6eeeb);--mute:light-dark(#5d6b67,#93a39e);--line:light-dark(#dfe5e3,#26322f);--brand:#0b6e69;--brand2:light-dark(#d7efec,#123a37);--acc:#ff6b3d;--hover:light-dark(#f1f4f3,#212c29)}
@@ -15,13 +24,41 @@ button,input,textarea{font:inherit;color:inherit}
 button,label{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px 'Schibsted Grotesk',sans-serif}
+
+/* sigle en or : il flotte, et un reflet de lumière passe dessus */
+.sigil{position:relative;display:inline-block;flex:none;height:42px;aspect-ratio:209/320;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,214,120,.45)) drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.sigil img{display:block;width:100%;height:100%}
+.sigil::after{content:"";position:absolute;inset:0;-webkit-mask:url(icons/sigle.png) center/contain no-repeat;mask:url(icons/sigle.png) center/contain no-repeat;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.95) 48%,rgba(255,240,190,.85) 53%,transparent 62%);background-size:300% 100%;
+  animation:shine 3.6s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+.logo .sigil{margin-inline-end:2px;height:50px;margin-block:-6px}
+.brand{display:grid;place-items:center;padding:6px 0 18px;position:relative}
+.brand::before{content:"";position:absolute;width:184px;height:184px;top:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#1b3a66,#09182d 72%);border:2px solid rgba(217,180,90,.55);
+  box-shadow:0 10px 30px rgba(9,24,45,.35),0 0 26px rgba(240,200,110,.35);animation:glow 4.5s ease-in-out infinite}
+.brand{padding:0 0 18px;min-height:204px}
+.brand .sigil{height:150px;margin-top:16px}
+@keyframes glow{0%,100%{box-shadow:0 10px 30px rgba(9,24,45,.35),0 0 18px rgba(240,200,110,.25)}50%{box-shadow:0 10px 30px rgba(9,24,45,.35),0 0 38px rgba(240,200,110,.55)}}
+@media(max-width:900px){.brand{display:none}}
+/* bouton « Télécharger l'appli » */
+.install{position:fixed;z-index:20;inset-inline-end:18px;bottom:18px;display:flex;align-items:center;gap:10px;border:1.5px solid #d9b45a;
+  background:radial-gradient(120% 140% at 30% 0%,#14305a,#09182d 70%);color:#f3d68c;border-radius:999px;padding:8px 20px 8px 12px;
+  font:700 15px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(9,24,45,.45),0 0 0 4px rgba(217,180,90,.12);cursor:pointer}
+.install .sigil{height:54px;animation-duration:3.8s}
+.install:hover{box-shadow:0 12px 34px rgba(9,24,45,.55),0 0 0 6px rgba(217,180,90,.22)}
+.install small{display:block;font-weight:500;font-size:12px;color:#cdb98a}
+@media(max-width:600px){.install{inset-inline-end:12px;bottom:12px;padding:6px 16px 6px 10px;font-size:14px}.install .sigil{height:46px}}
+#iosDlg .steps{margin:12px 0 0;padding-inline-start:20px;line-height:1.7}
+#iosDlg .sigil{height:80px;display:block;margin:0 auto 10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px}
 .logo{display:flex;align-items:center;gap:8px;font:800 24px 'Schibsted Grotesk',sans-serif}
 .logo .ar{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:700;font-size:20px;opacity:.85;margin-inline-start:6px}
 .logo svg{width:34px;height:34px}
-.search{flex:1;margin-inline-end:auto;max-width:360px;background:#ffffff26;border:0;border-radius:22px;padding:9px 16px;font-size:16px;color:#fff}
+.search{flex:1;max-width:360px;background:#ffffff26;border:0;border-radius:22px;padding:9px 16px;font-size:16px;color:#fff}
 .search::placeholder{color:#ffffffb3}
 .me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-weight:600}
 
@@ -96,7 +133,15 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .toast.show{opacity:1}
 .join{padding:20px}.join h2{margin:0 0 6px;font:800 22px 'Schibsted Grotesk',sans-serif}.join p{margin:0 0 14px;color:var(--mute)}
 .join .pub{display:inline-flex;align-items:center;text-decoration:none;margin:0}
-.langbtn{margin-inline-start:auto;border:0;background:#ffffff26;color:#fff;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
+.langbtn{border:0;background:#ffffff26;color:#fff;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
+.clock{margin-inline:auto;display:flex;flex-direction:column;align-items:center;line-height:1.15;color:#fff;white-space:nowrap;text-align:center}
+.clock b{font:800 20px 'Schibsted Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;opacity:.9}
+.clock .s{display:none}
+@media(max-width:820px){.clock .l{display:none}.clock .s{display:inline}}
+.logo{flex:none}
+@media(max-width:600px){header{gap:8px;padding:8px 10px}.logo{font-size:20px;gap:6px}.logo svg{width:28px;height:28px}.logo .ar{display:none}
+  .clock b{font-size:17px}.clock span{font-size:11.5px}.langbtn{padding:0 10px;font-size:14px}.msgbtn{padding:0 11px}}
 .msgbtn{display:flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;text-decoration:none;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
 .msgbtn svg{width:20px;height:20px}
 .me{margin-inline-start:4px}
@@ -126,19 +171,20 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 </head>
 <body>
 <header>
-  <div class="logo" data-notr><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#fff"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0b6e69" stroke-width="3.5"/><circle cx="17" cy="17" r="3" fill="#ff6b3d"/></svg>Aalami<span class="ar" lang="ar" dir="rtl">عالمي</span></div>
+  <div class="logo" data-notr><span class="sigil"><img src="icons/sigle.png" alt="" width="27" height="42"></span>Alami<span class="ar" lang="ar" dir="rtl">عالمي</span></div>
   <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
+  <div class="clock" id="clock" data-notr aria-live="off"></div>
   <button class="langbtn" id="langBtn" type="button" data-notr aria-label="Langue · اللغة · Language · 语言"></button>
-  <a class="msgbtn" id="msgBtn" href="messagerie.html?code=aalami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span></a>
+  <a class="msgbtn" id="msgBtn" href="messagerie.html?code=alami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span></a>
   <a class="me" id="me" href="memoire.html" title="Mon parcours" hidden></a>
 </header>
 
 <div class="wrap">
-  <aside><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
+  <aside><div class="brand" data-notr aria-hidden="true"><span class="sigil"><img src="icons/sigle.png" alt=""></span></div><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
   <main>
     <nav class="cats" id="cats" aria-label="Rubriques"></nav>
     <section class="card join" id="join" hidden>
-      <h2>Rejoins Aalami</h2>
+      <h2>Rejoins Alami</h2>
       <p>Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.</p>
       <a class="pub" href="memoire.html">Remplir mon parcours</a>
     </section>
@@ -157,6 +203,20 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 </div>
 
 
+<button class="install" id="installBtn" type="button" hidden>
+  <span class="sigil"><img src="icons/sigle.png" alt=""></span>
+  <span><span>Télécharger l'appli</span><small>Alami sur ton écran d'accueil</small></span>
+</button>
+<dialog id="iosDlg"><form method="dialog">
+  <span class="sigil"><img src="icons/sigle.png" alt=""></span>
+  <h2>Installer Alami sur iPhone</h2>
+  <ol class="steps">
+    <li>Touche le bouton Partager de Safari (le carré avec une flèche).</li>
+    <li>Choisis « Sur l'écran d'accueil ».</li>
+    <li>Touche « Ajouter ».</li>
+  </ol>
+  <button style="margin-top:16px">Compris</button>
+</form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="aalami-store.js"></script>
@@ -183,7 +243,7 @@ T.addDict({
  "Tout le fil":{ar:"كل الأخبار",en:"Everything",zh:"全部动态"},
  "Posts des membres":{ar:"منشورات الأعضاء",en:"Members' posts",zh:"成员动态"},
  "Flux indisponible":{ar:"المصدر غير متاح",en:"Feed unavailable",zh:"来源暂不可用"},
- "Rejoins Aalami":{ar:"انضم إلى عالمي",en:"Join Aalami",zh:"加入 Aalami"},
+ "Rejoins Alami":{ar:"انضم إلى عالمي",en:"Join Alami",zh:"加入 Alami"},
  "Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.":{ar:"للتسجيل، املأ مسار حياتك: الأماكن التي كانت مهمة لك، على الخريطة، مع صورك. يصبح هذا المسار ملفك الشخصي.",en:"To sign up, fill in your life story: the places that mattered to you, on the map, with your photos. It becomes your profile.",zh:"注册方法：填写你的人生轨迹——在地图上标出对你重要的地方，并配上照片。它就是你的个人主页。"},
  "Remplir mon parcours":{ar:"املأ مساري",en:"Fill in my life story",zh:"填写我的人生轨迹"},
  "Photo":{ar:"صورة",en:"Photo",zh:"照片"},
@@ -204,7 +264,7 @@ T.addDict({
  "Lien copié":{ar:"تم نسخ الرابط",en:"Link copied",zh:"链接已复制"},
  "Copie impossible":{ar:"تعذّر النسخ",en:"Could not copy",zh:"无法复制"},
  "Post supprimé":{ar:"تم حذف المنشور",en:"Post deleted",zh:"动态已删除"},
- "Remplis ton parcours de vie pour rejoindre Aalami":{ar:"املأ مسار حياتك للانضمام إلى عالمي",en:"Fill in your life story to join Aalami",zh:"填写你的人生轨迹即可加入 Aalami"},
+ "Remplis ton parcours de vie pour rejoindre Alami":{ar:"املأ مسار حياتك للانضمام إلى عالمي",en:"Fill in your life story to join Alami",zh:"填写你的人生轨迹即可加入 Alami"},
  "Aucun article reçu pour l’instant.":{ar:"لم تصل أي أخبار حتى الآن.",en:"No articles yet.",zh:"暂时还没有文章。"},
  "Aucun post pour l’instant. Publie le premier !":{ar:"لا توجد منشورات بعد. انشر أول منشور!",en:"No posts yet. Be the first!",zh:"还没有动态，来发第一条吧！"},
  "À l'instant":{ar:"الآن",en:"Just now",zh:"刚刚"},
@@ -226,6 +286,14 @@ T.addDict({
  "Espagnol":{ar:"بالإسبانية",en:"Spanish",zh:"西班牙语"},
  "Regarder sur YouTube ↗":{ar:"شاهد على يوتيوب ↗",en:"Watch on YouTube ↗",zh:"在 YouTube 上观看 ↗"},
  "Lire la vidéo":{ar:"تشغيل الفيديو",en:"Play video",zh:"播放视频"},
+ "Télécharger l'appli":{ar:"حمّل التطبيق",en:"Get the app",zh:"下载应用"},
+ "Alami sur ton écran d'accueil":{ar:"عالمي على شاشتك الرئيسية",en:"Alami on your home screen",zh:"把 Alami 放到主屏幕"},
+ "Installer Alami sur iPhone":{ar:"ثبّت عالمي على الآيفون",en:"Install Alami on iPhone",zh:"在 iPhone 上安装 Alami"},
+ "Touche le bouton Partager de Safari (le carré avec une flèche).":{ar:"اضغط زر المشاركة في سفاري (المربع مع السهم).",en:"Tap Safari's Share button (the square with an arrow).",zh:"点按 Safari 的“分享”按钮（带箭头的方框）。"},
+ "Choisis « Sur l'écran d'accueil ».":{ar:"اختر «إضافة إلى الشاشة الرئيسية».",en:"Choose “Add to Home Screen”.",zh:"选择“添加到主屏幕”。"},
+ "Touche « Ajouter ».":{ar:"اضغط «إضافة».",en:"Tap “Add”.",zh:"点按“添加”。"},
+ "Compris":{ar:"فهمت",en:"Got it",zh:"知道了"},
+ "Alami est installé":{ar:"تم تثبيت عالمي",en:"Alami is installed",zh:"Alami 已安装"},
  "Cette vidéo n'est pas disponible dans ton pays.":{ar:"هذا الفيديو غير متاح في بلدك.",en:"This video isn't available in your country.",zh:"此视频在你所在的国家/地区不可用。"},
  "Chaîne bloquée dans ton pays : elle est masquée":{ar:"هذه القناة محجوبة في بلدك: تم إخفاؤها",en:"Channel blocked in your country: it's now hidden",zh:"该频道在你所在地区被屏蔽，已隐藏"},
  "Bloquée dans ton pays":{ar:"محجوبة في بلدك",en:"Blocked in your country",zh:"在你所在地区被屏蔽"},
@@ -238,6 +306,28 @@ T.addDict({
  "Russie":{ar:"روسيا",en:"Russia",zh:"俄罗斯"},
  "Chine":{ar:"الصين",en:"China",zh:"中国"},
 });
+/* application installable (PWA) */
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!standalone())$('installBtn').hidden=false});
+window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;installEvt=null;toast('Alami est installé')});
+if(isIOS&&!standalone())$('installBtn').hidden=false;      // Safari n'a pas d'installation automatique : on explique
+$('installBtn').onclick=async()=>{
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);if(r?.outcome==='accepted')$('installBtn').hidden=true;installEvt=null}
+  else if(isIOS)$('iosDlg').showModal();
+};
+/* horloge : heure, jour, date et année, dans la langue choisie */
+const LOC={ar:'ar-TN',fr:'fr-FR',en:'en-GB',zh:'zh-CN'}[T.info?.c||'fr'];
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function tick(){
+  const d=new Date(),f=o=>new Intl.DateTimeFormat(LOC,o).format(d);
+  $('clock').innerHTML=`<b>${esc(f({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}))}</b>`+
+    `<span class="l">${esc(cap(f({weekday:'long',day:'numeric',month:'long',year:'numeric'})))}</span>`+
+    `<span class="s">${esc(cap(f({weekday:'short',day:'numeric',month:'short',year:'numeric'})))}</span>`;
+}
+tick();setTimeout(()=>{tick();setInterval(tick,60000)},(60-new Date().getSeconds())*1000);
 $('langBtn').textContent=T.info?T.info.n:'Langue';
 $('langBtn').onclick=()=>T.picker();
 
@@ -419,8 +509,8 @@ const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
 
 const square=(file,Z)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=Z;const m=Math.min(im.width,im.height);
   c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,Z,Z);res(c.toDataURL('image/jpeg',.8))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)});
-/* passe l'identité Aalami à la messagerie (même nom, même photo, même canal) */
-const CANAL='aalami';
+/* passe l'identité Alami à la messagerie (même nom, même photo, même canal) */
+const CANAL='alami';
 async function syncMessagerie(){
   if(!me)return;
   let small='';if(me.photo){try{const r=await fetch(me.photo);small=await square(await r.blob(),128)}catch(e){}}
@@ -568,7 +658,7 @@ $('feed').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const art=b.closest('.post'),it=items.find(x=>x.id===art.dataset.id),a=b.dataset.a;
   if(a==='play'){playVideo(b,it);return}
-  if(!me&&(a==='like'||a==='focus'||a==='del')){toast('Remplis ton parcours de vie pour rejoindre Aalami');return}
+  if(!me&&(a==='like'||a==='focus'||a==='del')){toast('Remplis ton parcours de vie pour rejoindre Alami');return}
   if(a==='like'){const on=!it.liked;
     try{await A.put('aa_like',it.id+'~'+me.id,{item:it.id,userId:me.id,on,t:Date.now()});
       likes=likes.filter(x=>!(x.item===it.id&&x.userId===me.id));if(on)likes.push({item:it.id,userId:me.id,on});compose()}

@@ -1,6 +1,6 @@
-# Aalami · عالمي
+# Alami · عالمي
 
-Pour le mettre en ligne, dépose les 6 fichiers dans le dossier du site (alami.kieda.online), en remplaçant les anciens. C'est tout : pas de serveur, pas d'installation.
+Pour le mettre en ligne, dépose tous les fichiers et le dossier `icons/` dans le dossier du site (alami.kieda.online), en remplaçant les anciens. C'est tout : pas de serveur, pas d'installation.
 
 | Fichier | Rôle |
 |---|---|
@@ -10,8 +10,15 @@ Pour le mettre en ligne, dépose les 6 fichiers dans le dossier du site (alami.k
 | `aalami-store.js` | Lecture et écriture dans ta base Supabase (la même que la messagerie) |
 | `memoire-bridge.js` | Relie « Retrouver la mémoire » à cette base |
 | `aalami-lang.js` | Choix de la langue et traduction de tout le site |
+| `manifest.webmanifest` | Fiche de l'application installable (nom, icônes, couleurs, raccourcis Messagerie et Parcours) |
+| `sw.js` | Service worker : rend Alami installable et l'ouvre même sans réseau |
+| `icons/` | Le sigle Alami : `sigle.png` (or détouré, utilisé dans le site) et les icônes de l'application |
 
-Pour l'installation en application (PWA), la messagerie a aussi besoin de `manifest.webmanifest`, `icons/apple-touch-icon.png` et `sw.js` : garde-les à côté.
+## Application à installer
+
+Alami s'installe comme une application, sur téléphone et sur ordinateur. Le bouton « Télécharger l'appli », marqué du sigle, apparaît en bas de l'écran quand le navigateur le permet : Chrome, Edge, Samsung Internet et la plupart des navigateurs Android. Sur iPhone et iPad, Safari n'a pas d'installation automatique ; le bouton affiche alors les trois gestes à faire. Une fois Alami installé, le bouton disparaît. La messagerie et la page du parcours font partie de la même application.
+
+Le sigle en or flotte doucement et un reflet de lumière passe dessus, dans l'en-tête, dans le médaillon bleu nuit en haut de la colonne de gauche, et sur le bouton d'installation. Ces animations s'arrêtent si le visiteur a demandé à son appareil de réduire les animations.
 
 ## Langue
 

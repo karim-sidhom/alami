@@ -1,8 +1,8 @@
-/* Aalami — une seule langue, choisie par le visiteur : العربية, Français, English, 中文.
+/* Alami — une seule langue, choisie par le visiteur : العربية, Français, English, 中文.
    Chargé dans les trois pages (fil, parcours, messagerie).
    - Au premier passage : fenêtre de choix de la langue (gardée dans ce navigateur).
    - Tout le texte de la page est affiché dans cette langue :
-       1. textes de l'interface Aalami : traductions écrites à la main (AalamiLang.dict) ;
+       1. textes de l'interface Alami : traductions écrites à la main (AalamiLang.dict) ;
        2. tout le reste (actus, posts, commentaires, textes des applis) : traduction automatique, mise en cache.
    - Le « film des souvenirs » est aussi lu à voix haute dans cette langue.                      */
 (function () {
@@ -37,8 +37,8 @@
 
   /* mots courts des applis « Retrouver la mémoire » et « Messagerie » (la traduction automatique les rate) */
   addDict({
-    'aalami': { ar: 'aalami', en: 'aalami', zh: 'aalami', fr: 'aalami' },
-    'Aalami': { ar: 'عالمي', en: 'Aalami', zh: 'Aalami', fr: 'Aalami' },
+    'alami': { ar: 'alami', en: 'alami', zh: 'alami', fr: 'alami' },
+    'Alami': { ar: 'عالمي', en: 'Alami', zh: 'Alami', fr: 'Alami' },
     'Placer': { ar: 'ضع على الخريطة', en: 'Place', zh: '标注' },
     'Parcours': { ar: 'المسار', en: 'Life story', zh: '人生轨迹' },
     'Proches': { ar: 'المقرّبون', en: 'Loved ones', zh: '亲友' },
