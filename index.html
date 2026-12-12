@@ -127,24 +127,26 @@ button,label{cursor:pointer}
 #introSkip:hover,#introSound:hover{background:rgba(217,180,90,.25)}
 
 
-/* horaires de prière (calcul repris de Salati) — bandeau compact */
-.salat{background:linear-gradient(135deg,#0d2457,#132f7a 60%,#0b1d4a);color:#fff;border-radius:12px;padding:7px 10px 8px;margin:0 0 12px;border:1px solid rgba(217,180,90,.55);font-size:13px}
-.salat-head{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-bottom:6px}
-.salat-head b{color:#f3d68c;font-size:13.5px}
-.salat-head #salatWhere,.salat-head .hijri{opacity:.8}
-.salat-head .nx{color:#f3d68c;font-weight:600}
-.sbtn{border:1px solid rgba(217,180,90,.55);background:rgba(255,255,255,.06);color:#f3d68c;border-radius:999px;padding:0 10px;min-height:28px;font-weight:600;font-size:12.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-#salatGps{margin-inline-start:auto;padding:0 8px}
+/* horaires de prière (calcul repris de Salati) — taille d'origine */
+.salat{background:linear-gradient(135deg,#0d2457,#132f7a 60%,#0b1d4a);color:#fff;border-radius:14px;padding:10px 12px 12px;margin:0 0 14px;border:1.5px solid rgba(217,180,90,.55);box-shadow:0 4px 16px rgba(9,24,45,.2);font-size:14px}
+.salat-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
+.salat-head b{color:#f3d68c}
+.salat-head #salatWhere{opacity:.85}
+.salat-head .hijri{opacity:.75;font-size:13px}
+.sbtn{border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.06);color:#f3d68c;border-radius:999px;padding:0 12px;min-height:34px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#salatGps{margin-inline-start:auto}
 .sbtn.gold{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;border:0}
-.sbtn.gold img{height:18px}
-.salat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.pr{background:rgba(255,255,255,.07);border-radius:8px;padding:3px 4px;text-align:center;border:1px solid transparent;line-height:1.25;display:flex;justify-content:center;align-items:baseline;gap:6px;flex-wrap:wrap}
-.pr span{font-size:12px;opacity:.85}
-@media(max-width:600px){.pr{display:block}.pr span{display:block;font-size:11px}}
-.pr b{display:block;font:800 15px 'Schibsted Grotesk',sans-serif;font-variant-numeric:tabular-nums}
-.pr.next{border-color:#d9b45a;background:rgba(217,180,90,.2)}
+.sbtn.gold img{height:22px}
+.salat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pr{background:rgba(255,255,255,.07);border-radius:10px;padding:7px 4px;text-align:center;border:1px solid transparent}
+.pr span{display:block;font-size:12.5px;opacity:.85}
+.pr b{display:block;font:800 18px 'Schibsted Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.pr.next{border-color:#d9b45a;background:rgba(217,180,90,.18)}
 .pr.next b{color:#f3d68c}
-.mosque{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:6px;line-height:1.35}
+.pr small{display:block;font-size:11.5px;color:#f3d68c;min-height:14px}
+@media(max-width:600px){.salat-row{gap:4px}.pr b{font-size:15px}.pr span{font-size:11px}.pr small{font-size:10px}}
+.mosque{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(217,180,90,.3);line-height:1.4}
+.mosque.iq{margin-top:6px;padding-top:0;border-top:0}
 .mosque:empty{display:none}
 .mosque .lbl{opacity:.8}
 .mosque .mq-name{font-weight:700;color:#f3d68c}
@@ -296,8 +298,8 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
   <main>
     <nav class="cats" id="cats" aria-label="Rubriques"></nav>
     <section class="salat" id="salat" aria-label="Horaires de prière">
-      <div class="salat-head"><b>🕌 Prière</b><span id="salatWhere" data-notr></span><span id="salatNext" class="nx"></span><span id="salatHijri" class="hijri" data-notr></span>
-        <button type="button" id="salatGps" class="sbtn" title="Ma position" aria-label="Ma position">📍</button>
+      <div class="salat-head"><b>🕌 Horaires de prière</b><span id="salatWhere" data-notr></span><span id="salatHijri" class="hijri" data-notr></span>
+        <button type="button" id="salatGps" class="sbtn">📍 Ma position</button>
         <a class="sbtn gold" href="https://salati.kieda.online/" target="_blank" rel="noopener" data-notr><img src="icons/sigle.png" alt="">Salati ↗</a></div>
       <div class="salat-row" id="salatRow"></div>
       <div class="mosque" id="mosque"></div>
@@ -493,9 +495,8 @@ T.addDict({
     let wait=null;
     if(next>=0)wait=fixHour(list[next][1])-nowH;
     else{const t=new Date(now);t.setDate(t.getDate()+1);const f=prayers(pos.lat,pos.lng,t)[0][1];next=0;wait=24-nowH+fixHour(f)}
-    $('salatRow').innerHTML=list.map((p,i)=>`<div class="pr${i===next?' next':''}" data-notr><span>${esc(NAMES[p[0]][L])}</span><b>${hm(p[1])}</b></div>`).join('');
-    $('salatNext').textContent=wait!=null?'· '+NAMES[list[next][0]][L]+' '+inT(Math.floor(wait),Math.round((wait%1)*60)%60):'';
-    $('salatNext').setAttribute('data-notr','');
+    $('salatRow').innerHTML=list.map((p,i)=>{const w=i===next&&wait!=null?inT(Math.floor(wait),Math.round((wait%1)*60)%60):'';
+      return`<div class="pr${i===next?' next':''}" data-notr><span>${esc(NAMES[p[0]][L])}</span><b>${hm(p[1])}</b><small>${esc(w)}</small></div>`}).join('');
     $('salatWhere').textContent='· '+pos.name;
     try{$('salatHijri').textContent='· '+new Intl.DateTimeFormat((L==='ar'?'ar-TN':L==='zh'?'zh-CN':L)+'-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
   }
