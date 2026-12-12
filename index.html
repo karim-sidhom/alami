@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="aalami-lang.js?v=7"></script>
+<script src="aalami-lang.js?v=8"></script>
 <title>Alami · عالمي</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#163683">
@@ -125,6 +125,33 @@ button,label{cursor:pointer}
 #introSkip{inset-inline-end:24px}
 #introSound{inset-inline-start:24px}
 #introSkip:hover,#introSound:hover{background:rgba(217,180,90,.25)}
+
+
+.mosque{margin-top:10px;padding-top:10px;border-top:1px solid rgba(217,180,90,.3);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}
+.mosque .salat-gps{margin:0}
+.mosque .mq-name{font-weight:700;color:#f3d68c}
+.mosque .mq-dist{opacity:.85}
+.mosque .mq-iq{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;opacity:.95}
+.mosque .mq-iq b{color:#f3d68c;font-variant-numeric:tabular-nums}
+.mosque .mq-wait{opacity:.8;font-style:italic}
+/* horaires de prière (calcul repris de Salati) */
+.salat{background:linear-gradient(135deg,#0d2457,#132f7a 60%,#0b1d4a);color:#fff;border-radius:14px;padding:10px 12px 12px;margin:0 0 14px;border:1.5px solid rgba(217,180,90,.55);box-shadow:0 4px 16px rgba(9,24,45,.2)}
+.salat-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.salat-head b{color:#f3d68c}
+.salat-head #salatWhere{opacity:.85}
+.salat-head .hijri{opacity:.75;font-size:13px}
+.salat-gps,.salat-link{border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.06);color:#f3d68c;border-radius:999px;padding:0 12px;min-height:34px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.salat-gps{margin-inline-start:auto}
+.salat-link{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;border:0}
+.salat-link img{height:22px}
+.salat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pr{background:rgba(255,255,255,.07);border-radius:10px;padding:7px 4px;text-align:center;border:1px solid transparent}
+.pr span{display:block;font-size:12.5px;opacity:.85}
+.pr b{display:block;font:800 18px 'Schibsted Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.pr.next{border-color:#d9b45a;background:rgba(217,180,90,.18)}
+.pr.next b{color:#f3d68c}
+.pr small{display:block;font-size:11.5px;color:#f3d68c;min-height:14px}
+@media(max-width:600px){.salat-row{gap:4px}.pr b{font-size:15px}.pr span{font-size:11px}.pr small{font-size:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#132f7a,#1d43a6 55%,#163683);border-bottom:2px solid #d9b45a;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px}
@@ -268,6 +295,13 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
   <aside><div class="brand" data-notr aria-hidden="true"><span class="sigil"><img src="icons/sigle.png" alt=""></span></div><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
   <main>
     <nav class="cats" id="cats" aria-label="Rubriques"></nav>
+    <section class="salat" id="salat" aria-label="Horaires de prière">
+      <div class="salat-head"><b>🕌 Horaires de prière</b><span id="salatWhere" data-notr></span><span id="salatHijri" class="hijri" data-notr></span>
+        <button type="button" id="salatGps" class="salat-gps">📍 Ma position</button>
+        <a class="salat-link" href="https://salati.kieda.online/" target="_blank" rel="noopener" data-notr><img src="icons/sigle.png" alt="">Salati ↗</a></div>
+      <div class="salat-row" id="salatRow"></div>
+      <div class="mosque" id="mosque"><button type="button" class="salat-gps" id="mosqueFind">🕌 Trouver la mosquée la plus proche</button></div>
+    </section>
     <section class="card join" id="join" hidden>
       <h2>Rejoins Alami</h2>
       <p>Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.</p>
@@ -307,8 +341,9 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="aalami-store.js?v=7"></script>
-<script src="alami-media.js?v=7"></script>
+<script src="aalami-store.js?v=8"></script>
+<script src="alami-media.js?v=8"></script>
+<script src="alami-mosque.js?v=8"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -398,6 +433,16 @@ T.addDict({
  "Choisis « Sur l'écran d'accueil ».":{ar:"اختر «إضافة إلى الشاشة الرئيسية».",en:"Choose “Add to Home Screen”.",zh:"选择“添加到主屏幕”。"},
  "Touche « Ajouter ».":{ar:"اضغط «إضافة».",en:"Tap “Add”.",zh:"点按“添加”。"},
  "Compris":{ar:"فهمت",en:"Got it",zh:"知道了"},
+ "🕌 Horaires de prière":{ar:"🕌 مواقيت الصلاة",en:"🕌 Prayer times",zh:"🕌 礼拜时间"},
+ "📍 Ma position":{ar:"📍 موقعي",en:"📍 My location",zh:"📍 我的位置"},
+ "🕌 Trouver la mosquée la plus proche":{ar:"🕌 ابحث عن أقرب مسجد",en:"🕌 Find the nearest mosque",zh:"🕌 查找最近的清真寺"},
+ "🕌 Recherche de la mosquée la plus proche…":{ar:"🕌 جارٍ البحث عن أقرب مسجد…",en:"🕌 Looking for the nearest mosque…",zh:"🕌 正在查找最近的清真寺…"},
+ "Aucune mosquée trouvée à moins de 25 km":{ar:"لا يوجد مسجد في حدود 25 كم",en:"No mosque found within 25 km",zh:"25 公里内未找到清真寺"},
+ "🧭 Itinéraire ↗":{ar:"🧭 الاتجاهات ↗",en:"🧭 Directions ↗",zh:"🧭 路线 ↗"},
+ "Iqama :":{ar:"الإقامة:",en:"Iqama:",zh:"拜功开始："},
+ "Horaires calculés pour ta position":{ar:"تم حساب المواقيت حسب موقعك",en:"Times calculated for your location",zh:"已按你的位置计算时间"},
+ "Position refusée : horaires de Tunis":{ar:"تم رفض الموقع: مواقيت تونس",en:"Location refused: Tunis times",zh:"未获得位置：显示突尼斯时间"},
+ "Position indisponible":{ar:"الموقع غير متاح",en:"Location unavailable",zh:"无法获取位置"},
  "Passer ⏭":{ar:"تخطٍّ ⏭",en:"Skip ⏭",zh:"跳过 ⏭"},
  "🔊 Activer le son":{ar:"🔊 تشغيل الصوت",en:"🔊 Turn sound on",zh:"🔊 打开声音"},
  "Alami est installé":{ar:"تم تثبيت عالمي",en:"Alami is installed",zh:"Alami 已安装"},
@@ -413,6 +458,74 @@ T.addDict({
  "Russie":{ar:"روسيا",en:"Russia",zh:"俄罗斯"},
  "Chine":{ar:"الصين",en:"China",zh:"中国"},
 });
+/* horaires de prière : même calcul que salati.kieda.online (méthode « Tunisie et Maghreb » : Fajr 18°, Isha 17°) */
+{
+  const d2r=d=>d*Math.PI/180,r2d=r=>r*180/Math.PI,fixHour=h=>h-24*Math.floor(h/24),fixAngle=a=>a-360*Math.floor(a/360);
+  const julian=(y,m,d)=>{if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5};
+  function sunPos(jd){const D=jd-2451545,g=fixAngle(357.529+.98560028*D),q=fixAngle(280.459+.98564736*D),
+    L=fixAngle(q+1.915*Math.sin(d2r(g))+.02*Math.sin(d2r(2*g))),e=23.439-.00000036*D,
+    RA=r2d(Math.atan2(Math.cos(d2r(e))*Math.sin(d2r(L)),Math.cos(d2r(L))))/15,dec=r2d(Math.asin(Math.sin(d2r(e))*Math.sin(d2r(L))));
+    return{dec,EqT:q/15-fixHour(RA)}}
+  function prayers(lat,lng,date){
+    const tz=-date.getTimezoneOffset()/60,{dec,EqT}=sunPos(julian(date.getFullYear(),date.getMonth()+1,date.getDate()));
+    const Dhuhr=12+tz-lng/15-EqT;
+    const ha=(a,dir)=>{const c=(Math.sin(d2r(a))-Math.sin(d2r(lat))*Math.sin(d2r(dec)))/(Math.cos(d2r(lat))*Math.cos(d2r(dec)));
+      if(c>1||c<-1)return null;const h=r2d(Math.acos(c))/15;return dir==='rise'?Dhuhr-h:Dhuhr+h};
+    const asrA=r2d(Math.atan(1/(1+Math.tan(d2r(Math.abs(lat-dec))))));
+    return[['Fajr',ha(-18,'rise')],['Dhuhr',Dhuhr],['Asr',ha(asrA,'set')],['Maghrib',ha(-.8333,'set')],['Isha',ha(-17,'set')]];
+  }
+  const NAMES={Fajr:{ar:'الفجر',fr:'Fajr',en:'Fajr',zh:'晨礼'},Dhuhr:{ar:'الظهر',fr:'Dhuhr',en:'Dhuhr',zh:'晌礼'},Asr:{ar:'العصر',fr:'Asr',en:'Asr',zh:'晡礼'},
+    Maghrib:{ar:'المغرب',fr:'Maghrib',en:'Maghrib',zh:'昏礼'},Isha:{ar:'العشاء',fr:'Isha',en:'Isha',zh:'宵礼'}};
+  const L=T.info?.c||'fr';
+  const hm=h=>{if(h==null||isNaN(h))return'--:--';h=fixHour(h);let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){M=0;H=(H+1)%24}return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
+  const inT={ar:(h,m)=>`بعد ${h?h+' س ':''}${m} د`,fr:(h,m)=>`dans ${h?h+' h ':''}${m} min`,en:(h,m)=>`in ${h?h+' h ':''}${m} min`,zh:(h,m)=>`${h?h+'小时':''}${m}分钟后`}[L];
+  let pos={lat:36.8065,lng:10.1815,name:{ar:'تونس',fr:'Tunis',en:'Tunis',zh:'突尼斯'}[L]};   // par défaut : Tunis
+  try{const p=JSON.parse(localStorage.getItem('alami-pos')||'null');if(p&&isFinite(p.lat))pos=p}catch(e){}
+  function draw(){
+    const now=new Date(),nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,list=prayers(pos.lat,pos.lng,now);
+    let next=list.findIndex(p=>p[1]!=null&&fixHour(p[1])>nowH);
+    let wait=null;
+    if(next>=0)wait=fixHour(list[next][1])-nowH;
+    else{const t=new Date(now);t.setDate(t.getDate()+1);const f=prayers(pos.lat,pos.lng,t)[0][1];next=0;wait=24-nowH+fixHour(f)}
+    $('salatRow').innerHTML=list.map((p,i)=>{const w=i===next&&wait!=null?inT(Math.floor(wait),Math.round((wait%1)*60)%60):'';
+      return`<div class="pr${i===next?' next':''}" data-notr><span>${esc(NAMES[p[0]][L])}</span><b>${hm(p[1])}</b><small>${esc(w)}</small></div>`}).join('');
+    $('salatWhere').textContent='· '+pos.name;
+    try{$('salatHijri').textContent='· '+new Intl.DateTimeFormat((L==='ar'?'ar-TN':L==='zh'?'zh-CN':L)+'-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+  }
+  draw();setInterval(draw,30000);
+
+  /* mosquée la plus proche (même recherche que Salati) */
+  const fmtD=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(m<10000?1:0).replace('.',L==='fr'?',':'.')+' km';
+  function showMosque(q){
+    const box=$('mosque');
+    if(!q){box.innerHTML='<span class="mq-wait">Aucune mosquée trouvée à moins de 25 km</span>';return}
+    const go='https://www.google.com/maps/dir/?api=1&destination='+q.lat+','+q.lng;
+    let iq='';
+    if(q.mawaqit&&q.mawaqit.iqama){const N=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+      iq='<div class="mq-iq"><span>Iqama :</span>'+q.mawaqit.iqama.map((t,i)=>`<span data-notr>${esc(NAMES[N[i]][L])} <b>${esc(t)}</b></span>`).join('')+
+        (q.mawaqit.jumua&&q.mawaqit.jumua.length?`<span data-notr>${esc({ar:'الجمعة',fr:'Jumua',en:'Jumuah',zh:'聚礼'}[L])} <b>${esc(q.mawaqit.jumua[0])}</b></span>`:'')+'</div>'}
+    box.innerHTML=`<span>🕌</span><span class="mq-name">${esc(q.name)}</span><span class="mq-dist" data-notr>· ${esc(fmtD(q.dist))}</span>`+
+      `<a class="salat-gps" href="${esc(go)}" target="_blank" rel="noopener">🧭 Itinéraire ↗</a>`+iq;
+  }
+  async function findMosque(){
+    if(!window.AlamiMosque||!pos.gps)return;
+    const key='alami-mosque-'+pos.lat.toFixed(3)+','+pos.lng.toFixed(3)+'-'+new Date().toDateString();
+    try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c){showMosque(c.q);return}}catch(e){}
+    $('mosque').innerHTML='<span class="mq-wait">🕌 Recherche de la mosquée la plus proche…</span>';
+    let q=null;try{q=await AlamiMosque.search(pos.lat,pos.lng)}catch(e){}
+    if(q){delete q.pois;try{localStorage.setItem(key,JSON.stringify({q}))}catch(e){}}
+    showMosque(q);
+  }
+  function locate(then){
+    if(!navigator.geolocation){toast('Position indisponible');return}
+    navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,gps:true,name:{ar:'موقعي',fr:'Ma position',en:'My location',zh:'我的位置'}[L]};
+      try{localStorage.setItem('alami-pos',JSON.stringify(pos))}catch(e){}draw();toast('Horaires calculés pour ta position');findMosque()},
+      ()=>toast('Position refusée : horaires de Tunis'),{enableHighAccuracy:true,timeout:15000,maximumAge:600000});
+  }
+  $('salatGps').onclick=locate;
+  $('mosqueFind').onclick=locate;
+  if(pos.gps)findMosque();
+}
 /* intro : joue avec le son si le navigateur l'autorise, sinon sans le son + bouton « Activer le son » */
 (()=>{const box=$('intro');if(!box)return;const v=$('introVid');
   try{sessionStorage.setItem('alami-intro','1')}catch(e){}
