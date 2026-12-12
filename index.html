@@ -33,6 +33,11 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .sep{font:800 20px 'Schibsted Grotesk',sans-serif;margin:6px 4px 12px;display:flex;align-items:center;gap:10px}
 .sep::after{content:"";flex:1;height:2px;background:var(--line)}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.playb{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(11,110,105,.92);display:grid;place-items:center;box-shadow:0 4px 18px #0006}
+.playb svg{width:34px;height:34px;margin-inline-start:4px}
+.vid:hover .playb{background:var(--acc)}
 .grp{font:700 12.5px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:14px 10px 2px}
 @media(min-width:901px){aside{max-height:calc(100vh - 96px);overflow-y:auto}}
 @media(max-width:900px){.grp{display:none}}
@@ -160,7 +165,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
 const COLORS=['#0b6e69','#7a4fd6','#d6336c','#1c7ed6','#e8590c','#2b8a3e','#ff6b3d'];
 const colorOf=n=>COLORS[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
-const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+// initiales : premières lettres des deux premiers mots (sans ponctuation ni article arabe « ال »)
+const ini=n=>String(n).trim().split(/\s+/).map(w=>(w.replace(/^ال(?=\p{L}{2})/u,'').match(/\p{L}|\d/u)||[''])[0]).filter(Boolean).slice(0,2).join('').toUpperCase();
 const isImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u||'');
 const av=(name,col,photo)=>`<div class="av" data-notr style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
 const fullName=u=>u?[u.first,u.last].filter(Boolean).join(' '):'Membre';
@@ -210,6 +216,14 @@ T.addDict({
  "Culture & Arts":{ar:"ثقافة وفنون",en:"Culture & Arts",zh:"文化艺术"},
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
+ "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
+ "Arabe":{ar:"بالعربية",en:"Arabic",zh:"阿拉伯语"},
+ "Anglais":{ar:"بالإنجليزية",en:"English",zh:"英语"},
+ "Français":{ar:"بالفرنسية",en:"French",zh:"法语"},
+ "Allemand":{ar:"بالألمانية",en:"German",zh:"德语"},
+ "Espagnol":{ar:"بالإسبانية",en:"Spanish",zh:"西班牙语"},
+ "Regarder sur YouTube ↗":{ar:"شاهد على يوتيوب ↗",en:"Watch on YouTube ↗",zh:"在 YouTube 上观看 ↗"},
+ "Lire la vidéo":{ar:"تشغيل الفيديو",en:"Play video",zh:"播放视频"},
  "Bonnes nouvelles":{ar:"أخبار سارة",en:"Good news",zh:"好消息"},
  "Idées & savoirs":{ar:"أفكار ومعارف",en:"Ideas & knowledge",zh:"思想与知识"},
  "Pour bien commencer":{ar:"لبداية جميلة",en:"To start on a good note",zh:"美好开端"},
@@ -308,6 +322,17 @@ const CATS=[
     {grp:'',id:'lemondecult',lang:'fr',name:'Le Monde Culture',color:'#212529',url:'https://www.lemonde.fr/culture/rss_full.xml'},
     {grp:'',id:'f24cult',lang:'fr',name:'France 24 Culture',color:'#1c7ed6',url:'https://www.france24.com/fr/culture/rss'},
   ]},
+  {id:'docs',name:'Documentaires',feeds:[
+    {grp:'Arabe',id:'ajdoc',lang:'ar',name:'الجزيرة الوثائقية',color:'#c8932c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g'},
+    {grp:'Arabe',id:'dwdocar',lang:'ar',name:'DW وثائقية',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFET6sWl4Xcu-U8Ka9PJPrwA'},
+    {grp:'Anglais',id:'dwdoc',lang:'en',name:'DW Documentary',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFW39zufHfsuGgpLviKh297Q'},
+    {grp:'Anglais',id:'artedoc',lang:'en',name:'ARTE.tv Documentary',color:'#e8590c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFVogAsASqbceBmQMi1WA39g'},
+    {grp:'Anglais',id:'frontline',lang:'en',name:'FRONTLINE (PBS)',color:'#c92a2a',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3ScyryU9Oy9Wse3a8OAmYQ'},
+    {grp:'Anglais',id:'freedoc',lang:'en',name:'Free Documentary',color:'#2b8a3e',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFijcd0GR0fkxCAZwkiuWqtQ'},
+    {grp:'Français',id:'artefr',lang:'fr',name:'ARTE',color:'#e8590c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwI-JbGNsojunnHbFAc0M4Q'},
+    {grp:'Allemand',id:'artede',lang:'de',name:'ARTE (Deutsch)',color:'#e8590c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLLibJTCy3sXjHLVaDimnpQ'},
+    {grp:'Espagnol',id:'dwdoces',lang:'es',name:'DW Documental',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQ1GpKa15ulyoQuxz7H4rng'},
+  ]},
   {id:'health',name:'Santé',feeds:[
     {grp:'',id:'bbchealth',lang:'en',name:'BBC Health',color:'#b80000',url:'https://feeds.bbci.co.uk/news/health/rss.xml'},
     {grp:'',id:'nythealth',lang:'en',name:'NYT Health',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml'},
@@ -329,8 +354,9 @@ function parseXml(src,xml){
     const g=t=>it.getElementsByTagName(t)[0];
     const link=(it.querySelector('link[rel=alternate]')||g('link'))?.getAttribute('href')||'';
     const title=(g('title')?.textContent||'').trim();
-    return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:strip(g('summary')?.textContent||g('content')?.textContent).slice(0,400),
-      image:null,t:Date.parse(g('published')?.textContent||g('updated')?.textContent||'')||Date.now()}});
+    return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,
+      summary:strip(g('summary')?.textContent||g('content')?.textContent||g('media:description')?.textContent).slice(0,400),
+      image:g('media:thumbnail')?.getAttribute('url')||null,t:Date.parse(g('published')?.textContent||g('updated')?.textContent||'')||Date.now()}}).filter(x=>!/\/shorts\//.test(x.link));
   return nodes.slice(0,PER).map(it=>{
     const g=t=>it.getElementsByTagName(t)[0];
     const link=(g('link')?.textContent||'').trim();
@@ -356,7 +382,7 @@ const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
 async function fetchFeed(src){
   try{const c=JSON.parse(localStorage.getItem('aalami-feed-'+src.id)||'null');if(c&&c.items?.length&&Date.now()-c.at<CACHE_MIN*6e4)return c}catch(e){}
   let items=null,err;
-  for(const R of RELAYS){try{items=await R(src);if(items.length)break}catch(e){err=e}}
+  for(const R of RELAYS){try{items=(await R(src)).filter(x=>!/\/shorts\//.test(x.link||''));if(items.length)break}catch(e){err=e}}
   if(!items||!items.length)throw err||new Error('vide');
   const c={at:Date.now(),items};try{localStorage.setItem('aalami-feed-'+src.id,JSON.stringify(c))}catch(e){}
   return c;
@@ -423,9 +449,13 @@ function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="cat ${c.id
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===cat)return;
   cat=b.dataset.c;try{localStorage.setItem('aalami-cat',cat)}catch(x){}
   filter='all';renderCats();renderSources();compose();loadNews()});
+/* vidéos YouTube : lecture dans le fil, sous-titres dans la langue choisie */
+const ytId=u=>(String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)||[])[1]||null;
+function ytEmbed(id){const l=T.info?T.info.c:'fr';
+  return`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${l}&cc_load_policy=1&cc_lang_pref=${l}`}
 /* lien de lecture : l'article s'ouvre traduit dans la langue choisie (Google Traduction) */
 function readUrl(it){
-  const u=safeUrl(it.link);if(u==='#'||!T.info)return u;
+  const u=safeUrl(it.link);if(u==='#'||!T.info||ytId(u))return u;
   const f=ALL.find(x=>x.id===it.source);if(f&&f.lang===T.info.c)return u;
   if(/^https:\/\/news\.google\.com\//.test(u))return u; // lien Google News (Reuters) : Google Traduction ne suit pas la redirection
   return`https://translate.google.com/translate?sl=auto&tl=${T.info.g}&hl=${T.info.g}&u=${encodeURIComponent(u)}`;
@@ -439,8 +469,9 @@ function card(it){
     ?`<header>${av(src?.name||it.source,src?.color)}<div><div class="who" data-notr>${esc(src?.name||it.source)}</div><div class="when">${ago(it.t)}</div></div></header>
       <a class="ntitle" href="${esc(readUrl(it))}" target="_blank" rel="noopener">${esc(it.title)}</a>
       ${it.summary?`<div class="nsum">${esc(it.summary)}</div>`:''}
-      ${it.image?`<img class="pic" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
-      <a class="read" href="${esc(readUrl(it))}" target="_blank" rel="noopener">Lire l'article ↗</a>`
+      ${ytId(it.link)?`<button class="vid" data-a="play" data-v="${esc(ytId(it.link))}" aria-label="Lire la vidéo"><img src="https://i.ytimg.com/vi/${esc(ytId(it.link))}/hqdefault.jpg" alt="" loading="lazy"><span class="playb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>`
+        :it.image?`<img class="pic" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+      <a class="read" href="${esc(readUrl(it))}" target="_blank" rel="noopener">${ytId(it.link)?'Regarder sur YouTube ↗':"Lire l'article ↗"}</a>`
     :`<header>${uav(it.userId)}<div><a class="who" data-notr style="color:inherit;text-decoration:none" href="memoire.html?u=${encodeURIComponent(it.userId)}">${esc(fullName(U(it.userId)))}</a><div class="when">${ago(it.t)}</div></div>
       ${me&&it.userId===me.id?`<button class="menu" data-a="del">Supprimer</button>`:''}</header>
       ${it.text?`<div class="body">${esc(it.text)}</div>`:''}
@@ -503,6 +534,7 @@ async function load(){
 $('feed').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const art=b.closest('.post'),it=items.find(x=>x.id===art.dataset.id),a=b.dataset.a;
+  if(a==='play'){b.outerHTML=`<div class="vid"><iframe src="${esc(ytEmbed(b.dataset.v))}" title="Vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;return}
   if(!me&&(a==='like'||a==='focus'||a==='del')){toast('Remplis ton parcours de vie pour rejoindre Aalami');return}
   if(a==='like'){const on=!it.liked;
     try{await A.put('aa_like',it.id+'~'+me.id,{item:it.id,userId:me.id,on,t:Date.now()});
