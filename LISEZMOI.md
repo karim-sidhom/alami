@@ -13,7 +13,12 @@ Pour le mettre en ligne, dépose tous les fichiers et le dossier `icons/` dans l
 | `alami-media.js` | Rubriques Radio (reprise de Qitari) et Télé |
 | `manifest.webmanifest` | Fiche de l'application installable (nom, icônes, couleurs, raccourcis Messagerie et Parcours) |
 | `sw.js` | Service worker : rend Alami installable et l'ouvre même sans réseau |
+| `media/intro.mp4` | L'intro du démarrage (10 s) |
 | `icons/` | Le sigle Alami : `sigle.png` (or détouré, utilisé dans le site) et les icônes de l'application |
+
+## Intro
+
+À chaque ouverture d'Alami, l'intro (le sigle qui surgit de l'eau, 10 secondes) se lance en plein écran. Le bouton « Passer ⏭ » permet de la sauter. Si le navigateur interdit de démarrer une vidéo avec le son, elle démarre sans le son, et un bouton « 🔊 Activer le son » apparaît. L'intro ne se rejoue pas quand on revient au fil depuis le parcours ou la messagerie.
 
 ## Application à installer
 

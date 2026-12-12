@@ -255,9 +255,9 @@
         var i = k++, kind = ch.live ? 'live' : ch.vod ? 'vod' : 'site';
         return '<div class="tvcard tvtile" data-i="' + i + '">' +
           (kind === 'site' ? '' : '<div class="tvscreen"><div class="tvslot"></div></div>') +
-          '<div class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</div>' +
           '<div class="tvname" data-notr>' + esc(ch.n) + '</div><div class="tvbtns">' +
-          (kind !== 'site' ? '<button type="button" class="tvbtn" data-a="big">' + (kind === 'live' ? '● En direct' : '▶ Regarder') + '</button>' : '') +
+          (kind !== 'site' ? '<button type="button" class="tvbtn" data-a="sound">' + (kind === 'live' ? '● En direct' : '▶ Regarder') + '</button>' +
+            '<button type="button" class="tvbtn" data-a="big">⛶ Agrandir</button>' : '') +
           (ch.site ? '<a class="tvbtn ghost" href="' + esc(ch.site) + '" target="_blank" rel="noopener">Site officiel ↗</a>' : '') +
           '</div></div>';
       }).join('') + '</div>';
@@ -274,12 +274,14 @@
     }, { threshold: 0.25 });
     tiles.forEach(function (t) { io.observe(t.el); });
 
+    // « En direct » : met le son de cette chaîne (coupe les autres) ; « Agrandir » : la chaîne prend toute la largeur de la page
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-a=big]'); if (!b) return;
-      var t = tiles[+b.closest('.tvtile').dataset.i], big = !t.el.classList.contains('big');
-      tiles.forEach(function (x) { x.el.classList.remove('big'); });
-      if (big) { t.el.classList.add('big'); setSound(t); setTimeout(function () { t.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); }
-      else setSound(null);
+      var b = e.target.closest('[data-a]'); if (!b || !b.closest('.tvtile')) return;
+      var t = tiles[+b.closest('.tvtile').dataset.i];
+      if (b.dataset.a === 'sound') { setSound(soundOn === t ? null : t); return; }
+      var big = !t.el.classList.contains('big');
+      tiles.forEach(function (x) { x.el.classList.remove('big'); x.el.querySelector('[data-a=big]') && (x.el.querySelector('[data-a=big]').textContent = '⛶ Agrandir'); });
+      if (big) { t.el.classList.add('big'); b.textContent = '↙ Réduire'; setSound(t); setTimeout(function () { t.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); }
     });
     stoppers.tv = function () { setSound(null); tiles.forEach(function (t) { try { t.p && t.ready && t.p.pauseVideo(); } catch (e) {} }); };
   }
@@ -308,6 +310,8 @@
     soundOn = t;
     tiles.forEach(function (x) {
       x.el.classList.toggle('sound', x === t);
+      var sb = x.el.querySelector('[data-a=sound]');
+      if (sb) sb.textContent = x === t ? '🔊 Son activé' : (x.ch.live ? '● En direct' : '▶ Regarder');
       if (!x.p || !x.ready) return;
       try { if (x === t) { x.p.unMute(); x.p.setVolume(100); x.p.playVideo(); } else x.p.mute(); } catch (e) {}
     });
