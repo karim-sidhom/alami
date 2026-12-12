@@ -171,102 +171,146 @@
     loadCountries(); loadTunisia();
   }
 
-  /* ---------------- TÉLÉ ---------------- */
-  // yt = chaîne YouTube (direct dans la page quand elle diffuse), site = site officiel
+  /* ---------------- TÉLÉ : mur d'écrans ---------------- */
+  // live = identifiant du direct YouTube (vérifié le 12/12/2026) ; yt = chaîne (secours si le direct change d'identifiant)
+  // vod = chaîne sans direct : on joue ses dernières vidéos ; site = site officiel
   var TV = {
     ar: [
       ['أخبار', [
-        { n: 'الجزيرة', yt: 'UCfiwzLy-8yKzIbsmZTzxDgw', site: 'https://www.aljazeera.net/live', c: '#c8932c' },
-        { n: 'العربية', yt: 'UCahpxixMCwoANAftn6IxkTg', site: 'https://www.alarabiya.net/live-stream', c: '#1864ab' },
-        { n: 'سكاي نيوز عربية', yt: 'UCIJXOvggjKtCagMfxvcCzAA', site: 'https://www.skynewsarabia.com/live', c: '#0b7285' },
-        { n: 'فرانس 24 عربي', yt: 'UCdTyuXgmJkG_O8_75eqej-w', site: 'https://www.france24.com/ar/', c: '#1c7ed6' },
-        { n: 'DW عربية', yt: 'UC30ditU5JI16o5NbFsHde_Q', site: 'https://www.dw.com/ar/', c: '#0c8599' },
-        { n: 'BBC عربي', yt: 'UCelk6aHijZq-GJBBB9YpReA', site: 'https://www.bbc.com/arabic', c: '#b80000' },
-        { n: 'TRT عربي', yt: 'UC5GvVahlgulCyo4cshSmbcg', site: 'https://www.trtarabi.com/', c: '#e03131' }]],
+        { n: 'الجزيرة', live: 'FelGGahCbS8', yt: 'UCfiwzLy-8yKzIbsmZTzxDgw', site: 'https://www.aljazeera.net/live', c: '#c8932c' },
+        { n: 'العربية', live: 'n7eQejkXbnM', yt: 'UCahpxixMCwoANAftn6IxkTg', site: 'https://www.alarabiya.net/live-stream', c: '#1864ab' },
+        { n: 'الحدث', live: 'au8t81S0tag', site: 'https://www.alhadath.net/', c: '#c92a2a' },
+        { n: 'سكاي نيوز عربية', live: 'ppgTP8xQQsM', yt: 'UCIJXOvggjKtCagMfxvcCzAA', site: 'https://www.skynewsarabia.com/live', c: '#0b7285' },
+        { n: 'فرانس 24 عربي', live: '93g513Uth98', yt: 'UCdTyuXgmJkG_O8_75eqej-w', site: 'https://www.france24.com/ar/', c: '#1c7ed6' },
+        { n: 'DW عربية', live: 'AGkp2AL8e7o', yt: 'UC30ditU5JI16o5NbFsHde_Q', site: 'https://www.dw.com/ar/', c: '#0c8599' },
+        { n: 'BBC عربي', live: 'O1pGmVtj2Y8', yt: 'UCelk6aHijZq-GJBBB9YpReA', site: 'https://www.bbc.com/arabic', c: '#b80000' },
+        { n: 'TRT عربي', live: 'b-fcHOnDXDc', yt: 'UC5GvVahlgulCyo4cshSmbcg', site: 'https://www.trtarabi.com/', c: '#e03131' }]],
+      ['ثقافة ووثائقيات', [
+        { n: 'الجزيرة الوثائقية', vod: 'UC0LSnqrwqtMwl2YwfUpO66g', site: 'https://doc.aljazeera.net/', c: '#c8932c' },
+        { n: 'DW وثائقية', vod: 'UCET6sWl4Xcu-U8Ka9PJPrwA', site: 'https://www.dw.com/ar/', c: '#0c8599' }]],
       ['تونس', [
         { n: 'الوطنية الأولى', site: 'https://www.watania1.tn/', c: '#c92a2a' },
-        { n: 'الوطنية الثانية', site: 'https://www.watania2.tn/', c: '#e8590c' }]],
-      ['ثقافة ووثائقيات', [
-        { n: 'الجزيرة الوثائقية', yt: 'UC0LSnqrwqtMwl2YwfUpO66g', vod: 1, site: 'https://doc.aljazeera.net/', c: '#c8932c' },
-        { n: 'DW وثائقية', yt: 'UCET6sWl4Xcu-U8Ka9PJPrwA', vod: 1, site: 'https://www.dw.com/ar/', c: '#0c8599' }]]
+        { n: 'الوطنية الثانية', site: 'https://www.watania2.tn/', c: '#e8590c' }]]
     ],
     fr: [
       ['Info', [
-        { n: 'France 24', yt: 'UCCCPCZNChQdGa9EkATeye4g', site: 'https://www.france24.com/fr/direct', c: '#1c7ed6' },
-        { n: 'franceinfo', yt: 'UCO6K_kkdP-lnSCiO3tPx7WA', site: 'https://www.francetvinfo.fr/en-direct/tv.html', c: '#e8590c' },
-        { n: 'TV5MONDE Info', yt: 'UCzKH70qfN_yuXq3s91fdwmg', site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
-        { n: 'euronews', yt: 'UCW2QcKZiU8aUGg4yxCIditg', site: 'https://fr.euronews.com/live', c: '#1971c2' },
-        { n: 'BFMTV', yt: 'UCXwDLMDV86ldKoFVc_g8P0g', site: 'https://www.bfmtv.com/en-direct/', c: '#1c3d6e' },
-        { n: 'LCI', yt: 'UCewhc0fvja891XkpIPGRMxQ', site: 'https://www.tf1info.fr/direct/', c: '#c92a2a' }]],
+        { n: 'France 24', live: 'a47ckXKZjxI', yt: 'UCCCPCZNChQdGa9EkATeye4g', site: 'https://www.france24.com/fr/direct', c: '#1c7ed6' },
+        { n: 'franceinfo', live: 'NG7ZX42nZKc', yt: 'UCO6K_kkdP-lnSCiO3tPx7WA', site: 'https://www.francetvinfo.fr/en-direct/tv.html', c: '#e8590c' },
+        { n: 'euronews', live: 'NiRIbKwAejk', yt: 'UCW2QcKZiU8aUGg4yxCIditg', site: 'https://fr.euronews.com/live', c: '#1971c2' },
+        { n: 'BFM2', live: 'C15czQgHSrE', site: 'https://www.bfmtv.com/en-direct/', c: '#1c3d6e' },
+        { n: 'TV5MONDE Info', vod: 'UCzKH70qfN_yuXq3s91fdwmg', site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
+        { n: 'LCI', vod: 'UCewhc0fvja891XkpIPGRMxQ', site: 'https://www.tf1info.fr/direct/', c: '#c92a2a' }]],
       ['Culture et documentaires', [
-        { n: 'TV5MONDE', yt: 'UCJsZHPR1jqKu-soDmKNMBFg', vod: 1, site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
-        { n: 'Documentaire Société', yt: 'UCYFI5PGuw_34XaA3SGDkQOQ', vod: 1, c: '#364fc7' },
-        { n: 'Imineo Documentaires', yt: 'UCJ9tHJbCa8ZoMbapfJLy0ZQ', vod: 1, c: '#7048e8' }]]
+        { n: 'TV5MONDE', vod: 'UCJsZHPR1jqKu-soDmKNMBFg', site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
+        { n: 'Documentaire Société', vod: 'UCYFI5PGuw_34XaA3SGDkQOQ', c: '#364fc7' },
+        { n: 'Imineo Documentaires', vod: 'UCJ9tHJbCa8ZoMbapfJLy0ZQ', c: '#7048e8' }]]
     ],
     en: [
       ['News', [
-        { n: 'Al Jazeera English', yt: 'UCNye-wNBqNL5ZzHSJj3l8Bg', site: 'https://www.aljazeera.com/live', c: '#c8932c' },
-        { n: 'DW News', yt: 'UCknLrEdhRCp1aegoMqRaCZg', site: 'https://www.dw.com/en/', c: '#0c8599' },
-        { n: 'France 24 English', yt: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', site: 'https://www.france24.com/en/live', c: '#1c7ed6' },
-        { n: 'Sky News', yt: 'UCoMdktPbSTixAyNGwb-UYkQ', site: 'https://news.sky.com/watch-live', c: '#c92a2a' },
-        { n: 'euronews', yt: 'UCSrZ3UV4jOidv8ppoVuvW9Q', site: 'https://www.euronews.com/live', c: '#1971c2' },
-        { n: 'CGTN', yt: 'UCgrNz-aDmcr2uuto8_DL2jg', site: 'https://www.cgtn.com/tv', c: '#c2255c' },
-        { n: 'ABC News', yt: 'UCBi2mrWuNuyYy4gbM6fU18Q', site: 'https://abcnews.go.com/Live', c: '#343a40' },
-        { n: 'NBC News', yt: 'UCeY0bbntWzzVIaj2z3QigXg', site: 'https://www.nbcnews.com/now', c: '#5c940d' }]],
+        { n: 'Al Jazeera English', live: 'gCNeDWCI0vo', yt: 'UCNye-wNBqNL5ZzHSJj3l8Bg', site: 'https://www.aljazeera.com/live', c: '#c8932c' },
+        { n: 'DW News', live: 'LuKwFajn37U', yt: 'UCknLrEdhRCp1aegoMqRaCZg', site: 'https://www.dw.com/en/', c: '#0c8599' },
+        { n: 'France 24 English', live: 'HvZt-nh9sGg', yt: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', site: 'https://www.france24.com/en/live', c: '#1c7ed6' },
+        { n: 'Sky News', live: '53SxFKpbKDE', yt: 'UCoMdktPbSTixAyNGwb-UYkQ', site: 'https://news.sky.com/watch-live', c: '#c92a2a' },
+        { n: 'euronews', live: 'pykpO5kQJ98', yt: 'UCSrZ3UV4jOidv8ppoVuvW9Q', site: 'https://www.euronews.com/live', c: '#1971c2' },
+        { n: 'CGTN', live: '0i7n3r01L2U', yt: 'UCgrNz-aDmcr2uuto8_DL2jg', site: 'https://www.cgtn.com/tv', c: '#c2255c' },
+        { n: 'ABC News', live: 'KQhNZQ_Uag8', yt: 'UCBi2mrWuNuyYy4gbM6fU18Q', site: 'https://abcnews.go.com/Live', c: '#343a40' },
+        { n: 'NBC News NOW', live: '_JtO0FyJJE8', yt: 'UCeY0bbntWzzVIaj2z3QigXg', site: 'https://www.nbcnews.com/now', c: '#5c940d' }]],
       ['Culture & documentaries', [
-        { n: 'DW Documentary', yt: 'UCW39zufHfsuGgpLviKh297Q', vod: 1, site: 'https://www.dw.com/en/', c: '#0c8599' },
-        { n: 'CGTN Documentary', yt: 'UCq2Cg1w0sfmo_HcxbUMsXqA', vod: 1, site: 'https://www.cgtn.com/tv', c: '#c2255c' },
-        { n: 'FRONTLINE (PBS)', yt: 'UC3ScyryU9Oy9Wse3a8OAmYQ', vod: 1, site: 'https://www.pbs.org/wgbh/frontline/', c: '#c92a2a' }]]
+        { n: 'DW Documentary', vod: 'UCW39zufHfsuGgpLviKh297Q', site: 'https://www.dw.com/en/', c: '#0c8599' },
+        { n: 'CGTN Documentary', vod: 'UCq2Cg1w0sfmo_HcxbUMsXqA', site: 'https://www.cgtn.com/tv', c: '#c2255c' },
+        { n: 'FRONTLINE (PBS)', vod: 'UC3ScyryU9Oy9Wse3a8OAmYQ', site: 'https://www.pbs.org/wgbh/frontline/', c: '#c92a2a' }]]
     ],
     zh: [
       ['新闻', [
-        { n: 'CCTV中文国际', yt: 'UCnAsZ46UTeFEgwOEwMezngQ', site: 'https://tv.cctv.com/live/cctv4/', c: '#c92a2a' },
-        { n: 'CCTV新闻', yt: 'UCcLK3j-XWdGBnt5bR9NJHaQ', site: 'https://tv.cctv.com/live/cctv13/', c: '#d6336c' },
-        { n: 'TVBS新闻', yt: 'UC5nwNW4KdC0SzrhF9BXEYOQ', site: 'https://news.tvbs.com.tw/live', c: '#1864ab' },
-        { n: 'DW 中文', yt: 'UC99XkAM3Y82ONvdpwUYmOZg', vod: 1, site: 'https://www.dw.com/zh/', c: '#0c8599' }]],
+        { n: '凤凰卫视', live: 'Ry--eMIjYLQ', site: 'https://www.ifeng.com/', c: '#e8590c' },
+        { n: 'TVBS新闻', live: 'm_dhMSvUCIc', yt: 'UC5nwNW4KdC0SzrhF9BXEYOQ', site: 'https://news.tvbs.com.tw/live', c: '#1864ab' },
+        { n: '东森新闻', live: 'V1p33hqPrUk', site: 'https://news.ebc.net.tw/live', c: '#c92a2a' },
+        { n: '寰宇新闻', live: '6IquAgfvYmc', site: 'https://www.globalnewstv.com.tw/', c: '#0b7285' },
+        { n: 'CCTV中文国际', vod: 'UCnAsZ46UTeFEgwOEwMezngQ', site: 'https://tv.cctv.com/live/cctv4/', c: '#c92a2a' },
+        { n: 'DW 中文', vod: 'UC99XkAM3Y82ONvdpwUYmOZg', site: 'https://www.dw.com/zh/', c: '#0c8599' }]],
       ['文化与纪录片', [
-        { n: 'CCTV纪录', yt: 'UCAYkj2Fz9EvAe2fGJEGMXnQ', vod: 1, site: 'https://tv.cctv.com/live/cctv9/', c: '#d6336c' }]]
+        { n: 'CCTV纪录', vod: 'UCAYkj2Fz9EvAe2fGJEGMXnQ', site: 'https://tv.cctv.com/live/cctv9/', c: '#d6336c' }]]
     ]
   };
   function ini(n) { return String(n).trim().split(/\s+/).map(function (w) { var m = w.replace(/^ال(?=\S{2})/, '').match(/[\p{L}\d]/u); return m ? m[0] : ''; }).filter(Boolean).slice(0, 2).join('').toUpperCase(); }
-  var liveUrl = function (id) { return 'https://www.youtube.com/embed/live_stream?channel=' + id + '&autoplay=1&hl=' + LANG; };
-  var vodUrl = function (id) { return 'https://www.youtube.com/embed/videoseries?list=UULF' + id.slice(2) + '&autoplay=1&rel=0&hl=' + LANG; };
 
+  var ytWait = null;
+  function loadYT() {
+    if (window.YT && YT.Player) return Promise.resolve();
+    return ytWait || (ytWait = new Promise(function (res, rej) {
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) prev(); res(); };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = rej; document.head.appendChild(sc);
+      }
+    }));
+  }
+
+  var tiles = [], soundOn = null, tvVisible = false;
   function buildTV(root) {
-    var groups = TV[LANG] || TV.fr;
-    root.innerHTML =
-      '<div class="tvplayer" id="tvPlayer" hidden><div class="tvframe" id="tvFrame"></div>' +
-      '<div class="tvbar"><b id="tvNow" data-notr></b><button type="button" id="tvSwitch" class="tvlink"></button>' +
-      '<a id="tvSite" class="tvlink" target="_blank" rel="noopener">Site officiel ↗</a><button type="button" id="tvClose" class="tvlink">Fermer</button></div></div>' +
-      groups.map(function (g) {
-        return '<h3 class="sep" data-notr>' + esc(g[0]) + '</h3><div class="tvgrid">' + g[1].map(function (ch, i) {
-          return '<div class="tvcard"><div class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</div>' +
-            '<div class="tvname" data-notr>' + esc(ch.n) + '</div><div class="tvbtns">' +
-            (ch.yt ? '<button type="button" class="tvbtn" data-yt="' + ch.yt + '" data-vod="' + (ch.vod ? 1 : '') + '" data-n="' + esc(ch.n) + '" data-site="' + esc(ch.site || '') + '">' +
-              (ch.vod ? '▶ Regarder' : '● En direct') + '</button>' : '') +
-            (ch.site ? '<a class="tvbtn ghost" href="' + esc(ch.site) + '" target="_blank" rel="noopener">Site officiel ↗</a>' : '') +
-            '</div></div>';
-        }).join('') + '</div>';
-      }).join('') +
-      '<p class="tvnote">Le direct s\'affiche quand la chaîne diffuse en ce moment sur YouTube. Sinon, utilise « Dernières vidéos » ou le site officiel.</p>';
-    var mode = 'live', cur = null;
-    function open(btn) {
-      cur = { id: btn.dataset.yt, n: btn.dataset.n, site: btn.dataset.site }; mode = btn.dataset.vod ? 'vod' : 'live';
-      api.pauseAll('tv'); show();
-    }
-    function show() {
-      $('tvFrame').innerHTML = '<iframe src="' + esc(mode === 'live' ? liveUrl(cur.id) : vodUrl(cur.id)) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="TV"></iframe>';
-      $('tvNow').textContent = (mode === 'live' ? '● ' : '▶ ') + cur.n;
-      $('tvSwitch').textContent = mode === 'live' ? 'Dernières vidéos' : 'Direct';
-      $('tvSite').hidden = !cur.site; if (cur.site) $('tvSite').href = cur.site;
-      $('tvPlayer').hidden = false; $('tvPlayer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    var groups = TV[LANG] || TV.fr, k = 0;
+    root.innerHTML = groups.map(function (g) {
+      return '<h3 class="sep" data-notr>' + esc(g[0]) + '</h3><div class="tvwall">' + g[1].map(function (ch) {
+        var i = k++, kind = ch.live ? 'live' : ch.vod ? 'vod' : 'site';
+        return '<div class="tvtile" data-i="' + i + '" data-kind="' + kind + '">' +
+          '<div class="tvscreen">' + (kind === 'site'
+            ? '<a class="tvsiteonly" href="' + esc(ch.site) + '" target="_blank" rel="noopener"><span class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</span><span>Regarder sur le site officiel ↗</span></a>'
+            : '<div class="tvslot"></div>') + '</div>' +
+          '<div class="tvfoot"><span class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</span>' +
+          '<b data-notr>' + esc(ch.n) + '</b>' + (kind === 'live' ? '<span class="tvlive">● En direct</span>' : '') +
+          (kind !== 'site' ? '<button type="button" class="tvb" data-a="sound" aria-label="Son">🔇</button><button type="button" class="tvb" data-a="big" aria-label="Agrandir">⛶</button>' : '') +
+          (ch.site && kind !== 'site' ? '<a class="tvb" href="' + esc(ch.site) + '" target="_blank" rel="noopener" aria-label="Site officiel ↗">↗</a>' : '') +
+          '</div></div>';
+      }).join('') + '</div>';
+    }).join('') + '<p class="tvnote">Toutes les chaînes jouent sans le son. Touche 🔇 pour écouter une chaîne, ⛶ pour l\'agrandir.</p>';
+    var flat = []; groups.forEach(function (g) { flat = flat.concat(g[1]); });
+    tiles = flat.map(function (ch, i) { return { ch: ch, el: root.querySelector('.tvtile[data-i="' + i + '"]'), p: null, ready: false, inView: false }; });
+
+    loadYT().then(function () { tiles.forEach(function (t) { if (t.ch.live || t.ch.vod) makePlayer(t); }); })
+      .catch(function () { tiles.forEach(function (t) { if (t.ch.live || t.ch.vod) plainFrame(t); }); });
+
+    // seuls les écrans visibles tournent (moins de charge, surtout sur téléphone)
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var t = tiles[+e.target.dataset.i]; t.inView = e.isIntersecting; sync(t); });
+    }, { threshold: 0.25 });
+    tiles.forEach(function (t) { io.observe(t.el); });
+
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('.tvbtn[data-yt]'); if (b) open(b);
+      var b = e.target.closest('.tvb[data-a]'); if (!b) return;
+      var t = tiles[+b.closest('.tvtile').dataset.i];
+      if (b.dataset.a === 'sound') setSound(soundOn === t ? null : t);
+      else { var big = !t.el.classList.contains('big'); tiles.forEach(function (x) { x.el.classList.remove('big'); }); if (big) { t.el.classList.add('big'); setSound(t); t.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
     });
-    $('tvSwitch').onclick = function () { mode = mode === 'live' ? 'vod' : 'live'; show(); };
-    $('tvClose').onclick = function () { stoppers.tv(); };
-    stoppers.tv = function () { $('tvFrame').innerHTML = ''; $('tvPlayer').hidden = true; };
+    stoppers.tv = function () { setSound(null); tiles.forEach(function (t) { try { t.p && t.ready && t.p.pauseVideo(); } catch (e) {} }); };
+  }
+  function makePlayer(t) {
+    var slot = t.el.querySelector('.tvslot'), vars = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, hl: LANG, modestbranding: 1 };
+    var opts = { host: 'https://www.youtube.com', playerVars: vars, events: {
+      onReady: function (e) { t.ready = true; e.target.mute(); sync(t); },
+      onError: function () { if (t.ch.live && t.ch.yt && !t.fell) { t.fell = true; plainFrame(t, 'https://www.youtube.com/embed/live_stream?channel=' + t.ch.yt + '&autoplay=1&mute=1&hl=' + LANG); } }
+    } };
+    if (t.ch.live) opts.videoId = t.ch.live;
+    else { vars.listType = 'playlist'; vars.list = 'UULF' + t.ch.vod.slice(2); }
+    t.p = new YT.Player(slot, opts);
+  }
+  function plainFrame(t, src) {   // secours : simple iframe, sans contrôle du son depuis Alami
+    t.p = null; t.ready = false;
+    src = src || (t.ch.live ? 'https://www.youtube.com/embed/' + t.ch.live + '?autoplay=1&mute=1&hl=' + LANG : 'https://www.youtube.com/embed/videoseries?list=UULF' + t.ch.vod.slice(2) + '&autoplay=1&mute=1&hl=' + LANG);
+    t.el.querySelector('.tvscreen').innerHTML = '<iframe src="' + esc(src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="TV"></iframe>';
+  }
+  function sync(t) {
+    if (!t.p || !t.ready) return;
+    try { if (tvVisible && (t.inView || soundOn === t)) t.p.playVideo(); else t.p.pauseVideo(); } catch (e) {}
+  }
+  function setSound(t) {
+    if (t) api.pauseAll('tv');
+    soundOn = t;
+    tiles.forEach(function (x) {
+      var b = x.el.querySelector('[data-a=sound]'); if (b) b.textContent = x === t ? '🔊' : '🔇';
+      x.el.classList.toggle('sound', x === t);
+      if (!x.p || !x.ready) return;
+      try { if (x === t) { x.p.unMute(); x.p.setVolume(100); x.p.playVideo(); } else x.p.mute(); } catch (e) {}
+    });
   }
 
   /* ---------------- commun ---------------- */
@@ -274,7 +318,12 @@
   var api = {
     // un seul son à la fois : lancer une radio ou une chaîne coupe les autres
     pauseAll: function (except) { Object.keys(stoppers).forEach(function (k) { if (k !== except) try { stoppers[k](); } catch (e) {} }); },
+    loadYT: function () { return loadYT(); },
     show: function (view) {
+      tvVisible = view === 'tv';
+      tiles.forEach(sync);                 // quitter l'onglet Télé met les écrans en pause
+      if (view !== 'tv' && soundOn) setSound(null);
+      if (!view) return;
       var root = $(view === 'radio' ? 'radioView' : 'tvView');
       if (!root || built[view]) return;
       built[view] = true;
