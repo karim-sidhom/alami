@@ -190,7 +190,15 @@
         { n: 'DW وثائقية', vod: 'UCET6sWl4Xcu-U8Ka9PJPrwA', site: 'https://www.dw.com/ar/', c: '#0c8599' }]],
       ['تونس', [
         { n: 'الوطنية الأولى', site: 'https://www.watania1.tn/', c: '#c92a2a' },
-        { n: 'الوطنية الثانية', site: 'https://www.watania2.tn/', c: '#e8590c' }]]
+        { n: 'الوطنية الثانية', site: 'https://www.watania2.tn/', c: '#e8590c' }]],
+      ['غولف', [
+        { n: 'Golf Channel', vod: 'UC5igJFdBQVqg7hXFI7075OQ', site: 'https://www.golfchannel.com/', c: '#1864ab' },
+        { n: 'PGA TOUR', vod: 'UCKwGZZMrhNYKzucCtTPY2Nw', site: 'https://www.pgatour.com/video', c: '#0b2d6b' },
+        { n: 'DP World Tour', vod: 'UCvZwbZt6YZQ4wj_7qyjPDZw', site: 'https://www.europeantour.com/dpworld-tour/', c: '#212529' },
+        { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
+        { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
+        { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
     ],
     fr: [
       ['Info', [
@@ -203,7 +211,15 @@
       ['Culture et documentaires', [
         { n: 'TV5MONDE', vod: 'UCJsZHPR1jqKu-soDmKNMBFg', site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
         { n: 'Documentaire Société', vod: 'UCYFI5PGuw_34XaA3SGDkQOQ', c: '#364fc7' },
-        { n: 'Imineo Documentaires', vod: 'UCJ9tHJbCa8ZoMbapfJLy0ZQ', c: '#7048e8' }]]
+        { n: 'Imineo Documentaires', vod: 'UCJ9tHJbCa8ZoMbapfJLy0ZQ', c: '#7048e8' }]],
+      ['Golf', [
+        { n: 'Golf Channel', vod: 'UC5igJFdBQVqg7hXFI7075OQ', site: 'https://www.golfchannel.com/', c: '#1864ab' },
+        { n: 'PGA TOUR', vod: 'UCKwGZZMrhNYKzucCtTPY2Nw', site: 'https://www.pgatour.com/video', c: '#0b2d6b' },
+        { n: 'DP World Tour', vod: 'UCvZwbZt6YZQ4wj_7qyjPDZw', site: 'https://www.europeantour.com/dpworld-tour/', c: '#212529' },
+        { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
+        { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
+        { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
     ],
     en: [
       ['News', [
@@ -218,7 +234,15 @@
       ['Culture & documentaries', [
         { n: 'DW Documentary', vod: 'UCW39zufHfsuGgpLviKh297Q', site: 'https://www.dw.com/en/', c: '#0c8599' },
         { n: 'CGTN Documentary', vod: 'UCq2Cg1w0sfmo_HcxbUMsXqA', site: 'https://www.cgtn.com/tv', c: '#c2255c' },
-        { n: 'FRONTLINE (PBS)', vod: 'UC3ScyryU9Oy9Wse3a8OAmYQ', site: 'https://www.pbs.org/wgbh/frontline/', c: '#c92a2a' }]]
+        { n: 'FRONTLINE (PBS)', vod: 'UC3ScyryU9Oy9Wse3a8OAmYQ', site: 'https://www.pbs.org/wgbh/frontline/', c: '#c92a2a' }]],
+      ['Golf', [
+        { n: 'Golf Channel', vod: 'UC5igJFdBQVqg7hXFI7075OQ', site: 'https://www.golfchannel.com/', c: '#1864ab' },
+        { n: 'PGA TOUR', vod: 'UCKwGZZMrhNYKzucCtTPY2Nw', site: 'https://www.pgatour.com/video', c: '#0b2d6b' },
+        { n: 'DP World Tour', vod: 'UCvZwbZt6YZQ4wj_7qyjPDZw', site: 'https://www.europeantour.com/dpworld-tour/', c: '#212529' },
+        { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
+        { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
+        { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
     ],
     zh: [
       ['新闻', [
@@ -229,7 +253,15 @@
         { n: 'CCTV中文国际', vod: 'UCnAsZ46UTeFEgwOEwMezngQ', site: 'https://tv.cctv.com/live/cctv4/', c: '#c92a2a' },
         { n: 'DW 中文', vod: 'UC99XkAM3Y82ONvdpwUYmOZg', site: 'https://www.dw.com/zh/', c: '#0c8599' }]],
       ['文化与纪录片', [
-        { n: 'CCTV纪录', vod: 'UCAYkj2Fz9EvAe2fGJEGMXnQ', site: 'https://tv.cctv.com/live/cctv9/', c: '#d6336c' }]]
+        { n: 'CCTV纪录', vod: 'UCAYkj2Fz9EvAe2fGJEGMXnQ', site: 'https://tv.cctv.com/live/cctv9/', c: '#d6336c' }]],
+      ['高尔夫', [
+        { n: 'Golf Channel', vod: 'UC5igJFdBQVqg7hXFI7075OQ', site: 'https://www.golfchannel.com/', c: '#1864ab' },
+        { n: 'PGA TOUR', vod: 'UCKwGZZMrhNYKzucCtTPY2Nw', site: 'https://www.pgatour.com/video', c: '#0b2d6b' },
+        { n: 'DP World Tour', vod: 'UCvZwbZt6YZQ4wj_7qyjPDZw', site: 'https://www.europeantour.com/dpworld-tour/', c: '#212529' },
+        { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
+        { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
+        { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
     ]
   };
   function ini(n) { return String(n).trim().split(/\s+/).map(function (w) { var m = w.replace(/^ال(?=\S{2})/, '').match(/[\p{L}\d]/u); return m ? m[0] : ''; }).filter(Boolean).slice(0, 2).join('').toUpperCase(); }

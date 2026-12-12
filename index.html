@@ -345,7 +345,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 <div class="toast" id="toast" role="status"></div>
 
 <script src="aalami-store.js?v=8"></script>
-<script src="alami-media.js?v=9"></script>
+<script src="alami-media.js?v=10"></script>
 <script src="alami-mosque.js?v=9"></script>
 <script>
 {
@@ -401,9 +401,14 @@ T.addDict({
  "À la une":{ar:"الأبرز",en:"Top stories",zh:"头条"},
  "Économie & Bourse":{ar:"الاقتصاد والبورصة",en:"Business & Markets",zh:"经济与股市"},
  "Sport":{ar:"رياضة",en:"Sport",zh:"体育"},
+ "Golf":{ar:"غولف",en:"Golf",zh:"高尔夫"},
  "Science":{ar:"علوم",en:"Science",zh:"科学"},
  "Tech":{ar:"تكنولوجيا",en:"Tech",zh:"科技"},
  "Auto & Moto":{ar:"سيارات ودراجات نارية",en:"Cars & Motorbikes",zh:"汽车与摩托"},
+ "Bateau":{ar:"قوارب وبحر",en:"Boats",zh:"船舶"},
+ "Voile":{ar:"إبحار شراعي",en:"Sailing",zh:"帆船"},
+ "Plaisance":{ar:"قوارب النزهة",en:"Boating",zh:"游艇"},
+ "Maritime":{ar:"الملاحة البحرية",en:"Maritime",zh:"航运"},
  "Auto":{ar:"سيارات",en:"Cars",zh:"汽车"},
  "Électrique":{ar:"كهربائية",en:"Electric",zh:"电动"},
  "Moto":{ar:"دراجات نارية",en:"Motorbikes",zh:"摩托车"},
@@ -647,6 +652,17 @@ const CATS=[
     {grp:'',id:'guardiansport',lang:'en',name:'The Guardian Sport',color:'#052962',url:'https://www.theguardian.com/sport/rss'},
     {grp:'',id:'lequipe',lang:'fr',name:'L’Équipe',color:'#e03131',url:'https://dwh.lequipe.fr/api/edito/rss?path=/'},
   ]},
+  {id:'golf',name:'Golf',feeds:[
+    {grp:'',id:'golfcom',lang:'en',name:'GOLF.com',color:'#212529',url:'https://golf.com/feed/'},
+    {grp:'',id:'golfmonthly',lang:'en',name:'Golf Monthly',color:'#2b8a3e',url:'https://www.golfmonthly.com/feeds/all'},
+    {grp:'',id:'espngolf',lang:'en',name:'ESPN Golf',color:'#c92a2a',url:'https://www.espn.com/espn/rss/golf/news'},
+    {grp:'',id:'bbcgolf',lang:'en',name:'BBC Golf',color:'#f2a900',url:'https://feeds.bbci.co.uk/sport/golf/rss.xml'},
+    {grp:'',id:'guardiangolf',lang:'en',name:'The Guardian Golf',color:'#052962',url:'https://www.theguardian.com/sport/golf/rss'},
+    {grp:'',id:'ncg',lang:'en',name:'National Club Golfer',color:'#1c3d6e',url:'https://www.nationalclubgolfer.com/feed/'},
+    {grp:'',id:'golfplanete',lang:'fr',name:'Golf Planète',color:'#2f9e44',url:'https://www.golfplanete.com/feed'},
+    {grp:'',id:'lequipegolf',lang:'fr',name:'L’Équipe Golf',color:'#e03131',url:'https://dwh.lequipe.fr/api/edito/rss?path=/Golf/'},
+    {grp:'',id:'ar_golf',lang:'ar',name:'الغولف · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%BA%D9%88%D9%84%D9%81+when:7d&hl=ar&gl=AE&ceid=AE:ar'},
+  ]},
   {id:'sci',name:'Science',feeds:[
     {grp:'',id:'bbcsci',lang:'en',name:'BBC Science',color:'#b80000',url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'},
     {grp:'',id:'nature',lang:'en',name:'Nature',color:'#343a40',url:'https://www.nature.com/nature.rss'},
@@ -674,6 +690,21 @@ const CATS=[
     {grp:'Électrique',id:'electrek',lang:'en',name:'Electrek',color:'#37b24d',url:'https://electrek.co/feed/'},
     {grp:'Moto',id:'rideapart',lang:'en',name:'RideApart',color:'#f08c00',url:'https://www.rideapart.com/rss/news/all/'},
     {grp:'Moto',id:'repaire',lang:'fr',name:'Le Repaire des Motards',color:'#495057',url:'https://www.lerepairedesmotards.com/rss/actu.xml'},
+  ]},
+  {id:'boat',name:'Bateau',feeds:[
+    {grp:'Voile',id:'tipandshaft',lang:'fr',name:'Tip & Shaft',color:'#1864ab',url:'https://www.tipandshaft.com/feed/'},
+    {grp:'Voile',id:'voileetmoteur',lang:'fr',name:'Voile & Moteur',color:'#0b7285',url:'https://www.voileetmoteur.com/feed'},
+    {grp:'Voile',id:'yachtingworld',lang:'en',name:'Yachting World',color:'#1c3d6e',url:'https://www.yachtingworld.com/feed'},
+    {grp:'Voile',id:'yachtingmonthly',lang:'en',name:'Yachting Monthly',color:'#1971c2',url:'https://www.yachtingmonthly.com/feed'},
+    {grp:'Voile',id:'sailworld',lang:'en',name:'Sail-World',color:'#0c8599',url:'https://www.sail-world.com/rss'},
+    {grp:'Voile',id:'cruisingworld',lang:'en',name:'Cruising World',color:'#3b5bdb',url:'https://www.cruisingworld.com/feed/'},
+    {grp:'Plaisance',id:'pbo',lang:'en',name:'Practical Boat Owner',color:'#364fc7',url:'https://www.pbo.co.uk/feed'},
+    {grp:'Plaisance',id:'mby',lang:'en',name:'Motor Boat & Yachting',color:'#5f3dc4',url:'https://www.mby.com/feed'},
+    {grp:'Plaisance',id:'boatingmag',lang:'en',name:'Boating',color:'#1864ab',url:'https://www.boatingmag.com/feed/'},
+    {grp:'Maritime',id:'gcaptain',lang:'en',name:'gCaptain',color:'#212529',url:'https://gcaptain.com/feed/'},
+    {grp:'Maritime',id:'maritimeexec',lang:'en',name:'The Maritime Executive',color:'#343a40',url:'https://maritime-executive.com/articles.rss'},
+    {grp:'Maritime',id:'splash247',lang:'en',name:'Splash247',color:'#0b7285',url:'https://splash247.com/feed/'},
+    {grp:'Maritime',id:'ar_sea',lang:'ar',name:'الملاحة البحرية · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%A9+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D8%A9+when:7d&hl=ar&gl=EG&ceid=EG:ar'},
   ]},
   {id:'cult',name:'Culture & Arts',feeds:[
     {grp:'',id:'nytarts',lang:'en',name:'NYT Arts',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml'},
