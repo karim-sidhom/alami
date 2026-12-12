@@ -439,7 +439,8 @@ T.addDict({
  "🕌 Horaires de prière":{ar:"🕌 مواقيت الصلاة",en:"🕌 Prayer times",zh:"🕌 礼拜时间"},
  "🕌 Prière":{ar:"🕌 الصلاة",en:"🕌 Prayer",zh:"🕌 礼拜"},
  "Mosquée la plus proche :":{ar:"أقرب مسجد:",en:"Nearest mosque:",zh:"最近的清真寺："},
- "Iqama (début de la prière en groupe) à":{ar:"الإقامة (بداية صلاة الجماعة) في",en:"Iqama (start of the congregational prayer) at",zh:"礼拜开始时间（集体礼拜）于"},
+ "Iqama (début de la prière en groupe) :":{ar:"الإقامة (بداية صلاة الجماعة):",en:"Iqama (start of the congregational prayer):",zh:"集体礼拜开始时间："},
+ "Heures d’iqama non publiées pour les mosquées proches":{ar:"مواعيد الإقامة غير منشورة للمساجد القريبة",en:"Iqama times not published for nearby mosques",zh:"附近清真寺未公布礼拜开始时间"},
  "Recherche de la mosquée la plus proche…":{ar:"جارٍ البحث عن أقرب مسجد…",en:"Looking for the nearest mosque…",zh:"正在查找最近的清真寺…"},
  "Ma position":{ar:"موقعي",en:"My location",zh:"我的位置"},
  "📍 Ma position":{ar:"📍 موقعي",en:"📍 My location",zh:"📍 我的位置"},
@@ -506,26 +507,28 @@ T.addDict({
   const fmtD=m=>m<1000?Math.max(10,Math.round(m/10)*10)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',L==='fr'?',':'.')+' km';
   const N5=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
   const go=(la,lo)=>'https://www.google.com/maps/dir/?api=1&destination='+la+','+lo;
-  function showMosque(q){
-    $('mosque').innerHTML=q
-      ?`<span class="lbl">Mosquée la plus proche :</span><a class="go mq-name" href="${esc(go(q.lat,q.lng))}" target="_blank" rel="noopener">${esc(q.name)}</a><span class="mq-dist" data-notr>${esc(fmtD(q.dist))} 🧭</span>`
-      :'<span class="mq-wait">Aucune mosquée trouvée à moins de 25 km</span>';
-  }
-  function showIqama(m){
-    if(!m){$('iqama').innerHTML='';return}
-    $('iqama').innerHTML=`<span class="lbl">Iqama (début de la prière en groupe) à</span><a class="go mq-name" href="${esc(go(m.lat,m.lng))}" target="_blank" rel="noopener">${esc(m.name)}</a><span class="mq-dist" data-notr>${esc(fmtD(m.dist))} :</span>`+
-      m.iqama.map((t,i)=>`<span data-notr>${esc(NAMES[N5[i]][L])} <b>${esc(t)}</b></span>`).join('')+
-      (m.jumua&&m.jumua.length?`<span data-notr>${esc({ar:'الجمعة',fr:'Jumua',en:'Jumuah',zh:'聚礼'}[L])} <b>${esc(m.jumua[0])}</b></span>`:'');
+  // une seule mosquée : la plus proche qui publie ses horaires (Mawaqit), avec ses heures d'iqama
+  function showIqama(m,q){
+    if(m){
+      $('mosque').innerHTML=`<span class="lbl">Mosquée la plus proche :</span><a class="go mq-name" href="${esc(go(m.lat,m.lng))}" target="_blank" rel="noopener">${esc(m.name)}</a><span class="mq-dist" data-notr>${esc(fmtD(m.dist))} 🧭</span>`;
+      $('iqama').innerHTML=`<span class="lbl">Iqama (début de la prière en groupe) :</span>`+
+        m.iqama.map((t,i)=>`<span data-notr>${esc(NAMES[N5[i]][L])} <b>${esc(t)}</b></span>`).join('')+
+        (m.jumua&&m.jumua.length?`<span data-notr>${esc({ar:'الجمعة',fr:'Jumua',en:'Jumuah',zh:'聚礼'}[L])} <b>${esc(m.jumua[0])}</b></span>`:'');
+    }else if(q){   // aucune mosquée n'a publié d'horaires près d'ici : on donne la plus proche, sans iqama
+      $('mosque').innerHTML=`<span class="lbl">Mosquée la plus proche :</span><a class="go mq-name" href="${esc(go(q.lat,q.lng))}" target="_blank" rel="noopener">${esc(q.name)}</a><span class="mq-dist" data-notr>${esc(fmtD(q.dist))} 🧭</span>`;
+      $('iqama').innerHTML='<span class="mq-wait">Heures d’iqama non publiées pour les mosquées proches</span>';
+    }else{$('mosque').innerHTML='<span class="mq-wait">Aucune mosquée trouvée à moins de 25 km</span>';$('iqama').innerHTML=''}
   }
   async function findMosque(){
     if(!window.AlamiMosque)return;
-    const key='alami-mq2-'+pos.lat.toFixed(3)+','+pos.lng.toFixed(3)+'-'+new Date().toDateString();
-    try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c){showMosque(c.q);showIqama(c.m);return}}catch(e){}
-    $('mosque').innerHTML='<span class="mq-wait">Recherche de la mosquée la plus proche…</span>';
-    const [q,m]=await Promise.all([AlamiMosque.search(pos.lat,pos.lng).catch(()=>null),AlamiMosque.nearestIqama(pos.lat,pos.lng).catch(()=>null)]);
-    if(q)delete q.pois;
-    try{localStorage.setItem(key,JSON.stringify({q,m}))}catch(e){}
-    showMosque(q);showIqama(m);
+    const key='alami-mq3-'+pos.lat.toFixed(3)+','+pos.lng.toFixed(3)+'-'+new Date().toDateString();
+    try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c){showIqama(c.m,c.q);return}}catch(e){}
+    $('mosque').innerHTML='<span class="mq-wait">Recherche de la mosquée la plus proche…</span>';$('iqama').innerHTML='';
+    const m=await AlamiMosque.nearestIqama(pos.lat,pos.lng).catch(()=>null);
+    let q=null;
+    if(!m){q=await AlamiMosque.search(pos.lat,pos.lng).catch(()=>null);if(q)delete q.pois}
+    try{localStorage.setItem(key,JSON.stringify({m,q}))}catch(e){}
+    showIqama(m,q);
   }
   function locate(manual){
     if(!navigator.geolocation){if(manual)toast('Position indisponible');findMosque();return}

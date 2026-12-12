@@ -21,7 +21,7 @@ Pour le mettre en ligne, dépose tous les fichiers et le dossier `icons/` dans l
 
 Sous les rubriques, un bandeau affiche les 5 prières du jour. Le calcul est le même que celui de salati.kieda.online (méthode « Tunisie et Maghreb » : Fajr 18°, Isha 17°). La prochaine prière est mise en avant, avec le temps restant, et la date de l'hégire est affichée. Les horaires sont ceux de Tunis par défaut ; le bouton « 📍 Ma position » les calcule pour l'endroit où se trouve le visiteur. Le bouton « Salati ↗ » ouvre salati.kieda.online.
 
-La mosquée la plus proche s'affiche toute seule, avec son nom, sa distance et un lien d'itinéraire (en touchant son nom). La recherche est la même que dans Salati : OpenStreetMap jusqu'à 25 km, sans les églises, synagogues ni temples. Juste en dessous, Alami affiche les heures d'iqama (le début de la prière en groupe) de la mosquée la plus proche qui les publie sur Mawaqit, avec son nom et sa distance, ainsi que l'heure de la Jumua. Les heures sont recalées sur le jour même, comme dans Salati. Alami demande la position une fois ; si le visiteur refuse, ce sont la mosquée et les horaires de Tunis.
+Sous les horaires, Alami n'affiche qu'une seule mosquée : la plus proche qui publie ses horaires sur Mawaqit, avec son nom, sa distance, un lien d'itinéraire (en touchant son nom) et ses heures d'iqama (le début de la prière en groupe) et de Jumua. Les heures sont recalées sur le jour même, comme dans Salati. Si aucune mosquée proche ne publie ses horaires, Alami donne la mosquée la plus proche d'après OpenStreetMap et indique que ses heures d'iqama ne sont pas publiées. Alami demande la position une fois ; si le visiteur refuse, ce sont la mosquée et les horaires de Tunis.
 
 ## Intro
 
