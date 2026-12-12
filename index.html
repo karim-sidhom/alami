@@ -199,10 +199,10 @@ $('langBtn').onclick=()=>T.picker();
 /* ---------- sources d'actualité (lues directement dans le navigateur) ---------- */
 // Reuters n'a plus de flux RSS public : passage par Google News, limité à reuters.com
 const FEEDS=[
-  {id:'aljazeera',name:'Al Jazeera',color:'#c8932c',url:'https://www.aljazeera.com/xml/rss/all.xml'},
-  {id:'reuters',name:'Reuters',color:'#e8590c',url:'https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
-  {id:'bbc',name:'BBC News',color:'#b80000',url:'https://feeds.bbci.co.uk/news/world/rss.xml'},
-  {id:'france24',name:'France 24',color:'#1c7ed6',url:'https://www.france24.com/fr/rss'},
+  {id:'aljazeera',lang:'en',name:'Al Jazeera',color:'#c8932c',url:'https://www.aljazeera.com/xml/rss/all.xml'},
+  {id:'reuters',lang:'en',name:'Reuters',color:'#e8590c',url:'https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
+  {id:'bbc',lang:'en',name:'BBC News',color:'#b80000',url:'https://feeds.bbci.co.uk/news/world/rss.xml'},
+  {id:'france24',lang:'fr',name:'France 24',color:'#1c7ed6',url:'https://www.france24.com/fr/rss'},
 ];
 const CACHE_MIN=10,PER=25;
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
@@ -291,16 +291,23 @@ function renderSources(){
 }
 $('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();compose()});
 
+/* lien de lecture : l'article s'ouvre traduit dans la langue choisie (Google Traduction) */
+function readUrl(it){
+  const u=safeUrl(it.link);if(u==='#'||!T.info)return u;
+  const f=FEEDS.find(x=>x.id===it.source);if(f&&f.lang===T.info.c)return u;
+  if(/^https:\/\/news\.google\.com\//.test(u))return u; // lien Google News (Reuters) : Google Traduction ne suit pas la redirection
+  return`https://translate.google.com/translate?sl=auto&tl=${T.info.g}&hl=${T.info.g}&u=${encodeURIComponent(u)}`;
+}
 /* fil */
 function card(it){
   const src=sources.find(s=>s.id===it.source);
   const showAll=open.has(it.id),list=showAll?it.comments:it.comments.slice(-2);
   const head=it.type==='news'
     ?`<header>${av(src?.name||it.source,src?.color)}<div><div class="who">${esc(src?.name||it.source)}</div><div class="when">${ago(it.t)}</div></div></header>
-      <a class="ntitle" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <a class="ntitle" href="${esc(readUrl(it))}" target="_blank" rel="noopener">${esc(it.title)}</a>
       ${it.summary?`<div class="nsum">${esc(it.summary)}</div>`:''}
       ${it.image?`<img class="pic" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
-      <a class="read" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Lire l'article sur ${esc(src?.name||'le site')} ↗</a>`
+      <a class="read" href="${esc(readUrl(it))}" target="_blank" rel="noopener">Lire l'article sur ${esc(src?.name||'le site')} ↗</a>`
     :`<header>${uav(it.userId)}<div><a class="who" data-notr style="color:inherit;text-decoration:none" href="memoire.html?u=${encodeURIComponent(it.userId)}">${esc(fullName(U(it.userId)))}</a><div class="when">${ago(it.t)}</div></div>
       ${me&&it.userId===me.id?`<button class="menu" data-a="del">Supprimer</button>`:''}</header>
       ${it.text?`<div class="body">${esc(it.text)}</div>`:''}
