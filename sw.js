@@ -2,7 +2,7 @@
    Pages et fichiers du site : toujours la dernière version du serveur (sans passer par la mémoire du navigateur),
    copie locale seulement si hors ligne.
    Tout ce qui vient d'ailleurs (actus, base de données, traduction, YouTube) passe sans être gardé. */
-const VERSION = 'alami-v18';
+const VERSION = 'alami-v20';
 const SHELL = [
   './', 'index.html', 'memoire.html', 'messagerie.html',
   'aalami-lang.js?v=9', 'aalami-store.js?v=8', 'alami-media.js?v=11', 'alami-mosque.js?v=9', 'memoire-bridge.js?v=7', 'aalami-lang.js?v=7', 'aalami-store.js?v=7', 'manifest.webmanifest',

@@ -406,6 +406,11 @@ T.addDict({
  "Tech":{ar:"تكنولوجيا",en:"Tech",zh:"科技"},
  "Auto & Moto":{ar:"سيارات ودراجات نارية",en:"Cars & Motorbikes",zh:"汽车与摩托"},
  "Bateau":{ar:"قوارب وبحر",en:"Boats",zh:"船舶"},
+ "Voyage":{ar:"سفر",en:"Travel",zh:"旅行"},
+ "Histoire":{ar:"تاريخ",en:"History",zh:"历史"},
+ "Archéologie":{ar:"آثار",en:"Archaeology",zh:"考古"},
+ "Destinations":{ar:"وجهات",en:"Destinations",zh:"目的地"},
+ "Aérien et tourisme":{ar:"الطيران والسياحة",en:"Air travel & tourism",zh:"航空与旅游业"},
  "Voile":{ar:"إبحار شراعي",en:"Sailing",zh:"帆船"},
  "Plaisance":{ar:"قوارب النزهة",en:"Boating",zh:"游艇"},
  "Maritime":{ar:"الملاحة البحرية",en:"Maritime",zh:"航运"},
@@ -706,6 +711,28 @@ const CATS=[
     {grp:'Maritime',id:'splash247',lang:'en',name:'Splash247',color:'#0b7285',url:'https://splash247.com/feed/'},
     {grp:'Maritime',id:'ar_sea',lang:'ar',name:'الملاحة البحرية · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%A9+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D8%A9+when:7d&hl=ar&gl=EG&ceid=EG:ar'},
   ]},
+  {id:'travel',name:'Voyage',feeds:[
+    {grp:'Destinations',id:'cntraveler',lang:'en',name:'Condé Nast Traveler',color:'#212529',url:'https://www.cntraveler.com/feed/rss'},
+    {grp:'Destinations',id:'bbctravel',lang:'en',name:'BBC Travel',color:'#b80000',url:'https://www.bbc.com/travel/feed.rss'},
+    {grp:'Destinations',id:'nyttravel',lang:'en',name:'NYT Travel',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml'},
+    {grp:'Destinations',id:'guardiantravel',lang:'en',name:'The Guardian Travel',color:'#052962',url:'https://www.theguardian.com/travel/rss'},
+    {grp:'Destinations',id:'lemondevoyage',lang:'fr',name:'Le Monde Voyage',color:'#212529',url:'https://www.lemonde.fr/m-voyage/rss_full.xml'},
+    {grp:'Destinations',id:'figarovoyage',lang:'fr',name:'Le Figaro Voyages',color:'#1c3d6e',url:'https://www.lefigaro.fr/rss/figaro_voyages.xml'},
+    {grp:'Destinations',id:'ar_travel',lang:'ar',name:'سياحة وسفر · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9+%D8%B3%D9%81%D8%B1+when:2d&hl=ar&gl=AE&ceid=AE:ar'},
+    {grp:'Aérien et tourisme',id:'skift',lang:'en',name:'Skift',color:'#e8590c',url:'https://skift.com/feed/'},
+    {grp:'Aérien et tourisme',id:'thepointsguy',lang:'en',name:'The Points Guy',color:'#1864ab',url:'https://thepointsguy.com/feed/'},
+    {grp:'Aérien et tourisme',id:'airjournal',lang:'fr',name:'Air Journal',color:'#1971c2',url:'https://www.air-journal.fr/feed'},
+    {grp:'Aérien et tourisme',id:'tourmag',lang:'fr',name:'TourMaG',color:'#c2255c',url:'https://www.tourmag.com/xml/syndication.rss'},
+    {grp:'Aérien et tourisme',id:'echotouristique',lang:'fr',name:'L’Écho touristique',color:'#2b8a3e',url:'https://www.lechotouristique.com/feed'},
+  ]},
+  {id:'hist',name:'Histoire',feeds:[
+    {grp:'Histoire',id:'historyextra',lang:'en',name:'HistoryExtra (BBC History Magazine)',color:'#7f1d1d',url:'https://www.historyextra.com/feed/'},
+    {grp:'Histoire',id:'smithhistory',lang:'en',name:'Smithsonian History',color:'#1864ab',url:'https://www.smithsonianmag.com/rss/history/'},
+    {grp:'Histoire',id:'lemondehistoire',lang:'fr',name:'Le Monde Histoire',color:'#212529',url:'https://www.lemonde.fr/histoire/rss_full.xml'},
+    {grp:'Histoire',id:'coursdelhistoire',lang:'fr',name:'Le Cours de l’histoire (France Culture)',color:'#d6336c',url:'https://radiofrance-podcast.net/podcast09/rss_10076.xml'},
+    {grp:'Archéologie',id:'archaeology',lang:'en',name:'Archaeology Magazine',color:'#a0522d',url:'https://www.archaeology.org/feed'},
+    {grp:'Archéologie',id:'ar_hist',lang:'ar',name:'تاريخ وآثار · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE+%D8%A3%D8%AB%D8%B1%D9%8A+when:7d&hl=ar&gl=EG&ceid=EG:ar'},
+  ]},
   {id:'cult',name:'Culture & Arts',feeds:[
     {grp:'',id:'nytarts',lang:'en',name:'NYT Arts',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml'},
     {grp:'',id:'bbcarts',lang:'en',name:'BBC Arts',color:'#b80000',url:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'},
@@ -762,9 +789,10 @@ function parseXml(src,xml){
     const g=t=>it.getElementsByTagName(t)[0];
     const link=(g('link')?.textContent||'').trim();
     let title=(g('title')?.textContent||'').trim();if(/news\.google\.com/.test(src.url))title=title.replace(/\s+-\s+[^-]+$/,'');
-    const media=g('enclosure')||g('media:content')||g('media:thumbnail');
+    const enc=g('enclosure'),isImg=e=>e&&(/^image\//.test(e.getAttribute('type')||'')||/\.(jpe?g|png|webp|gif)(\?|$)/i.test(e.getAttribute('url')||''));
+    const media=(isImg(enc)&&enc)||g('media:content')||g('media:thumbnail')||g('itunes:image');
     return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:cut(strip(g('description')?.textContent)),
-      image:media?.getAttribute('url')||null,t:Date.parse(g('pubDate')?.textContent||'')||Date.now()}});
+      image:media?.getAttribute('url')||media?.getAttribute('href')||null,t:Date.parse(g('pubDate')?.textContent||'')||Date.now()}});
 }
 const withTimeout=(url,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t))};
 const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
@@ -772,7 +800,7 @@ const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
     const j=await r.json();if(j.status!=='ok'||!j.items?.length)throw new Error(j.message||'vide');
     return j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
       title:/news\.google\.com/.test(src.url)?x.title.replace(/\s+-\s+[^-]+$/,''):x.title,link:x.link,summary:cut(strip(x.description)),
-      image:x.thumbnail||x.enclosure?.link||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}))},
+      image:x.thumbnail||(/^image\//.test(x.enclosure?.type||'')||/\.(jpe?g|png|webp|gif)(\?|$)/i.test(x.enclosure?.link||'')?x.enclosure.link:null)||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}))},
   async src=>{const r=await withTimeout('https://api.allorigins.win/get?url='+encodeURIComponent(src.url),10000);
     const j=await r.json();let c=j.contents||'';
     if(c.startsWith('data:')){const b=atob(c.slice(c.indexOf(',')+1));c=new TextDecoder().decode(Uint8Array.from(b,x=>x.charCodeAt(0)))}
