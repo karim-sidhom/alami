@@ -31,7 +31,7 @@ Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sou
 - **Science** : BBC Science, Nature, ScienceDaily, NASA, The Guardian Science, Le Monde Sciences.
 - **Tech** : The Verge, Ars Technica, BBC Tech, Wired, Le Monde Pixels.
 - **Culture & Arts** : NYT Arts, BBC Arts, The Guardian Culture, The Guardian Art, Le Monde Culture, France 24 Culture.
-- **Documentaires** (vidéos complètes, gratuites, lues directement dans le fil, avec les sous-titres dans la langue choisie quand YouTube les propose). *Arabe* : الجزيرة الوثائقية, DW وثائقية. *Anglais* : DW Documentary, FRONTLINE (PBS), Free Documentary. *Français* : Documentaire Société, Imineo Documentaires, France 24 Reportages. *Espagnol* : DW Documental. ARTE a été retiré, car ses vidéos sont bloquées hors d'Europe.
+- **Documentaires** (vidéos complètes et gratuites, lues directement dans le fil ; quand un film n'est pas dans la langue du visiteur, ses sous-titres s'affichent dans cette langue : la piste de la chaîne si elle existe, sinon la traduction automatique des sous-titres par YouTube). *Arabe* : الجزيرة الوثائقية, DW وثائقية. *Anglais* : DW Documentary, FRONTLINE (PBS), Free Documentary. *Français* : Documentaire Société, Imineo Documentaires, France 24 Reportages. *Espagnol* : DW Documental. ARTE a été retiré, car ses vidéos sont bloquées hors d'Europe.
   Si une vidéo est refusée chez un visiteur (pays bloqué ou lecture intégrée interdite), Aalami affiche un message avec un lien vers YouTube. Après deux vidéos refusées sur une même chaîne, cette chaîne est masquée pour ce visiteur. Seules les vidéos longues sont reprises, sans les Shorts.
 - **Santé** : BBC Health, NYT Health, Le Monde Santé.
 

@@ -474,9 +474,31 @@ async function playVideo(btn,it){
     box.innerHTML=`<div class="vidmsg"><span>Cette vidéo n'est pas disponible dans ton pays.</span><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Regarder sur YouTube ↗</a></div>`;
     if(blockedSrc(it.source)){toast('Chaîne bloquée dans ton pays : elle est masquée');setTimeout(()=>{renderSources();compose()},2500)}};
   try{await loadYT()}catch(e){box.innerHTML=`<iframe src="${esc(ytEmbed(v))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
-  new YT.Player(slot,{host:'https://www.youtube-nocookie.com',videoId:v,
-    playerVars:{autoplay:1,rel:0,playsinline:1,hl:l,cc_load_policy:1,cc_lang_pref:l},
-    events:{onError:e=>{if([100,101,150].includes(e.data))fail()}}});   // 100 supprimée, 101/150 refusée ici
+  // documentaire dans une autre langue que celle du visiteur → sous-titres dans sa langue,
+  // directement (piste existante, sinon traduction automatique des sous-titres par YouTube)
+  const vLang=ALL.find(f=>f.id===it.source)?.lang,foreign=vLang&&vLang!==l;
+  const target=l==='zh'?'zh-Hans':l;
+  let subsDone=false,tries=0;
+  const setSubs=p=>{
+    if(!foreign||subsDone||tries++>40)return;
+    try{
+      const list=p.getOption('captions','tracklist')||[];
+      if(!list.length){p.loadModule('captions');return}
+      const mine=list.find(t=>(t.languageCode||'').toLowerCase().startsWith(l));
+      if(mine)p.setOption('captions','track',{languageCode:mine.languageCode});
+      else{const base=list.find(t=>t.kind!=='asr')||list[0];
+        p.setOption('captions','track',{languageCode:base.languageCode,translationLanguage:{languageCode:target}})}
+      const cur=p.getOption('captions','track')||{};
+      subsDone=!!(cur.translationLanguage||(cur.languageCode||'').toLowerCase().startsWith(l));
+    }catch(e){}
+  };
+  const pl=new YT.Player(slot,{host:'https://www.youtube-nocookie.com',videoId:v,
+    playerVars:{autoplay:1,rel:0,playsinline:1,hl:l,...(foreign?{cc_load_policy:1,cc_lang_pref:l}:{})},
+    events:{
+      onReady:e=>{if(foreign)try{e.target.loadModule('captions')}catch(x){}},
+      onApiChange:e=>setSubs(e.target),
+      onStateChange:e=>{if(e.data===1&&!subsDone){setSubs(e.target);let n=0;const iv=setInterval(()=>{setSubs(e.target);if(subsDone||++n>10)clearInterval(iv)},1000)}},
+      onError:e=>{if([100,101,150].includes(e.data))fail()}}});   // 100 supprimée, 101/150 refusée ici
 }
 const ytId=u=>(String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)||[])[1]||null;
 function ytEmbed(id){const l=T.info?T.info.c:'fr';
