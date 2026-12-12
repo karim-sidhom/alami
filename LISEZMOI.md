@@ -58,7 +58,7 @@ Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sou
   *العربية* : الجزيرة, العربية, الحدث, سكاي نيوز عربية, فرانس 24, DW عربية, BBC عربي, TRT عربي ; الجزيرة الوثائقية, DW وثائقية ; الوطنية الأولى et الثانية (site officiel). *Français* : France 24, franceinfo, euronews, BFM2, TV5MONDE Info, LCI ; TV5MONDE, Documentaire Société, Imineo. *English* : Al Jazeera English, DW News, France 24 English, Sky News, euronews, CGTN, ABC News, NBC News NOW ; DW Documentary, CGTN Documentary, FRONTLINE. *中文* : 凤凰卫视, TVBS新闻, 东森新闻, 寰宇新闻, CCTV中文国际, DW 中文 ; CCTV纪录.
 - **Santé** : BBC Health, NYT Health, Le Monde Santé.
 
-Les posts des membres apparaissent dans « À la une ». Une rubrique ne charge ses sources que quand on l'ouvre.
+Les posts des membres apparaissent dans « À la une ». La colonne de gauche propose trois filtres : « Tout le fil », « Posts des membres » et « Hors posts des membres » (toutes les actualités, sans les posts des membres). Une rubrique ne charge ses sources que quand on l'ouvre.
 
 Pour ajouter ou retirer une source, il faut modifier les listes `FEEDS` (À la une) et `CATS` (les autres rubriques) dans `index.html`. Reuters, AP, AFP et CNN n'ont pas de flux RSS public à jour : leurs titres passent par Google News, ce qui est moins fiable (quota par jour). AFP en particulier n'a pas de flux à elle : sa ligne rassemble les articles qui citent l'AFP comme source.
 

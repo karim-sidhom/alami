@@ -369,6 +369,7 @@ T.addDict({
  "Fil":{ar:"الأخبار",en:"Feed",zh:"动态"},
  "Tout le fil":{ar:"كل الأخبار",en:"Everything",zh:"全部动态"},
  "Posts des membres":{ar:"منشورات الأعضاء",en:"Members' posts",zh:"成员动态"},
+ "Hors posts des membres":{ar:"دون منشورات الأعضاء",en:"Without members' posts",zh:"不含成员动态"},
  "Flux indisponible":{ar:"المصدر غير متاح",en:"Feed unavailable",zh:"来源暂不可用"},
  "Rejoins Alami":{ar:"انضم إلى عالمي",en:"Join Alami",zh:"加入 Alami"},
  "Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.":{ar:"للتسجيل، املأ مسار حياتك: الأماكن التي كانت مهمة لك، على الخريطة، مع صورك. يصبح هذا المسار ملفك الشخصي.",en:"To sign up, fill in your life story: the places that mattered to you, on the map, with your photos. It becomes your profile.",zh:"注册方法：填写你的人生轨迹——在地图上标出对你重要的地方，并配上照片。它就是你的个人主页。"},
@@ -790,8 +791,8 @@ const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function renderSources(){
   if(VIEW()){$('srcs').innerHTML='';return}
   const btn=s=>{const st=blockedSrc(s.id)?`<small class="err">Bloquée dans ton pays</small>`:s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
-    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span ${s.id==='all'||s.id==='posts'?'':'data-notr'}>${esc(s.name)}</span>${st}</span></button>`};
-  let h=btn({id:'all',name:'Tout le fil'})+(cat==='une'?btn({id:'posts',name:'Posts des membres'}):'');
+    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span ${s.id==='all'||s.id==='posts'||s.id==='news'?'':'data-notr'}>${esc(s.name)}</span>${st}</span></button>`};
+  let h=btn({id:'all',name:'Tout le fil'})+(cat==='une'?btn({id:'posts',name:'Posts des membres'})+btn({id:'news',name:'Hors posts des membres'}):'');
   for(const g of [...new Set(CUR().map(f=>f.grp))])
     h+=(g?`<h4 class="grp">${esc(g)}</h4>`:'<h4 class="grp">Sources</h4>')+CUR().filter(f=>f.grp===g).map(f=>btn(sources.find(x=>x.id===f.id))).join('');
   $('srcs').innerHTML=h;
@@ -887,12 +888,12 @@ function compose(){
   if(v){if(me)$('comp').hidden=true;return}
   let all=[];
   if(cat==='une'&&(filter==='all'||filter==='posts'))all.push(...posts);
-  for(const f of CUR())if((filter==='all'&&!blockedSrc(f.id))||filter===f.id)all.push(...(news[f.id]||[]).filter(i=>!ytFail[ytId(i.link)]));
+  for(const f of CUR())if(((filter==='all'||filter==='news')&&!blockedSrc(f.id))||filter===f.id)all.push(...(news[f.id]||[]).filter(i=>!ytFail[ytId(i.link)]));
   const q=query.toLowerCase();
   if(q)all=all.filter(i=>`${i.title||''} ${i.summary||''} ${i.text||''} ${i.userId?fullName(U(i.userId)):''}`.toLowerCase().includes(q));
   all.sort((a,b)=>b.t-a.t);
   // « À la une » commence toujours par des bonnes nouvelles et des articles de fond, en alternance
-  if(cat==='une'&&filter==='all'&&!q){
+  if(cat==='une'&&(filter==='all'||filter==='news')&&!q){
     const kindOf=i=>ALL.find(f=>f.id===i.source)?.kind;
     const NOPE=/horoscope|astrolog|zodiac/i;
     // une source après l'autre, pour varier (la plus récente de chaque source d'abord)
