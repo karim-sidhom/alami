@@ -31,7 +31,7 @@
 
   /* ---------- traductions écrites à la main ---------- */
   var DICT = {};
-  function addDict(d) { if (!L) return; Object.keys(d).forEach(function (fr) { var t = d[fr][lang]; if (t) DICT[norm(fr)] = t; }); }
+  function addDict(d) { if (!L) return; Object.keys(d).forEach(function (fr) { var t = d[fr][lang] || (lang === 'fr' ? fr : ''); if (t) DICT[norm(fr)] = t; }); }
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
 
@@ -127,6 +127,8 @@
       .then(function (j) {
         batch.forEach(function (s, i) {
           var x = j[i]; var out = Array.isArray(x) ? x[0] : (typeof x === 'string' ? x : (batch.length === 1 && typeof j[0] === 'string' ? j[0] : s));
+          // déjà dans la langue choisie : on garde le texte d'origine, sans retouche
+          if (Array.isArray(x) && typeof x[1] === 'string' && x[1].slice(0, 2).toLowerCase() === L.g.slice(0, 2)) out = s;
           cache[s] = out || s; done(s, cache[s]);
         });
         persist();

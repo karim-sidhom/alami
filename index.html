@@ -28,6 +28,13 @@ header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;displa
 .wrap{display:grid;grid-template-columns:240px minmax(0,620px);gap:28px;justify-content:center;padding:20px 16px 60px}
 aside{position:sticky;top:76px;align-self:start}
 aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4px 10px 8px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;white-space:nowrap}
+.cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grp{font:700 12.5px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:14px 10px 2px}
+@media(min-width:901px){aside{max-height:calc(100vh - 96px);overflow-y:auto}}
+@media(max-width:900px){.grp{display:none}}
 .src{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;text-align:start;font-weight:500;min-height:44px}
 .src:hover{background:var(--hover)}
 .src.on{background:var(--brand2);color:var(--brand);font-weight:600}
@@ -121,6 +128,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 <div class="wrap">
   <aside><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
   <main>
+    <nav class="cats scroll" id="cats" aria-label="Rubriques"></nav>
     <section class="card join" id="join" hidden>
       <h2>Rejoins Aalami</h2>
       <p>Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.</p>
@@ -182,6 +190,7 @@ T.addDict({
  "Écrire un commentaire":{ar:"اكتب تعليقًا",en:"Write a comment",zh:"写评论"},
  "Voir son parcours":{ar:"عرض مساره",en:"See their life story",zh:"查看其人生轨迹"},
  "Toi":{ar:"أنت",en:"You",zh:"你"},
+ "Lire l'article ↗":{ar:"اقرأ المقال ↗",en:"Read the article ↗",zh:"阅读全文 ↗"},
  "Publié":{ar:"تم النشر",en:"Posted",zh:"已发布"},
  "Lien copié":{ar:"تم نسخ الرابط",en:"Link copied",zh:"链接已复制"},
  "Copie impossible":{ar:"تعذّر النسخ",en:"Could not copy",zh:"无法复制"},
@@ -191,6 +200,19 @@ T.addDict({
  "Aucun post pour l’instant. Publie le premier !":{ar:"لا توجد منشورات بعد. انشر أول منشور!",en:"No posts yet. Be the first!",zh:"还没有动态，来发第一条吧！"},
  "À l'instant":{ar:"الآن",en:"Just now",zh:"刚刚"},
  "Hier":{ar:"أمس",en:"Yesterday",zh:"昨天"},
+ "Monde":{ar:"العالم",en:"World",zh:"国际"},
+ "À la une":{ar:"الأبرز",en:"Top stories",zh:"头条"},
+ "Économie & Bourse":{ar:"الاقتصاد والبورصة",en:"Business & Markets",zh:"经济与股市"},
+ "Sport":{ar:"رياضة",en:"Sport",zh:"体育"},
+ "Science":{ar:"علوم",en:"Science",zh:"科学"},
+ "Tech":{ar:"تكنولوجيا",en:"Tech",zh:"科技"},
+ "Culture & Arts":{ar:"ثقافة وفنون",en:"Culture & Arts",zh:"文化艺术"},
+ "Santé":{ar:"صحة",en:"Health",zh:"健康"},
+ "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
+ "France":{ar:"فرنسا",en:"France",zh:"法国"},
+ "Monde arabe":{ar:"العالم العربي",en:"Arab world",zh:"阿拉伯世界"},
+ "Russie":{ar:"روسيا",en:"Russia",zh:"俄罗斯"},
+ "Chine":{ar:"الصين",en:"China",zh:"中国"},
 });
 $('langBtn').textContent=T.info?T.info.n:'Langue';
 $('langBtn').onclick=()=>T.picker();
@@ -198,12 +220,86 @@ $('langBtn').onclick=()=>T.picker();
 
 /* ---------- sources d'actualité (lues directement dans le navigateur) ---------- */
 // Reuters n'a plus de flux RSS public : passage par Google News, limité à reuters.com
+// grp = rubrique dans la colonne de gauche ; lang = langue d'origine (pour ouvrir l'article traduit)
+// Reuters, AP, AFP et CNN n'ont pas de flux RSS public à jour : passage par Google News, limité à leur site
 const FEEDS=[
-  {id:'aljazeera',lang:'en',name:'Al Jazeera',color:'#c8932c',url:'https://www.aljazeera.com/xml/rss/all.xml'},
-  {id:'reuters',lang:'en',name:'Reuters',color:'#e8590c',url:'https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
-  {id:'bbc',lang:'en',name:'BBC News',color:'#b80000',url:'https://feeds.bbci.co.uk/news/world/rss.xml'},
-  {id:'france24',lang:'fr',name:'France 24',color:'#1c7ed6',url:'https://www.france24.com/fr/rss'},
+  {grp:'Monde',id:'aljazeera',lang:'en',name:'Al Jazeera',color:'#c8932c',url:'https://www.aljazeera.com/xml/rss/all.xml'},
+  {grp:'Monde',id:'reuters',lang:'en',name:'Reuters',color:'#e8590c',url:'https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
+  {grp:'Monde',id:'ap',lang:'en',name:'Associated Press',color:'#d6336c',url:'https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
+  {grp:'Monde',id:'afp',lang:'en',name:'AFP',color:'#1864ab',url:'https://news.google.com/rss/search?q=%22AFP%22+when:1d&hl=en-US&gl=US&ceid=US:en'},
+  {grp:'Monde',id:'cnn',lang:'en',name:'CNN',color:'#c92a2a',url:'https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
+  {grp:'Monde',id:'bbc',lang:'en',name:'BBC News',color:'#b80000',url:'https://feeds.bbci.co.uk/news/world/rss.xml'},
+  {grp:'Monde',id:'guardian',lang:'en',name:'The Guardian',color:'#052962',url:'https://www.theguardian.com/world/rss'},
+  {grp:'Monde',id:'nyt',lang:'en',name:'The New York Times',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/World.xml'},
+  {grp:'Monde',id:'npr',lang:'en',name:'NPR',color:'#364fc7',url:'https://feeds.npr.org/1004/rss.xml'},
+  {grp:'Monde',id:'dw',lang:'en',name:'DW',color:'#0c8599',url:'https://rss.dw.com/xml/rss-en-world'},
+  {grp:'Monde',id:'euronews',lang:'en',name:'Euronews',color:'#1971c2',url:'https://www.euronews.com/rss?level=theme&name=news'},
+  {grp:'Monde',id:'anadolu',lang:'en',name:'Anadolu',color:'#2b8a3e',url:'https://www.aa.com.tr/en/rss/default?cat=guncel'},
+  {grp:'Monde',id:'elpais',lang:'es',name:'El País',color:'#495057',url:'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada'},
+  {grp:'France',id:'france24',lang:'fr',name:'France 24',color:'#1c7ed6',url:'https://www.france24.com/fr/rss'},
+  {grp:'France',id:'lemonde',lang:'fr',name:'Le Monde',color:'#212529',url:'https://www.lemonde.fr/international/rss_full.xml'},
+  {grp:'France',id:'lefigaro',lang:'fr',name:'Le Figaro',color:'#1c3d6e',url:'https://www.lefigaro.fr/rss/figaro_international.xml'},
+  {grp:'France',id:'rfi',lang:'fr',name:'RFI',color:'#e03131',url:'https://www.rfi.fr/fr/monde/rss'},
+  {grp:'Monde arabe',id:'aljazeeraar',lang:'ar',name:'الجزيرة',color:'#c8932c',url:'https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9'},
+  {grp:'Monde arabe',id:'bbcarabic',lang:'ar',name:'BBC عربي',color:'#b80000',url:'https://feeds.bbci.co.uk/arabic/rss.xml'},
+  {grp:'Monde arabe',id:'skynewsarabia',lang:'ar',name:'سكاي نيوز عربية',color:'#0b7285',url:'https://www.skynewsarabia.com/web/rss'},
+  {grp:'Russie',id:'tass',lang:'en',name:'TASS',color:'#1d4ed8',url:'https://tass.com/rss/v2.xml'},
+  {grp:'Russie',id:'ria',lang:'ru',name:'RIA Novosti',color:'#3b5bdb',url:'https://ria.ru/export/rss2/archive/index.xml'},
+  {grp:'Russie',id:'rt',lang:'en',name:'RT',color:'#5c940d',url:'https://www.rt.com/rss/news/'},
+  {grp:'Chine',id:'cgtn',lang:'en',name:'CGTN',color:'#c2255c',url:'https://www.cgtn.com/subscribe/rss/section/world.xml'},
+  {grp:'Chine',id:'globaltimes',lang:'en',name:'Global Times',color:'#a61e4d',url:'https://www.globaltimes.cn/rss/outbrain.xml'},
+  {grp:'Chine',id:'scmp',lang:'en',name:'South China Morning Post',color:'#f08c00',url:'https://www.scmp.com/rss/91/feed'},
 ];
+/* rubriques : chacune a ses propres sources */
+const CATS=[
+  {id:'une',name:'À la une',feeds:FEEDS},
+  {id:'eco',name:'Économie & Bourse',feeds:[
+    {grp:'',id:'marketwatch',lang:'en',name:'MarketWatch',color:'#2b8a3e',url:'https://feeds.content.dowjones.io/public/rss/mw_topstories'},
+    {grp:'',id:'bbcbiz',lang:'en',name:'BBC Business',color:'#b80000',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
+    {grp:'',id:'guardianbiz',lang:'en',name:'The Guardian Business',color:'#052962',url:'https://www.theguardian.com/business/rss'},
+    {grp:'',id:'lemondeeco',lang:'fr',name:'Le Monde Économie',color:'#212529',url:'https://www.lemonde.fr/economie/rss_full.xml'},
+    {grp:'',id:'cgtnbiz',lang:'en',name:'CGTN Business',color:'#c2255c',url:'https://www.cgtn.com/subscribe/rss/section/business.xml'},
+  ]},
+  {id:'sport',name:'Sport',feeds:[
+    {grp:'',id:'bbcsport',lang:'en',name:'BBC Sport',color:'#f2a900',url:'https://feeds.bbci.co.uk/sport/rss.xml'},
+    {grp:'',id:'espn',lang:'en',name:'ESPN',color:'#c92a2a',url:'https://www.espn.com/espn/rss/news'},
+    {grp:'',id:'skysports',lang:'en',name:'Sky Sports',color:'#1c3d6e',url:'https://www.skysports.com/rss/12040'},
+    {grp:'',id:'guardiansport',lang:'en',name:'The Guardian Sport',color:'#052962',url:'https://www.theguardian.com/sport/rss'},
+    {grp:'',id:'lequipe',lang:'fr',name:'L’Équipe',color:'#e03131',url:'https://dwh.lequipe.fr/api/edito/rss?path=/'},
+  ]},
+  {id:'sci',name:'Science',feeds:[
+    {grp:'',id:'bbcsci',lang:'en',name:'BBC Science',color:'#b80000',url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'},
+    {grp:'',id:'nature',lang:'en',name:'Nature',color:'#343a40',url:'https://www.nature.com/nature.rss'},
+    {grp:'',id:'sciencedaily',lang:'en',name:'ScienceDaily',color:'#1864ab',url:'https://www.sciencedaily.com/rss/all.xml'},
+    {grp:'',id:'nasa',lang:'en',name:'NASA',color:'#0b3d91',url:'https://www.nasa.gov/news-release/feed/'},
+    {grp:'',id:'guardiansci',lang:'en',name:'The Guardian Science',color:'#052962',url:'https://www.theguardian.com/science/rss'},
+    {grp:'',id:'lemondesci',lang:'fr',name:'Le Monde Sciences',color:'#212529',url:'https://www.lemonde.fr/sciences/rss_full.xml'},
+  ]},
+  {id:'tech',name:'Tech',feeds:[
+    {grp:'',id:'verge',lang:'en',name:'The Verge',color:'#5f3dc4',url:'https://www.theverge.com/rss/index.xml'},
+    {grp:'',id:'ars',lang:'en',name:'Ars Technica',color:'#e8590c',url:'https://feeds.arstechnica.com/arstechnica/index'},
+    {grp:'',id:'bbctech',lang:'en',name:'BBC Tech',color:'#b80000',url:'https://feeds.bbci.co.uk/news/technology/rss.xml'},
+    {grp:'',id:'wired',lang:'en',name:'Wired',color:'#212529',url:'https://www.wired.com/feed/rss'},
+    {grp:'',id:'lemondepixels',lang:'fr',name:'Le Monde Pixels',color:'#212529',url:'https://www.lemonde.fr/pixels/rss_full.xml'},
+  ]},
+  {id:'cult',name:'Culture & Arts',feeds:[
+    {grp:'',id:'nytarts',lang:'en',name:'NYT Arts',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml'},
+    {grp:'',id:'bbcarts',lang:'en',name:'BBC Arts',color:'#b80000',url:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'},
+    {grp:'',id:'guardianculture',lang:'en',name:'The Guardian Culture',color:'#052962',url:'https://www.theguardian.com/culture/rss'},
+    {grp:'',id:'guardianart',lang:'en',name:'The Guardian Art',color:'#052962',url:'https://www.theguardian.com/artanddesign/rss'},
+    {grp:'',id:'lemondecult',lang:'fr',name:'Le Monde Culture',color:'#212529',url:'https://www.lemonde.fr/culture/rss_full.xml'},
+    {grp:'',id:'f24cult',lang:'fr',name:'France 24 Culture',color:'#1c7ed6',url:'https://www.france24.com/fr/culture/rss'},
+  ]},
+  {id:'health',name:'Santé',feeds:[
+    {grp:'',id:'bbchealth',lang:'en',name:'BBC Health',color:'#b80000',url:'https://feeds.bbci.co.uk/news/health/rss.xml'},
+    {grp:'',id:'nythealth',lang:'en',name:'NYT Health',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml'},
+    {grp:'',id:'lemondesante',lang:'fr',name:'Le Monde Santé',color:'#212529',url:'https://www.lemonde.fr/sante/rss_full.xml'},
+  ]},
+];
+const ALL=CATS.flatMap(c=>c.feeds);
+let cat='une';try{const c=localStorage.getItem('aalami-cat');if(CATS.some(x=>x.id===c))cat=c}catch(e){}
+const CUR=()=>CATS.find(c=>c.id===cat).feeds;
+
 const CACHE_MIN=10,PER=25;
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
 const strip=h=>{try{return(new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
@@ -213,7 +309,7 @@ function parseXml(src,xml){
   return[...doc.querySelectorAll('item')].slice(0,PER).map(it=>{
     const g=t=>it.getElementsByTagName(t)[0];
     const link=(g('link')?.textContent||'').trim();
-    let title=(g('title')?.textContent||'').trim();if(src.id==='reuters')title=title.replace(/\s+-\s+Reuters$/,'');
+    let title=(g('title')?.textContent||'').trim();if(/news\.google\.com/.test(src.url))title=title.replace(/\s+-\s+[^-]+$/,'');
     const media=g('enclosure')||g('media:content')||g('media:thumbnail');
     return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:strip(g('description')?.textContent).slice(0,400),
       image:media?.getAttribute('url')||null,t:Date.parse(g('pubDate')?.textContent||'')||Date.now()}});
@@ -223,7 +319,7 @@ const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
   async src=>{const r=await withTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url),8000);
     const j=await r.json();if(j.status!=='ok'||!j.items?.length)throw new Error(j.message||'vide');
     return j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
-      title:src.id==='reuters'?x.title.replace(/\s+-\s+Reuters$/,''):x.title,link:x.link,summary:strip(x.description).slice(0,400),
+      title:/news\.google\.com/.test(src.url)?x.title.replace(/\s+-\s+[^-]+$/,''):x.title,link:x.link,summary:strip(x.description).slice(0,400),
       image:x.thumbnail||x.enclosure?.link||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}))},
   async src=>{const r=await withTimeout('https://api.allorigins.win/get?url='+encodeURIComponent(src.url),10000);
     const j=await r.json();let c=j.contents||'';
@@ -242,15 +338,19 @@ async function fetchFeed(src){
 }
 let news={};
 async function loadNews(){
-  await Promise.all(FEEDS.map(async f=>{
-    const s=sources.find(x=>x.id===f.id);
-    try{const c=await fetchFeed(f);news[f.id]=c.items;Object.assign(s,{ok:true,at:c.at})}
-    catch(e){Object.assign(s,{ok:!!news[f.id]?.length,at:s.at})}
-  }));
+  const todo=[...CUR()];let t=null;
+  const refresh=()=>{if(!t)t=setTimeout(()=>{t=null;renderSources();if(document.activeElement?.tagName!=='INPUT')compose()},400)};
+  async function worker(){
+    while(todo.length){const f=todo.shift(),s=sources.find(x=>x.id===f.id);
+      try{const c=await fetchFeed(f);news[f.id]=c.items;Object.assign(s,{ok:true,at:c.at})}
+      catch(e){Object.assign(s,{ok:!!news[f.id]?.length})}
+      refresh()}
+  }
+  await Promise.all([worker(),worker(),worker(),worker()]);
   renderSources();
 }
 
-let me=null,users=[],sources=FEEDS.map(f=>({id:f.id,name:f.name,color:f.color})),filter='all',query='',items=[],img=null,photo=null;
+let me=null,users=[],sources=ALL.map(f=>({id:f.id,name:f.name,color:f.color})),filter='all',query='',items=[],img=null,photo=null;
 const open=new Set();
 const U=id=>users.find(u=>u.id===id);
 const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
@@ -284,17 +384,24 @@ const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 /* barre des sources */
 function renderSources(){
-  const all=[{id:'all',name:'Tout le fil'},{id:'posts',name:'Posts des membres'},...sources];
-  $('srcs').innerHTML=all.map(s=>{
-    const st=s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
-    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span>${esc(s.name)}${st}</span></button>`}).join('');
+  const btn=s=>{const st=s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
+    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span data-notr>${esc(s.name)}</span>${st}</span></button>`};
+  let h=btn({id:'all',name:'Tout le fil'})+(cat==='une'?btn({id:'posts',name:'Posts des membres'}):'');
+  for(const g of [...new Set(CUR().map(f=>f.grp))])
+    h+=(g?`<h4 class="grp">${esc(g)}</h4>`:'<h4 class="grp">Sources</h4>')+CUR().filter(f=>f.grp===g).map(f=>btn(sources.find(x=>x.id===f.id))).join('');
+  $('srcs').innerHTML=h;
 }
 $('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();compose()});
 
+/* rubriques */
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="cat ${c.id===cat?'on':''}" data-c="${c.id}">${esc(c.name)}</button>`).join('')}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===cat)return;
+  cat=b.dataset.c;try{localStorage.setItem('aalami-cat',cat)}catch(x){}
+  filter='all';renderCats();renderSources();compose();loadNews()});
 /* lien de lecture : l'article s'ouvre traduit dans la langue choisie (Google Traduction) */
 function readUrl(it){
   const u=safeUrl(it.link);if(u==='#'||!T.info)return u;
-  const f=FEEDS.find(x=>x.id===it.source);if(f&&f.lang===T.info.c)return u;
+  const f=ALL.find(x=>x.id===it.source);if(f&&f.lang===T.info.c)return u;
   if(/^https:\/\/news\.google\.com\//.test(u))return u; // lien Google News (Reuters) : Google Traduction ne suit pas la redirection
   return`https://translate.google.com/translate?sl=auto&tl=${T.info.g}&hl=${T.info.g}&u=${encodeURIComponent(u)}`;
 }
@@ -303,11 +410,11 @@ function card(it){
   const src=sources.find(s=>s.id===it.source);
   const showAll=open.has(it.id),list=showAll?it.comments:it.comments.slice(-2);
   const head=it.type==='news'
-    ?`<header>${av(src?.name||it.source,src?.color)}<div><div class="who">${esc(src?.name||it.source)}</div><div class="when">${ago(it.t)}</div></div></header>
+    ?`<header>${av(src?.name||it.source,src?.color)}<div><div class="who" data-notr>${esc(src?.name||it.source)}</div><div class="when">${ago(it.t)}</div></div></header>
       <a class="ntitle" href="${esc(readUrl(it))}" target="_blank" rel="noopener">${esc(it.title)}</a>
       ${it.summary?`<div class="nsum">${esc(it.summary)}</div>`:''}
       ${it.image?`<img class="pic" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
-      <a class="read" href="${esc(readUrl(it))}" target="_blank" rel="noopener">Lire l'article sur ${esc(src?.name||'le site')} ↗</a>`
+      <a class="read" href="${esc(readUrl(it))}" target="_blank" rel="noopener">Lire l'article ↗</a>`
     :`<header>${uav(it.userId)}<div><a class="who" data-notr style="color:inherit;text-decoration:none" href="memoire.html?u=${encodeURIComponent(it.userId)}">${esc(fullName(U(it.userId)))}</a><div class="when">${ago(it.t)}</div></div>
       ${me&&it.userId===me.id?`<button class="menu" data-a="del">Supprimer</button>`:''}</header>
       ${it.text?`<div class="body">${esc(it.text)}</div>`:''}
@@ -327,6 +434,7 @@ function card(it){
   </div></article>`;
 }
 function render(){
+  if(me)$('comp').hidden=cat!=='une';
   $('feed').innerHTML=items.length?items.map(card).join('')
     :`<div class="card empty">${query?`Rien ne correspond à « ${esc(query)} ».`:filter==='posts'?'Aucun post pour l’instant. Publie le premier !':'Aucun article reçu pour l’instant.'}</div>`;
 }
@@ -339,8 +447,8 @@ async function loadSocial(){
 }
 function compose(){
   let all=[];
-  if(filter==='all'||filter==='posts')all.push(...posts);
-  for(const f of FEEDS)if(filter==='all'||filter===f.id)all.push(...(news[f.id]||[]));
+  if(cat==='une'&&(filter==='all'||filter==='posts'))all.push(...posts);
+  for(const f of CUR())if(filter==='all'||filter===f.id)all.push(...(news[f.id]||[]));
   const q=query.toLowerCase();
   if(q)all=all.filter(i=>`${i.title||''} ${i.summary||''} ${i.text||''} ${i.userId?fullName(U(i.userId)):''}`.toLowerCase().includes(q));
   all.sort((a,b)=>b.t-a.t);
@@ -399,7 +507,7 @@ pub.onclick=async()=>{
 };
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value.trim();compose()},250)});
 
-renderSources();
+renderCats();renderSources();
 (async()=>{
   $('feed').innerHTML='<div class="card empty">Chargement du fil…</div>';
   await loadUsers();

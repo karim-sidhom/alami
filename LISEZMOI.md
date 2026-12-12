@@ -21,6 +21,22 @@ Pour l'installation en application (PWA), la messagerie a aussi besoin de `manif
 - Le reste passe par la traduction automatique de Google (service gratuit, sans clé). Chaque navigateur garde les traductions en mémoire pour ne pas les redemander.
 - Les noms des personnes ne sont jamais traduits.
 
+## Rubriques et sources
+
+Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sources, rangées dans la colonne de gauche :
+
+- **À la une** (26 sources). *Monde* : Al Jazeera, Reuters, Associated Press, AFP, CNN, BBC News, The Guardian, The New York Times, NPR, DW, Euronews, Anadolu, El País. *France* : France 24, Le Monde, Le Figaro, RFI. *Monde arabe* : الجزيرة, BBC عربي, سكاي نيوز عربية. *Russie* : TASS, RIA Novosti, RT. *Chine* : CGTN, Global Times, South China Morning Post.
+- **Économie & Bourse** : MarketWatch, BBC Business, The Guardian Business, Le Monde Économie, CGTN Business.
+- **Sport** : BBC Sport, ESPN, Sky Sports, The Guardian Sport, L'Équipe.
+- **Science** : BBC Science, Nature, ScienceDaily, NASA, The Guardian Science, Le Monde Sciences.
+- **Tech** : The Verge, Ars Technica, BBC Tech, Wired, Le Monde Pixels.
+- **Culture & Arts** : NYT Arts, BBC Arts, The Guardian Culture, The Guardian Art, Le Monde Culture, France 24 Culture.
+- **Santé** : BBC Health, NYT Health, Le Monde Santé.
+
+Les posts des membres apparaissent dans « À la une ». Une rubrique ne charge ses sources que quand on l'ouvre.
+
+Pour ajouter ou retirer une source, il faut modifier les listes `FEEDS` (À la une) et `CATS` (les autres rubriques) dans `index.html`. Reuters, AP, AFP et CNN n'ont pas de flux RSS public à jour : leurs titres passent par Google News, ce qui est moins fiable (quota par jour). AFP en particulier n'a pas de flux à elle : sa ligne rassemble les articles qui citent l'AFP comme source.
+
 ## Actualités
 
 Le navigateur lit les flux RSS des médias à travers des relais publics essayés l'un après l'autre : rss2json.com, puis allorigins.win. Chaque relais a 8 à 10 secondes pour répondre. Chaque visiteur garde une copie des flux pendant 10 minutes. Reuters n'a plus de flux RSS public : ses titres passent donc par Google News, limité à reuters.com. Les sources se changent dans `index.html`, dans la liste `FEEDS`.
