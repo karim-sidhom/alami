@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="aalami-lang.js"></script>
+<script src="aalami-lang.js?v=7"></script>
 <title>Alami · عالمي</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#163683">
@@ -307,8 +307,8 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="aalami-store.js"></script>
-<script src="alami-media.js"></script>
+<script src="aalami-store.js?v=7"></script>
+<script src="alami-media.js?v=7"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -423,7 +423,12 @@ T.addDict({
   v.play().catch(()=>{v.muted=true;$('introSound').hidden=false;v.play().catch(end)});
 })();
 /* application installable (PWA) */
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  // quand une nouvelle version d'Alami est mise en ligne, la page se recharge une fois toute seule
+  const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded){reloaded=true;location.reload()}});
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let installEvt=null;

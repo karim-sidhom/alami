@@ -1,10 +1,11 @@
 /* Alami — service worker : rend le site installable et l'ouvre même sans réseau (dernière version vue).
-   Pages et fichiers du site : réseau d'abord, copie locale si hors ligne.
+   Pages et fichiers du site : toujours la dernière version du serveur (sans passer par la mémoire du navigateur),
+   copie locale seulement si hors ligne.
    Tout ce qui vient d'ailleurs (actus, base de données, traduction, YouTube) passe sans être gardé. */
-const VERSION = 'alami-v6';
+const VERSION = 'alami-v7';
 const SHELL = [
   './', 'index.html', 'memoire.html', 'messagerie.html',
-  'aalami-lang.js', 'aalami-store.js', 'alami-media.js', 'memoire-bridge.js', 'manifest.webmanifest',
+  'aalami-lang.js?v=7', 'aalami-store.js?v=7', 'alami-media.js?v=7', 'memoire-bridge.js?v=7', 'manifest.webmanifest',
   'icons/sigle.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
@@ -23,7 +24,7 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, { cache: 'no-cache' }).then(res => {
       if (res.status === 200) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)).catch(() => {}); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: req.mode === 'navigate' })
