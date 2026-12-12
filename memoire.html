@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retrouver la mémoire</title>
+<style>
+:root{--bg:#faf7f2;--surface:#fff;--text:#2b2622;--muted:#7a7068;--accent:#c2562d;--line:#e6ded3;--chip:#f3ece2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a18;--surface:#262320;--text:#f1ebe4;--muted:#a79d93;--accent:#ee8a5e;--line:#3a352f;--chip:#322e29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1a18;--surface:#262320;--text:#f1ebe4;--muted:#a79d93;--accent:#ee8a5e;--line:#3a352f;--chip:#322e29;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:16px/1.45 Georgia,'Times New Roman',serif;display:flex;flex-direction:column}
+header{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}
+header span{color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
+main{flex:1;min-height:0;display:flex}
+#wrap{flex:1;min-width:0;position:relative}#map{position:absolute;inset:0;background:var(--chip)}
+#ctl{position:absolute;top:10px;right:10px;z-index:1000;display:flex;gap:6px;flex-direction:column;align-items:flex-end;font-family:system-ui,sans-serif}
+#ctl button{box-shadow:0 1px 5px rgba(0,0,0,.4)}
+#cap{position:absolute;left:10px;right:10px;bottom:22px;z-index:1000;background:rgba(20,18,16,.8);color:#fff;border-radius:14px;padding:10px 14px;font-family:system-ui,sans-serif;display:flex;gap:12px;align-items:center}
+#cap[hidden]{display:none}
+#lb{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+#lb[hidden]{display:none}
+#lbm{display:flex;align-items:center;justify-content:center}
+#lbm img,#lbm video{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:24px;padding:0}
+#lbx{top:calc(14px + env(safe-area-inset-top,0px));right:14px}#lbp{left:12px;top:50%;margin-top:-24px}#lbn{right:12px;top:50%;margin-top:-24px}
+#lbc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#fff;font-size:14px}
+#wrap.full{position:fixed;inset:0;z-index:5000;flex:none;width:100%;height:100%}
+#wrap.full #cap{bottom:34px;padding:14px 18px}
+#wrap.full #cap img,#wrap.full #cap video{width:200px;height:150px}
+#wrap.full #cap h3{font-size:26px}#wrap.full #cap p{font-size:17px}
+#cap img,#cap video{width:120px;height:90px;object-fit:cover;border-radius:10px;display:block}
+#cap h3{margin:0;font:19px Georgia,serif}#cap p{margin:4px 0 0;font-size:14px;opacity:.85}
+#panel{width:390px;max-width:100%;overflow-y:auto;background:var(--surface);border-left:1px solid var(--line);padding:16px;font-family:system-ui,sans-serif;font-size:15px}
+@media (max-width:760px){main{flex-direction:column}#wrap{flex:0 0 42%}#cap img,#cap video{width:80px;height:60px}#panel{width:100%;flex:1;border-left:0;border-top:1px solid var(--line)}}
+h2{font-family:Georgia,serif;font-size:19px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:10px;padding:7px 12px}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+input,textarea,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+label{display:block;margin:10px 0 3px;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q .top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.q .lbl{flex:1}
+.pl{display:inline-block;margin:6px 6px 0 0;padding:3px 10px;border-radius:99px;background:var(--chip);font-size:13px;cursor:pointer}
+.bar{height:6px;background:var(--chip);border-radius:9px;margin:8px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gal figure{margin:0;background:var(--chip);border-radius:10px;overflow:hidden}
+.gal img,.gal video{width:100%;display:block;max-height:180px;object-fit:cover}
+.gal figcaption{padding:4px 8px;font-size:12px;color:var(--muted)}
+.pick{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;margin-bottom:10px}
+.mk{font-size:19px;background:rgba(255,255,255,.92);border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.notice{background:var(--chip);padding:8px 10px;border-radius:10px;margin-bottom:10px;font-size:13px}
+/* Leaflet minimal */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;position:relative;outline:0}
+.leaflet-tile,.leaflet-marker-icon{user-select:none;-webkit-user-drag:none}
+.leaflet-tile{visibility:hidden;max-width:none!important;max-height:none!important}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}.leaflet-shadow-pane{z-index:500}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right{right:0}
+.leaflet-top .leaflet-control{margin-top:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{float:right;margin-right:0}
+.leaflet-zoom-animated{transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-fade-anim .leaflet-tile{transition:opacity .2s linear}
+.leaflet-bar{border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.leaflet-bar a{display:block;width:34px;height:34px;line-height:34px;text-align:center;background:var(--surface);color:var(--text);text-decoration:none;font:bold 20px system-ui}
+.leaflet-bar a+a{border-top:1px solid var(--line)}
+.leaflet-control-attribution{background:var(--surface);color:var(--muted);font:11px system-ui;padding:0 5px}
+.leaflet-control-attribution a{color:var(--muted)}
+.leaflet-grab{cursor:grab}.picking .leaflet-grab,.picking .leaflet-container{cursor:crosshair}
+</style>
+</head>
+<body>
+<header><h1>🧭 Retrouver la mémoire</h1><span id="who"></span></header>
+<main><div id="wrap"><div id="map"></div><div id="ctl"><button class="pri" id="film">▶ Film des souvenirs</button><button id="fs">⛶ Plein écran</button><button id="sat">🗺️ Plan</button></div><div id="cap" hidden></div><div id="lb" hidden><div id="lbm"></div><button id="lbx" aria-label="Fermer">✕</button><button id="lbp" aria-label="Précédent">‹</button><button id="lbn" aria-label="Suivant">›</button><div id="lbc"></div></div></div><aside id="panel"></aside></main>
+<script src="memoire-bridge.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const QS=[
+ {k:'birth',i:'👶',t:'Où êtes-vous né(e) ?'},
+ {k:'home1',i:'🏠',t:'Quelle maison avez-vous habitée enfant ?'},
+ {k:'primary',i:'🎒',t:'Quelle école primaire avez-vous fréquentée ?'},
+ {k:'college',i:'📚',t:'Quel collège ?'},
+ {k:'lycee',i:'🏫',t:'Quel lycée ?'},
+ {k:'fac',i:'🎓',t:'Quelle fac ou formation après le lycée ?'},
+ {k:'work1',i:'💼',t:'Où était votre premier travail ?'},
+ {k:'work',i:'🏢',t:'Où avez-vous le plus travaillé ?'},
+ {k:'home2',i:'💍',t:'Où avez-vous fondé votre foyer ?'},
+ {k:'holiday',i:'🏖️',t:'Quel lieu de vacances vous a marqué ?'},
+ {k:'friends',i:'🤝',t:'Où retrouviez-vous vos amis ?'},
+ {k:'trip',i:'🧳',t:'Quels voyages avez-vous faits ?'},
+ {k:'other',i:'⭐',t:'Un autre lieu important'}
+];
+const S={places:[],media:[],people:[],psel:null,patient:{},view:'list',sel:null,pick:null,pend:null};
+let db=null,assets=null,author='';
+try{author=localStorage.getItem('mem_author')||''}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qOf=k=>QS.find(q=>q.k===k)||QS[QS.length-1];
+
+const map=L.map('map',{zoomControl:true,maxZoom:19}).setView([40,5],4);
+const SAT=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagerie © Esri'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19})]).addTo(map);
+const PLAN=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+let sat=true;
+$('#sat').onclick=()=>{sat=!sat;if(sat){map.removeLayer(PLAN);SAT.addTo(map);$('#sat').textContent='🗺️ Plan'}else{map.removeLayer(SAT);PLAN.addTo(map);$('#sat').textContent='🛰️ Satellite'}};
+const layer=L.layerGroup().addTo(map);
+map.on('click',e=>{
+  if(!S.pick)return;
+  S.pend={lat:e.latlng.lat,lng:e.latlng.lng};S.view='form';document.body.classList.remove('picking');render();
+});
+
+function drawMarkers(){
+  layer.clearLayers();
+  S.places.forEach(p=>{
+    const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="mk">'+qOf(p.q).i+'</div>',iconSize:[30,30],iconAnchor:[15,28]})});
+    m.on('click',()=>{S.sel=p.id;S.view='detail';render();const l=pMedia(p);if(l.length)lbOpen(l,0,true)});
+    m.addTo(layer);
+  });
+  const tr=S.places.filter(p=>p.q==='trip').sort((a,b)=>(a.from||0)-(b.from||0));
+  if(tr.length>1)L.polyline(tr.map(p=>[p.lat,p.lng]),{color:'#ffb347',weight:2,dashArray:'6 8'}).addTo(layer);
+}
+function ageTxt(p){
+  const b=parseInt(S.patient.birth);if(!b||!p.from)return '';
+  const a=p.from-b,z=p.to?p.to-b:null;
+  return z&&z!==a?`de ${a} à ${z} ans`:`vers ${a} ans`;
+}
+function period(p){return p.from?(p.to&&p.to!==p.from?`${p.from} – ${p.to}`:`${p.from}`):''}
+
+function render(){
+  const P=$('#panel');
+  $('#who').textContent=S.patient.name?'Les souvenirs de '+S.patient.name:'';
+  const notice=db?'':'<div class="notice">Mode local : les souvenirs sont enregistrés sur cet appareil (dans ce navigateur), mais pas partagés avec les proches.</div>';
+  if(S.view==='people'||S.view==='pform'||S.view==='pdetail')return renderPeople(P);
+  if(S.view==='form'){
+    const q=qOf(S.pick);
+    P.innerHTML=`<h2>${q.i} ${esc(q.t)}</h2><p class="muted">Lieu placé sur la carte. Racontez ce souvenir.</p>
+    <label>Nom du lieu</label><input id="f_t" value="${esc(S.pt||'')}" placeholder="Ex. : Lycée Carnot, rue des Lilas…">
+    <div class="row"><div style="flex:1"><label>De (année)</label><input id="f_a" type="number" inputmode="numeric"></div><div style="flex:1"><label>À (année)</label><input id="f_b" type="number" inputmode="numeric"></div></div>
+    <label>Souvenir, anecdote, noms des personnes</label><textarea id="f_n" rows="4"></textarea>${ATT()}
+    <div class="row" style="margin-top:12px"><button class="pri" data-a="save">Enregistrer</button><button data-a="cancel">Annuler</button></div>`;
+    return;
+  }
+  if(S.view==='detail'){
+    const p=S.places.find(x=>x.id===S.sel);
+    if(!p){S.view='list';return render()}
+    const q=qOf(p.q),ms=S.media.filter(m=>m.placeId===p.id).sort((a,b)=>a.ts-b.ts);
+    P.innerHTML=`<button data-a="back">← Questionnaire</button>
+    <h2 style="margin-top:12px">${q.i} ${esc(p.title||q.t)}</h2>
+    <div class="muted">${esc(q.t)}</div>
+    <div class="muted">${esc(period(p))} ${ageTxt(p)?'· '+esc(ageTxt(p)):''}</div>
+    ${p.note?`<p>${esc(p.note)}</p>`:''}${yearsHtml(p)}${peopleChips(p)}${enrichHtml(p)}
+    <hr style="border:0;border-top:1px solid var(--line)">
+    <b>Photos et vidéos (${ms.length})</b>
+    <div class="gal">${ms.map(m=>{const u=m.url||('/_blob/'+m.assetId);return `<figure data-a="lb" data-id="${m.id}" style="cursor:zoom-in">${m.kind==='video'?`<video src="${esc(u)}" preload="metadata" muted></video>`:`<img src="${esc(u)}" loading="lazy" alt="">`}<figcaption>${esc(m.author||'Un proche')}</figcaption></figure>`}).join('')}</div>
+    <label>Votre prénom (affiché sous vos envois)</label><input id="au" value="${esc(author)}" placeholder="Ex. : Karim, ami du lycée">
+    <div style="margin-top:10px"><button class="pri" data-a="upload">📷 Ajouter photos / vidéos</button>
+    <input id="file" type="file" accept="image/*,video/*" multiple hidden></div>
+    <div id="up" class="muted" style="margin-top:6px"></div>`;
+    return;
+  }
+  const done=new Set(S.places.map(p=>p.q)).size;
+  P.innerHTML=tabs('list')+notice+`<h2>Le parcours de vie</h2>
+  <div class="row"><div style="flex:2"><label>Prénom de la personne</label><input id="pn" value="${esc(S.patient.name||'')}"></div>
+  <div style="flex:1"><label>Naissance (année)</label><input id="pb" type="number" inputmode="numeric" value="${esc(S.patient.birth||'')}"></div></div>
+  <label>Pays où la personne a vécu (pour les faits nationaux de chaque année)</label><select id="pc"><option value="">— Monde seulement —</option><option value="tn"${S.patient.country==='tn'?' selected':''}>Tunisie</option><option value="fr"${S.patient.country==='fr'?' selected':''}>France</option></select>
+  <div class="bar"><i style="width:${Math.round(done/QS.length*100)}%"></i></div>
+  <div class="muted" style="margin-bottom:6px">${done} question(s) sur ${QS.length} placée(s) sur la carte. Chaque réponse devient un point sur la carte, où les proches pourront ajouter leurs photos et vidéos.</div>
+  ${S.pick?'<div class="pick">Touchez la carte pour placer : '+esc(qOf(S.pick).t)+' <button data-a="cancel" style="margin-left:6px">Annuler</button></div><div class="row" style="margin-bottom:6px"><input id="gq" placeholder="…ou cherchez un lieu (ville, école, rue)"><button data-a="gsearch">🔍</button></div><div id="gres" class="muted"></div>':''}
+  ${QS.map(q=>{const ps=S.places.filter(p=>p.q===q.k);return `<div class="q"><div class="top"><div class="lbl">${q.i} ${esc(q.t)}</div><button data-a="place" data-k="${q.k}">${ps.length?'+':'Placer'}</button></div>${ps.map(p=>`<span class="pl" data-a="open" data-id="${p.id}">${esc(p.title||'Lieu')}${S.media.filter(m=>m.placeId===p.id).length?' · '+S.media.filter(m=>m.placeId===p.id).length+' 📷':''}</span>`).join('')}</div>`}).join('')}`;
+}
+
+$('#panel').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='place'){S.pt='';S.pick=b.dataset.k;S.view='list';document.body.classList.add('picking');render()}
+  else if(a==='cancel'){S.pick=null;S.pend=null;S.view='list';document.body.classList.remove('picking');render()}
+  else if(a==='back'){S.view='list';render()}
+  else if(a==='tab'){S.view=b.dataset.t;render()}
+  else if(a==='gsearch'){
+    const q=$('#gq').value.trim();if(!q)return;const box=$('#gres');box.textContent='Recherche…';
+    try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=fr&q='+encodeURIComponent(q));GR=await r.json();
+      box.innerHTML=GR.length?GR.map((x,i)=>`<div class="pl" data-a="gpick" data-i="${i}">📍 ${esc(x.display_name.slice(0,70))}</div>`).join(''):'Aucun résultat.'}
+    catch(err){box.textContent='Recherche indisponible (connexion internet nécessaire).'}
+  }
+  else if(a==='gpick'){const x=GR[+b.dataset.i];S.pend={lat:+x.lat,lng:+x.lon};S.pt=x.display_name.split(',')[0];S.view='form';document.body.classList.remove('picking');map.flyTo([+x.lat,+x.lon],15);render()}
+  else if(a==='wiki'){
+    const p=S.places.find(x=>x.id===S.sel);if(!p)return;const box=$('#wk');box.innerHTML='<span class="muted">Recherche en cours…</span>';
+    try{WK[p.id]=await wikiNear(p);box.innerHTML=wikiCards(p.id)}
+    catch(err){box.innerHTML='<span class="muted">Wikipédia est inaccessible (connexion internet nécessaire).</span>'}
+  }
+  else if(a==='wadd'){
+    const p=S.places.find(x=>x.id===S.sel),w=p&&(WK[p.id]||[])[+b.dataset.i];if(!w||w.added)return;
+    const info=((p.info?p.info+' ':'')+w.t+' : '+w.x).trim();
+    try{
+      if(db){await db.doc('places/'+p.id).update({info});if(w.img)await db.collection('media').add({placeId:p.id,url:w.img,kind:'photo',author:'Wikipédia',ts:Date.now()})}
+      else{p.info=info;if(w.img)S.media.push({id:'l'+Date.now(),placeId:p.id,url:w.img,kind:'photo',author:'Wikipédia',ts:Date.now()});persist()}
+      w.added=true;render();
+    }catch(err){alert('Ajout impossible : '+(err.message||err.code))}
+  }
+  else if(a==='lb'){const l=(S.view==='pdetail'?S.media.filter(m=>m.personId===S.psel):S.media.filter(m=>m.placeId===S.sel)).sort((x,y)=>x.ts-y.ts);lbOpen(l,Math.max(0,l.findIndex(m=>m.id===b.dataset.id)),false)}
+  else if(a==='padd'){S.view='pform';render()}
+  else if(a==='popen'){S.psel=b.dataset.id;S.view='pdetail';render()}
+  else if(a==='psave'){
+    const d={first:$('#p_f').value.trim(),last:$('#p_l').value.trim(),rel:$('#p_r').value,from:parseInt($('#p_a').value)||null,to:parseInt($('#p_b').value)||null,placeId:$('#p_p').value||'',note:$('#p_n').value.trim(),ts:Date.now()};
+    if(!d.first&&!d.last){alert('Indiquez au moins un prénom ou un nom.');return}
+    let id;
+    try{if(db){id=(await db.collection('people').add(d)).id}else{id='l'+Date.now();S.people.push({id,...d});persist()}}
+    catch(err){alert('Enregistrement impossible : '+(err.message||err.code));return}
+    const fl=$('#f_files')?[...$('#f_files').files]:[];
+    if(fl.length){b.disabled=true;b.textContent='Envoi des fichiers…';author=$('#f_au').value.trim()||author;try{localStorage.setItem('mem_author',author)}catch(e){}await attach(fl,{personId:id})}
+    S.psel=id;S.view='pdetail';render();
+  }
+  else if(a==='open'){S.sel=b.dataset.id;S.view='detail';const p=S.places.find(x=>x.id===S.sel);if(p)map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),13));render();if(p){const l=pMedia(p);if(l.length)lbOpen(l,0,true)}}
+  else if(a==='save'){
+    const d={q:S.pick,lat:S.pend.lat,lng:S.pend.lng,title:$('#f_t').value.trim(),from:parseInt($('#f_a').value)||null,to:parseInt($('#f_b').value)||null,note:$('#f_n').value.trim(),ts:Date.now()};
+    let id;
+    try{
+      if(db){id=(await db.collection('places').add(d)).id}
+      else{id='l'+Date.now();S.places.push({id,...d});drawMarkers();persist()}
+    }catch(err){alert('Enregistrement impossible : '+(err.message||err.code));return}
+    const fl=$('#f_files')?[...$('#f_files').files]:[];
+    if(fl.length){b.disabled=true;b.textContent='Envoi des fichiers…';author=$('#f_au').value.trim()||author;try{localStorage.setItem('mem_author',author)}catch(e){}await attach(fl,{placeId:id})}
+    S.sel=id;S.pick=null;S.pend=null;S.view='detail';map.flyTo([d.lat,d.lng],14);render();
+  }
+  else if(a==='upload'){
+    if(!assets&&db){$('#up').textContent='Le dépôt de fichiers n’est pas disponible pour votre compte.';return}
+    $('#file').click();
+  }
+});
+$('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gq'){e.preventDefault();document.querySelector('[data-a=gsearch]').click()}});
+$('#panel').addEventListener('change',async e=>{
+  if(e.target.id==='pn'||e.target.id==='pb'||e.target.id==='pc'){
+    S.patient={name:$('#pn').value.trim(),birth:$('#pb').value,country:$('#pc').value};
+    $('#who').textContent=S.patient.name?'Les souvenirs de '+S.patient.name:'';
+    try{if(db)await db.doc('meta/patient').set(S.patient);else persist()}catch(err){}
+  }
+  if(e.target.id==='au'){author=e.target.value.trim();try{localStorage.setItem('mem_author',author)}catch(err){}}
+  if(e.target.id==='file'){
+    const files=[...e.target.files],st=$('#up');let n=0;
+    for(const f of files){
+      st.textContent=`Envoi ${++n}/${files.length}…`;
+      const kind=f.type.startsWith('video')?'video':'photo';
+      try{
+        if(assets&&db){const r=await assets.upload(f);await db.collection('media').add({...tgt(),assetId:r.id,kind,author,ts:Date.now()})}
+        else{S.media.push({id:'l'+Date.now()+n,...tgt(),blob:f,url:URL.createObjectURL(f),kind,author,ts:Date.now()});persist();render()}
+      }catch(err){st.textContent='Échec : '+(err.message||err.code||'erreur');return}
+    }
+    st.textContent='Envoi terminé ✓';
+  }
+});
+
+const IDB={
+ open(){return new Promise((res,rej)=>{const r=indexedDB.open('memoire',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ async get(k){const d=await this.open();return new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})},
+ async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+};
+async function persist(){if(db)return;try{await IDB.set('places',S.places);await IDB.set('patient',S.patient);await IDB.set('people',S.people);await IDB.set('media',S.media.map(m=>{if(!m.blob)return m;const{url,...r}=m;return r}))}catch(e){}}
+async function loadLocal(){try{S.places=(await IDB.get('places'))||[];S.patient=(await IDB.get('patient'))||{};S.people=(await IDB.get('people'))||[];S.media=((await IDB.get('media'))||[]).map(m=>({...m,url:m.blob?URL.createObjectURL(m.blob):(m.url||'')}));drawMarkers();render()}catch(e){}}
+/* ===== Faits de chaque année : [monde, Tunisie, France] ===== */
+const EV={
+1940:['Début de la bataille d’Angleterre ; l’Europe de l’Ouest est en guerre','Le protectorat français vit au rythme de la guerre et des restrictions','Appel du général de Gaulle le 18 juin, armistice et régime de Vichy'],
+1941:['Attaque de Pearl Harbor ; l’Allemagne envahit l’Union soviétique','','Occupation, rationnement et tickets d’alimentation'],
+1942:['Bataille de Stalingrad et victoire alliée d’El-Alamein','Débarquement allié en Afrique du Nord ; les troupes allemandes occupent la Tunisie en novembre','Rafle du Vél’ d’Hiv en juillet et sabordage de la flotte à Toulon'],
+1943:['Capitulation allemande à Stalingrad ; débarquement allié en Sicile','Libération de la Tunisie par les Alliés en mai','Création du Conseil national de la Résistance'],
+1944:['Débarquement en Normandie le 6 juin','','Libération de Paris le 25 août ; les femmes obtiennent le droit de vote'],
+1945:['Fin de la Seconde Guerre mondiale ; création de l’ONU','Fin de la guerre et renouveau du mouvement national','Les Françaises votent pour la première fois ; création de la Sécurité sociale'],
+1946:['Verdicts du procès de Nuremberg ; début de la guerre froide','Naissance du syndicat UGTT, fondé par Farhat Hached','Naissance de la IVe République'],
+1947:['Indépendance de l’Inde ; plan Marshall','','Grandes grèves à l’automne'],
+1948:['Création de l’État d’Israël ; Déclaration universelle des droits de l’homme','',''],
+1949:['Création de l’OTAN ; proclamation de la République populaire de Chine','Retour de Habib Bourguiba à Tunis','Fin du rationnement du pain'],
+1950:['Début de la guerre de Corée','Formation du gouvernement Chenik, chargé de négocier avec la France','Plan Schuman, première étape de l’Europe'],
+1951:['Premier ordinateur commercial, l’UNIVAC','','Création de la CECA, ancêtre de l’Union européenne'],
+1952:['Élisabeth II devient reine ; première bombe H','Arrestation de Bourguiba, puis assassinat du syndicaliste Farhat Hached en décembre',''],
+1953:['Mort de Staline ; l’Everest est vaincu par Hillary et Tensing','',''],
+1954:['Accords de Genève sur l’Indochine','Discours de Carthage de Mendès France : promesse d’autonomie interne','Défaite de Diên Biên Phu, appel de l’abbé Pierre et début de la guerre d’Algérie'],
+1955:['Pacte de Varsovie ; ouverture de Disneyland','Accords d’autonomie interne signés en juin','Arrivée de la Citroën DS'],
+1956:['Crise de Suez ; insurrection de Budapest','Indépendance de la Tunisie le 20 mars ; Code du statut personnel en août','Indépendance de la Tunisie et du Maroc'],
+1957:['Lancement du satellite Spoutnik ; traité de Rome','La République est proclamée le 25 juillet ; Bourguiba devient président','Signature du traité de Rome, naissance du Marché commun'],
+1958:['Premier satellite américain ; Exposition universelle de Bruxelles','Création du dinar tunisien ; bombardement de Sakiet Sidi Youssef','Retour du général de Gaulle et naissance de la Ve République'],
+1959:['Révolution cubaine ; première sonde sur la Lune','Promulgation de la première Constitution de la Tunisie indépendante','De Gaulle devient président de la République'],
+1960:['Nombreuses indépendances africaines ; Kennedy est élu','','Premier essai nucléaire français dans le Sahara'],
+1961:['Gagarine, premier homme dans l’espace ; construction du mur de Berlin','Bataille de Bizerte en juillet','Putsch des généraux à Alger en avril'],
+1962:['Crise des missiles de Cuba ; ouverture du concile Vatican II','','Accords d’Évian et fin de la guerre d’Algérie'],
+1963:['Assassinat de Kennedy ; discours « I have a dream »','Évacuation de Bizerte par l’armée française en octobre','Traité de l’Élysée entre la France et l’Allemagne'],
+1964:['Jeux olympiques de Tokyo ; début de la Beatlemania','Nationalisation des terres agricoles des colons ; naissance du Parti socialiste destourien',''],
+1965:['Escalade de la guerre du Vietnam','Bourguiba prononce son discours de Jéricho sur la Palestine','De Gaulle réélu face à François Mitterrand'],
+1966:['L’Angleterre championne du monde de football ; Révolution culturelle en Chine','',''],
+1967:['Guerre des Six Jours ; première greffe du cœur par le docteur Barnard','Jeux méditerranéens à Tunis',''],
+1968:['Assassinat de Martin Luther King ; Printemps de Prague','','Mai 68 : étudiants et grèves générales'],
+1969:['Premiers pas de l’homme sur la Lune ; festival de Woodstock','Fin de la politique des coopératives agricoles','Départ de de Gaulle ; Georges Pompidou est élu'],
+1970:['Séparation des Beatles ; mission Apollo 13','','Mort du général de Gaulle en novembre'],
+1971:['Premier microprocesseur Intel ; guerre du Bangladesh','',''],
+1972:['Jeux olympiques de Munich ; visite de Nixon en Chine','',''],
+1973:['Guerre du Kippour et premier choc pétrolier','','Choc pétrolier et fin des Trente Glorieuses'],
+1974:['Démission de Richard Nixon après le Watergate','Projet d’union avec la Libye, annoncé à Djerba en janvier','Mort de Pompidou ; Giscard d’Estaing élu ; majorité à 18 ans'],
+1975:['Fin de la guerre du Vietnam','Bourguiba est proclamé président à vie','Promulgation de la loi Veil sur l’IVG'],
+1976:['Jeux de Montréal : note parfaite de Nadia Comăneci','',''],
+1977:['Sortie de Star Wars ; mort d’Elvis Presley','',''],
+1978:['Naissance de Louise Brown, premier bébé éprouvette ; élection de Jean-Paul II','Grève générale du 26 janvier ; la Tunisie bat le Mexique à la Coupe du monde',''],
+1979:['Révolution iranienne ; Margaret Thatcher Première ministre','Le siège de la Ligue arabe s’installe à Tunis',''],
+1980:['Assassinat de John Lennon ; Jeux de Moscou boycottés par plusieurs pays','Attaque de Gafsa en janvier',''],
+1981:['Premier vol de la navette spatiale ; premiers cas de sida identifiés','','François Mitterrand élu ; abolition de la peine de mort'],
+1982:['Guerre des Malouines ; sortie du film E.T.','Arrivée de l’OLP à Tunis après Beyrouth',''],
+1983:['Premiers téléphones portables commercialisés','Émeutes du pain à la fin de l’année',''],
+1984:['Jeux olympiques de Los Angeles ; catastrophe de Bhopal','Émeutes du pain en janvier',''],
+1985:['Gorbatchev prend la tête de l’URSS ; concert Live Aid','Raid israélien sur Hammam Chott en octobre',''],
+1986:['Catastrophe de Tchernobyl ; explosion de la navette Challenger','','Première cohabitation : Chirac Premier ministre'],
+1987:['La population mondiale atteint 5 milliards d’habitants','Le 7 novembre, Zine el-Abidine Ben Ali accède à la présidence',''],
+1988:['Jeux olympiques de Séoul','Signature du Pacte national','Mitterrand réélu'],
+1989:['Chute du mur de Berlin ; place Tiananmen','Naissance de l’Union du Maghreb arabe','Bicentenaire de la Révolution française'],
+1990:['Réunification allemande ; libération de Nelson Mandela','',''],
+1991:['Guerre du Golfe ; dissolution de l’URSS','',''],
+1992:['Jeux olympiques de Barcelone ; Sommet de la Terre à Rio','','Référendum sur le traité de Maastricht'],
+1993:['Naissance de l’Union européenne ; accords d’Oslo','',''],
+1994:['Fin de l’apartheid, Mandela président ; tunnel sous la Manche','La Tunisie accueille la Coupe d’Afrique des nations',''],
+1995:['Lancement de Windows 95','','Jacques Chirac élu président'],
+1996:['Naissance de la brebis Dolly ; Jeux d’Atlanta','La Tunisie finaliste de la Coupe d’Afrique des nations',''],
+1997:['Mort de la princesse Diana et de Mère Teresa','',''],
+1998:['Lancement de Google','','La France championne du monde de football'],
+1999:['Naissance de l’euro ; crainte du bug de l’an 2000','Première élection présidentielle pluraliste',''],
+2000:['Passage à l’an 2000 ; Jeux de Sydney','','Passage aux 35 heures'],
+2001:['Attentats du 11 septembre ; lancement de Wikipédia','',''],
+2002:['Pièces et billets en euros','Attentat de Djerba en avril','Passage à l’euro ; Chirac réélu face à Jean-Marie Le Pen'],
+2003:['Guerre d’Irak ; canicule en Europe','','Canicule de l’été'],
+2004:['Tsunami dans l’océan Indien ; lancement de Facebook','La Tunisie remporte la Coupe d’Afrique des nations',''],
+2005:['Mort de Jean-Paul II, élection de Benoît XVI ; ouragan Katrina','Sommet mondial sur la société de l’information à Tunis','Le non au référendum européen ; émeutes dans les banlieues'],
+2006:['Pluton n’est plus une planète ; lancement de Twitter','',''],
+2007:['Premier iPhone','','Nicolas Sarkozy élu président'],
+2008:['Crise financière mondiale ; Obama élu ; Jeux de Pékin','',''],
+2009:['Pandémie de grippe H1N1','',''],
+2010:['Séisme à Haïti ; lancement de l’iPad','Le 17 décembre, début de la révolution tunisienne',''],
+2011:['Printemps arabe ; catastrophe de Fukushima ; mort de Ben Laden','Le 14 janvier, départ de Ben Ali ; élection de l’Assemblée constituante en octobre',''],
+2012:['Jeux olympiques de Londres','','François Hollande élu'],
+2013:['Élection du pape François ; révélations de Snowden','Assassinats de Chokri Belaïd et Mohamed Brahmi',''],
+2014:['Coupe du monde au Brésil, gagnée par l’Allemagne','Nouvelle Constitution ; Béji Caïd Essebsi élu président',''],
+2015:['Accord de Paris sur le climat','Attaques du Bardo et de Sousse ; prix Nobel de la paix pour le Quartet du dialogue national','Attentats de Paris'],
+2016:['Vote du Brexit ; Donald Trump élu','',''],
+2017:['Mouvement #MeToo','','Emmanuel Macron élu président'],
+2018:['Coupe du monde de football en Russie ; Jeux d’hiver à PyeongChang','','Seconde étoile : la France championne du monde'],
+2019:['Première image d’un trou noir','Mort du président Essebsi ; élection de Kaïs Saïed','Incendie de Notre-Dame de Paris'],
+2020:['Pandémie de Covid-19','Premier confinement en mars','Confinement dès le 17 mars'],
+2021:['Campagnes de vaccination contre le Covid-19','Le 25 juillet, le président Saïed prend les pleins pouvoirs',''],
+2022:['Guerre en Ukraine ; mort de la reine Élisabeth II ; Coupe du monde au Qatar','Nouvelle Constitution adoptée par référendum en juillet','Emmanuel Macron réélu'],
+2023:['Séisme en Turquie et en Syrie ; essor de l’intelligence artificielle','',''],
+2024:['Jeux olympiques de Paris ; année d’élections dans de nombreux pays','Réélection de Kaïs Saïed en octobre','Jeux olympiques de Paris et réouverture de Notre-Dame'],
+2025:['Mort du pape François ; élection du pape Léon XIV','','']
+};
+const nat=e=>S.patient.country==='tn'?e[1]:S.patient.country==='fr'?e[2]:'';
+function yrsOf(p){const a=p.from||(p.q==='birth'?parseInt(S.patient.birth):0);if(!a)return[];const b=p.to&&p.to>a?p.to:a,n=b-a+1;return n<=6?Array.from({length:n},(_,i)=>a+i):Array.from({length:6},(_,i)=>Math.round(a+i*(b-a)/5))}
+function yearTxt(y){const e=EV[y];if(!e)return'';const c={tn:'En Tunisie',fr:'En France'}[S.patient.country],n=nat(e);return `En ${y}. Dans le monde : ${e[0]}.`+(n&&c?` ${c} : ${n}.`:'')}
+function yearsHtml(p){const ys=yrsOf(p).filter(y=>EV[y]);if(!ys.length)return'';return '<div class="notice"><b>Dans l’air du temps</b><br>'+ys.map(y=>{const e=EV[y],n=nat(e);return '<b>'+y+'</b> · '+esc(e[0])+(n?' · '+esc(n):'')}).join('<br>')+'</div>'}
+function setYear(y){const e=EV[y],el=$('#cy');if(!el||!e)return;const n=nat(e);el.innerHTML='<b>'+y+'</b> · '+esc(e[0])+(n?' · '+esc(n):'')}
+function segs(p){const o=[{t:narr(p)}],ys=yrsOf(p),pp=S.people.filter(x=>x.placeId===p.id);
+  if(pp.length)o.push({t:'Ici, vous avez connu '+pp.map(x=>pname(x)+(x.rel&&x.rel!=='Autre'?', votre '+x.rel.toLowerCase():'')).join(', puis ')+'. '+pp.map(x=>x.note||'').join(' ')});if(ys.some(y=>EV[y]))o.push({t:'Revenons un instant sur cette époque.'});ys.forEach(y=>{const t=yearTxt(y);if(t)o.push({t,y})});const tl=tail(p);if(tl)o.push({t:tl});return o}
+const ATT=()=>`<label>Photos et vidéos de ce souvenir (facultatif)</label><input id="f_files" type="file" accept="image/*,video/*" multiple><label>Votre prénom (affiché sous vos envois)</label><input id="f_au" value="${esc(author)}" placeholder="Ex. : Karim, ami du lycée"><div class="muted" style="margin-top:6px">Vous pourrez en ajouter d’autres plus tard.</div>`;
+async function attach(files,t){
+  if(db&&!assets){alert('Le dépôt de fichiers n’est pas disponible pour votre compte.');return false}
+  let n=0;
+  for(const f of files){
+    n++;const kind=f.type.startsWith('video')?'video':'photo';
+    try{
+      if(db){const r=await assets.upload(f);await db.collection('media').add({...t,assetId:r.id,kind,author,ts:Date.now()})}
+      else S.media.push({id:'l'+Date.now()+n,...t,blob:f,url:URL.createObjectURL(f),kind,author,ts:Date.now()});
+    }catch(err){alert('Envoi impossible : '+(err.message||err.code||'erreur'));return false}
+  }
+  if(!db)persist();return true}
+/* ===== Fiches des proches ===== */
+const REL=['Mari','Épouse','Fils','Fille','Père','Mère','Frère','Sœur','Grand-père','Grand-mère','Oncle','Tante','Cousin','Cousine','Ami','Amie','Collègue','Voisin','Voisine','Autre'];
+const pname=x=>[x.first,x.last].filter(Boolean).join(' ');
+const tgt=()=>S.view==='pdetail'?{personId:S.psel}:{placeId:S.sel};
+function tabs(cur){return `<div class="row" style="margin-bottom:12px"><button class="${cur==='list'?'pri':''}" data-a="tab" data-t="list" style="flex:1">🗺️ Parcours</button><button class="${cur==='people'?'pri':''}" data-a="tab" data-t="people" style="flex:1">👥 Proches (${S.people.length})</button></div>`}
+function peopleChips(p){const pp=S.people.filter(x=>x.placeId===p.id);return pp.length?'<div class="notice"><b>Personnes liées à ce lieu</b><br>'+pp.map(x=>`<span class="pl" data-a="popen" data-id="${x.id}">👤 ${esc(pname(x))}${x.rel?' · '+esc(x.rel):''}</span>`).join('')+'</div>':''}
+function galHtml(ms){return '<div class="gal">'+ms.map(m=>{const u=m.url||('/_blob/'+m.assetId);return `<figure data-a="lb" data-id="${m.id}" style="cursor:zoom-in">${m.kind==='video'?`<video src="${esc(u)}" preload="metadata" muted></video>`:`<img src="${esc(u)}" loading="lazy" alt="">`}<figcaption>${esc(m.author||'Un proche')}</figcaption></figure>`}).join('')+'</div>'}
+function renderPeople(P){
+  if(S.view==='pform'){
+    P.innerHTML=`<h2>Nouvelle fiche</h2><p class="muted">Un ami, un membre de la famille, un collègue… Chacun peut remplir sa propre fiche.</p>
+    <div class="row"><div style="flex:1"><label>Prénom</label><input id="p_f"></div><div style="flex:1"><label>Nom</label><input id="p_l"></div></div>
+    <label>Lien avec la personne</label><select id="p_r">${REL.map(r=>`<option>${r}</option>`).join('')}</select>
+    <div class="row"><div style="flex:1"><label>Époque : de (année)</label><input id="p_a" type="number" inputmode="numeric"></div><div style="flex:1"><label>à (année)</label><input id="p_b" type="number" inputmode="numeric"></div></div>
+    <label>Lieu lié (facultatif)</label><select id="p_p"><option value="">—</option>${S.places.map(p=>`<option value="${p.id}">${esc(p.title||qOf(p.q).t)}</option>`).join('')}</select>
+    <label>Souvenir en commun, anecdote</label><textarea id="p_n" rows="4"></textarea>${ATT()}
+    <div class="row" style="margin-top:12px"><button class="pri" data-a="psave">Enregistrer</button><button data-a="tab" data-t="people">Annuler</button></div>`;return}
+  if(S.view==='pdetail'){
+    const x=S.people.find(y=>y.id===S.psel);if(!x){S.view='people';return render()}
+    const pl=S.places.find(p=>p.id===x.placeId),ms=S.media.filter(m=>m.personId===x.id).sort((a,b)=>a.ts-b.ts),per=x.from?(x.to&&x.to!==x.from?`${x.from} – ${x.to}`:`${x.from}`):'',ag=ageTxt(x);
+    P.innerHTML=`<button data-a="tab" data-t="people">← Proches</button><h2 style="margin-top:12px">👤 ${esc(pname(x))}</h2>
+    <div class="muted">${esc(x.rel||'')}${per?' · '+esc(per):''}${ag?' · '+esc(ag):''}</div>
+    ${pl?`<span class="pl" data-a="open" data-id="${pl.id}">📍 ${esc(pl.title||qOf(pl.q).t)}</span>`:''}
+    ${x.note?`<p>${esc(x.note)}</p>`:''}
+    <hr style="border:0;border-top:1px solid var(--line)"><b>Photos et vidéos (${ms.length})</b>${galHtml(ms)}
+    <label>Votre prénom (affiché sous vos envois)</label><input id="au" value="${esc(author)}" placeholder="Ex. : Karim, ami du lycée">
+    <div style="margin-top:10px"><button class="pri" data-a="upload">📷 Ajouter photos / vidéos</button><input id="file" type="file" accept="image/*,video/*" multiple hidden></div><div id="up" class="muted" style="margin-top:6px"></div>`;return}
+  P.innerHTML=tabs('people')+`<button class="pri" data-a="padd" style="width:100%">+ Ajouter une fiche</button>`+(S.people.length?S.people.map(x=>{const m=S.media.find(m=>m.personId===x.id&&m.kind==='photo'),u=m?(m.url||'/_blob/'+m.assetId):'';return `<div class="q" data-a="popen" data-id="${x.id}" style="cursor:pointer"><div class="row">${u?`<img src="${esc(u)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover">`:'<div style="width:48px;height:48px;border-radius:50%;background:var(--chip);text-align:center;line-height:48px">👤</div>'}<div><b>${esc(pname(x))}</b><div class="muted">${esc(x.rel||'')}${x.from?' · '+esc(x.from):''}</div></div></div></div>`}).join(''):'<p class="muted" style="margin-top:12px">Aucune fiche pour l’instant. Ajoutez la première.</p>');
+}
+/* ===== Film des souvenirs ===== */
+let run=0,slide=null,frVoice=null,playing=false;
+const cap=$('#cap'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function pickVoice(){const v=(speechSynthesis.getVoices()||[]).filter(x=>(x.lang||'').toLowerCase().startsWith('fr'));frVoice=v.find(x=>/google|natural|am[eé]lie|audrey|marie|hortense|denise|eloise|julie/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){return new Promise(res=>{
+  if(!('speechSynthesis' in window)){setTimeout(res,t.length*70);return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;u.pitch=1.05;if(frVoice)u.voice=frVoice;
+  let d=false,to;const fin=()=>{if(!d){d=true;clearTimeout(to);res()}};u.onend=fin;u.onerror=fin;to=setTimeout(fin,Math.max(8000,t.length*140));speechSynthesis.speak(u)})}
+const BASE={birth:'C’est ici que vous êtes né',home1:'Voici la maison de votre enfance',primary:'Voici votre école primaire',college:'Voici votre collège',lycee:'Voici votre lycée',fac:'Ici, vous avez poursuivi vos études',work1:'Ici, vous avez commencé à travailler',work:'Ici, vous avez travaillé pendant de longues années',home2:'Ici, vous avez fondé votre foyer',holiday:'Un lieu de vacances qui vous a marqué',friends:'Ici, vous retrouviez vos amis',trip:'Vous avez fait un voyage',other:'Un lieu important pour vous'};
+function narr(p){
+  let s=(BASE[p.q]||BASE.other)+(p.title?', '+p.title:'')+'.';
+  if(p.from){s+=` C’était ${p.to&&p.to!==p.from?'de '+p.from+' à '+p.to:'en '+p.from}.`;const a=ageTxt(p);if(a)s+=` Vous aviez alors ${a.replace('vers ','environ ').replace('de ','entre ').replace(' à ',' et ')}.`}
+  return s}
+function tail(p){let s='';if(p.note)s+=p.note;if(p.info)s+=' À proximité : '+p.info;if(S.media.some(m=>m.placeId===p.id))s+=' Regardez les images que vos proches ont gardées pour vous.';return s}
+function showCap(p){
+  const ids=new Set(S.people.filter(x=>x.placeId===p.id).map(x=>x.id)),ms=S.media.filter(m=>m.placeId===p.id||ids.has(m.personId));
+  cap.hidden=false;cap.innerHTML=`<div id="cm"></div><div><h3>${esc(p.title||qOf(p.q).t)}</h3><p>${esc(qOf(p.q).t)}${period(p)?' · '+esc(period(p)):''}</p><p id="cy" style="margin-top:6px"></p></div>`;
+  clearInterval(slide);let i=0;
+  const show=()=>{if(!ms.length){$('#cm').innerHTML='';return}const m=ms[i++%ms.length],u=m.url||('/_blob/'+m.assetId);$('#cm').innerHTML=m.kind==='video'?`<video src="${esc(u)}" autoplay muted loop playsinline></video>`:`<img src="${esc(u)}" alt="">`};
+  show();if(ms.length>1)slide=setInterval(show,4500)}
+function setFilm(on){playing=on;$('#film').textContent=on?'⏹ Arrêter':'▶ Film des souvenirs';$('#film').classList.toggle('pri',!on)}
+function stopFilm(){run++;clearInterval(slide);cap.hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();setFilm(false)}
+async function film(){
+  if(!S.places.length){alert('Placez d’abord quelques lieux sur la carte (panneau de droite).');return}
+  const my=++run,k=p=>p.from||((parseInt(S.patient.birth)||1900)+QS.findIndex(q=>q.k===p.q)*4),list=[...S.places].sort((a,b)=>k(a)-k(b));
+  setFilm(true);S.pick=null;document.body.classList.remove('picking');
+  map.setView([list[0].lat,list[0].lng],3,{animate:false});
+  await say((S.patient.name?S.patient.name+', ':'')+'voici le fil de votre vie. Prenez votre temps.');
+  for(const p of list){
+    if(my!==run)return;
+    cap.hidden=true;map.flyTo([p.lat,p.lng],16,{duration:6});await sleep(6500);
+    if(my!==run)return;
+    showCap(p);for(const sg of segs(p)){if(my!==run)return;if(sg.y)setYear(sg.y);await say(sg.t);await sleep(600)}await sleep(900);
+  }
+  if(my!==run)return;
+  await say('Voilà. Merci d’avoir voyagé avec moi dans vos souvenirs.');
+  if(my===run)stopFilm();
+}
+/* ===== Enrichissement : Wikipédia, recherche de lieux, gares, vue satellite ===== */
+const ST={"Tozeur":[33.9246,8.1339],"Elouediane":[34.1524,8.2901],"Metlaoui":[34.332,8.3996],"Gafsa":[34.394,8.8012],"Sened":[34.465,9.0376],"Maknassy":[34.6009,9.5909],"Gabes":[33.8842,10.0994],"Ghraiba":[34.4982,10.2052],"Maharès":[34.5273,10.5019],"Skhira":[34.3016,10.0696],"Ghannouch":[33.9351,10.0656],"Zannouch":[34.4438,8.9293],"El Ksar":[34.3856,8.7883],"Dégache":[33.9828,8.2081],"Sfax":[34.74,10.7639],"Sakiet Ezzit":[34.7889,10.7604],"La Hencha":[34.838,10.7655],"El Jem":[35.2972,10.7133],"Kerker":[35.4153,10.7129],"Mahdia":[35.5008,11.0644],"Monastir":[35.758,10.8095],"Messadine":[35.7348,10.6051],"Sousse":[35.8285,10.6059],"Kalaâ Seghira":[35.8315,10.5664],"Kalaâ Kebira":[35.8723,10.5494],"Enfidha":[36.1381,10.3809],"Bouficha":[36.2587,10.4334],"Bir Bou Regba":[36.4055,10.5388],"Bouargoub":[36.5162,10.5618],"Grombalia":[36.5988,10.4959],"Borj Cedria":[36.7148,10.366],"Hammam Lif":[36.7304,10.3321],"Tunis":[36.7924,10.181],"Nabeul":[36.451,10.7351],"Hammamet":[36.406,10.6161],"Foundouk Jedid":[36.685,10.412],"Khanguet":[36.641,10.458],"Turki":[36.569,10.522],"Belli":[36.541,10.545],"Omar Khayem":[36.419,10.653],"M'Razga":[36.434,10.689],"Mannouba":[36.8101,10.0935],"Megrine Ryadh":[36.7802,10.1829],"Megrine":[36.7748,10.1996],"Sidi Rezig":[36.7693,10.2163],"Lycée Rades":[36.7639,10.2331],"Rades":[36.7581,10.2492],"Rades Meliane":[36.7527,10.2659],"Ez-Zahra":[36.7472,10.2825],"Lycée Ezzahra":[36.7415,10.2989],"Bou Kornine":[36.7359,10.3155],"Arret du Stade":[36.7254,10.3437],"Tahar Sfar":[36.7203,10.3554],"Hammam Chatt":[36.7153,10.3671],"Sousse Med.V":[35.8211,10.6342],"Sousse Sud":[35.8075,10.645],"Sousse Z.Ind":[35.794,10.658],"Sahline Ville":[35.782,10.672],"Sahline Sabkha":[35.771,10.685],"Les Hôtels":[35.76,10.699],"L'Aéroport Monastir":[35.758,10.755],"La Faculté":[35.772,10.825],"Monastir Z.Ind":[35.715,10.792],"Frina":[35.702,10.805],"Khniss-Bembla":[35.688,10.818],"K.Med Bennane":[35.675,10.832],"Bouhjar":[35.662,10.846],"Lamta":[35.651,10.86],"Sayada":[35.639,10.875],"Ksar Hellal Z.Ind":[35.628,10.89],"Ksar Hellal":[35.618,10.904],"Moknine Gribâa":[35.608,10.919],"Moknine":[35.598,10.933],"Moknine Z.Ind":[35.588,10.948],"Teboulba Z.Ind":[35.578,10.962],"Teboulba":[35.568,10.977],"Baghdadi":[35.552,10.995],"Sidi Messoud":[35.541,11.01],"Ezzahra":[35.53,11.025],"Mahdia Ezzahra":[35.519,11.04],"Borj El Arif":[35.508,11.055],"Selja":[34.25,8.36],"Tabeddit 1er arrêt":[34.205,8.325],"Tabeddit 2ème arrêt":[34.182,8.31],"Moulares":[34.485,8.278],"Redeyef":[34.3833,8.1667],"Magroun":[34.35,8.2167],"El Ayoun":[34.15,8.6833],"Jebel Jelloud":[36.785,10.168],"Bir Kassaa":[36.745,10.22],"Naassen":[36.7265,10.1832],"Khelidia":[36.68,10.12],"Oudna":[36.552,10.0489],"Cheylus":[36.735,9.696],"Bir M'Cherga":[36.696,9.647],"Depienne":[36.5683,9.9247],"Pont du Fahs":[36.66,9.6],"Bou Arada":[36.375,9.508],"El Aroussa":[36.383,9.436],"Sidi Ayed":[36.34,9.347],"Gaafour":[36.333,9.333],"El Akhouat":[36.256,9.19],"El Krib":[36.25,9.176],"Sidi Bou Rouis":[36.153,8.891],"Trika":[36.16,8.87],"Le Sers":[36.154,8.811],"Les Salines":[36.15,8.744],"Les Zouarines":[36.1833,8.7667],"Dahmani":[36.2167,8.8167],"Le Kef":[36.1666,8.704],"Ain Mesria":[35.86,8.54],"Fej et Tameur":[35.79,8.49],"Gouraïa":[35.81,8.52],"Oued Sarrath":[35.75,8.5833],"Kalaâ Khasba":[35.5333,8.4333],"Manouba":[36.8101,10.0935],"Jedeida":[36.8445,9.9194],"Tebourba":[36.8281,9.8487],"Borj Toum":[36.6622,9.5594],"Mejez El Bab":[36.6481,9.6094],"Oued Zarga":[36.7042,9.4074],"Sidi M'Himech":[36.7566,9.3526],"Beja":[36.7289,9.1857],"Mastouta":[36.608,9.0576],"Sidi S'mail":[36.6075,8.9483],"Bousalem":[36.6112,8.9667],"Ben Bechir":[36.612,8.783],"Jendouba":[36.5024,8.778],"Oued Meliz":[36.4544,8.6515],"Ghardimaou":[36.448,8.4376],"Souk Ahras":[36.4136,8.4071],"Annaba":[36.4411,8.4277],"Sidi Othman":[36.8475,9.9495],"Chaouat":[36.8562,9.9311],"Ain Ghelal":[37.0089,9.7465],"Mateur":[37.0361,9.6643],"Tinja":[37.1289,9.7435],"La Pecherie":[37.2507,9.8308],"Bizerte":[37.2664,9.8639],"Sayda Manoubia":[36.7932,10.1602],"Mellassine":[36.798,10.153],"Erraoudha":[36.808,10.132],"Le Bardo":[36.806,10.138],"Elbortal":[36.812,10.115],"Les Orangers":[36.819,10.08],"Gobaa":[36.825,10.04],"Gobaa Ville":[36.831,10.022],"Ennajah":[36.7938,10.1597],"Etayarane":[36.8059,10.1398],"Ezzouhour 2":[36.8111,10.1182],"Elhrayria":[36.8174,10.0918],"Bougatfa":[36.8219,10.0617],"BOU SALEM":[36.6112,8.9667],"BEN BACHIR":[36.612,8.783],"NASSEN":[36.7265,10.1832],"ENFIDA":[36.1381,10.3809],"MANNOUBA":[36.8101,10.0935],"Erriadh":[36.6995,10.4151],"Bir El Bey":[36.7103,10.3788],"Bir Aniba":[36.7954,10.1575],"Sousse Bab Jedid":[35.8231,10.6416],"Bekalta":[35.6152,10.9894],"Bou Arkoub":[36.5311,10.5516],"Mezzouna":[34.5774,9.8432],"Sousse Médina":[35.8313,10.6318],"Mnihla":[36.8956,10.1367]};
+let GR=[],WK={};
+function kmD(a,b,c,d){const t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+function nearStation(p){let b=null;for(const n in ST){const d=kmD(p.lat,p.lng,ST[n][0],ST[n][1]);if(!b||d<b.d)b={n,d}}return b&&b.d<30?b:null}
+function satUrl(p){const x=0.004,y=0.0026;return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${p.lng-x},${p.lat-y},${p.lng+x},${p.lat+y}&bboxSR=4326&imageSR=4326&size=640,420&format=jpg&f=image`}
+async function wikiNear(p){
+  const u='https://fr.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord='+p.lat+'%7C'+p.lng+'&ggsradius=2500&ggslimit=6&prop=pageimages%7Cextracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exsentences=2&format=json&origin=*';
+  const j=await (await fetch(u)).json();
+  return Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(x=>({t:x.title,x:x.extract||'',img:(x.thumbnail&&x.thumbnail.source)||'',id:x.pageid}));
+}
+function wikiCards(pid){
+  const L=WK[pid]||[];if(!L.length)return '<span class="muted">Aucune page Wikipédia trouvée autour de ce lieu.</span>';
+  return '<b>Autour de ce lieu (Wikipédia)</b>'+L.map((w,i)=>`<div class="notice" style="display:flex;gap:8px;margin-top:8px">${w.img?`<img src="${esc(w.img)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none" referrerpolicy="no-referrer">`:''}<div style="min-width:0"><b><a href="https://fr.wikipedia.org/?curid=${w.id}" target="_blank" rel="noopener" style="color:inherit">${esc(w.t)}</a></b><div>${esc(w.x)}</div>${w.added?'<span class="muted">✓ ajouté au souvenir</span>':`<button data-a="wadd" data-i="${i}" style="margin-top:6px">➕ Ajouter au souvenir</button>`}</div></div>`).join('');
+}
+function enrichHtml(p){
+  const ns=nearStation(p);
+  return `<hr style="border:0;border-top:1px solid var(--line)">
+  <img src="${satUrl(p)}" alt="Vue aérienne du lieu" style="width:100%;border-radius:10px" loading="lazy" onerror="this.remove()">
+  ${ns?`<div class="muted" style="margin-top:6px">🚆 Gare la plus proche : ${esc(ns.n)} (${ns.d.toFixed(1)} km)</div>`:''}
+  ${p.info?`<div class="notice" style="margin-top:8px"><b>Détails du lieu</b><br>${esc(p.info)}</div>`:''}
+  <div id="wk" style="margin-top:8px">${WK[p.id]?wikiCards(p.id):'<button data-a="wiki">📚 Enrichir avec Wikipédia (détails et photos)</button>'}</div>`;
+}
+
+/* ===== Visionneuse plein écran ===== */
+const LB={list:[],i:0,t:null,auto:false};
+function pMedia(p){const ids=new Set(S.people.filter(x=>x.placeId===p.id).map(x=>x.id));return S.media.filter(m=>m.placeId===p.id||ids.has(m.personId)).sort((a,b)=>a.ts-b.ts)}
+function lbOpen(list,i,auto){if(!list.length)return;LB.list=list;LB.i=i||0;LB.auto=!!auto;$('#lb').hidden=false;lbShow()}
+function lbShow(){
+  clearTimeout(LB.t);const m=LB.list[LB.i],u=m.url||('/_blob/'+m.assetId);
+  $('#lbm').innerHTML=m.kind==='video'?`<video src="${esc(u)}" controls autoplay playsinline></video>`:`<img src="${esc(u)}" alt="">`;
+  $('#lbc').textContent=(LB.i+1)+' / '+LB.list.length+(m.author?' · '+m.author:'');
+  if(LB.auto&&LB.list.length>1){if(m.kind==='video'){$('#lbm video').onended=()=>{if(LB.auto)lbMove(1)}}else LB.t=setTimeout(()=>lbMove(1),5000)}}
+function lbMove(d){LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow()}
+function lbClose(){clearTimeout(LB.t);LB.auto=false;$('#lb').hidden=true;$('#lbm').innerHTML=''}
+$('#lbx').onclick=lbClose;
+$('#lbp').onclick=()=>{LB.auto=false;lbMove(-1)};
+$('#lbn').onclick=()=>{LB.auto=false;lbMove(1)};
+document.addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight'){LB.auto=false;lbMove(1)}else if(e.key==='ArrowLeft'){LB.auto=false;lbMove(-1)}});
+function fsOn(on){$('#wrap').classList.toggle('full',on);$('#fs').textContent=on?'⤡ Quitter le plein écran':'⛶ Plein écran';setTimeout(()=>map.invalidateSize(),250)}
+$('#fs').onclick=()=>{
+  const w=$('#wrap'),on=!w.classList.contains('full');fsOn(on);
+  try{
+    if(on){const f=w.requestFullscreen||w.webkitRequestFullscreen;const r=f&&f.call(w);if(r&&r.catch)r.catch(()=>{})}
+    else if(document.fullscreenElement||document.webkitFullscreenElement){const x=document.exitFullscreen||document.webkitExitFullscreen;const r=x.call(document);if(r&&r.catch)r.catch(()=>{})}
+  }catch(e){}
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#wrap').classList.contains('full'))fsOn(false)});
+$('#film').onclick=()=>playing?stopFilm():film();
+render();
+(async()=>{
+  try{
+    if(!window.claude){loadLocal();return}
+    db=await claude.use('db');assets=await claude.use('assets');
+    if(!db){loadLocal();return}
+    db.collection('places').onSnapshot(s=>{S.places=s.docs.map(d=>({id:d.id,...d.data()}));drawMarkers();if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))render()});
+    db.collection('media').onSnapshot(s=>{S.media=s.docs.map(d=>({id:d.id,...d.data()}));if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))render()});
+    db.collection('people').onSnapshot(s=>{S.people=s.docs.map(d=>({id:d.id,...d.data()}));if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()});
+    db.doc('meta/patient').onSnapshot(s=>{S.patient=s.data()||{};if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))render()});
+    render();
+  }catch(e){loadLocal()}
+})();
+</script>
+</body>
+</html>

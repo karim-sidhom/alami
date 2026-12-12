@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aalami · عالمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f0,#0e1513);--card:light-dark(#fff,#18211f);--ink:light-dark(#14201d,#e6eeeb);--mute:light-dark(#5d6b67,#93a39e);--line:light-dark(#dfe5e3,#26322f);--brand:#0b6e69;--brand2:light-dark(#d7efec,#123a37);--acc:#ff6b3d;--hover:light-dark(#f1f4f3,#212c29)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button,label{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px 'Schibsted Grotesk',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px 'Schibsted Grotesk',sans-serif}
+.logo .ar{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:700;font-size:20px;opacity:.85;margin-inline-start:6px}
+.logo svg{width:34px;height:34px}
+.search{flex:1;max-width:360px;background:#ffffff26;border:0;border-radius:22px;padding:9px 16px;font-size:16px;color:#fff}
+.search::placeholder{color:#ffffffb3}
+.me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-weight:600}
+
+.wrap{display:grid;grid-template-columns:240px minmax(0,620px);gap:28px;justify-content:center;padding:20px 16px 60px}
+aside{position:sticky;top:76px;align-self:start}
+aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4px 10px 8px}
+.src{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;text-align:start;font-weight:500;min-height:44px}
+.src:hover{background:var(--hover)}
+.src.on{background:var(--brand2);color:var(--brand);font-weight:600}
+.src .av{width:30px;height:30px;font-size:11px}
+.src small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.src small.err{color:#d6336c}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,620px)}aside{position:static}.srcs{display:flex;gap:6px;overflow-x:auto}.src{width:auto;flex:none;white-space:nowrap}.src small{display:none}aside h3{display:none}}
+
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px #0000001a;margin-bottom:16px}
+.comp{padding:14px 16px}
+.comp .row{display:flex;gap:10px}
+.comp textarea{flex:1;border:0;background:var(--hover);border-radius:20px;padding:10px 16px;resize:none;font-size:16px;min-height:44px}
+.prev{position:relative;margin-top:12px}
+.prev img{width:100%;border-radius:10px;display:block;max-height:340px;object-fit:cover}
+.prev button{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px}
+.tools{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.tbtn{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:8px;padding:0 12px;min-height:44px;color:var(--mute);font-weight:600}
+.tbtn:hover{background:var(--hover)}
+.tbtn svg{width:22px;height:22px}
+.pub{margin-inline-start:auto;border:0;background:var(--brand);color:#fff;font-weight:600;border-radius:8px;padding:0 22px;min-height:40px}
+.pub:disabled{opacity:.4;cursor:default}
+
+.post>header{all:unset;display:flex;gap:10px;align-items:center;padding:14px 16px 6px}
+.who{font-weight:600}
+.when{font-size:13px;color:var(--mute)}
+.body{padding:4px 16px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ntitle{display:block;padding:2px 16px 4px;font:700 19px/1.3 'Schibsted Grotesk',sans-serif;color:inherit;text-decoration:none}
+.ntitle:hover{text-decoration:underline}
+.nsum{padding:0 16px 12px;color:var(--mute)}
+.pic{display:block;width:100%;max-height:480px;object-fit:cover;background:var(--hover)}
+.read{display:block;padding:10px 16px;background:var(--hover);color:var(--mute);font-size:13.5px;text-decoration:none}
+.stats{display:flex;justify-content:space-between;padding:10px 16px;color:var(--mute);font-size:14px;min-height:20px}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);margin:0 12px;padding:4px 0}
+.act{border:0;background:none;min-height:44px;border-radius:8px;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px}
+.act:hover{background:var(--hover)}
+.act svg{width:20px;height:20px}
+.act.liked{color:var(--acc)}
+.act.liked svg{fill:var(--acc);stroke:var(--acc)}
+.cmts{border-top:1px solid var(--line);padding:10px 16px 14px}
+.cm{display:flex;gap:8px;margin-bottom:10px}
+.cm .av,.cform .av{width:32px;height:32px;font-size:12px}
+.bub{background:var(--hover);border-radius:16px;padding:7px 12px;overflow-wrap:anywhere}
+.bub b{display:block;font-size:13.5px}
+.cform{display:flex;gap:8px}
+.cform input{flex:1;border:0;background:var(--hover);border-radius:18px;padding:8px 14px;font-size:16px}
+.more{border:0;background:none;color:var(--mute);font-weight:600;padding:4px 0 10px}
+.menu{margin-inline-start:auto;border:0;background:none;min-width:44px;height:40px;border-radius:8px;color:var(--mute);font-size:13px;font-weight:600}
+.menu:hover{background:var(--hover)}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.join{padding:20px}.join h2{margin:0 0 6px;font:800 22px 'Schibsted Grotesk',sans-serif}.join p{margin:0 0 14px;color:var(--mute)}
+.join .pub{display:inline-flex;align-items:center;text-decoration:none;margin:0}
+.msgbtn{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;text-decoration:none;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
+.msgbtn svg{width:20px;height:20px}
+.me{margin-inline-start:4px}
+@media(max-width:600px){.msgbtn span{display:none}.search{display:none}}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av{overflow:hidden}
+.mem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 10px;border-radius:10px;text-align:start;min-height:44px}
+.mem:hover{background:var(--hover)}
+.mem .av{width:32px;height:32px;font-size:12px}
+.mem small{display:block;color:var(--mute);font-size:12.5px}
+#members{margin-top:14px}
+@media(max-width:900px){#members{display:none}}
+dialog label{display:block;margin:10px 0 3px;font-size:13px;color:var(--mute)}
+dialog input,dialog select,dialog textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:16px;font-family:inherit}
+dialog .row2{display:flex;gap:8px}dialog .row2>div{flex:1}
+dialog .err{color:#d6336c;font-size:14px;min-height:20px;margin-top:6px}
+.phpick{display:flex;align-items:center;gap:12px;margin-top:12px}
+.phpick .av{width:64px;height:64px;font-size:22px;background:var(--hover);color:var(--mute)}
+.phpick button{width:auto;background:var(--hover);color:var(--ink);padding:0 14px}
+.fiche p{white-space:pre-wrap;margin:8px 0 0}
+.fiche .meta{color:var(--mute);font-size:14px}
+dialog{border:0;border-radius:14px;padding:24px;background:var(--card);color:var(--ink);width:min(380px,92vw)}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 6px;font:800 22px 'Schibsted Grotesk',sans-serif}
+dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radius:10px;min-height:44px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#fff"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0b6e69" stroke-width="3.5"/><circle cx="17" cy="17" r="3" fill="#ff6b3d"/></svg>Aalami<span class="ar" lang="ar" dir="rtl">عالمي</span></div>
+  <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
+  <a class="msgbtn" id="msgBtn" href="messagerie.html?code=aalami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span></a>
+  <a class="me" id="me" href="memoire.html" title="Mon parcours" hidden></a>
+</header>
+
+<div class="wrap">
+  <aside><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
+  <main>
+    <section class="card join" id="join" hidden>
+      <h2>Rejoins Aalami</h2>
+      <p>Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.</p>
+      <a class="pub" href="memoire.html">Remplir mon parcours</a>
+    </section>
+    <section class="card comp" id="comp" hidden>
+      <div class="row"><span id="meav"></span>
+      <textarea id="txt" rows="1" placeholder="Quoi de neuf ?" aria-label="Écrire un post"></textarea></div>
+      <div class="prev" id="prev" hidden><img id="pimg" alt="Aperçu"><button id="rmimg" aria-label="Retirer l'image">×</button></div>
+      <div class="tools">
+        <label class="tbtn" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="#2fbf71" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Photo</label>
+        <input id="file" type="file" accept="image/*" hidden>
+        <button class="pub" id="pub" disabled>Publier</button>
+      </div>
+    </section>
+    <div id="feed"><div class="card empty">Chargement du fil…</div></div>
+  </main>
+</div>
+
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const COLORS=['#0b6e69','#7a4fd6','#d6336c','#1c7ed6','#e8590c','#2b8a3e','#ff6b3d'];
+const colorOf=n=>COLORS[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const isImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u||'');
+const av=(name,col,photo)=>`<div class="av" style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
+const fullName=u=>u?[u.first,u.last].filter(Boolean).join(' '):'Membre';
+let token='';try{token=localStorage.getItem('aalami-token')||''}catch(e){}
+const api=(url,opt={})=>fetch(url,{...opt,headers:{'Content-Type':'application/json','X-Token':token},body:opt.body&&JSON.stringify(opt.body)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j});
+
+let me=null,users=[],sources=[],filter='all',query='',items=[],img=null,photo=null;
+const open=new Set();
+const U=id=>users.find(u=>u.id===id);
+const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
+
+const square=(file,Z)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=Z;const m=Math.min(im.width,im.height);
+  c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,Z,Z);res(c.toDataURL('image/jpeg',.8))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)});
+/* passe l'identité Aalami à la messagerie (même nom, même photo, même canal) */
+const CANAL='aalami';
+async function syncMessagerie(){
+  if(!me)return;
+  let small='';if(me.photo){try{const r=await fetch(me.photo);small=await square(await r.blob(),128)}catch(e){}}
+  try{localStorage.setItem('pair_name',fullName(me).slice(0,20));localStorage.setItem('pair_code',CANAL);
+    if(small)localStorage.setItem('pair_avatar',small)}catch(e){}
+  $('msgBtn').href=`messagerie.html?name=${encodeURIComponent(fullName(me).slice(0,20))}&code=${CANAL}`;
+}
+function setMe(u){me=u;const n=fullName(u);
+  $('me').hidden=false;$('me').href='memoire.html?u='+encodeURIComponent(u.id);$('me').innerHTML=av(n,null,u.photo);$('me').title='Mon parcours : '+n;
+  $('meav').innerHTML=av(n,null,u.photo);$('join').hidden=true;$('comp').hidden=false;
+  $('txt').placeholder=`Quoi de neuf, ${u.first||n} ?`;syncMessagerie();load()}
+async function loadUsers(){try{users=await api('/api/users');
+  $('members').innerHTML=users.length?`<h3>Membres (${users.length})</h3>`+users.map(u=>`<button class="mem" data-u="${esc(u.id)}">${av(fullName(u),null,u.photo)}<span>${esc(fullName(u))}<small>Voir son parcours</small></span></button>`).join(''):''}catch(e){}}
+$('members').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)location.href='memoire.html?u='+encodeURIComponent(b.dataset.u)});
+
+const toastEl=$('toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)};
+
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return"À l'instant";if(m<60)return`Il y a ${m} min`;const h=Math.round(m/60);if(h<24)return`Il y a ${h} h`;const d=Math.round(h/24);return d===1?'Hier':`Il y a ${d} j`};
+const heart=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.3 4.5 7 4.5c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.7 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
+const bubble=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>`;
+const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 1-6 4-11 11-12z"/></svg>`;
+
+/* barre des sources */
+function renderSources(){
+  const all=[{id:'all',name:'Tout le fil'},{id:'posts',name:'Posts des membres'},...sources];
+  $('srcs').innerHTML=all.map(s=>{
+    const st=s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
+    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span>${esc(s.name)}${st}</span></button>`}).join('');
+}
+$('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();load()});
+
+/* fil */
+function card(it){
+  const src=sources.find(s=>s.id===it.source);
+  const showAll=open.has(it.id),list=showAll?it.comments:it.comments.slice(-2);
+  const head=it.type==='news'
+    ?`<header>${av(src?.name||it.source,src?.color)}<div><div class="who">${esc(src?.name||it.source)}</div><div class="when">${ago(it.t)}</div></div></header>
+      <a class="ntitle" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      ${it.summary?`<div class="nsum">${esc(it.summary)}</div>`:''}
+      ${it.image?`<img class="pic" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+      <a class="read" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Lire l'article sur ${esc(src?.name||'le site')} ↗</a>`
+    :`<header>${uav(it.userId)}<div><a class="who" style="color:inherit;text-decoration:none" href="memoire.html?u=${encodeURIComponent(it.userId)}">${esc(fullName(U(it.userId)))}</a><div class="when">${ago(it.t)}</div></div>
+      ${me&&it.userId===me.id?`<button class="menu" data-a="del">Supprimer</button>`:''}</header>
+      ${it.text?`<div class="body">${esc(it.text)}</div>`:''}
+      ${it.image?`<img class="pic" src="${esc(it.image)}" alt="">`:''}`;
+  return `<article class="card post" data-id="${esc(it.id)}">${head}
+  <div class="stats"><span>${it.likes?`${heart.replace('currentColor','var(--acc)').replace('<svg','<svg width="14" height="14"')} ${it.liked?(it.likes>1?`Toi et ${it.likes-1} autre${it.likes>2?'s':''}`:'Toi'):it.likes}`:''}</span>
+  <span>${it.comments.length?`${it.comments.length} commentaire${it.comments.length>1?'s':''}`:''}</span></div>
+  <div class="acts">
+    <button class="act ${it.liked?'liked':''}" data-a="like" aria-pressed="${it.liked}">${heart}J'aime</button>
+    <button class="act" data-a="focus">${bubble}Commenter</button>
+    <button class="act" data-a="share">${shareI}Partager</button>
+  </div>
+  <div class="cmts">
+    ${it.comments.length>2&&!showAll?`<button class="more" data-a="all">Voir les ${it.comments.length-2} autres commentaires</button>`:''}
+    ${list.map(c=>`<div class="cm">${uav(c.userId)}<div class="bub"><b>${esc(fullName(U(c.userId)))}</b>${esc(c.text)}</div></div>`).join('')}
+    ${me?`<form class="cform">${av(fullName(me),null,me.photo)}<input name="c" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" autocomplete="off"></form>`:''}
+  </div></article>`;
+}
+function render(){
+  $('feed').innerHTML=items.length?items.map(card).join('')
+    :`<div class="card empty">${query?`Rien ne correspond à « ${esc(query)} ».`:filter==='posts'?'Aucun post pour l’instant. Publie le premier !':'Aucun article reçu pour l’instant.'}</div>`;
+}
+async function load(){
+  const p=new URLSearchParams();if(filter!=='all')p.set('source',filter);if(query)p.set('q',query);
+  try{items=await api('/api/feed?'+p);render()}catch(e){$('feed').innerHTML=`<div class="card empty">Serveur injoignable.</div>`}
+}
+async function loadSources(){try{sources=await api('/api/sources');renderSources()}catch(e){}}
+
+$('feed').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const art=b.closest('.post'),it=items.find(x=>x.id===art.dataset.id),a=b.dataset.a;
+  if(!me&&(a==='like'||a==='focus'||a==='del')){toast('Remplis ton parcours de vie pour rejoindre Aalami');return}
+  if(a==='like'){const r=await api(`/api/items/${encodeURIComponent(it.id)}/like`,{method:'POST'});Object.assign(it,r);render()}
+  else if(a==='focus')art.querySelector('.cform input').focus();
+  else if(a==='all'){open.add(it.id);render()}
+  else if(a==='share'){const t=it.type==='news'?`${it.title} ${it.link}`:`${fullName(U(it.userId))} : ${it.text||''}`;
+    navigator.clipboard?.writeText(t).then(()=>toast('Lien copié'),()=>toast('Copie impossible'))}
+  else if(a==='del'){await api(`/api/posts/${encodeURIComponent(it.id)}`,{method:'DELETE'});items=items.filter(x=>x!==it);render();toast('Post supprimé')}
+});
+$('feed').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=f.c.value.trim();if(!v)return;
+  const id=f.closest('.post').dataset.id,it=items.find(x=>x.id===id);
+  const c=await api(`/api/items/${encodeURIComponent(id)}/comments`,{method:'POST',body:{text:v}});
+  it.comments.push(c);open.add(id);render();$('feed').querySelector(`[data-id="${CSS.escape(id)}"] .cform input`).focus();
+});
+
+/* publication */
+const txt=$('txt'),pub=$('pub');
+const upd=()=>{pub.disabled=!txt.value.trim()&&!img;txt.style.height='auto';txt.style.height=txt.scrollHeight+'px'};
+txt.addEventListener('input',upd);
+txt.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!pub.disabled)pub.click()});
+$('file').addEventListener('change',()=>{
+  const f=$('file').files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1400/im.width),c=document.createElement('canvas');
+    c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    img=c.toDataURL('image/jpeg',.85);$('pimg').src=img;$('prev').hidden=false;upd()};im.src=r.result};
+  r.readAsDataURL(f);$('file').value='';
+});
+$('rmimg').onclick=()=>{img=null;$('prev').hidden=true;upd()};
+pub.onclick=async()=>{
+  pub.disabled=true;
+  try{await api('/api/posts',{method:'POST',body:{text:txt.value,image:img}});
+    txt.value='';img=null;$('prev').hidden=true;upd();load();toast('Publié')}
+  catch(e){toast('Échec de la publication');upd()}
+};
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value.trim();load()},250)});
+
+loadSources();
+(async()=>{await loadUsers();
+  if(token){try{setMe(await api('/api/me'));return}catch(e){token=''}}
+  $('join').hidden=false;load()})();
+setInterval(()=>{loadSources();loadUsers();if(!txt.value&&document.activeElement?.tagName!=='INPUT')load()},120000);
+}
+</script>
+</body>
+</html>
