@@ -28,9 +28,8 @@ header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;displa
 .wrap{display:grid;grid-template-columns:240px minmax(0,620px);gap:28px;justify-content:center;padding:20px 16px 60px}
 aside{position:sticky;top:76px;align-self:start}
 aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4px 10px 8px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cat{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;white-space:nowrap}
+.cats{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px}
+.cat{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;white-space:nowrap}
 .cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .sep{font:800 20px 'Schibsted Grotesk',sans-serif;margin:6px 4px 12px;display:flex;align-items:center;gap:10px}
 .sep::after{content:"";flex:1;height:2px;background:var(--line)}
@@ -130,7 +129,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 <div class="wrap">
   <aside><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
   <main>
-    <nav class="cats scroll" id="cats" aria-label="Rubriques"></nav>
+    <nav class="cats" id="cats" aria-label="Rubriques"></nav>
     <section class="card join" id="join" hidden>
       <h2>Rejoins Aalami</h2>
       <p>Pour t'inscrire, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil.</p>
