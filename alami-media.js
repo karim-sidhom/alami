@@ -249,20 +249,19 @@
   var tiles = [], soundOn = null, tvVisible = false;
   function buildTV(root) {
     var groups = TV[LANG] || TV.fr, k = 0;
+    // les cartes d'avant (rond de la chaîne, nom, boutons), avec l'écran de la chaîne allumé dedans
     root.innerHTML = groups.map(function (g) {
-      return '<h3 class="sep" data-notr>' + esc(g[0]) + '</h3><div class="tvwall">' + g[1].map(function (ch) {
+      return '<h3 class="sep" data-notr>' + esc(g[0]) + '</h3><div class="tvgrid">' + g[1].map(function (ch) {
         var i = k++, kind = ch.live ? 'live' : ch.vod ? 'vod' : 'site';
-        return '<div class="tvtile" data-i="' + i + '" data-kind="' + kind + '">' +
-          '<div class="tvscreen">' + (kind === 'site'
-            ? '<a class="tvsiteonly" href="' + esc(ch.site) + '" target="_blank" rel="noopener"><span class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</span><span>Regarder sur le site officiel ↗</span></a>'
-            : '<div class="tvslot"></div>') + '</div>' +
-          '<div class="tvfoot"><span class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</span>' +
-          '<b data-notr>' + esc(ch.n) + '</b>' + (kind === 'live' ? '<span class="tvlive">● En direct</span>' : '') +
-          (kind !== 'site' ? '<button type="button" class="tvb" data-a="sound" aria-label="Son">🔇</button><button type="button" class="tvb" data-a="big" aria-label="Agrandir">⛶</button>' : '') +
-          (ch.site && kind !== 'site' ? '<a class="tvb" href="' + esc(ch.site) + '" target="_blank" rel="noopener" aria-label="Site officiel ↗">↗</a>' : '') +
+        return '<div class="tvcard tvtile" data-i="' + i + '">' +
+          (kind === 'site' ? '' : '<div class="tvscreen"><div class="tvslot"></div></div>') +
+          '<div class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</div>' +
+          '<div class="tvname" data-notr>' + esc(ch.n) + '</div><div class="tvbtns">' +
+          (kind !== 'site' ? '<button type="button" class="tvbtn" data-a="big">' + (kind === 'live' ? '● En direct' : '▶ Regarder') + '</button>' : '') +
+          (ch.site ? '<a class="tvbtn ghost" href="' + esc(ch.site) + '" target="_blank" rel="noopener">Site officiel ↗</a>' : '') +
           '</div></div>';
       }).join('') + '</div>';
-    }).join('') + '<p class="tvnote">Toutes les chaînes jouent sans le son. Touche 🔇 pour écouter une chaîne, ⛶ pour l\'agrandir.</p>';
+    }).join('');
     var flat = []; groups.forEach(function (g) { flat = flat.concat(g[1]); });
     tiles = flat.map(function (ch, i) { return { ch: ch, el: root.querySelector('.tvtile[data-i="' + i + '"]'), p: null, ready: false, inView: false }; });
 
@@ -276,10 +275,11 @@
     tiles.forEach(function (t) { io.observe(t.el); });
 
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('.tvb[data-a]'); if (!b) return;
-      var t = tiles[+b.closest('.tvtile').dataset.i];
-      if (b.dataset.a === 'sound') setSound(soundOn === t ? null : t);
-      else { var big = !t.el.classList.contains('big'); tiles.forEach(function (x) { x.el.classList.remove('big'); }); if (big) { t.el.classList.add('big'); setSound(t); t.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+      var b = e.target.closest('[data-a=big]'); if (!b) return;
+      var t = tiles[+b.closest('.tvtile').dataset.i], big = !t.el.classList.contains('big');
+      tiles.forEach(function (x) { x.el.classList.remove('big'); });
+      if (big) { t.el.classList.add('big'); setSound(t); setTimeout(function () { t.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); }
+      else setSound(null);
     });
     stoppers.tv = function () { setSound(null); tiles.forEach(function (t) { try { t.p && t.ready && t.p.pauseVideo(); } catch (e) {} }); };
   }
@@ -296,7 +296,8 @@
   function plainFrame(t, src) {   // secours : simple iframe, sans contrôle du son depuis Alami
     t.p = null; t.ready = false;
     src = src || (t.ch.live ? 'https://www.youtube.com/embed/' + t.ch.live + '?autoplay=1&mute=1&hl=' + LANG : 'https://www.youtube.com/embed/videoseries?list=UULF' + t.ch.vod.slice(2) + '&autoplay=1&mute=1&hl=' + LANG);
-    t.el.querySelector('.tvscreen').innerHTML = '<iframe src="' + esc(src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="TV"></iframe>';
+    var sc = t.el.querySelector('.tvscreen'); if (!sc) return;
+    sc.innerHTML = '<iframe src="' + esc(src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="TV"></iframe>';
   }
   function sync(t) {
     if (!t.p || !t.ready) return;
@@ -306,7 +307,6 @@
     if (t) api.pauseAll('tv');
     soundOn = t;
     tiles.forEach(function (x) {
-      var b = x.el.querySelector('[data-a=sound]'); if (b) b.textContent = x === t ? '🔊' : '🔇';
       x.el.classList.toggle('sound', x === t);
       if (!x.p || !x.ready) return;
       try { if (x === t) { x.p.unMute(); x.p.setVolume(100); x.p.playVideo(); } else x.p.mute(); } catch (e) {}

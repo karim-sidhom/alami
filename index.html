@@ -98,23 +98,21 @@ button,label{cursor:pointer}
 .world-radio-player{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--glass-b);background:rgba(0,0,0,.25);position:sticky;bottom:0}
 .world-radio-player .wr-now{flex:1;min-width:0;font-size:13px;color:var(--gold3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .world-radio-player button{background:var(--gold2);border:none;border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer;flex-shrink:0}
-/* ===== Télé : mur d'écrans ===== */
-.tvwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:18px}
-.tvtile{background:#0b1a40;border-radius:12px;overflow:hidden;border:1.5px solid rgba(217,180,90,.35);box-shadow:0 4px 14px rgba(9,24,45,.2)}
-.tvtile.sound{border-color:#d9b45a;box-shadow:0 0 0 2px #d9b45a,0 6px 20px rgba(217,180,90,.35)}
-.tvtile.big{grid-column:1/-1}
-.tvscreen{aspect-ratio:16/9;background:#000;position:relative}
+/* ===== Télé : les cartes, avec l'écran de la chaîne allumé ===== */
+.tvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.tvcard{background:var(--card);border-radius:14px;box-shadow:0 1px 2px #0000001a;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.tvcard .av{width:52px;height:52px;font-size:17px}
+.tvcard .tvscreen{width:calc(100% + 28px);margin:-14px -14px 0;aspect-ratio:16/9;background:#000;position:relative;border-radius:14px 14px 0 0;overflow:hidden}
+.tvcard .tvscreen + .av{margin-top:-30px;border:3px solid var(--card);width:56px;height:56px;position:relative;z-index:1}
 .tvscreen iframe,.tvslot{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tvsiteonly{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f3d68c;text-decoration:none;font-weight:600;background:radial-gradient(circle at 50% 40%,#1b3a66,#09182d 75%)}
-.tvsiteonly .av{width:56px;height:56px;font-size:18px}
-.tvfoot{display:flex;align-items:center;gap:8px;padding:7px 8px;color:#fff}
-.tvfoot .av{width:28px;height:28px;font-size:11px}
-.tvfoot b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
-.tvlive{color:#ff6b6b;font-size:12px;font-weight:700;white-space:nowrap}
-.tvb{border:1px solid rgba(217,180,90,.5);background:rgba(255,255,255,.06);color:#f3d68c;border-radius:8px;min-width:36px;height:34px;display:grid;place-items:center;text-decoration:none;font-size:15px;cursor:pointer;flex:none}
-.tvb:hover{background:rgba(217,180,90,.2)}
-.tvnote{color:var(--mute);font-size:13.5px}
-@media(max-width:600px){.tvwall{grid-template-columns:minmax(0,1fr)}}
+.tvname{font-weight:700}
+.tvbtns{display:flex;flex-direction:column;gap:6px;width:100%}
+.tvbtn{display:block;border:0;border-radius:8px;min-height:40px;padding:9px 10px;background:linear-gradient(90deg,#132f7a,#1d43a6);color:#fff;font-weight:600;text-decoration:none;font-size:14px;cursor:pointer}
+.tvbtn.ghost{background:var(--hover);color:var(--ink)}
+.tvcard.big{grid-column:1/-1}
+.tvcard.big .tvbtn[data-a=big]{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}
+.tvcard.sound{box-shadow:0 0 0 2px #d9b45a,0 6px 20px rgba(217,180,90,.35)}
+@media(max-width:600px){.tvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tvcard{padding:10px}.tvcard .tvscreen{width:calc(100% + 20px);margin:-10px -10px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#132f7a,#1d43a6 55%,#163683);border-bottom:2px solid #d9b45a;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px}
