@@ -198,7 +198,16 @@
         { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
         { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
         { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
-        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]],
+      ['قوارب وبحر', [
+        { n: 'SailGP', vod: 'UC8Z3si9YuOzrJN-4dVpW5Jw', site: 'https://sailgp.com/', c: '#212529' },
+        { n: "America's Cup", vod: 'UCo15ZYO_XDRU9LI30OPtxAg', site: 'https://www.americascup.com/', c: '#0b2d6b' },
+        { n: 'Vendée Globe', vod: 'UC0pdv_hgDx7oTT3kJAMnd5A', site: 'https://www.vendeeglobe.org/', c: '#e03131' },
+        { n: 'The Ocean Race', vod: 'UCd-kj8ShMRRDKrONtkjVRgg', site: 'https://www.theoceanrace.com/', c: '#0b7285' },
+        { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
+        { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
+        { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
     ],
     fr: [
       ['Info', [
@@ -219,7 +228,16 @@
         { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
         { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
         { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
-        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]],
+      ['Bateau', [
+        { n: 'SailGP', vod: 'UC8Z3si9YuOzrJN-4dVpW5Jw', site: 'https://sailgp.com/', c: '#212529' },
+        { n: "America's Cup", vod: 'UCo15ZYO_XDRU9LI30OPtxAg', site: 'https://www.americascup.com/', c: '#0b2d6b' },
+        { n: 'Vendée Globe', vod: 'UC0pdv_hgDx7oTT3kJAMnd5A', site: 'https://www.vendeeglobe.org/', c: '#e03131' },
+        { n: 'The Ocean Race', vod: 'UCd-kj8ShMRRDKrONtkjVRgg', site: 'https://www.theoceanrace.com/', c: '#0b7285' },
+        { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
+        { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
+        { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
     ],
     en: [
       ['News', [
@@ -242,7 +260,16 @@
         { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
         { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
         { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
-        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]],
+      ['Boats', [
+        { n: 'SailGP', vod: 'UC8Z3si9YuOzrJN-4dVpW5Jw', site: 'https://sailgp.com/', c: '#212529' },
+        { n: "America's Cup", vod: 'UCo15ZYO_XDRU9LI30OPtxAg', site: 'https://www.americascup.com/', c: '#0b2d6b' },
+        { n: 'Vendée Globe', vod: 'UC0pdv_hgDx7oTT3kJAMnd5A', site: 'https://www.vendeeglobe.org/', c: '#e03131' },
+        { n: 'The Ocean Race', vod: 'UCd-kj8ShMRRDKrONtkjVRgg', site: 'https://www.theoceanrace.com/', c: '#0b7285' },
+        { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
+        { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
+        { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
     ],
     zh: [
       ['新闻', [
@@ -261,7 +288,16 @@
         { n: 'LPGA', vod: 'UCWZbPo5_riXyCFDyaMl2yRA', site: 'https://www.lpga.com/', c: '#c2255c' },
         { n: 'Golf Digest', vod: 'UCkMOtD7MMYs1H55XH6CkWEw', site: 'https://www.golfdigest.com/', c: '#c92a2a' },
         { n: 'The Masters', vod: 'UCSZxaHGo1OEs06vQumIooug', site: 'https://www.masters.com/', c: '#006747' },
-        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]]
+        { n: 'Ryder Cup', vod: 'UCFiswEI_awoQBRQ1JK6v0cA', site: 'https://www.rydercup.com/', c: '#0b2d6b' }]],
+      ['船舶', [
+        { n: 'SailGP', vod: 'UC8Z3si9YuOzrJN-4dVpW5Jw', site: 'https://sailgp.com/', c: '#212529' },
+        { n: "America's Cup", vod: 'UCo15ZYO_XDRU9LI30OPtxAg', site: 'https://www.americascup.com/', c: '#0b2d6b' },
+        { n: 'Vendée Globe', vod: 'UC0pdv_hgDx7oTT3kJAMnd5A', site: 'https://www.vendeeglobe.org/', c: '#e03131' },
+        { n: 'The Ocean Race', vod: 'UCd-kj8ShMRRDKrONtkjVRgg', site: 'https://www.theoceanrace.com/', c: '#0b7285' },
+        { n: 'World Sailing TV', vod: 'UCihBCFVwHKZT_jHc3Y3j8YA', site: 'https://www.sailing.org/', c: '#1864ab' },
+        { n: 'Golden Globe Race', vod: 'UCHAanPHup_V8JHJLSwQbKmQ', site: 'https://goldengloberace.com/', c: '#c8932c' },
+        { n: 'Yachting World', vod: 'UCwGLc9zirMhigiLCeIwWuqQ', site: 'https://www.yachtingworld.com/', c: '#1c3d6e' },
+        { n: 'Yachting Monthly', vod: 'UCaO9orJHxkML8rpcKkILPIw', site: 'https://www.yachtingmonthly.com/', c: '#1971c2' }]]
     ]
   };
   function ini(n) { return String(n).trim().split(/\s+/).map(function (w) { var m = w.replace(/^ال(?=\S{2})/, '').match(/[\p{L}\d]/u); return m ? m[0] : ''; }).filter(Boolean).slice(0, 2).join('').toUpperCase(); }
