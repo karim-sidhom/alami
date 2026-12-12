@@ -140,6 +140,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="aalami-store.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -151,10 +152,56 @@ const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUp
 const isImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u||'');
 const av=(name,col,photo)=>`<div class="av" style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
 const fullName=u=>u?[u.first,u.last].filter(Boolean).join(' '):'Membre';
-let token='';try{token=localStorage.getItem('aalami-token')||''}catch(e){}
-const api=(url,opt={})=>fetch(url,{...opt,headers:{'Content-Type':'application/json','X-Token':token},body:opt.body&&JSON.stringify(opt.body)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j});
+const A=window.AalamiStore;
 
-let me=null,users=[],sources=[],filter='all',query='',items=[],img=null,photo=null;
+/* ---------- sources d'actualité (lues directement dans le navigateur) ---------- */
+// Reuters n'a plus de flux RSS public : passage par Google News, limité à reuters.com
+const FEEDS=[
+  {id:'aljazeera',name:'Al Jazeera',color:'#c8932c',url:'https://www.aljazeera.com/xml/rss/all.xml'},
+  {id:'reuters',name:'Reuters',color:'#e8590c',url:'https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
+  {id:'bbc',name:'BBC News',color:'#b80000',url:'https://feeds.bbci.co.uk/news/world/rss.xml'},
+  {id:'france24',name:'France 24',color:'#1c7ed6',url:'https://www.france24.com/fr/rss'},
+];
+const CACHE_MIN=10,PER=25;
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
+const strip=h=>{try{return(new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
+function parseXml(src,xml){
+  const doc=new DOMParser().parseFromString(xml,'text/xml');
+  if(doc.querySelector('parsererror'))throw new Error('flux illisible');
+  return[...doc.querySelectorAll('item')].slice(0,PER).map(it=>{
+    const g=t=>it.getElementsByTagName(t)[0];
+    const link=(g('link')?.textContent||'').trim();
+    let title=(g('title')?.textContent||'').trim();if(src.id==='reuters')title=title.replace(/\s+-\s+Reuters$/,'');
+    const media=g('enclosure')||g('media:content')||g('media:thumbnail');
+    return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:strip(g('description')?.textContent).slice(0,400),
+      image:media?.getAttribute('url')||null,t:Date.parse(g('pubDate')?.textContent||'')||Date.now()}});
+}
+async function fetchFeed(src){
+  try{const c=JSON.parse(localStorage.getItem('aalami-feed-'+src.id)||'null');if(c&&Date.now()-c.at<CACHE_MIN*6e4)return c}catch(e){}
+  let items;
+  try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(src.url),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);items=parseXml(src,await r.text())}
+  catch(e){ // relais de secours
+    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url));
+    const j=await r.json();if(j.status!=='ok')throw new Error(j.message||'erreur');
+    items=j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
+      title:src.id==='reuters'?x.title.replace(/\s+-\s+Reuters$/,''):x.title,link:x.link,summary:strip(x.description).slice(0,400),
+      image:x.thumbnail||x.enclosure?.link||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}));
+  }
+  const c={at:Date.now(),items};try{localStorage.setItem('aalami-feed-'+src.id,JSON.stringify(c))}catch(e){}
+  return c;
+}
+let news={};
+async function loadNews(){
+  await Promise.all(FEEDS.map(async f=>{
+    const s=sources.find(x=>x.id===f.id);
+    try{const c=await fetchFeed(f);news[f.id]=c.items;Object.assign(s,{ok:true,at:c.at})}
+    catch(e){Object.assign(s,{ok:!!news[f.id]?.length,at:s.at})}
+  }));
+  renderSources();
+}
+
+let me=null,users=[],sources=FEEDS.map(f=>({id:f.id,name:f.name,color:f.color})),filter='all',query='',items=[],img=null,photo=null;
 const open=new Set();
 const U=id=>users.find(u=>u.id===id);
 const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
@@ -173,8 +220,8 @@ async function syncMessagerie(){
 function setMe(u){me=u;const n=fullName(u);
   $('me').hidden=false;$('me').href='memoire.html?u='+encodeURIComponent(u.id);$('me').innerHTML=av(n,null,u.photo);$('me').title='Mon parcours : '+n;
   $('meav').innerHTML=av(n,null,u.photo);$('join').hidden=true;$('comp').hidden=false;
-  $('txt').placeholder=`Quoi de neuf, ${u.first||n} ?`;syncMessagerie();load()}
-async function loadUsers(){try{users=await api('/api/users');
+  $('txt').placeholder=`Quoi de neuf, ${u.first||n} ?`;syncMessagerie();compose()}
+async function loadUsers(){try{users=await A.users();
   $('members').innerHTML=users.length?`<h3>Membres (${users.length})</h3>`+users.map(u=>`<button class="mem" data-u="${esc(u.id)}">${av(fullName(u),null,u.photo)}<span>${esc(fullName(u))}<small>Voir son parcours</small></span></button>`).join(''):''}catch(e){}}
 $('members').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)location.href='memoire.html?u='+encodeURIComponent(b.dataset.u)});
 
@@ -193,7 +240,7 @@ function renderSources(){
     const st=s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
     return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span>${esc(s.name)}${st}</span></button>`}).join('');
 }
-$('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();load()});
+$('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();compose()});
 
 /* fil */
 function card(it){
@@ -227,28 +274,51 @@ function render(){
   $('feed').innerHTML=items.length?items.map(card).join('')
     :`<div class="card empty">${query?`Rien ne correspond à « ${esc(query)} ».`:filter==='posts'?'Aucun post pour l’instant. Publie le premier !':'Aucun article reçu pour l’instant.'}</div>`;
 }
-async function load(){
-  const p=new URLSearchParams();if(filter!=='all')p.set('source',filter);if(query)p.set('q',query);
-  try{items=await api('/api/feed?'+p);render()}catch(e){$('feed').innerHTML=`<div class="card empty">Serveur injoignable.</div>`}
+let posts=[],likes=[],cmts=[];
+async function loadSocial(){
+  const [p,l,c]=await Promise.all([A.list('aa_post'),A.list('aa_like',null,5000),A.list('aa_cmt',null,5000)]);
+  posts=p.map(r=>({id:r.key,type:'post',...r.data})).filter(x=>!x.deleted&&x.userId);
+  likes=l.map(r=>r.data).filter(x=>x&&x.on);
+  cmts=c.map(r=>r.data).filter(x=>x&&x.item).sort((a,b)=>a.t-b.t);
 }
-async function loadSources(){try{sources=await api('/api/sources');renderSources()}catch(e){}}
+function compose(){
+  let all=[];
+  if(filter==='all'||filter==='posts')all.push(...posts);
+  for(const f of FEEDS)if(filter==='all'||filter===f.id)all.push(...(news[f.id]||[]));
+  const q=query.toLowerCase();
+  if(q)all=all.filter(i=>`${i.title||''} ${i.summary||''} ${i.text||''} ${i.userId?fullName(U(i.userId)):''}`.toLowerCase().includes(q));
+  all.sort((a,b)=>b.t-a.t);
+  items=all.slice(0,150).map(i=>{const L=likes.filter(x=>x.item===i.id);
+    return{...i,likes:L.length,liked:!!me&&L.some(x=>x.userId===me.id),comments:cmts.filter(x=>x.item===i.id)}});
+  render();
+}
+async function load(){
+  try{await loadSocial()}catch(e){toast('Base injoignable : posts et commentaires indisponibles')}
+  compose();
+}
 
 $('feed').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const art=b.closest('.post'),it=items.find(x=>x.id===art.dataset.id),a=b.dataset.a;
   if(!me&&(a==='like'||a==='focus'||a==='del')){toast('Remplis ton parcours de vie pour rejoindre Aalami');return}
-  if(a==='like'){const r=await api(`/api/items/${encodeURIComponent(it.id)}/like`,{method:'POST'});Object.assign(it,r);render()}
+  if(a==='like'){const on=!it.liked;
+    try{await A.put('aa_like',it.id+'~'+me.id,{item:it.id,userId:me.id,on,t:Date.now()});
+      likes=likes.filter(x=>!(x.item===it.id&&x.userId===me.id));if(on)likes.push({item:it.id,userId:me.id,on});compose()}
+    catch(err){toast(err.message)}}
   else if(a==='focus')art.querySelector('.cform input').focus();
   else if(a==='all'){open.add(it.id);render()}
   else if(a==='share'){const t=it.type==='news'?`${it.title} ${it.link}`:`${fullName(U(it.userId))} : ${it.text||''}`;
     navigator.clipboard?.writeText(t).then(()=>toast('Lien copié'),()=>toast('Copie impossible'))}
-  else if(a==='del'){await api(`/api/posts/${encodeURIComponent(it.id)}`,{method:'DELETE'});items=items.filter(x=>x!==it);render();toast('Post supprimé')}
+  else if(a==='del'){const p=posts.find(x=>x.id===it.id);
+    try{await A.put('aa_post',it.id,{userId:p.userId,t:p.t,deleted:true});posts=posts.filter(x=>x!==p);compose();toast('Post supprimé')}
+    catch(err){toast(err.message)}}
 });
 $('feed').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,v=f.c.value.trim();if(!v)return;
   const id=f.closest('.post').dataset.id,it=items.find(x=>x.id===id);
-  const c=await api(`/api/items/${encodeURIComponent(id)}/comments`,{method:'POST',body:{text:v}});
-  it.comments.push(c);open.add(id);render();$('feed').querySelector(`[data-id="${CSS.escape(id)}"] .cform input`).focus();
+  const c={item:id,userId:me.id,text:v.slice(0,2000),t:Date.now()};
+  try{await A.put('aa_cmt',A.newId(),c)}catch(err){toast(err.message);return}
+  cmts.push(c);open.add(id);compose();$('feed').querySelector(`[data-id="${CSS.escape(id)}"] .cform input`).focus();
 });
 
 /* publication */
@@ -266,17 +336,23 @@ $('file').addEventListener('change',()=>{
 $('rmimg').onclick=()=>{img=null;$('prev').hidden=true;upd()};
 pub.onclick=async()=>{
   pub.disabled=true;
-  try{await api('/api/posts',{method:'POST',body:{text:txt.value,image:img}});
-    txt.value='';img=null;$('prev').hidden=true;upd();load();toast('Publié')}
-  catch(e){toast('Échec de la publication');upd()}
+  try{const p={userId:me.id,text:txt.value.trim().slice(0,5000),image:img,t:Date.now()},id=A.newId();
+    await A.put('aa_post',id,p);posts.unshift({id,type:'post',...p});
+    txt.value='';img=null;$('prev').hidden=true;upd();compose();toast('Publié')}
+  catch(e){toast('Échec de la publication : '+e.message);upd()}
 };
-let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value.trim();load()},250)});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value.trim();compose()},250)});
 
-loadSources();
-(async()=>{await loadUsers();
-  if(token){try{setMe(await api('/api/me'));return}catch(e){token=''}}
-  $('join').hidden=false;load()})();
-setInterval(()=>{loadSources();loadUsers();if(!txt.value&&document.activeElement?.tagName!=='INPUT')load()},120000);
+renderSources();
+(async()=>{
+  $('feed').innerHTML='<div class="card empty">Chargement du fil…</div>';
+  await loadUsers();
+  const id=A.uid(),u=id&&U(id);
+  if(u)setMe(u);else $('join').hidden=false;
+  await load();
+  await loadNews();compose();
+})();
+setInterval(async()=>{await loadUsers();await loadNews();if(!txt.value&&document.activeElement?.tagName!=='INPUT')load()},120000);
 }
 </script>
 </body>
