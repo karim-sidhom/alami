@@ -25,7 +25,7 @@ Pour l'installation en application (PWA), la messagerie a aussi besoin de `manif
 
 Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sources, rangées dans la colonne de gauche :
 
-- **À la une** (26 sources). *Monde* : Al Jazeera, Reuters, Associated Press, AFP, CNN, BBC News, The Guardian, The New York Times, NPR, DW, Euronews, Anadolu, El País. *France* : France 24, Le Monde, Le Figaro, RFI. *Monde arabe* : الجزيرة, BBC عربي, سكاي نيوز عربية. *Russie* : TASS, RIA Novosti, RT. *Chine* : CGTN, Global Times, South China Morning Post.
+- **À la une** (39 sources). Elle s'ouvre toujours sur un bloc « Pour bien commencer » : 8 bonnes nouvelles et 8 articles de fond, en alternance et en faisant tourner les sources. L'actualité du monde vient ensuite. *Bonnes nouvelles* : Good News Network, Reasons to be Cheerful, The Optimist Daily, Upworthy, La Relève et La Peste. *Idées & savoirs* : The Conversation (monde et France), Aeon, Quanta Magazine, Nautilus, Psyche, Smithsonian, France Culture. *Monde* : Al Jazeera, Reuters, Associated Press, AFP, CNN, BBC News, The Guardian, The New York Times, NPR, DW, Euronews, Anadolu, El País. *France* : France 24, Le Monde, Le Figaro, RFI. *Monde arabe* : الجزيرة, BBC عربي, سكاي نيوز عربية. *Russie* : TASS, RIA Novosti, RT. *Chine* : CGTN, Global Times, South China Morning Post.
 - **Économie & Bourse** : MarketWatch, BBC Business, The Guardian Business, Le Monde Économie, CGTN Business.
 - **Sport** : BBC Sport, ESPN, Sky Sports, The Guardian Sport, L'Équipe.
 - **Science** : BBC Science, Nature, ScienceDaily, NASA, The Guardian Science, Le Monde Sciences.

@@ -32,6 +32,8 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;white-space:nowrap}
 .cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.sep{font:800 20px 'Schibsted Grotesk',sans-serif;margin:6px 4px 12px;display:flex;align-items:center;gap:10px}
+.sep::after{content:"";flex:1;height:2px;background:var(--line)}
 .grp{font:700 12.5px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:14px 10px 2px}
 @media(min-width:901px){aside{max-height:calc(100vh - 96px);overflow-y:auto}}
 @media(max-width:900px){.grp{display:none}}
@@ -209,6 +211,10 @@ T.addDict({
  "Culture & Arts":{ar:"ثقافة وفنون",en:"Culture & Arts",zh:"文化艺术"},
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
+ "Bonnes nouvelles":{ar:"أخبار سارة",en:"Good news",zh:"好消息"},
+ "Idées & savoirs":{ar:"أفكار ومعارف",en:"Ideas & knowledge",zh:"思想与知识"},
+ "Pour bien commencer":{ar:"لبداية جميلة",en:"To start on a good note",zh:"美好开端"},
+ "L'actualité du monde":{ar:"أخبار العالم",en:"World news",zh:"世界新闻"},
  "France":{ar:"فرنسا",en:"France",zh:"法国"},
  "Monde arabe":{ar:"العالم العربي",en:"Arab world",zh:"阿拉伯世界"},
  "Russie":{ar:"روسيا",en:"Russia",zh:"俄罗斯"},
@@ -223,6 +229,19 @@ $('langBtn').onclick=()=>T.picker();
 // grp = rubrique dans la colonne de gauche ; lang = langue d'origine (pour ouvrir l'article traduit)
 // Reuters, AP, AFP et CNN n'ont pas de flux RSS public à jour : passage par Google News, limité à leur site
 const FEEDS=[
+  {grp:'Bonnes nouvelles',kind:'happy',id:'goodnews',lang:'en',name:'Good News Network',color:'#f59f00',url:'https://www.goodnewsnetwork.org/feed/'},
+  {grp:'Bonnes nouvelles',kind:'happy',id:'cheerful',lang:'en',name:'Reasons to be Cheerful',color:'#fab005',url:'https://reasonstobecheerful.world/feed/'},
+  {grp:'Bonnes nouvelles',kind:'happy',id:'optimist',lang:'en',name:'The Optimist Daily',color:'#f08c00',url:'https://www.optimistdaily.com/feed/'},
+  {grp:'Bonnes nouvelles',kind:'happy',id:'upworthy',lang:'en',name:'Upworthy',color:'#e8590c',url:'https://www.upworthy.com/feeds/feed.rss'},
+  {grp:'Bonnes nouvelles',kind:'happy',id:'releve',lang:'fr',name:'La Relève et La Peste',color:'#2f9e44',url:'https://www.lareleveetlapeste.fr/feed/'},
+  {grp:'Idées & savoirs',kind:'intel',id:'conversation',lang:'en',name:'The Conversation',color:'#c92a2a',url:'https://theconversation.com/global/articles.atom'},
+  {grp:'Idées & savoirs',kind:'intel',id:'conversationfr',lang:'fr',name:'The Conversation France',color:'#c92a2a',url:'https://theconversation.com/fr/articles.atom'},
+  {grp:'Idées & savoirs',kind:'intel',id:'aeon',lang:'en',name:'Aeon',color:'#212529',url:'https://aeon.co/feed.rss'},
+  {grp:'Idées & savoirs',kind:'intel',id:'quanta',lang:'en',name:'Quanta Magazine',color:'#5f3dc4',url:'https://www.quantamagazine.org/feed/'},
+  {grp:'Idées & savoirs',kind:'intel',id:'nautilus',lang:'en',name:'Nautilus',color:'#0b7285',url:'https://nautil.us/feed/'},
+  {grp:'Idées & savoirs',kind:'intel',id:'psyche',lang:'en',name:'Psyche',color:'#862e9c',url:'https://psyche.co/feed'},
+  {grp:'Idées & savoirs',kind:'intel',id:'smithsonian',lang:'en',name:'Smithsonian',color:'#1864ab',url:'https://www.smithsonianmag.com/rss/latest_articles/'},
+  {grp:'Idées & savoirs',kind:'intel',id:'franceculture',lang:'fr',name:'France Culture',color:'#d6336c',url:'https://www.radiofrance.fr/franceculture/rss'},
   {grp:'Monde',id:'aljazeera',lang:'en',name:'Al Jazeera',color:'#c8932c',url:'https://www.aljazeera.com/xml/rss/all.xml'},
   {grp:'Monde',id:'reuters',lang:'en',name:'Reuters',color:'#e8590c',url:'https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
   {grp:'Monde',id:'ap',lang:'en',name:'Associated Press',color:'#d6336c',url:'https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en'},
@@ -306,7 +325,14 @@ const strip=h=>{try{return(new DOMParser().parseFromString(String(h||''),'text/h
 function parseXml(src,xml){
   const doc=new DOMParser().parseFromString(xml,'text/xml');
   if(doc.querySelector('parsererror'))throw new Error('flux illisible');
-  return[...doc.querySelectorAll('item')].slice(0,PER).map(it=>{
+  const nodes=[...doc.querySelectorAll('item')];
+  if(!nodes.length)return[...doc.getElementsByTagName('entry')].slice(0,PER).map(it=>{ // format Atom
+    const g=t=>it.getElementsByTagName(t)[0];
+    const link=(it.querySelector('link[rel=alternate]')||g('link'))?.getAttribute('href')||'';
+    const title=(g('title')?.textContent||'').trim();
+    return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:strip(g('summary')?.textContent||g('content')?.textContent).slice(0,400),
+      image:null,t:Date.parse(g('published')?.textContent||g('updated')?.textContent||'')||Date.now()}});
+  return nodes.slice(0,PER).map(it=>{
     const g=t=>it.getElementsByTagName(t)[0];
     const link=(g('link')?.textContent||'').trim();
     let title=(g('title')?.textContent||'').trim();if(/news\.google\.com/.test(src.url))title=title.replace(/\s+-\s+[^-]+$/,'');
@@ -385,7 +411,7 @@ const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 /* barre des sources */
 function renderSources(){
   const btn=s=>{const st=s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
-    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span data-notr>${esc(s.name)}</span>${st}</span></button>`};
+    return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span ${s.id==='all'||s.id==='posts'?'':'data-notr'}>${esc(s.name)}</span>${st}</span></button>`};
   let h=btn({id:'all',name:'Tout le fil'})+(cat==='une'?btn({id:'posts',name:'Posts des membres'}):'');
   for(const g of [...new Set(CUR().map(f=>f.grp))])
     h+=(g?`<h4 class="grp">${esc(g)}</h4>`:'<h4 class="grp">Sources</h4>')+CUR().filter(f=>f.grp===g).map(f=>btn(sources.find(x=>x.id===f.id))).join('');
@@ -407,6 +433,7 @@ function readUrl(it){
 }
 /* fil */
 function card(it){
+  if(it.type==='sep')return`<h3 class="sep">${esc(it.label)}</h3>`;
   const src=sources.find(s=>s.id===it.source);
   const showAll=open.has(it.id),list=showAll?it.comments:it.comments.slice(-2);
   const head=it.type==='news'
@@ -452,7 +479,20 @@ function compose(){
   const q=query.toLowerCase();
   if(q)all=all.filter(i=>`${i.title||''} ${i.summary||''} ${i.text||''} ${i.userId?fullName(U(i.userId)):''}`.toLowerCase().includes(q));
   all.sort((a,b)=>b.t-a.t);
-  items=all.slice(0,150).map(i=>{const L=likes.filter(x=>x.item===i.id);
+  // « À la une » commence toujours par des bonnes nouvelles et des articles de fond, en alternance
+  if(cat==='une'&&filter==='all'&&!q){
+    const kindOf=i=>ALL.find(f=>f.id===i.source)?.kind;
+    const NOPE=/horoscope|astrolog|zodiac/i;
+    // une source après l'autre, pour varier (la plus récente de chaque source d'abord)
+    const mix=kind=>{const by={};for(const i of all)if(kindOf(i)===kind&&!NOPE.test(i.title))(by[i.source]||=[]).push(i);
+      const lists=Object.values(by).sort((a,b)=>b[0].t-a[0].t),out=[];
+      for(let r=0;out.length<8&&lists.some(l=>l[r]);r++)for(const l of lists)if(l[r])out.push(l[r]);return out};
+    const H=mix('happy'),I=mix('intel'),lead=[];
+    for(let k=0;k<4;k++){if(H[k])lead.push(H[k]);if(I[k])lead.push(I[k])}
+    if(lead.length){const set=new Set(lead);
+      all=[{type:'sep',id:'sep1',label:'Pour bien commencer'},...lead,{type:'sep',id:'sep2',label:"L'actualité du monde"},...all.filter(i=>!set.has(i))]}
+  }
+  items=all.slice(0,150).map(i=>{if(i.type==='sep')return i;const L=likes.filter(x=>x.item===i.id);
     return{...i,likes:L.length,liked:!!me&&L.some(x=>x.userId===me.id),comments:cmts.filter(x=>x.item===i.id)}});
   render();
 }
