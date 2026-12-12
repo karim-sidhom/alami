@@ -182,14 +182,19 @@
   function pure(s, re, other) { return re.test(s) && !other.test(s); }
   /* une ligne en français et sa traduction arabe côte à côte : on n'en garde qu'une */
   function twin(n) {
+    // seulement les vrais doublons collés : « texte<br>نص » dans le même élément, ou « Carte<small>الخريطة</small> »
     var s = n.data, mine = lang === 'ar' ? LAT : AR, keep = lang === 'ar' ? AR : LAT;
     if (!pure(s, mine, lang === 'ar' ? AR : LAT)) return false;
-    for (var a = n.parentElement, i = 0; a && i < 2; a = a.parentElement, i++) {
-      if ((a.textContent || '').length > 400) break;
-      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t;
-      while ((t = w.nextNode())) { if (t !== n && pure(ORIGT.has(t) ? ORIGT.get(t) : t.data, keep, mine)) return true; }
-    }
-    return false;
+    var P = n.parentElement, cands = [], INL = { SMALL: 1, SPAN: 1, I: 1, EM: 1 };
+    if (!P) return false;
+    var orig = function (t) { return ORIGT.has(t) ? ORIGT.get(t) : t.data; };
+    P.childNodes.forEach(function (c) {
+      if (c === n) return;
+      if (c.nodeType === 3) cands.push(orig(c));
+      else if (c.nodeType === 1 && INL[c.tagName] && !c.children.length && c.firstChild && c.firstChild.nodeType === 3) cands.push(orig(c.firstChild));
+    });
+    if (INL[P.tagName] && P.parentElement) P.parentElement.childNodes.forEach(function (c) { if (c !== P && c.nodeType === 3) cands.push(orig(c)); });
+    return cands.some(function (t) { return t && t.length < 200 && pure(t, keep, mine); });
   }
   function doText(n) {
     if (MINE.has(n)) { MINE.delete(n); return; }

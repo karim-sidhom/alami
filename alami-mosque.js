@@ -109,5 +109,16 @@
     }
     return null;
   }
-  window.AlamiMosque={search:search};
+  /* mosquée la plus proche qui publie ses horaires sur Mawaqit (adhan + iqama + jumua du jour, recalés comme dans Salati) */
+  async function nearestIqama(lat,lng){
+    var l=[]; try{ l=await mwZone(lat,lng); }catch(e){}
+    var best=null,bd=Infinity;
+    (l||[]).forEach(function(m){ var a=parseFloat(m.latitude),b=parseFloat(m.longitude); if(isNaN(a)||isNaN(b)||(m.times||[]).length<5) return; var d=hav(lat,lng,a,b)*1000; if(d<bd){ bd=d; best=m; } });
+    if(!best) return null;
+    var la=parseFloat(best.latitude), lo=parseFloat(best.longitude), mt=mwToday(best,la,lo); if(!mt) return null;
+    var jumua=[best.jumua,best.jumua2,best.jumua3].filter(function(j){ return typeof j==='string'&&j.indexOf(':')>=0; });
+    if(!jumua.length&&best.jumuaAsDuhr&&mt.adhan[1]) jumua.push(mt.adhan[1]);
+    return {name:best.name||best.label||'',lat:la,lng:lo,dist:bd,adhan:mt.adhan,iqama:mt.iqama,jumua:jumua};
+  }
+  window.AlamiMosque={search:search,nearestIqama:nearestIqama};
 })();
