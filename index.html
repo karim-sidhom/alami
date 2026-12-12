@@ -38,6 +38,8 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .playb{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(11,110,105,.92);display:grid;place-items:center;box-shadow:0 4px 18px #0006}
 .playb svg{width:34px;height:34px;margin-inline-start:4px}
 .vid:hover .playb{background:var(--acc)}
+.vidmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:16px;background:#1b1f1e}
+.vidmsg a{color:#fff;background:var(--brand);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:600}
 .grp{font:700 12.5px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:14px 10px 2px}
 @media(min-width:901px){aside{max-height:calc(100vh - 96px);overflow-y:auto}}
 @media(max-width:900px){.grp{display:none}}
@@ -224,6 +226,9 @@ T.addDict({
  "Espagnol":{ar:"بالإسبانية",en:"Spanish",zh:"西班牙语"},
  "Regarder sur YouTube ↗":{ar:"شاهد على يوتيوب ↗",en:"Watch on YouTube ↗",zh:"在 YouTube 上观看 ↗"},
  "Lire la vidéo":{ar:"تشغيل الفيديو",en:"Play video",zh:"播放视频"},
+ "Cette vidéo n'est pas disponible dans ton pays.":{ar:"هذا الفيديو غير متاح في بلدك.",en:"This video isn't available in your country.",zh:"此视频在你所在的国家/地区不可用。"},
+ "Chaîne bloquée dans ton pays : elle est masquée":{ar:"هذه القناة محجوبة في بلدك: تم إخفاؤها",en:"Channel blocked in your country: it's now hidden",zh:"该频道在你所在地区被屏蔽，已隐藏"},
+ "Bloquée dans ton pays":{ar:"محجوبة في بلدك",en:"Blocked in your country",zh:"在你所在地区被屏蔽"},
  "Bonnes nouvelles":{ar:"أخبار سارة",en:"Good news",zh:"好消息"},
  "Idées & savoirs":{ar:"أفكار ومعارف",en:"Ideas & knowledge",zh:"思想与知识"},
  "Pour bien commencer":{ar:"لبداية جميلة",en:"To start on a good note",zh:"美好开端"},
@@ -326,11 +331,11 @@ const CATS=[
     {grp:'Arabe',id:'ajdoc',lang:'ar',name:'الجزيرة الوثائقية',color:'#c8932c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g'},
     {grp:'Arabe',id:'dwdocar',lang:'ar',name:'DW وثائقية',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFET6sWl4Xcu-U8Ka9PJPrwA'},
     {grp:'Anglais',id:'dwdoc',lang:'en',name:'DW Documentary',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFW39zufHfsuGgpLviKh297Q'},
-    {grp:'Anglais',id:'artedoc',lang:'en',name:'ARTE.tv Documentary',color:'#e8590c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFVogAsASqbceBmQMi1WA39g'},
     {grp:'Anglais',id:'frontline',lang:'en',name:'FRONTLINE (PBS)',color:'#c92a2a',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3ScyryU9Oy9Wse3a8OAmYQ'},
     {grp:'Anglais',id:'freedoc',lang:'en',name:'Free Documentary',color:'#2b8a3e',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFijcd0GR0fkxCAZwkiuWqtQ'},
-    {grp:'Français',id:'artefr',lang:'fr',name:'ARTE',color:'#e8590c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwI-JbGNsojunnHbFAc0M4Q'},
-    {grp:'Allemand',id:'artede',lang:'de',name:'ARTE (Deutsch)',color:'#e8590c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLLibJTCy3sXjHLVaDimnpQ'},
+    {grp:'Français',id:'docsociete',lang:'fr',name:'Documentaire Société',color:'#364fc7',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYFI5PGuw_34XaA3SGDkQOQ'},
+    {grp:'Français',id:'imineo',lang:'fr',name:'Imineo Documentaires',color:'#5f3dc4',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJ9tHJbCa8ZoMbapfJLy0ZQ'},
+    {grp:'Français',id:'f24doc',lang:'fr',name:'France 24 Reportages',color:'#1c7ed6',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCCPCZNChQdGa9EkATeye4g'},
     {grp:'Espagnol',id:'dwdoces',lang:'es',name:'DW Documental',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQ1GpKa15ulyoQuxz7H4rng'},
   ]},
   {id:'health',name:'Santé',feeds:[
@@ -345,6 +350,7 @@ const CUR=()=>CATS.find(c=>c.id===cat).feeds;
 
 const CACHE_MIN=10,PER=25;
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
+const cut=t=>Array.from(t||'').slice(0,400).join('');
 const strip=h=>{try{return(new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
 function parseXml(src,xml){
   const doc=new DOMParser().parseFromString(xml,'text/xml');
@@ -355,14 +361,14 @@ function parseXml(src,xml){
     const link=(it.querySelector('link[rel=alternate]')||g('link'))?.getAttribute('href')||'';
     const title=(g('title')?.textContent||'').trim();
     return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,
-      summary:strip(g('summary')?.textContent||g('content')?.textContent||g('media:description')?.textContent).slice(0,400),
+      summary:cut(strip(g('summary')?.textContent||g('content')?.textContent||g('media:description')?.textContent)),
       image:g('media:thumbnail')?.getAttribute('url')||null,t:Date.parse(g('published')?.textContent||g('updated')?.textContent||'')||Date.now()}}).filter(x=>!/\/shorts\//.test(x.link));
   return nodes.slice(0,PER).map(it=>{
     const g=t=>it.getElementsByTagName(t)[0];
     const link=(g('link')?.textContent||'').trim();
     let title=(g('title')?.textContent||'').trim();if(/news\.google\.com/.test(src.url))title=title.replace(/\s+-\s+[^-]+$/,'');
     const media=g('enclosure')||g('media:content')||g('media:thumbnail');
-    return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:strip(g('description')?.textContent).slice(0,400),
+    return{id:'n'+hash(link||title),type:'news',source:src.id,title,link,summary:cut(strip(g('description')?.textContent)),
       image:media?.getAttribute('url')||null,t:Date.parse(g('pubDate')?.textContent||'')||Date.now()}});
 }
 const withTimeout=(url,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t))};
@@ -370,7 +376,7 @@ const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
   async src=>{const r=await withTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url),8000);
     const j=await r.json();if(j.status!=='ok'||!j.items?.length)throw new Error(j.message||'vide');
     return j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
-      title:/news\.google\.com/.test(src.url)?x.title.replace(/\s+-\s+[^-]+$/,''):x.title,link:x.link,summary:strip(x.description).slice(0,400),
+      title:/news\.google\.com/.test(src.url)?x.title.replace(/\s+-\s+[^-]+$/,''):x.title,link:x.link,summary:cut(strip(x.description)),
       image:x.thumbnail||x.enclosure?.link||null,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||Date.now()}))},
   async src=>{const r=await withTimeout('https://api.allorigins.win/get?url='+encodeURIComponent(src.url),10000);
     const j=await r.json();let c=j.contents||'';
@@ -435,7 +441,7 @@ const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 /* barre des sources */
 function renderSources(){
-  const btn=s=>{const st=s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
+  const btn=s=>{const st=blockedSrc(s.id)?`<small class="err">Bloquée dans ton pays</small>`:s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
     return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span ${s.id==='all'||s.id==='posts'?'':'data-notr'}>${esc(s.name)}</span>${st}</span></button>`};
   let h=btn({id:'all',name:'Tout le fil'})+(cat==='une'?btn({id:'posts',name:'Posts des membres'}):'');
   for(const g of [...new Set(CUR().map(f=>f.grp))])
@@ -450,6 +456,28 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!
   cat=b.dataset.c;try{localStorage.setItem('aalami-cat',cat)}catch(x){}
   filter='all';renderCats();renderSources();compose();loadNews()});
 /* vidéos YouTube : lecture dans le fil, sous-titres dans la langue choisie */
+// Vidéos refusées chez ce visiteur (pays bloqué, lecture intégrée interdite) : { idVidéo: idSource }
+let ytFail={};try{ytFail=JSON.parse(localStorage.getItem('aalami-ytfail')||'{}')||{}}catch(e){}
+const failsOf=src=>Object.values(ytFail).filter(x=>x===src).length;
+const blockedSrc=src=>failsOf(src)>=2;   // 2 vidéos refusées → la chaîne est masquée pour ce visiteur
+let ytReady=null;
+function loadYT(){
+  if(window.YT&&YT.Player)return Promise.resolve();
+  return ytReady||=new Promise((res,rej)=>{const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
+    const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=rej;document.head.appendChild(sc)});
+}
+async function playVideo(btn,it){
+  const v=btn.dataset.v,l=T.info?T.info.c:'fr';
+  const box=document.createElement('div');box.className='vid';const slot=document.createElement('div');box.appendChild(slot);btn.replaceWith(box);
+  const fail=()=>{ytFail[v]=it.source;try{localStorage.setItem('aalami-ytfail',JSON.stringify(ytFail))}catch(e){}
+    box.innerHTML=`<div class="vidmsg"><span>Cette vidéo n'est pas disponible dans ton pays.</span><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Regarder sur YouTube ↗</a></div>`;
+    if(blockedSrc(it.source)){toast('Chaîne bloquée dans ton pays : elle est masquée');setTimeout(()=>{renderSources();compose()},2500)}};
+  try{await loadYT()}catch(e){box.innerHTML=`<iframe src="${esc(ytEmbed(v))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
+  new YT.Player(slot,{host:'https://www.youtube-nocookie.com',videoId:v,
+    playerVars:{autoplay:1,rel:0,playsinline:1,hl:l,cc_load_policy:1,cc_lang_pref:l},
+    events:{onError:e=>{if([100,101,150].includes(e.data))fail()}}});   // 100 supprimée, 101/150 refusée ici
+}
 const ytId=u=>(String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)||[])[1]||null;
 function ytEmbed(id){const l=T.info?T.info.c:'fr';
   return`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${l}&cc_load_policy=1&cc_lang_pref=${l}`}
@@ -505,7 +533,7 @@ async function loadSocial(){
 function compose(){
   let all=[];
   if(cat==='une'&&(filter==='all'||filter==='posts'))all.push(...posts);
-  for(const f of CUR())if(filter==='all'||filter===f.id)all.push(...(news[f.id]||[]));
+  for(const f of CUR())if((filter==='all'&&!blockedSrc(f.id))||filter===f.id)all.push(...(news[f.id]||[]).filter(i=>!ytFail[ytId(i.link)]));
   const q=query.toLowerCase();
   if(q)all=all.filter(i=>`${i.title||''} ${i.summary||''} ${i.text||''} ${i.userId?fullName(U(i.userId)):''}`.toLowerCase().includes(q));
   all.sort((a,b)=>b.t-a.t);
@@ -534,7 +562,7 @@ async function load(){
 $('feed').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const art=b.closest('.post'),it=items.find(x=>x.id===art.dataset.id),a=b.dataset.a;
-  if(a==='play'){b.outerHTML=`<div class="vid"><iframe src="${esc(ytEmbed(b.dataset.v))}" title="Vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;return}
+  if(a==='play'){playVideo(b,it);return}
   if(!me&&(a==='like'||a==='focus'||a==='del')){toast('Remplis ton parcours de vie pour rejoindre Aalami');return}
   if(a==='like'){const on=!it.liked;
     try{await A.put('aa_like',it.id+'~'+me.id,{item:it.id,userId:me.id,on,t:Date.now()});

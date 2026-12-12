@@ -119,7 +119,9 @@
     }
   }
   function send(batch) {
-    var body = batch.map(function (s) { return 'q=' + encodeURIComponent(s); }).join('&');
+    // un emoji coupé en deux (texte tronqué) ferait planter l'encodage : on retire les demi-caractères
+    var clean = function (s) { return s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '$1'); };
+    var body = batch.map(function (s) { return 'q=' + encodeURIComponent(clean(s)); }).join('&');
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
     fetch('https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&tl=' + L.g, {
       method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body, signal: ctl ? ctl.signal : undefined
