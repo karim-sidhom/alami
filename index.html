@@ -403,6 +403,10 @@ T.addDict({
  "Sport":{ar:"رياضة",en:"Sport",zh:"体育"},
  "Science":{ar:"علوم",en:"Science",zh:"科学"},
  "Tech":{ar:"تكنولوجيا",en:"Tech",zh:"科技"},
+ "Auto & Moto":{ar:"سيارات ودراجات نارية",en:"Cars & Motorbikes",zh:"汽车与摩托"},
+ "Auto":{ar:"سيارات",en:"Cars",zh:"汽车"},
+ "Électrique":{ar:"كهربائية",en:"Electric",zh:"电动"},
+ "Moto":{ar:"دراجات نارية",en:"Motorbikes",zh:"摩托车"},
  "Culture & Arts":{ar:"ثقافة وفنون",en:"Culture & Arts",zh:"文化艺术"},
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
@@ -658,6 +662,19 @@ const CATS=[
     {grp:'',id:'wired',lang:'en',name:'Wired',color:'#212529',url:'https://www.wired.com/feed/rss'},
     {grp:'',id:'lemondepixels',lang:'fr',name:'Le Monde Pixels',color:'#212529',url:'https://www.lemonde.fr/pixels/rss_full.xml'},
   ]},
+  {id:'auto',name:'Auto & Moto',feeds:[
+    {grp:'Auto',id:'autocar',lang:'en',name:'Autocar',color:'#c92a2a',url:'https://www.autocar.co.uk/rss'},
+    {grp:'Auto',id:'caranddriver',lang:'en',name:'Car and Driver',color:'#212529',url:'https://www.caranddriver.com/rss/all.xml/'},
+    {grp:'Auto',id:'motor1',lang:'en',name:'Motor1',color:'#e03131',url:'https://www.motor1.com/rss/news/all/'},
+    {grp:'Auto',id:'motor1fr',lang:'fr',name:'Motor1 France',color:'#e03131',url:'https://fr.motor1.com/rss/news/all/'},
+    {grp:'Auto',id:'autoplus',lang:'fr',name:'Auto Plus',color:'#1864ab',url:'https://www.autoplus.fr/feed'},
+    {grp:'Auto',id:'autojournal',lang:'fr',name:'Auto Journal',color:'#e8590c',url:'https://www.autojournal.fr/feed/'},
+    {grp:'Auto',id:'ar_cars',lang:'ar',name:'سيارات · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+when:2d&hl=ar&gl=AE&ceid=AE:ar'},
+    {grp:'Électrique',id:'insideevs',lang:'en',name:'InsideEVs',color:'#2b8a3e',url:'https://insideevs.com/rss/news/all/'},
+    {grp:'Électrique',id:'electrek',lang:'en',name:'Electrek',color:'#37b24d',url:'https://electrek.co/feed/'},
+    {grp:'Moto',id:'rideapart',lang:'en',name:'RideApart',color:'#f08c00',url:'https://www.rideapart.com/rss/news/all/'},
+    {grp:'Moto',id:'repaire',lang:'fr',name:'Le Repaire des Motards',color:'#495057',url:'https://www.lerepairedesmotards.com/rss/actu.xml'},
+  ]},
   {id:'cult',name:'Culture & Arts',feeds:[
     {grp:'',id:'nytarts',lang:'en',name:'NYT Arts',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml'},
     {grp:'',id:'bbcarts',lang:'en',name:'BBC Arts',color:'#b80000',url:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'},
@@ -720,7 +737,7 @@ function parseXml(src,xml){
 }
 const withTimeout=(url,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t))};
 const RELAYS=[ // essayés dans l'ordre ; le premier qui répond gagne
-  async src=>{const r=await withTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url),8000);
+  async src=>{const r=await withTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url),12000);
     const j=await r.json();if(j.status!=='ok'||!j.items?.length)throw new Error(j.message||'vide');
     return j.items.slice(0,PER).map(x=>({id:'n'+hash(x.link||x.title),type:'news',source:src.id,
       title:/news\.google\.com/.test(src.url)?x.title.replace(/\s+-\s+[^-]+$/,''):x.title,link:x.link,summary:cut(strip(x.description)),

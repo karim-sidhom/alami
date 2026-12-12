@@ -50,6 +50,7 @@ Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sou
 - **Sport** : BBC Sport, ESPN, Sky Sports, The Guardian Sport, L'Équipe.
 - **Science** : BBC Science, Nature, ScienceDaily, NASA, The Guardian Science, Le Monde Sciences.
 - **Tech** : The Verge, Ars Technica, BBC Tech, Wired, Le Monde Pixels.
+- **Auto & Moto** : *Auto* : Autocar, Car and Driver, Motor1, Motor1 France, Auto Plus, Auto Journal, سيارات (Google Actualités). *Électrique* : InsideEVs, Electrek. *Moto* : RideApart, Le Repaire des Motards.
 - **Culture & Arts** : NYT Arts, BBC Arts, The Guardian Culture, The Guardian Art, Le Monde Culture, France 24 Culture.
 - **Documentaires** : des films complets et gratuits, lus directement dans le fil. Chaque langue a ses propres documentaires, et le visiteur ne voit que ceux de la langue qu'il a choisie. *العربية* : الجزيرة الوثائقية, DW وثائقية. *Français* : Documentaire Société, Imineo Documentaires, France 24 Reportages. *English* : DW Documentary, FRONTLINE (PBS), Free Documentary, CGTN Documentary. *中文* : CCTV纪录, DW 中文.
   Si une vidéo est refusée chez un visiteur (pays bloqué ou lecture intégrée interdite), un message s'affiche avec un lien vers YouTube. Après deux vidéos refusées sur une même chaîne, cette chaîne est masquée pour ce visiteur. ARTE a été retiré, car ses vidéos sont bloquées hors d'Europe.
