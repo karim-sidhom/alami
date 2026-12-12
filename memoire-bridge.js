@@ -101,7 +101,7 @@
     var b = document.getElementById('aalamiBar');
     if (!b) {
       b = document.createElement('div'); b.id = 'aalamiBar';
-      b.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 16px;background:#0b6e69;color:#fff;font:600 14px system-ui,sans-serif';
+      b.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 16px;background:linear-gradient(90deg,#132f7a,#1d43a6 55%,#163683);border-bottom:2px solid #d9b45a;color:#fff;font:600 14px system-ui,sans-serif';
       document.body.insertBefore(b, document.body.firstChild);
     }
     var txt = !myId && !params.get('u') ? 'Bienvenue sur Alami : pour vous inscrire, remplissez votre parcours de vie. Commencez par votre prénom.'

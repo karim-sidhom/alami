@@ -10,6 +10,7 @@ Pour le mettre en ligne, dépose tous les fichiers et le dossier `icons/` dans l
 | `aalami-store.js` | Lecture et écriture dans ta base Supabase (la même que la messagerie) |
 | `memoire-bridge.js` | Relie « Retrouver la mémoire » à cette base |
 | `aalami-lang.js` | Choix de la langue et traduction de tout le site |
+| `alami-media.js` | Rubriques Radio (reprise de Qitari) et Télé |
 | `manifest.webmanifest` | Fiche de l'application installable (nom, icônes, couleurs, raccourcis Messagerie et Parcours) |
 | `sw.js` | Service worker : rend Alami installable et l'ouvre même sans réseau |
 | `icons/` | Le sigle Alami : `sigle.png` (or détouré, utilisé dans le site) et les icônes de l'application |
@@ -40,6 +41,8 @@ Les rubriques s'affichent en onglets au-dessus du fil. Chacune a ses propres sou
 - **Culture & Arts** : NYT Arts, BBC Arts, The Guardian Culture, The Guardian Art, Le Monde Culture, France 24 Culture.
 - **Documentaires** : des films complets et gratuits, lus directement dans le fil. Chaque langue a ses propres documentaires, et le visiteur ne voit que ceux de la langue qu'il a choisie. *العربية* : الجزيرة الوثائقية, DW وثائقية. *Français* : Documentaire Société, Imineo Documentaires, France 24 Reportages. *English* : DW Documentary, FRONTLINE (PBS), Free Documentary, CGTN Documentary. *中文* : CCTV纪录, DW 中文.
   Si une vidéo est refusée chez un visiteur (pays bloqué ou lecture intégrée interdite), un message s'affiche avec un lien vers YouTube. Après deux vidéos refusées sur une même chaîne, cette chaîne est masquée pour ce visiteur. ARTE a été retiré, car ses vidéos sont bloquées hors d'Europe.
+- **Radio** : reprise de la rubrique radio de Qitari. On y trouve « إذاعتي », le poste rétro doré qui joue la playlist de Qitari, et « إذاعات العالم », toutes les radios du monde via Radio-Browser, avec les mêmes règles que dans Qitari (Tunisie en tête, choix du pays, recherche, Israël exclu). Lancer une radio coupe l'autre radio, la télé et les documentaires.
+- **Télé** : les principales chaînes d'info et de culture dans la langue du visiteur. Le bouton « En direct » ouvre le direct dans la page quand la chaîne diffuse en ce moment sur YouTube ; sinon, « Dernières vidéos » ou « Site officiel ». *العربية* : الجزيرة, العربية, سكاي نيوز عربية, فرانس 24, DW عربية, BBC عربي, TRT عربي ; الوطنية الأولى et الثانية (site officiel) ; الجزيرة الوثائقية, DW وثائقية. *Français* : France 24, franceinfo, TV5MONDE Info, euronews, BFMTV, LCI ; TV5MONDE, Documentaire Société, Imineo. *English* : Al Jazeera English, DW News, France 24 English, Sky News, euronews, CGTN, ABC News, NBC News ; DW Documentary, CGTN Documentary, FRONTLINE. *中文* : CCTV中文国际, CCTV新闻, TVBS新闻, DW 中文 ; CCTV纪录.
 - **Santé** : BBC Health, NYT Health, Le Monde Santé.
 
 Les posts des membres apparaissent dans « À la une ». Une rubrique ne charge ses sources que quand on l'ouvre.

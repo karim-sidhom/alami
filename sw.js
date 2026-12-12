@@ -1,10 +1,10 @@
 /* Alami — service worker : rend le site installable et l'ouvre même sans réseau (dernière version vue).
    Pages et fichiers du site : réseau d'abord, copie locale si hors ligne.
    Tout ce qui vient d'ailleurs (actus, base de données, traduction, YouTube) passe sans être gardé. */
-const VERSION = 'alami-v1';
+const VERSION = 'alami-v2';
 const SHELL = [
   './', 'index.html', 'memoire.html', 'messagerie.html',
-  'aalami-lang.js', 'aalami-store.js', 'memoire-bridge.js', 'manifest.webmanifest',
+  'aalami-lang.js', 'aalami-store.js', 'alami-media.js', 'memoire-bridge.js', 'manifest.webmanifest',
   'icons/sigle.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 

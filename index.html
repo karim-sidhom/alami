@@ -6,7 +6,7 @@
 <script src="aalami-lang.js"></script>
 <title>Alami · عالمي</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b6e69">
+<meta name="theme-color" content="#163683">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -52,9 +52,71 @@ button,label{cursor:pointer}
 @media(max-width:600px){.install{inset-inline-end:12px;bottom:12px;padding:6px 16px 6px 10px;font-size:14px}.install .sigil{height:46px}}
 #iosDlg .steps{margin:12px 0 0;padding-inline-start:20px;line-height:1.7}
 #iosDlg .sigil{height:80px;display:block;margin:0 auto 10px}
+
+/* ===== Radio (reprise de Qitari) ===== */
+.qradio{--gold:#ffd700;--gold2:#ffcc00;--gold3:#ffe566;--glass:rgba(255,255,255,.06);--glass-b:rgba(255,215,0,.25);display:grid;gap:16px}
+.qr-card{background:linear-gradient(170deg,#152a6b,#081640 70%);border:1px solid rgba(217,180,90,.55);border-radius:16px;padding:16px 14px 14px;color:#fff;box-shadow:0 6px 22px rgba(9,24,45,.25)}
+.qr-card h3{margin:0 0 8px;color:var(--gold3);font:800 17px 'Schibsted Grotesk',sans-serif}
+.vintage-radio-wrap{position:relative;display:flex;align-items:center;justify-content:center;margin-top:6px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.vintage-radio-body{position:relative;flex:1;min-height:96px;border-radius:16px;background:linear-gradient(160deg,#3a2413,#1c1006 60%,#120a04);border:2px solid var(--gold2);
+  box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,215,0,.12),inset 0 2px 6px rgba(255,255,255,.06);display:flex;align-items:center;gap:14px;padding:14px 16px;transition:transform .15s,box-shadow .15s;direction:ltr}
+.vintage-radio-wrap:active .vintage-radio-body{transform:scale(.97)}
+.vintage-radio-controls{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.vintage-radio-dial{width:100%;height:38px;border-radius:8px;background:linear-gradient(180deg,#0a1338,#020617);border:1.5px solid var(--gold);box-shadow:inset 0 2px 6px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:space-evenly;overflow:hidden;position:relative}
+.vintage-radio-dial::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,215,0,.35) 0 1px,transparent 1px 12px)}
+.vintage-radio-dial .radio-freq{font-size:9px;color:var(--gold3);z-index:1;letter-spacing:.5px}
+.vintage-radio-needle{position:absolute;top:2px;bottom:2px;width:2px;background:#ff3b3b;box-shadow:0 0 6px #ff3b3b;left:38%;z-index:2;animation:radioNeedleDrift 4s ease-in-out infinite}
+@keyframes radioNeedleDrift{0%,100%{left:30%}50%{left:66%}}
+.vintage-radio-knobs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inox-knob{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#c7c9cf 40%,#8b8f99 72%,#5a5d66);box-shadow:0 2px 4px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.3);position:relative;flex-shrink:0}
+.inox-knob::after{content:'';position:absolute;top:3px;left:50%;width:2px;height:6px;background:#3a3d45;transform:translateX(-50%);border-radius:1px}
+.vintage-radio-sphere{flex-shrink:0;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff6d8,var(--gold3) 30%,var(--gold2) 62%,#a9760b 100%);border:2px solid var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 0 8px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;place-items:center;padding:12px}
+.vintage-radio-sphere span{width:6px;height:6px;border-radius:50%;background:rgba(2,11,46,.75)}
+.belle-epoque-btn{width:38px;height:38px;border-radius:50%;flex-shrink:0;position:relative;background:radial-gradient(circle at 35% 28%,#fff3c4,var(--gold3) 32%,var(--gold2) 60%,#8a5a12 100%);border:2.5px solid #7a4e10;box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 8px rgba(0,0,0,.35);transition:box-shadow .25s}
+.belle-epoque-btn::before{content:'';position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(122,78,16,.55)}
+.belle-epoque-btn::after{content:'';position:absolute;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:#6b430c;transform:translate(-50%,-50%)}
+.vintage-radio-wrap.radio-on .belle-epoque-btn{box-shadow:0 0 14px 4px rgba(46,224,106,.85),inset 0 0 0 2px rgba(255,255,255,.3)}
+.vintage-radio-caption{text-align:center;font-size:12px;color:var(--gold3);margin-top:8px;opacity:.9}
+.world-radio-panel{padding:0;overflow:hidden}
+.world-radio-head{padding:14px 16px 10px;border-bottom:1px solid var(--glass-b)}
+.world-radio-head h3{margin:0}
+.world-radio-body{padding:10px 14px 14px;max-height:60vh;overflow-y:auto}
+.world-radio-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.world-radio-row select,.world-radio-row input{flex:1;min-width:150px;background:rgba(0,0,0,.3);border:1px solid var(--glass-b);color:#fff;border-radius:8px;padding:9px 10px;font-size:16px}
+.world-radio-row option{color:#111}
+.world-radio-tn-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,.14);border:1px solid var(--gold2);color:var(--gold3);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.world-radio-status{text-align:center;font-size:13px;color:#c9d2ff;padding:12px 0;opacity:.85}
+.world-radio-list{display:flex;flex-direction:column;gap:6px}
+.world-radio-item{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--glass-b);border-radius:12px;padding:9px 10px;cursor:pointer;transition:background .15s;min-height:52px}
+.world-radio-item:hover{background:rgba(255,215,0,.1)}
+.world-radio-item.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.world-radio-item .wr-fav{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#0a1338;flex-shrink:0}
+.world-radio-item .wr-info{flex:1;min-width:0}
+.world-radio-item .wr-name{font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.world-radio-item .wr-meta{font-size:11.5px;color:var(--gold3);opacity:.85}
+.world-radio-item .wr-play{font-size:16px;flex-shrink:0}
+.world-radio-player{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--glass-b);background:rgba(0,0,0,.25);position:sticky;bottom:0}
+.world-radio-player .wr-now{flex:1;min-width:0;font-size:13px;color:var(--gold3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.world-radio-player button{background:var(--gold2);border:none;border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer;flex-shrink:0}
+/* ===== Télé ===== */
+.tvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.tvcard{background:var(--card);border-radius:14px;box-shadow:0 1px 2px #0000001a;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.tvcard .av{width:52px;height:52px;font-size:17px}
+.tvname{font-weight:700}
+.tvbtns{display:flex;flex-direction:column;gap:6px;width:100%}
+.tvbtn{display:block;border:0;border-radius:8px;min-height:40px;padding:9px 10px;background:linear-gradient(90deg,#132f7a,#1d43a6);color:#fff;font-weight:600;text-decoration:none;font-size:14px;cursor:pointer}
+.tvbtn.ghost{background:var(--hover);color:var(--ink)}
+.tvplayer{background:#000;border-radius:14px;overflow:hidden;margin-bottom:16px;border:2px solid #d9b45a;position:sticky;top:74px;z-index:3}
+.tvframe{aspect-ratio:16/9}
+.tvframe iframe{width:100%;height:100%;border:0;display:block}
+.tvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#0b1a40;color:#fff}
+.tvbar b{flex:1;min-width:120px}
+.tvlink{border:1px solid rgba(217,180,90,.6);background:none;color:#f3d68c;border-radius:8px;padding:6px 10px;font-weight:600;text-decoration:none;font-size:13px;cursor:pointer}
+.tvnote{color:var(--mute);font-size:13.5px}
+@media(max-width:600px){.tvplayer{top:62px}.tvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#132f7a,#1d43a6 55%,#163683);border-bottom:2px solid #d9b45a;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px}
 .logo{display:flex;align-items:center;gap:8px;font:800 24px 'Schibsted Grotesk',sans-serif}
 .logo .ar{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:700;font-size:20px;opacity:.85;margin-inline-start:6px}
 .logo svg{width:34px;height:34px}
@@ -199,6 +261,9 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
       </div>
     </section>
     <div id="feed"><div class="card empty">Chargement du fil…</div></div>
+    <section id="radioView" hidden></section>
+    <section id="tvView" hidden></section>
+    <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
   </main>
 </div>
 
@@ -220,6 +285,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 <div class="toast" id="toast" role="status"></div>
 
 <script src="aalami-store.js"></script>
+<script src="alami-media.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -279,6 +345,15 @@ T.addDict({
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
+ "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
+ "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
+ "● En direct":{ar:"● مباشر",en:"● Live",zh:"● 直播"},
+ "▶ Regarder":{ar:"▶ شاهد",en:"▶ Watch",zh:"▶ 观看"},
+ "Site officiel ↗":{ar:"الموقع الرسمي ↗",en:"Official site ↗",zh:"官方网站 ↗"},
+ "Dernières vidéos":{ar:"أحدث الفيديوهات",en:"Latest videos",zh:"最新视频"},
+ "Direct":{ar:"مباشر",en:"Live",zh:"直播"},
+ "Fermer":{ar:"إغلاق",en:"Close",zh:"关闭"},
+ "Le direct s'affiche quand la chaîne diffuse en ce moment sur YouTube. Sinon, utilise « Dernières vidéos » ou le site officiel.":{ar:"يظهر البث المباشر عندما تبث القناة الآن على يوتيوب. وإلا استعمل «أحدث الفيديوهات» أو الموقع الرسمي.",en:"Live appears when the channel is streaming on YouTube right now. Otherwise use “Latest videos” or the official site.",zh:"频道正在 YouTube 直播时会显示直播；否则请使用“最新视频”或官方网站。"},
  "Arabe":{ar:"بالعربية",en:"Arabic",zh:"阿拉伯语"},
  "Anglais":{ar:"بالإنجليزية",en:"English",zh:"英语"},
  "Français":{ar:"بالفرنسية",en:"French",zh:"法语"},
@@ -436,9 +511,12 @@ const CATS=[
     {grp:'',id:'nythealth',lang:'en',name:'NYT Health',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml'},
     {grp:'',id:'lemondesante',lang:'fr',name:'Le Monde Santé',color:'#212529',url:'https://www.lemonde.fr/sante/rss_full.xml'},
   ]},
+  {id:'radio',name:'Radio',view:'radio',feeds:[]},
+  {id:'tv',name:'Télé',view:'tv',feeds:[]},
 ];
 const ALL=CATS.flatMap(c=>c.feeds);
 let cat='une';try{const c=localStorage.getItem('aalami-cat');if(CATS.some(x=>x.id===c))cat=c}catch(e){}
+const VIEW=()=>CATS.find(c=>c.id===cat)?.view||'';
 const CUR=()=>{const c=CATS.find(c=>c.id===cat);
   if(!c.byLang)return c.feeds;
   const l=window.AalamiLang?.info?.c||'fr';return c.feeds.filter(f=>f.lang===l)};
@@ -490,6 +568,7 @@ async function fetchFeed(src){
 }
 let news={};
 async function loadNews(){
+  if(VIEW())return;
   const todo=[...CUR()];let t=null;
   const refresh=()=>{if(!t)t=setTimeout(()=>{t=null;renderSources();if(document.activeElement?.tagName!=='INPUT')compose()},400)};
   async function worker(){
@@ -536,6 +615,7 @@ const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 /* barre des sources */
 function renderSources(){
+  if(VIEW()){$('srcs').innerHTML='';return}
   const btn=s=>{const st=blockedSrc(s.id)?`<small class="err">Bloquée dans ton pays</small>`:s.ok===false?`<small class="err">Flux indisponible</small>`:s.at?`<small>Mis à jour ${ago(s.at).toLowerCase()}</small>`:'';
     return `<button class="src ${filter===s.id?'on':''}" data-s="${esc(s.id)}">${av(s.name,s.color)}<span><span ${s.id==='all'||s.id==='posts'?'':'data-notr'}>${esc(s.name)}</span>${st}</span></button>`};
   let h=btn({id:'all',name:'Tout le fil'})+(cat==='une'?btn({id:'posts',name:'Posts des membres'}):'');
@@ -563,6 +643,7 @@ function loadYT(){
     const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=rej;document.head.appendChild(sc)});
 }
 async function playVideo(btn,it){
+  window.AlamiMedia?.pauseAll();
   const v=btn.dataset.v,l=T.info?T.info.c:'fr';
   const box=document.createElement('div');box.className='vid';const slot=document.createElement('div');box.appendChild(slot);btn.replaceWith(box);
   const fail=()=>{ytFail[v]=it.source;try{localStorage.setItem('aalami-ytfail',JSON.stringify(ytFail))}catch(e){}
@@ -626,6 +707,9 @@ async function loadSocial(){
   cmts=c.map(r=>r.data).filter(x=>x&&x.item).sort((a,b)=>a.t-b.t);
 }
 function compose(){
+  const v=VIEW();
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';
+  if(v){if(me)$('comp').hidden=true;window.AlamiMedia?.show(v);return}
   let all=[];
   if(cat==='une'&&(filter==='all'||filter==='posts'))all.push(...posts);
   for(const f of CUR())if((filter==='all'&&!blockedSrc(f.id))||filter===f.id)all.push(...(news[f.id]||[]).filter(i=>!ytFail[ytId(i.link)]));

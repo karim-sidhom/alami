@@ -1,0 +1,285 @@
+/* Alami — rubriques « Radio » et « Télé ».
+   Radio : reprise de la rubrique radio de Qitari (قِطَاري) :
+     • « إذاعتي » : le poste rétro doré qui joue la playlist de Qitari, sans quitter la page ;
+     • « إذاعات العالم » : toutes les radios du monde via Radio-Browser (service public gratuit, sans clé),
+       Tunisie en tête, choix du pays, recherche — mêmes règles que dans Qitari.
+   Télé : les principales chaînes d'info et de culture dans la langue du visiteur,
+     avec le direct dans la page (YouTube) quand la chaîne en diffuse un, et le lien vers son site officiel. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var LANG = (window.AalamiLang && AalamiLang.info && AalamiLang.info.c) || 'fr';
+  var built = {};
+
+  /* ---------------- RADIO (Qitari) ---------------- */
+  var RADIO_TRACKS = [
+    { name: 'سألتُ الريح', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/%D8%B3%D8%A3%D9%84%D8%AA%D9%8F%20%D8%A7%D9%84%D8%B1%D9%8A%D8%AD%20(1).mp3' },
+    { name: 'سألتُ الريح (أصلي)', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/%D8%B3%D8%A3%D9%84%D8%AA%D9%8F%20%D8%A7%D9%84%D8%B1%D9%8A%D8%AD.mp3' },
+    { name: 'سألتُ الريح III', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/%D8%B3%D8%A3%D9%84%D8%AA%D9%8F%20%D8%A7%D9%84%D8%B1%D9%8A%D8%AD%20(3).mp3' },
+    { name: 'سُلَّم العز', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/%D8%B3%D9%8F%D9%84%D9%8E%D9%85%D9%85%20%D8%A7%D9%84%D8%B9%D8%B2%20(2).mp3' },
+    { name: 'سُلَّم العز II', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/%D8%B3%D9%8F%D9%84%D9%8E%D9%85%D9%85%20%D8%A7%D9%84%D8%B9%D8%B2%20(3).mp3' },
+    { name: 'سُلَّم العز (أصلي)', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/%D8%B3%D9%8F%D9%84%D9%8E%D9%85%D9%85%20%D8%A7%D9%84%D8%B9%D8%B2.mp3' },
+    { name: 'Quarter In The Dryer — Remix', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/Quarter%20In%20The%20Dryer%20(Remix)%20(2).mp3' },
+    { name: 'Quarter In The Dryer — Remix II', url: 'https://raw.githubusercontent.com/karim-sidhom/kieda/main/Quarter%20In%20The%20Dryer%20(Remix)%20(3).mp3' }
+  ];
+
+  function buildRadio(root) {
+    root.innerHTML =
+      '<div class="qradio">' +
+      '<div class="qr-card">' +
+      '  <h3>📻 إذاعتي</h3>' +
+      '  <div class="vintage-radio-wrap" id="vintageRadioWrap" role="button" tabindex="0" aria-label="إذاعتي">' +
+      '    <div class="vintage-radio-body">' +
+      '      <div class="vintage-radio-sphere">' + new Array(13).join('<span></span>') + '</div>' +
+      '      <div class="vintage-radio-controls">' +
+      '        <div class="vintage-radio-dial" data-notr><div class="vintage-radio-needle"></div>' +
+      '          <span class="radio-freq">88</span><span class="radio-freq">92</span><span class="radio-freq">96</span><span class="radio-freq">100</span><span class="radio-freq">104</span><span class="radio-freq">108</span></div>' +
+      '        <div class="vintage-radio-knobs"><span class="belle-epoque-btn"></span><span class="inox-knob"></span><span class="inox-knob"></span><span class="inox-knob"></span></div>' +
+      '      </div>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="vintage-radio-caption" id="vintageRadioCaption">اضغط للتشغيل 🔊 / اضغط مجدداً للإيقاف — بدون مغادرة الصفحة</div>' +
+      '</div>' +
+      '<div class="qr-card world-radio-panel">' +
+      '  <div class="world-radio-head"><h3>🌍 إذاعات العالم</h3></div>' +
+      '  <div class="world-radio-body">' +
+      '    <div class="world-radio-tn-chip" id="wrTunisiaChip">🇹🇳 إذاعات تونس</div>' +
+      '    <div class="world-radio-row"><select id="wrCountrySelect"><option value="">— اختر دولة —</option></select>' +
+      '      <input type="text" id="wrSearchInput" placeholder="ابحث عن إذاعة..."></div>' +
+      '    <div id="wrStatus" class="world-radio-status">اضغط "إذاعات تونس" أو اختر دولة للبدء</div>' +
+      '    <div class="world-radio-list" id="wrList"></div>' +
+      '  </div>' +
+      '  <div class="world-radio-player" id="wrPlayerBar" style="display:none"><button type="button" id="wrPlayerToggle">⏸️</button><div class="wr-now" id="wrNowPlaying">--</div></div>' +
+      '</div>' +
+      '</div>';
+
+    /* ── إذاعتي ── */
+    var w = $('vintageRadioWrap'), caption = $('vintageRadioCaption'), audio = $('qitariRadioAudio');
+    var isOn = false, curIdx = -1, defaultCaption = caption.textContent;
+    function loadAndPlay(idx) {
+      curIdx = idx; var t = RADIO_TRACKS[idx];
+      audio.src = t.url; audio.load();
+      var p = audio.play();
+      if (p && p.then) p.then(function () { caption.textContent = '📻 ' + t.name; })
+        .catch(function () { isOn = false; w.classList.remove('radio-on'); caption.textContent = defaultCaption; });
+    }
+    function nextTrack() { loadAndPlay((curIdx + 1) % RADIO_TRACKS.length); }
+    audio.addEventListener('ended', nextTrack);
+    audio.addEventListener('error', function () { if (isOn) nextTrack(); });
+    function fireUp() {
+      if (!isOn) {
+        isOn = true; w.classList.add('radio-on');
+        api.pauseAll('mine');
+        if (curIdx === -1) loadAndPlay(Math.floor(Math.random() * RADIO_TRACKS.length));
+        else { var p = audio.play(); if (p && p.then) p.then(function () { caption.textContent = '📻 ' + RADIO_TRACKS[curIdx].name; }); }
+      } else { audio.pause(); w.classList.remove('radio-on'); caption.textContent = defaultCaption; isOn = false; }
+    }
+    w.addEventListener('click', fireUp);
+    w.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fireUp(); } });
+    stoppers.mine = function () { if (isOn) { audio.pause(); w.classList.remove('radio-on'); caption.textContent = defaultCaption; isOn = false; } };
+
+    /* ── إذاعات العالم (Radio-Browser) ── */
+    var tnChip = $('wrTunisiaChip'), countrySelect = $('wrCountrySelect'), searchInput = $('wrSearchInput');
+    var statusEl = $('wrStatus'), listEl = $('wrList'), playerBar = $('wrPlayerBar'), playerToggle = $('wrPlayerToggle');
+    var nowPlayingEl = $('wrNowPlaying'), wAudio = $('worldRadioAudio');
+    var API_HOSTS = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info'];
+    var activeHost = null, currentStations = [], currentPlayingIdx = -1, isPlaying = false, countriesLoaded = false;
+    function apiFetch(path) {
+      var hosts = activeHost ? [activeHost].concat(API_HOSTS.filter(function (h) { return h !== activeHost; })) : API_HOSTS, i = 0;
+      function tryHost() {
+        if (i >= hosts.length) return Promise.reject(new Error('all hosts failed'));
+        var host = hosts[i++];
+        return fetch(host + path).then(function (r) { if (!r.ok) throw new Error('bad status'); activeHost = host; return r.json(); })
+          .catch(function () { return tryHost(); });
+      }
+      return tryHost();
+    }
+    function setStatus(txt) { statusEl.textContent = txt; }
+    function safe(u) { return /^https?:\/\//.test(u || '') ? u : ''; }
+    function renderStations(stations) {
+      currentStations = stations; listEl.innerHTML = '';
+      if (!stations.length) { setStatus('لا توجد نتائج'); return; }
+      setStatus(stations.length + ' إذاعة');
+      stations.forEach(function (st, idx) {
+        var item = document.createElement('div');
+        item.className = 'world-radio-item' + (idx === currentPlayingIdx ? ' playing' : '');
+        var fav = safe(st.favicon);
+        item.innerHTML = (fav ? '<img class="wr-fav" src="' + esc(fav) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<div class="wr-fav"></div>') +
+          '<div class="wr-info"><div class="wr-name" data-notr>' + esc(st.name || '—') + '</div>' +
+          '<div class="wr-meta">' + esc((st.countryFlag || '') + (st.country ? ' ' + st.country : '') + (st.bitrate ? ' · ' + st.bitrate + 'kbps' : '')) + '</div></div>' +
+          '<div class="wr-play">' + (idx === currentPlayingIdx && isPlaying ? '🔊' : '▶️') + '</div>';
+        item.addEventListener('click', function () { playStation(idx); });
+        listEl.appendChild(item);
+      });
+    }
+    function playStation(idx) {
+      var st = currentStations[idx]; if (!st) return;
+      var url = st.url_resolved || st.url; if (!url) return;
+      api.pauseAll('world');
+      currentPlayingIdx = idx; wAudio.src = url; wAudio.load();
+      var p = wAudio.play(); isPlaying = true;
+      playerBar.style.display = 'flex'; playerToggle.textContent = '⏸️'; nowPlayingEl.textContent = '📻 ' + (st.name || '');
+      if (p && p.catch) p.catch(function () { isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة'; });
+      renderStations(currentStations);
+    }
+    playerToggle.addEventListener('click', function () {
+      if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; }
+      else { api.pauseAll('world'); var p = wAudio.play(); isPlaying = true; playerToggle.textContent = '⏸️'; if (p && p.catch) p.catch(function () {}); }
+    });
+    wAudio.addEventListener('error', function () { isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة، جرّب إذاعة أخرى'; });
+    stoppers.world = function () { if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; } };
+    function codeToFlag(cc) { if (!cc || cc.length !== 2) return ''; var A = 0x1F1E6; cc = cc.toUpperCase(); return String.fromCodePoint(A + cc.charCodeAt(0) - 65) + String.fromCodePoint(A + cc.charCodeAt(1) - 65); }
+    function mapStation(s) { return { name: s.name, url: s.url, url_resolved: s.url_resolved, favicon: s.favicon, country: s.country, countrycode: s.countrycode, bitrate: s.bitrate, countryFlag: s.countrycode ? codeToFlag(s.countrycode) : '' }; }
+    // règle reprise de Qitari : Israël exclu des pays et des radios
+    function excludeIsrael(st) { return (st || []).filter(function (s) { return s.countrycode !== 'IL' && s.country !== 'Israel'; }); }
+    function loadTunisia() {
+      setStatus('جاري تحميل إذاعات تونس...'); listEl.innerHTML = '';
+      apiFetch('/json/stations/bycountrycodeexact/TN?hidebroken=true&order=clickcount&reverse=true&limit=150')
+        .then(function (d) { var s = (d || []).map(mapStation); if (!s.length) { setStatus('لم يتم العثور على إذاعات تونسية حالياً'); return; } renderStations(s); })
+        .catch(function () { setStatus('تعذّر الاتصال بخدمة الإذاعات، تحقق من الإنترنت'); });
+    }
+    function loadCountries() {
+      if (countriesLoaded) return;
+      apiFetch('/json/countries').then(function (data) {
+        countriesLoaded = true;
+        var list = (data || []).filter(function (c) { return c.stationcount > 0 && c.name !== 'Israel'; }).sort(function (a, b) { return b.stationcount - a.stationcount; });
+        var tn = list.find(function (c) { return c.name === 'Tunisia'; }), rest = list.filter(function (c) { return c.name !== 'Tunisia'; });
+        (tn ? [tn].concat(rest) : list).forEach(function (c) {
+          var o = document.createElement('option'); o.value = c.name;
+          o.textContent = (c.name === 'Tunisia' ? '🇹🇳 ' : '') + c.name + ' (' + c.stationcount + ')';
+          countrySelect.appendChild(o);
+        });
+      }).catch(function () {});
+    }
+    function loadByCountry(name) {
+      setStatus('جاري تحميل إذاعات ' + name + '...'); listEl.innerHTML = '';
+      apiFetch('/json/stations/bycountry/' + encodeURIComponent(name) + '?hidebroken=true&order=clickcount&reverse=true&limit=200')
+        .then(function (d) { var s = excludeIsrael((d || []).map(mapStation)); if (!s.length) { setStatus('لا توجد إذاعات لهذه الدولة'); return; } renderStations(s); })
+        .catch(function () { setStatus('تعذّر الاتصال بخدمة الإذاعات'); });
+    }
+    function searchStations(term) {
+      if (!term) { renderStations(currentStations); return; }
+      setStatus('جاري البحث...');
+      apiFetch('/json/stations/search?name=' + encodeURIComponent(term) + '&hidebroken=true&order=clickcount&reverse=true&limit=100')
+        .then(function (d) { renderStations(excludeIsrael((d || []).map(mapStation))); })
+        .catch(function () { setStatus('تعذّر البحث'); });
+    }
+    var deb = null;
+    searchInput.addEventListener('input', function () { clearTimeout(deb); var v = searchInput.value.trim(); deb = setTimeout(function () { searchStations(v); }, 450); });
+    tnChip.addEventListener('click', function () { searchInput.value = ''; countrySelect.value = ''; loadTunisia(); });
+    countrySelect.addEventListener('change', function () { if (countrySelect.value) { searchInput.value = ''; loadByCountry(countrySelect.value); } });
+    loadCountries(); loadTunisia();
+  }
+
+  /* ---------------- TÉLÉ ---------------- */
+  // yt = chaîne YouTube (direct dans la page quand elle diffuse), site = site officiel
+  var TV = {
+    ar: [
+      ['أخبار', [
+        { n: 'الجزيرة', yt: 'UCfiwzLy-8yKzIbsmZTzxDgw', site: 'https://www.aljazeera.net/live', c: '#c8932c' },
+        { n: 'العربية', yt: 'UCahpxixMCwoANAftn6IxkTg', site: 'https://www.alarabiya.net/live-stream', c: '#1864ab' },
+        { n: 'سكاي نيوز عربية', yt: 'UCIJXOvggjKtCagMfxvcCzAA', site: 'https://www.skynewsarabia.com/live', c: '#0b7285' },
+        { n: 'فرانس 24 عربي', yt: 'UCdTyuXgmJkG_O8_75eqej-w', site: 'https://www.france24.com/ar/', c: '#1c7ed6' },
+        { n: 'DW عربية', yt: 'UC30ditU5JI16o5NbFsHde_Q', site: 'https://www.dw.com/ar/', c: '#0c8599' },
+        { n: 'BBC عربي', yt: 'UCelk6aHijZq-GJBBB9YpReA', site: 'https://www.bbc.com/arabic', c: '#b80000' },
+        { n: 'TRT عربي', yt: 'UC5GvVahlgulCyo4cshSmbcg', site: 'https://www.trtarabi.com/', c: '#e03131' }]],
+      ['تونس', [
+        { n: 'الوطنية الأولى', site: 'https://www.watania1.tn/', c: '#c92a2a' },
+        { n: 'الوطنية الثانية', site: 'https://www.watania2.tn/', c: '#e8590c' }]],
+      ['ثقافة ووثائقيات', [
+        { n: 'الجزيرة الوثائقية', yt: 'UC0LSnqrwqtMwl2YwfUpO66g', vod: 1, site: 'https://doc.aljazeera.net/', c: '#c8932c' },
+        { n: 'DW وثائقية', yt: 'UCET6sWl4Xcu-U8Ka9PJPrwA', vod: 1, site: 'https://www.dw.com/ar/', c: '#0c8599' }]]
+    ],
+    fr: [
+      ['Info', [
+        { n: 'France 24', yt: 'UCCCPCZNChQdGa9EkATeye4g', site: 'https://www.france24.com/fr/direct', c: '#1c7ed6' },
+        { n: 'franceinfo', yt: 'UCO6K_kkdP-lnSCiO3tPx7WA', site: 'https://www.francetvinfo.fr/en-direct/tv.html', c: '#e8590c' },
+        { n: 'TV5MONDE Info', yt: 'UCzKH70qfN_yuXq3s91fdwmg', site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
+        { n: 'euronews', yt: 'UCW2QcKZiU8aUGg4yxCIditg', site: 'https://fr.euronews.com/live', c: '#1971c2' },
+        { n: 'BFMTV', yt: 'UCXwDLMDV86ldKoFVc_g8P0g', site: 'https://www.bfmtv.com/en-direct/', c: '#1c3d6e' },
+        { n: 'LCI', yt: 'UCewhc0fvja891XkpIPGRMxQ', site: 'https://www.tf1info.fr/direct/', c: '#c92a2a' }]],
+      ['Culture et documentaires', [
+        { n: 'TV5MONDE', yt: 'UCJsZHPR1jqKu-soDmKNMBFg', vod: 1, site: 'https://www.tv5monde.com/', c: '#5f3dc4' },
+        { n: 'Documentaire Société', yt: 'UCYFI5PGuw_34XaA3SGDkQOQ', vod: 1, c: '#364fc7' },
+        { n: 'Imineo Documentaires', yt: 'UCJ9tHJbCa8ZoMbapfJLy0ZQ', vod: 1, c: '#7048e8' }]]
+    ],
+    en: [
+      ['News', [
+        { n: 'Al Jazeera English', yt: 'UCNye-wNBqNL5ZzHSJj3l8Bg', site: 'https://www.aljazeera.com/live', c: '#c8932c' },
+        { n: 'DW News', yt: 'UCknLrEdhRCp1aegoMqRaCZg', site: 'https://www.dw.com/en/', c: '#0c8599' },
+        { n: 'France 24 English', yt: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', site: 'https://www.france24.com/en/live', c: '#1c7ed6' },
+        { n: 'Sky News', yt: 'UCoMdktPbSTixAyNGwb-UYkQ', site: 'https://news.sky.com/watch-live', c: '#c92a2a' },
+        { n: 'euronews', yt: 'UCSrZ3UV4jOidv8ppoVuvW9Q', site: 'https://www.euronews.com/live', c: '#1971c2' },
+        { n: 'CGTN', yt: 'UCgrNz-aDmcr2uuto8_DL2jg', site: 'https://www.cgtn.com/tv', c: '#c2255c' },
+        { n: 'ABC News', yt: 'UCBi2mrWuNuyYy4gbM6fU18Q', site: 'https://abcnews.go.com/Live', c: '#343a40' },
+        { n: 'NBC News', yt: 'UCeY0bbntWzzVIaj2z3QigXg', site: 'https://www.nbcnews.com/now', c: '#5c940d' }]],
+      ['Culture & documentaries', [
+        { n: 'DW Documentary', yt: 'UCW39zufHfsuGgpLviKh297Q', vod: 1, site: 'https://www.dw.com/en/', c: '#0c8599' },
+        { n: 'CGTN Documentary', yt: 'UCq2Cg1w0sfmo_HcxbUMsXqA', vod: 1, site: 'https://www.cgtn.com/tv', c: '#c2255c' },
+        { n: 'FRONTLINE (PBS)', yt: 'UC3ScyryU9Oy9Wse3a8OAmYQ', vod: 1, site: 'https://www.pbs.org/wgbh/frontline/', c: '#c92a2a' }]]
+    ],
+    zh: [
+      ['新闻', [
+        { n: 'CCTV中文国际', yt: 'UCnAsZ46UTeFEgwOEwMezngQ', site: 'https://tv.cctv.com/live/cctv4/', c: '#c92a2a' },
+        { n: 'CCTV新闻', yt: 'UCcLK3j-XWdGBnt5bR9NJHaQ', site: 'https://tv.cctv.com/live/cctv13/', c: '#d6336c' },
+        { n: 'TVBS新闻', yt: 'UC5nwNW4KdC0SzrhF9BXEYOQ', site: 'https://news.tvbs.com.tw/live', c: '#1864ab' },
+        { n: 'DW 中文', yt: 'UC99XkAM3Y82ONvdpwUYmOZg', vod: 1, site: 'https://www.dw.com/zh/', c: '#0c8599' }]],
+      ['文化与纪录片', [
+        { n: 'CCTV纪录', yt: 'UCAYkj2Fz9EvAe2fGJEGMXnQ', vod: 1, site: 'https://tv.cctv.com/live/cctv9/', c: '#d6336c' }]]
+    ]
+  };
+  function ini(n) { return String(n).trim().split(/\s+/).map(function (w) { var m = w.replace(/^ال(?=\S{2})/, '').match(/[\p{L}\d]/u); return m ? m[0] : ''; }).filter(Boolean).slice(0, 2).join('').toUpperCase(); }
+  var liveUrl = function (id) { return 'https://www.youtube.com/embed/live_stream?channel=' + id + '&autoplay=1&hl=' + LANG; };
+  var vodUrl = function (id) { return 'https://www.youtube.com/embed/videoseries?list=UULF' + id.slice(2) + '&autoplay=1&rel=0&hl=' + LANG; };
+
+  function buildTV(root) {
+    var groups = TV[LANG] || TV.fr;
+    root.innerHTML =
+      '<div class="tvplayer" id="tvPlayer" hidden><div class="tvframe" id="tvFrame"></div>' +
+      '<div class="tvbar"><b id="tvNow" data-notr></b><button type="button" id="tvSwitch" class="tvlink"></button>' +
+      '<a id="tvSite" class="tvlink" target="_blank" rel="noopener">Site officiel ↗</a><button type="button" id="tvClose" class="tvlink">Fermer</button></div></div>' +
+      groups.map(function (g) {
+        return '<h3 class="sep" data-notr>' + esc(g[0]) + '</h3><div class="tvgrid">' + g[1].map(function (ch, i) {
+          return '<div class="tvcard"><div class="av" data-notr style="background:' + ch.c + '">' + esc(ini(ch.n)) + '</div>' +
+            '<div class="tvname" data-notr>' + esc(ch.n) + '</div><div class="tvbtns">' +
+            (ch.yt ? '<button type="button" class="tvbtn" data-yt="' + ch.yt + '" data-vod="' + (ch.vod ? 1 : '') + '" data-n="' + esc(ch.n) + '" data-site="' + esc(ch.site || '') + '">' +
+              (ch.vod ? '▶ Regarder' : '● En direct') + '</button>' : '') +
+            (ch.site ? '<a class="tvbtn ghost" href="' + esc(ch.site) + '" target="_blank" rel="noopener">Site officiel ↗</a>' : '') +
+            '</div></div>';
+        }).join('') + '</div>';
+      }).join('') +
+      '<p class="tvnote">Le direct s\'affiche quand la chaîne diffuse en ce moment sur YouTube. Sinon, utilise « Dernières vidéos » ou le site officiel.</p>';
+    var mode = 'live', cur = null;
+    function open(btn) {
+      cur = { id: btn.dataset.yt, n: btn.dataset.n, site: btn.dataset.site }; mode = btn.dataset.vod ? 'vod' : 'live';
+      api.pauseAll('tv'); show();
+    }
+    function show() {
+      $('tvFrame').innerHTML = '<iframe src="' + esc(mode === 'live' ? liveUrl(cur.id) : vodUrl(cur.id)) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="TV"></iframe>';
+      $('tvNow').textContent = (mode === 'live' ? '● ' : '▶ ') + cur.n;
+      $('tvSwitch').textContent = mode === 'live' ? 'Dernières vidéos' : 'Direct';
+      $('tvSite').hidden = !cur.site; if (cur.site) $('tvSite').href = cur.site;
+      $('tvPlayer').hidden = false; $('tvPlayer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('.tvbtn[data-yt]'); if (b) open(b);
+    });
+    $('tvSwitch').onclick = function () { mode = mode === 'live' ? 'vod' : 'live'; show(); };
+    $('tvClose').onclick = function () { stoppers.tv(); };
+    stoppers.tv = function () { $('tvFrame').innerHTML = ''; $('tvPlayer').hidden = true; };
+  }
+
+  /* ---------------- commun ---------------- */
+  var stoppers = {};
+  var api = {
+    // un seul son à la fois : lancer une radio ou une chaîne coupe les autres
+    pauseAll: function (except) { Object.keys(stoppers).forEach(function (k) { if (k !== except) try { stoppers[k](); } catch (e) {} }); },
+    show: function (view) {
+      var root = $(view === 'radio' ? 'radioView' : 'tvView');
+      if (!root || built[view]) return;
+      built[view] = true;
+      (view === 'radio' ? buildRadio : buildTV)(root);
+    }
+  };
+  window.AlamiMedia = api;
+})();
