@@ -476,7 +476,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
   <div class="clock" id="clock" data-notr aria-live="off"></div>
   <button class="langbtn" id="langBtn" type="button" data-notr aria-label="Langue · اللغة · Language · 语言"></button>
-  <a class="msgbtn" id="msgBtn" href="messagerie.html?code=alami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span><b class="nb" id="msgN" data-notr hidden></b></a>
+  <a class="msgbtn" id="msgBtn" href="messagerie.html" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span><b class="nb" id="msgN" data-notr hidden></b></a>
   <a class="me" id="me" href="memoire.html" title="Mon parcours" hidden></a>
 </header>
 
@@ -573,6 +573,24 @@ const isImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u||'');
 const av=(name,col,photo)=>`<div class="av" data-notr style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
 const fullName=u=>u?[u.first,u.last].filter(Boolean).join(' '):'Membre';
 const A=window.AalamiStore;
+/* ---------- chaque compte Alami a SES amis ----------
+   Les amis (contacts de la messagerie), l'identité de messagerie et les demandes sont rangés par compte.
+   Si un autre compte s'ouvre sur ce téléphone, on range les données du précédent et on sort celles du nouveau :
+   personne ne voit plus les amis d'un autre. Fait tout de suite, avant que les amis et les messages ne se chargent. */
+{
+  const KEYS=['shk_dev','ct_list','ct_reqseen','ct_pending','pair_name','pair_avatar','pair_code','gr_list','gr_migrated','qm_seen_ids','qm_seen_annex','e2e_pins','alami-notified'];
+  try{
+    const ls=localStorage,uid=String((A&&A.uid&&A.uid())||''),who=uid||'_anon',cur=ls.getItem('alami-owner');
+    if(cur===null){if(uid)ls.setItem('alami-owner',uid)}   // première fois : les données déjà là sont celles de ce compte
+    else if(cur!==who){
+      const snap={};KEYS.forEach(k=>{const v=ls.getItem(k);if(v!==null)snap[k]=v});
+      ls.setItem('alami-prof-'+cur,JSON.stringify(snap));
+      let nx={};try{nx=JSON.parse(ls.getItem('alami-prof-'+who)||'{}')||{}}catch(e){}
+      KEYS.forEach(k=>{if(nx[k]!=null)ls.setItem(k,nx[k]);else ls.removeItem(k)});
+      ls.setItem('alami-owner',who);
+    }
+  }catch(e){}
+}
 /* ---------- traductions de l'interface ---------- */
 const T=window.AalamiLang;
 T.addDict({
@@ -1120,12 +1138,14 @@ const CANAL='alami';
 async function syncMessagerie(){
   if(!me)return;
   let small='';if(me.photo){try{const r=await fetch(me.photo);small=await square(await r.blob(),128)}catch(e){}}
-  try{localStorage.setItem('pair_name',fullName(me).slice(0,20));localStorage.setItem('pair_code',CANAL);
+  try{localStorage.setItem('pair_name',fullName(me).slice(0,20));
     if(small)localStorage.setItem('pair_avatar',small);
-    // le canal « alami » devient le groupe « Alami » des membres (déjà là pour la messagerie)
+    // plus de groupe commun « alami » : il mettait tous les membres ensemble (chacun voyait tout le monde).
+    // On le retire, et on empêche la messagerie de le recréer à partir de l'ancien code.
+    if(localStorage.getItem('pair_code')===CANAL)localStorage.removeItem('pair_code');
+    localStorage.setItem('gr_migrated','1');
     let g=[];try{g=JSON.parse(localStorage.getItem('gr_list')||'[]')}catch(e){}
-    if(!Array.isArray(g))g=[];
-    if(!g.some(x=>x&&x.code===CANAL)){g.push({code:CANAL,name:'Alami · عالمي',added:Date.now()});localStorage.setItem('gr_list',JSON.stringify(g))}
+    if(Array.isArray(g)&&g.some(x=>x&&x.code===CANAL))localStorage.setItem('gr_list',JSON.stringify(g.filter(x=>!(x&&x.code===CANAL))));
   }catch(e){}
   $('msgBtn').href=`messagerie.html?name=${encodeURIComponent(fullName(me).slice(0,20))}`;
   friends.refresh();
