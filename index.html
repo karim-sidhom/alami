@@ -366,15 +366,23 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 /* prière, météo et amis : exactement la même hauteur que la case des horaires de prière (Salati) */
 #wx7,#friends{height:var(--salat-h,auto);box-sizing:border-box}
 #wx7{overflow-y:auto;scrollbar-width:none}#wx7::-webkit-scrollbar{display:none}
+#wx7 .wx7r .wx7p svg{width:var(--wxic,42px);max-width:100%}
+/* les 7 jours occupent toute la hauteur de la case, contenu réparti régulièrement */
+#wx7w:not([hidden]){height:100%;display:flex;flex-direction:column}
+#wx7w>.wx7r{flex:1 0 auto}
+#wx7 .wx7d{display:flex;flex-direction:column;justify-content:space-evenly}
+#wx7 .wx7f,#wx7 .wx7f svg{width:var(--wxhd,48px)}
 /* météo : dessins à leur taille d'origine ; seulement la phrase d'aide en moins et les deux températures sur une ligne */
 #wx7 .wx7tp b{display:inline;margin-inline-end:3px}
 #wx7 .wx7r+.wx7k{display:none}
-/* ordinateur : la place libre à droite de Farhoum sert aux 7 jours (côte à côte) */
+/* ordinateur, case basse : Farhoum à gauche, 7 jours à droite (choisi automatiquement si tout ne tient pas en hauteur) */
 @media(min-width:601px){
-  #wx7w{display:grid;grid-template-columns:minmax(190px,30%) 1fr;column-gap:10px;align-items:center}
-  #wx7 #wx7w>.wx7t{border-bottom:0;margin:0;padding:0 8px 0 0;border-inline-end:1px solid rgba(255,255,255,.1);align-self:stretch}
-  #wx7w>.wx7r{padding-inline-end:58px}
-  #wx7w>.wx7z,#wx7w>.wx7m{grid-column:1/-1}
+  #wx7.side #wx7w:not([hidden]){display:grid;grid-template-columns:minmax(170px,22%) 1fr;column-gap:10px;align-items:stretch}
+  #wx7.side #wx7w>.wx7t{align-items:center}
+
+  #wx7.side #wx7w>.wx7t{border-bottom:0;margin:0;padding:0 8px 0 0;border-inline-end:1px solid rgba(255,255,255,.1);align-self:stretch}
+  #wx7.side #wx7w>.wx7r{padding-inline-end:58px}
+  #wx7.side #wx7w>.wx7z,#wx7.side #wx7w>.wx7m{grid-column:1/-1}
 }
 /* téléphone : on resserre seulement les marges de l'en-tête */
 @media(max-width:600px){
@@ -413,7 +421,6 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .fr-win svg{position:absolute;inset:0;width:100%;height:100%}
 .fr-ticks,.fr-names{position:absolute;inset:0}
 .fr-ticks i{position:absolute;left:0;top:0;width:2px;height:var(--tk,30px);background:linear-gradient(#5a3a08,#2a1a05);border-radius:1px}
-.fr-ticks i.mk{width:7px;background:linear-gradient(#e03131,#8a1010)}
 .fr-names .fr{position:absolute;left:0;top:0;flex-direction:row;gap:0;white-space:nowrap;text-decoration:none;overflow:visible;
   will-change:transform,opacity;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;
   /* la plaque de la gourmette : or poli, bombée (reflet au centre, bords plus sombres), toutes de la même taille */
@@ -912,6 +919,27 @@ T.addDict({
 /* les trois cases (prière, météo, amis) ont exactement la hauteur de la case Salati */
 {const sb=$('salat'),fit=()=>{const h=sb.offsetHeight;if(h)document.documentElement.style.setProperty('--salat-h',h+'px')};
   fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(sb);addEventListener('resize',fit)}
+/* la météo remplit toute sa case : les dessins de Farhoum grandissent tant qu'il reste de la place en bas */
+{const box=$('wx7');let busy=false;
+  const fill=()=>{const w=$('wx7w');if(busy||!w||w.hidden||!w.querySelector('.wx7r'))return;busy=true;
+    const day=()=>w.querySelector('.wx7d'),room=()=>{const d=day();if(!d)return 0;let h=0;for(const c of d.children)h+=c.offsetHeight;
+      const cs=getComputedStyle(d);return d.clientHeight-h-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-6};
+    const set=(k,v)=>box.style.setProperty(k,Math.round(v)+'px');
+    const grow=()=>{set('--wxhd',48);let ic=42;set('--wxic',ic);
+      for(let k=0;k<8;k++){const r=room(),sv=day()?.querySelector('.wx7p svg');
+        if(Math.abs(r)<2)break;if(r>0&&sv&&sv.getBoundingClientRect().width<ic-2)break;   // la largeur de la colonne est atteinte
+        ic=Math.max(28,Math.min(110,ic+r*.9));set('--wxic',ic)}};
+    // d'abord Farhoum en haut et les 7 jours sur toute la largeur ; si ça dépasse (ordinateur, case basse) : côte à côte
+    box.classList.remove('side');grow();
+    if(innerWidth>600&&(w.scrollHeight>w.clientHeight+1||room()<0)){box.classList.add('side');grow();
+      set('--wxhd',Math.max(48,Math.min(110,box.clientHeight*.42)))}
+    else if(room()>0){/* il reste de la hauteur : Farhoum en haut grandit un peu */
+      const hd=Math.min(96,48+room());set('--wxhd',hd);if(w.scrollHeight>w.clientHeight+1||room()<0)set('--wxhd',48)}
+    busy=false};
+  const later=()=>requestAnimationFrame(fill);
+  if(window.MutationObserver)new MutationObserver(later).observe(box,{childList:true,subtree:true});
+  if(window.ResizeObserver)new ResizeObserver(later).observe(box);
+  addEventListener('resize',later)}
 /* intro : joue avec le son si le navigateur l'autorise, sinon sans le son + bouton « Activer le son » */
 (()=>{const box=$('intro');if(!box)return;const v=$('introVid');
   try{sessionStorage.setItem('alami-intro','1')}catch(e){}
@@ -2021,7 +2049,7 @@ const friends=(()=>{
     document.addEventListener('visibilitychange',go);
     return{bind(keep){const prev=keep&&items.length?items[((idx%items.length)+items.length)%items.length]?.getAttribute('href'):null;
       items=[...box.querySelectorAll('.fr-names .fr')];
-      if(!ticks.length){const tl=box.querySelector('.fr-ticks');ticks=Array.from({length:NT},(_,i)=>{const t=document.createElement('i');if(i%12===0)t.className='mk';tl.appendChild(t);return t})}
+      if(!ticks.length){const tl=box.querySelector('.fr-ticks');ticks=Array.from({length:NT},(_,i)=>{const t=document.createElement('i');tl.appendChild(t);return t})}
       let j=prev?items.findIndex(x=>x.getAttribute('href')===prev):0;if(j<0)j=0;
       const n=items.length;idx=j;geo();if(n){goal=ang=j*gap()}
       geo();place();loop();go()}};
