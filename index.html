@@ -2193,16 +2193,16 @@ var LG=[
 var CH={PL:{tn:"beIN Sports",fr:"Canal+"},PD:{tn:"beIN Sports",fr:"DAZN · Disney+"},SA:{tn:"STARZPLAY",fr:"DAZN"},
   BL1:{tn:"beIN Sports",fr:"beIN Sports"},FL1:{tn:"beIN Sports",fr:"Ligue 1+"},CL:{tn:"beIN Sports",fr:"Canal+"}};
 var TX={
- fr:{t:"⚽ Football",wk:"📺 Les grands matchs de la semaine",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
+ fr:{t:"⚽ Football",wk:"📺 Les matchs de la semaine et où les regarder",motw:"⭐ Le match de la semaine",tods:"Auj.",tapd:"Touche un jour pour voir ses matchs",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
    j:"J",dif:"Diff",pts:"Pts",load:"Chargement du football…",err:"Football indisponible pour l'instant.",none:"Pas encore de grand match annoncé cette semaine.",
    toF:"Voir le football",toW:"Voir la météo",tod:"Aujourd'hui",tom:"Demain",big:"🔥 Choc",tv:"Chaîne",wait:"…",soon:"Aucun match à venir cette semaine.",comp:"Calculé d'après les résultats"},
- ar:{t:"⚽ كرة القدم",wk:"📺 أهم مباريات الأسبوع",res:"آخر النتائج",md:"الجولة {n}",live:"🔴 مباشر",tab:"الترتيب",
+ ar:{t:"⚽ كرة القدم",wk:"📺 مباريات الأسبوع وأين تشاهدها",motw:"⭐ مباراة الأسبوع",tods:"اليوم",tapd:"المس يومًا لعرض مبارياته",res:"آخر النتائج",md:"الجولة {n}",live:"🔴 مباشر",tab:"الترتيب",
    j:"لعب",dif:"فارق",pts:"نقاط",load:"جارٍ تحميل كرة القدم…",err:"كرة القدم غير متاحة حاليًا.",none:"لا توجد قمة معلنة هذا الأسبوع بعد.",
    toF:"عرض كرة القدم",toW:"عرض الطقس",tod:"اليوم",tom:"غدًا",big:"🔥 قمة",tv:"القناة",wait:"…",soon:"لا توجد مباريات هذا الأسبوع.",comp:"محسوب من النتائج"},
- en:{t:"⚽ Football",wk:"📺 This week's big matches",res:"Latest results",md:"Matchday {n}",live:"🔴 Live",tab:"Table",
+ en:{t:"⚽ Football",wk:"📺 This week's matches and where to watch",motw:"⭐ Match of the week",tods:"Today",tapd:"Tap a day to see its matches",res:"Latest results",md:"Matchday {n}",live:"🔴 Live",tab:"Table",
    j:"P",dif:"GD",pts:"Pts",load:"Loading football…",err:"Football unavailable for now.",none:"No big match announced this week yet.",
    toF:"Show football",toW:"Show weather",tod:"Today",tom:"Tomorrow",big:"🔥 Big game",tv:"Channel",wait:"…",soon:"No matches this week.",comp:"Calculated from results"},
- zh:{t:"⚽ 足球",wk:"📺 本周焦点比赛",res:"最新赛果",md:"第 {n} 轮",live:"🔴 直播中",tab:"积分榜",
+ zh:{t:"⚽ 足球",wk:"📺 本周比赛及收看频道",motw:"⭐ 本周焦点之战",tods:"今天",tapd:"点按某一天查看比赛",res:"最新赛果",md:"第 {n} 轮",live:"🔴 直播中",tab:"积分榜",
    j:"赛",dif:"净",pts:"分",load:"正在加载足球…",err:"暂时无法获取足球数据。",none:"本周暂无焦点比赛。",
    toF:"查看足球",toW:"查看天气",tod:"今天",tom:"明天",big:"🔥 焦点战",tv:"频道",wait:"…",soon:"本周没有比赛。",comp:"根据赛果计算"}};
 var LOC={fr:"fr-FR",en:"en-GB",ar:"ar-TN",zh:"zh-CN"};
@@ -2275,15 +2275,43 @@ function slideHtml(L){var d=D[L.c],n=L.n[lg()],tb=tableOf(L.c),off=!!OFF[L.c];
       tb.map(function(r){return'<tr class="'+(r.pos<=4?"top":"")+'"><td>'+r.pos+'</td><td class="ftn"><div>'+img(r.t.c)+'<span>'+esc(r.t.n)+'</span></div></td><td>'+r.p+'</td><td>'+(r.gd>0?"+":"")+r.gd+'</td><td><b>'+r.pts+'</b></td></tr>'}).join("")+'</tbody></table></div>';
   }
   return h+'</div>'}
+/* la semaine comme la météo : 7 jours côte à côte ; on touche un jour → ses matchs, l'heure et la chaîne */
+var DAY=null;
+function dkey(x){x=new Date(x);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
+function hhmm(iso){return new Intl.DateTimeFormat(LOC[lg()],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(iso))}
 function week(){
   var all=[],pending=LG.some(function(L){return!D[L.c]});
   LG.forEach(function(L){var d=D[L.c];if(!d||d.err)return;var pos={};tableOf(L.c).forEach(function(r){pos[r.t.id]=r.pos});
     d.next.forEach(function(m){var a=pos[m.h.id]||30,b=pos[m.a.id]||30;all.push({m:m,L:L,big:a<=6&&b<=6,sc:a+b-(L.c==="CL"?8:0)})})});
-  if(!all.length)return'<div class="fmsg">'+esc(pending?t("load"):t("soon"))+'</div>';
-  var top=all.sort(function(x,y){return x.sc-y.sc}).slice(0,8).sort(function(x,y){return new Date(x.m.d)-new Date(y.m.d)});
-  return top.map(function(x){var m=x.m;
-    return'<div class="fwk"><div class="fwt"><span>'+esc(fmtDay(m.d))+'</span><span class="fwl">'+x.L.f+" "+esc(x.L.n[lg()])+(x.big?' · '+esc(t("big")):"")+'</span></div>'+
-      '<div class="fm"><span class="fh">'+esc(m.h.n)+'</span>'+img(m.h.c)+'<b>vs</b>'+img(m.a.c)+'<span class="fa">'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(x.L.c)+'</div></div>'}).join("")}
+  var days=[],n=new Date(),l=LOC[lg()];
+  for(var i=0;i<7;i++){var x=new Date(n);x.setDate(n.getDate()+i);var k=dkey(x);
+    var ms=all.filter(function(e){return dkey(e.m.d)===k}).sort(function(a,b){return new Date(a.m.d)-new Date(b.m.d)||a.sc-b.sc});
+    var top=ms.slice().sort(function(a,b){return a.sc-b.sc})[0]||null;
+    var lb=i===0?t("tods"):i===1?t("tom"):(function(){var w=new Intl.DateTimeFormat(l,{weekday:"short"}).format(x);return w.charAt(0).toUpperCase()+w.slice(1)})();
+    days.push({k:k,x:x,lb:lb,dn:x.getDate(),ms:ms,top:top,big:ms.some(function(e){return e.big})})}
+  if(!all.length&&pending)return'<div class="fmsg">'+esc(t("load"))+'</div>';
+  if(DAY==null||!days[DAY]){DAY=0;for(var q=0;q<7;q++)if(days[q].ms.length){DAY=q;break}}
+  // ⭐ le match de la semaine : un seul, le plus important des 7 jours
+  var best=null;days.forEach(function(d){d.ms.forEach(function(e){if(!best||e.sc<best.sc||(e.sc===best.sc&&new Date(e.m.d)<new Date(best.m.d)))best=e})});
+  var h='';
+  if(best){var bm=best.m;
+    h+='<div class="fmw"><div class="fmwh">'+esc(t("motw"))+'</div><div class="fmwl">'+best.L.f+" "+esc(best.L.n[lg()])+'</div>'+
+      '<div class="fmwt"><div>'+img(bm.h.c)+'<span>'+esc(bm.h.n)+'</span></div><b>vs</b><div>'+img(bm.a.c)+'<span>'+esc(bm.a.n)+'</span></div></div>'+
+      '<div class="fmwd">🗓️ '+esc(fmtDay(bm.d))+'</div><div class="fwc">'+chan(best.L.c)+'</div></div>'}
+  h+='<div class="fwr">'+days.map(function(d,i){
+    return'<div class="fwd'+(i===DAY?" sel":"")+(d.ms.length?"":" off")+'" data-d="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===DAY)+'">'+
+      '<div class="fwn">'+esc(d.lb)+'</div><div class="fwdn">'+d.dn+'</div>'+
+      (d.top?'<div class="fwcr">'+img(d.top.m.h.c)+img(d.top.m.a.c)+'</div>':'<div class="fwcr">–</div>')+
+      '<div class="fwc2'+(d.big?" hi":"")+'">'+(d.ms.length?(d.big?"🔥":"⚽")+d.ms.length:"")+'</div></div>'}).join("")+'</div>';
+  var d=days[DAY];
+  var full=new Intl.DateTimeFormat(l,{weekday:"long",day:"numeric",month:"long"}).format(d.x);full=full.charAt(0).toUpperCase()+full.slice(1);
+  h+='<div class="fwz"><div class="fwzh">'+esc(full)+'</div>';
+  if(!d.ms.length)h+='<div class="fmsg">'+esc(t("soon"))+'</div>';
+  else h+=d.ms.map(function(e){var m=e.m;
+    return'<div class="fwk'+(e.big?" big":"")+'"><div class="fwt"><b>'+esc(hhmm(m.d))+'</b><span class="fwl">'+e.L.f+" "+esc(e.L.n[lg()])+(e.big?' · '+esc(t("big")):"")+'</span></div>'+
+      '<div class="fm"><span class="fh">'+esc(m.h.n)+'</span>'+img(m.h.c)+'<b>vs</b>'+img(m.a.c)+'<span class="fa">'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(e.L.c)+'</div></div>'}).join("");
+  return h+'<div class="fwhint">'+esc(t("tapd"))+'</div></div>';
+}
 function draw(){
   if(!PANEL)return;
   var trk=PANEL.querySelector(".ftrk"),keep=trk?trk.scrollLeft:0,sc=PANEL.querySelectorAll(".ftab"),keepT=[].map.call(sc,function(e){return e.scrollTop});
@@ -2334,12 +2362,28 @@ function start(){
    +".fdots{display:flex;justify-content:center;gap:5px;margin:6px 0 2px}.fdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.fdots i.on{background:#d9b45a;width:16px;border-radius:3px}"
    +".fwh{font:800 14px 'Schibsted Grotesk',sans-serif;color:#f3d68c;margin:10px 2px 6px}.fwl2{display:grid;gap:6px}"
    +".fwk{background:rgba(255,255,255,.06);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:6px 8px}.fwt{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#cdd6f5;margin-bottom:2px}.fwl{color:#f3d68c;text-align:end}"
-   +".fwk .fm{border:0;direction:ltr}.fwc{text-align:center;margin-top:2px}";
+   +".fwk .fm{border:0;direction:ltr}.fwc{text-align:center;margin-top:2px}.fwk.big{border-color:#d9b45a;box-shadow:inset 0 0 0 1px rgba(217,180,90,.4)}"
+   +".fwr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;direction:ltr}[dir=rtl] .fwr{direction:rtl}"
+   +".fwd{text-align:center;border-radius:12px;padding:5px 1px 4px;min-width:0;cursor:pointer;background:rgba(255,255,255,.05);transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}"
+   +".fwd:active{transform:scale(.95)}.fwd.off{opacity:.5}.fwd.sel{background:rgba(240,192,64,.18);box-shadow:inset 0 0 0 1.5px #d9b45a}"
+   +".fwn{font-size:.68rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fwdn{font-size:.95rem;font-weight:800;color:#f3d68c;line-height:1.2}"
+   +".fwcr{display:flex;justify-content:center;gap:1px;min-height:20px;align-items:center;margin:2px 0;opacity:.95}.fwcr img,.fwcr i{width:16px;height:16px;object-fit:contain}"
+   +".fwc2{font-size:.68rem;color:#9fd3ff;min-height:1em}.fwc2.hi{color:#ffb070;font-weight:800}"
+   +".fmw{position:relative;margin:0 0 10px;padding:10px 10px 8px;border-radius:16px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,rgba(240,192,64,.28),rgba(9,24,45,.6) 70%);border:1.5px solid #d9b45a;box-shadow:0 0 14px rgba(240,200,110,.45);animation:catGlow 3s ease-in-out infinite}"
+   +".fmwh{font:800 15px 'Schibsted Grotesk',sans-serif;color:#f3d68c;letter-spacing:.02em}.fmwl{font-size:12px;color:#cdd6f5;margin:1px 0 6px}"
+   +".fmwt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr}.fmwt div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}"
+   +".fmwt img,.fmwt i{width:44px;height:44px;object-fit:contain;display:block}.fmwt span{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}"
+   +".fmwt b{font:800 16px 'Schibsted Grotesk',sans-serif;color:#1b1404;background:linear-gradient(90deg,#b8860b,#d9b45a);border-radius:999px;padding:4px 10px}"
+   +".fmwd{font-size:13px;font-weight:700;margin:6px 0 4px}"
+   +".fwz{margin-top:6px;padding:8px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;gap:6px}"
+   +".fwzh{font-weight:800;font-size:.95rem}.fwt b{color:#f3d68c;font-variant-numeric:tabular-nums}.fwhint{text-align:center;font-size:.66rem;opacity:.55}";
   document.head.appendChild(css);
   PANEL=document.createElement("div");PANEL.id="wx7f";PANEL.hidden=true;HOST.appendChild(PANEL);
   BTN=document.createElement("button");BTN.type="button";BTN.className="wx7sw";HOST.appendChild(BTN);
   BTN.onclick=function(){setMode(!on)};
-  PANEL.addEventListener("click",function(e){var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i)}});
+  PANEL.addEventListener("click",function(e){var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i);return}
+    var w=e.target.closest(".fwd");if(w){DAY=+w.dataset.d;var z=PANEL.querySelector(".fwl2");z.innerHTML=week()}});
+  PANEL.addEventListener("keydown",function(e){var w=e.target.closest&&e.target.closest(".fwd");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();w.click()}});
   var m=null;try{m=localStorage.getItem("alami-wxmode")}catch(e){}
   setMode(m==="foot");
   setInterval(function(){if(on)loadAll()},5*6e4);
