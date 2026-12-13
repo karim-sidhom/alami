@@ -2216,7 +2216,7 @@ var LIVE={IN_PLAY:1,PAUSED:1};
 var D={},ST={},OFF={},busy=false;
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
 function get(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function team(x){x=x||{};return{id:x.id,n:x.shortName||x.name||"?",c:x.crest||""}}
+function team(x){x=x||{};return{id:x.id,n:x.shortName||x.name||"?",f:x.name||"",c:x.crest||""}}
 function compact(code,raw){
   var all=raw.map(function(m){var ft=(m.score&&m.score.fullTime)||{};return{d:m.utcDate,s:m.status,md:m.matchday,h:team(m.homeTeam),a:team(m.awayTeam),hg:ft.home,ag:ft.away}})
     .filter(function(m){return m.h.id&&m.a.id});
@@ -2253,6 +2253,194 @@ async function loadAll(){
   busy=false;
 }
 
+/* ---- fiche équipe (comme dans « راديو الكرة ») : on touche une équipe → bannière tifo, infos, palmarès, joueurs, histoire, vidéos ---- */
+        const CLUBS = [
+            { k:['manchester united','man united','man utd'], ar:'مانشستر يونايتد', hist:'من أعرق أندية إنجلترا، تأسس سنة 1878. عاش عصره الذهبي مع أليكس فيرغسون وتوّج بدوري الأبطال ثلاث مرات.', cups:['الدوري الإنجليزي ×20','دوري أبطال أوروبا ×3','كأس الاتحاد ×13'], legends:['جورج بست','إريك كانتونا','رايان غيغز','كريستيانو رونالدو','واين روني'], yt:'Manchester United best goals', city:'Manchester England 4K city tour', stadium:'Old Trafford stadium tour 4K' },
+            { k:['liverpool'], ar:'ليفربول', hist:'أحد أنجح الأندية الإنجليزية والأوروبية، معقله ملعب أنفيلد الأسطوري. توّج بدوري أبطال أوروبا ست مرات.', cups:['الدوري الإنجليزي ×20','دوري أبطال أوروبا ×6','كأس الاتحاد ×8'], legends:['ستيفن جيرارد','كيني دالغليش','محمد صلاح','لويس سواريز','إيان راش'], yt:'Liverpool best goals', city:'Liverpool England 4K city tour', stadium:'Anfield stadium tour 4K' },
+            { k:['arsenal'], ar:'أرسنال', hist:'نادي لندني عريق اشتهر بكرته الهجومية. حقق موسماً تاريخياً دون هزيمة سنة 2004 عُرف بـ"الذين لا يُقهرون".', cups:['الدوري الإنجليزي ×13','كأس الاتحاد ×14'], legends:['تييري هنري','دينيس بيركامب','باتريك فييرا','إيان رايت'], yt:'Arsenal best goals', city:'London England 4K city tour', stadium:'Emirates Stadium tour 4K' },
+            { k:['chelsea'], ar:'تشيلسي', hist:'نادي لندني صعد إلى القمة الأوروبية في الألفية الجديدة. توّج بدوري الأبطال مرتين (2012 و2021).', cups:['الدوري الإنجليزي ×6','دوري أبطال أوروبا ×2','الدوري الأوروبي ×2'], legends:['فرانك لامبارد','ديدييه دروغبا','جون تيري','إيدن هازارد'], yt:'Chelsea best goals', city:'London England 4K city tour', stadium:'Stamford Bridge stadium tour 4K' },
+            { k:['manchester city','man city'], ar:'مانشستر سيتي', hist:'فرض هيمنته على الكرة الإنجليزية الحديثة بأسلوب بيب غوارديولا. توّج بأول لقب أوروبي له سنة 2023.', cups:['الدوري الإنجليزي ×10','دوري أبطال أوروبا ×1','كأس الاتحاد ×7'], legends:['سيرخيو أغويرو','كيفين دي بروين','دافيد سيلفا','فينسنت كومباني'], yt:'Manchester City best goals', city:'Manchester England 4K city tour', stadium:'Etihad Stadium tour 4K' },
+            { k:['tottenham','spurs'], ar:'توتنهام', hist:'نادي شمال لندن العريق. أنهى انتظاراً طويلاً للألقاب بتتويجه بالدوري الأوروبي سنة 2025.', cups:['الدوري الأوروبي ×2','كأس الاتحاد ×8','الدوري الإنجليزي ×2'], legends:['جيمي غريفز','غاريث بيل','هاري كين','غلين هودل'], yt:'Tottenham best goals', city:'London England 4K city tour', stadium:'Tottenham Hotspur Stadium tour 4K' },
+            { k:['newcastle'], ar:'نيوكاسل', hist:'نادي شمال شرق إنجلترا بجماهير وفية. عاد بقوة إلى المنافسة الأوروبية في السنوات الأخيرة.', cups:['الدوري الإنجليزي ×4','كأس الاتحاد ×6'], legends:['آلان شيرر','كيفين كيغان','بوبي روبسون'], yt:'Newcastle United best goals', city:'Newcastle England 4K city tour', stadium:'St James Park Newcastle stadium tour 4K' },
+
+            { k:['real madrid'], ar:'ريال مدريد', hist:'النادي الأكثر تتويجاً بدوري أبطال أوروبا في التاريخ. يلعب على ملعب سانتياغو برنابيو ويُلقّب بالنادي الملكي.', cups:['دوري أبطال أوروبا ×15','الدوري الإسباني ×36','كأس الملك ×20'], legends:['ألفريدو دي ستيفانو','راؤول','كريستيانو رونالدو','زين الدين زيدان','سيرجيو راموس'], yt:'Real Madrid best goals', city:'Madrid Spain 4K city tour', stadium:'Santiago Bernabeu stadium tour 4K' },
+            { k:['barcelona','barça','barca'], ar:'برشلونة', hist:'رمز كرة "التيكي تاكا" ومدرسة لاماسيا للمواهب. عاش أمجاده مع جيل غوارديولا وميسي.', cups:['الدوري الإسباني ×28','دوري أبطال أوروبا ×5','كأس الملك ×31'], legends:['ليونيل ميسي','يوهان كرويف','تشافي','أندريس إنييستا','رونالدينيو'], yt:'Barcelona best goals', city:'Barcelona Spain 4K city tour', stadium:'Camp Nou stadium tour 4K' },
+            { k:['atletico','atlético','atleti'], ar:'أتلتيكو مدريد', hist:'غريم الريال في العاصمة، اشتهر بصلابته الدفاعية مع دييغو سيميوني. توّج بالدوري الأوروبي ثلاث مرات.', cups:['الدوري الإسباني ×11','الدوري الأوروبي ×3','كأس الملك ×10'], legends:['فيرناندو توريس','أنطوان غريزمان','لويس أراغونيس','كوكي'], yt:'Atletico Madrid best goals', city:'Madrid Spain 4K city tour', stadium:'Wanda Metropolitano stadium tour 4K' },
+            { k:['sevilla'], ar:'إشبيلية', hist:'ملك الدوري الأوروبي بلا منازع، توّج به سبع مرات وهو رقم قياسي.', cups:['الدوري الأوروبي ×7','كأس الملك ×5'], legends:['خيسوس نافاس','إيفان راكيتيتش','فريديريك كانوتيه'], yt:'Sevilla best goals', city:'Seville Spain 4K city tour', stadium:'Ramon Sanchez-Pizjuan stadium tour 4K' },
+            { k:['valencia'], ar:'فالنسيا', hist:'أحد كبار الكرة الإسبانية، بلغ نهائي دوري الأبطال مرتين متتاليتين مطلع الألفية.', cups:['الدوري الإسباني ×6','كأس الملك ×8'], legends:['دافيد فيا','دافيد سيلفا','بابلو آيمار'], yt:'Valencia CF best goals', city:'Valencia Spain 4K city tour', stadium:'Mestalla stadium tour 4K' },
+            { k:['athletic'], ar:'أتلتيك بلباو', hist:'نادي الباسك الفريد بسياسته القائمة على اللاعبين المحليين فقط. من أكثر الأندية تتويجاً بكأس الملك.', cups:['الدوري الإسباني ×8','كأس الملك ×24'], legends:['تيلمو زارا','خوليو ساليناس','إيكر مونيين'], yt:'Athletic Bilbao best goals', city:'Bilbao Spain Basque Country 4K city tour', stadium:'San Mames stadium tour 4K' },
+
+            { k:['juventus'], ar:'يوفنتوس', hist:'"السيدة العجوز"، النادي الأكثر تتويجاً بالدوري الإيطالي وبقاعدة جماهيرية ضخمة.', cups:['الدوري الإيطالي ×36','دوري أبطال أوروبا ×2','كأس إيطاليا ×15'], legends:['أليساندرو ديل بييرو','روبرتو باجيو','جانلويجي بوفون','بافيل نيدفيد'], yt:'Juventus best goals', city:'Turin Italy 4K city tour', stadium:'Juventus Stadium Allianz tour 4K' },
+            { k:['inter','internazionale'], ar:'إنتر ميلان', hist:'بطل أوروبا ثلاث مرات، وآخرها ثلاثية تاريخية سنة 2010 مع مورينيو.', cups:['الدوري الإيطالي ×20','دوري أبطال أوروبا ×3'], legends:['خافيير زانيتي','رونالدو','زلاتان إبراهيموفيتش','دييغو ميليتو'], yt:'Inter Milan best goals', city:'Milan Italy 4K city tour', stadium:'San Siro stadium tour 4K' },
+            { k:['ac milan'], ar:'إيه سي ميلان', hist:'من عمالقة أوروبا، توّج بدوري الأبطال سبع مرات وعاش عصراً ذهبياً مع الثلاثي الهولندي.', cups:['الدوري الإيطالي ×19','دوري أبطال أوروبا ×7'], legends:['باولو مالديني','ماركو فان باستن','كاكا','أندريه شيفتشينكو'], yt:'AC Milan best goals', city:'Milan Italy 4K city tour', stadium:'San Siro stadium tour 4K' },
+            { k:['napoli'], ar:'نابولي', hist:'نادي الجنوب الإيطالي الذي خلّده مارادونا. عاد إلى التتويج بالدوري بعد عقود من الانتظار.', cups:['الدوري الإيطالي ×4','كأس إيطاليا ×6'], legends:['دييغو مارادونا','ماريك هامشيك','إدينسون كافاني'], yt:'Napoli best goals', city:'Naples Italy 4K city tour', stadium:'Diego Armando Maradona Stadium Naples tour 4K' },
+            { k:['roma'], ar:'روما', hist:'نادي العاصمة روما، خلّده أسطورته فرانشيسكو توتي الذي قضى مسيرته كاملة معه.', cups:['الدوري الإيطالي ×3','كأس إيطاليا ×9'], legends:['فرانشيسكو توتي','دانييلي دي روسي','باولو روبا'], yt:'AS Roma best goals', city:'Rome Italy 4K city tour', stadium:'Olimpico Rome stadium tour 4K' },
+            { k:['lazio'], ar:'لاتسيو', hist:'الغريم الثاني في العاصمة. عاش فترة ذهبية أواخر التسعينيات وتوّج بالدوري سنة 2000.', cups:['الدوري الإيطالي ×2','كأس إيطاليا ×7'], legends:['بافيل نيدفيد','أليساندرو نيستا','تشيرو إيموبيلي'], yt:'Lazio best goals', city:'Rome Italy 4K city tour', stadium:'Olimpico Rome stadium tour 4K' },
+
+            { k:['bayern'], ar:'بايرن ميونخ', hist:'العملاق الألماني المهيمن على البوندسليغا. توّج بدوري أبطال أوروبا ست مرات.', cups:['الدوري الألماني ×33','دوري أبطال أوروبا ×6','كأس ألمانيا ×20'], legends:['فرانتس بكنباور','غيرد مولر','توماس مولر','فيليب لام'], yt:'Bayern Munich best goals', city:'Munich Germany 4K city tour', stadium:'Allianz Arena Munich stadium tour 4K' },
+            { k:['dortmund'], ar:'بوروسيا دورتموند', hist:'نادي "الحائط الأصفر" وجماهيره الأسطورية. توّج بدوري أبطال أوروبا سنة 1997.', cups:['الدوري الألماني ×8','دوري أبطال أوروبا ×1'], legends:['ماركو رويس','روبرت ليفاندوفسكي','ماتياس سامر'], yt:'Borussia Dortmund best goals', city:'Dortmund Germany 4K city tour', stadium:'Signal Iduna Park Dortmund stadium tour 4K' },
+            { k:['leverkusen'], ar:'باير ليفركوزن', hist:'حقق إنجازاً تاريخياً بأول لقب بوندسليغا سنة 2024 دون أي هزيمة مع تشابي ألونسو.', cups:['الدوري الألماني ×1','كأس ألمانيا ×2'], legends:['ميشائيل بالاك','شتيفان كيسلينغ','فلوريان فيرتز'], yt:'Bayer Leverkusen best goals', city:'Leverkusen Germany 4K city tour', stadium:'BayArena Leverkusen stadium tour 4K' },
+            { k:['leipzig'], ar:'لايبزيغ', hist:'نادٍ صاعد بقوة في الكرة الألمانية الحديثة، فرض نفسه ضمن كبار البوندسليغا.', cups:['كأس ألمانيا ×2'], legends:['تيمو فيرنر','داني أولمو','إميل فورسبيرغ'], yt:'RB Leipzig best goals', city:'Leipzig Germany 4K city tour', stadium:'Red Bull Arena Leipzig stadium tour 4K' },
+            { k:['schalke'], ar:'شالكه', hist:'من الأندية الشعبية العريقة في ألمانيا بقاعدة جماهيرية كبيرة في منطقة الرور.', cups:['كأس ألمانيا ×5'], legends:['راؤول','كلاوس فيشر','ميسوت أوزيل'], yt:'Schalke 04 best goals', city:'Gelsenkirchen Germany 4K city tour', stadium:'Veltins-Arena Schalke stadium tour 4K' },
+
+            { k:['paris','psg','saint-germain'], ar:'باريس سان جيرمان', hist:'عملاق العاصمة الفرنسية. توّج بأول لقب دوري أبطال أوروبا في تاريخه سنة 2025.', cups:['الدوري الفرنسي ×12','دوري أبطال أوروبا ×1','كأس فرنسا ×15'], legends:['زلاتان إبراهيموفيتش','كيليان مبابي','رونالدينيو','ماركو فيراتي'], yt:'PSG best goals', city:'Paris France 4K city tour', stadium:'Parc des Princes Paris stadium tour 4K' },
+            { k:['marseille'], ar:'مارسيليا', hist:'النادي الفرنسي الوحيد الذي توّج بدوري أبطال أوروبا سنة 1993.', cups:['الدوري الفرنسي ×9','دوري أبطال أوروبا ×1'], legends:['جان بيير بابان','ديدييه دروغبا','كريس وادل'], yt:'Olympique Marseille best goals', city:'Marseille France 4K city tour', stadium:'Velodrome Marseille stadium tour 4K' },
+            { k:['lyon'], ar:'ليون', hist:'هيمن على الدوري الفرنسي بسبعة ألقاب متتالية مطلع الألفية.', cups:['الدوري الفرنسي ×7','كأس فرنسا ×5'], legends:['جونينيو','كريم بنزيما','ألكسندر لاكازيت'], yt:'Olympique Lyonnais best goals', city:'Lyon France 4K city tour', stadium:'Groupama Stadium Lyon tour 4K' },
+            { k:['monaco'], ar:'موناكو', hist:'نادي الإمارة، اشتهر بصناعة النجوم الشباب ومنهم كيليان مبابي.', cups:['الدوري الفرنسي ×8','كأس فرنسا ×5'], legends:['تييري هنري','كيليان مبابي','لودوفيك جيولي'], yt:'AS Monaco best goals', city:'Monaco Monte Carlo 4K city tour', stadium:'Stade Louis II Monaco tour 4K' },
+            { k:['saint-etienne','saint-étienne','etienne'], ar:'سانت إتيان', hist:'النادي الأكثر تتويجاً بالدوري الفرنسي تاريخياً بعشرة ألقاب.', cups:['الدوري الفرنسي ×10','كأس فرنسا ×6'], legends:['ميشيل بلاتيني','دومينيك روشتو','إيف كورو'], yt:'Saint-Etienne best goals', city:'Saint-Etienne France 4K city tour', stadium:'Stade Geoffroy-Guichard stadium tour 4K' }
+        ];
+        function parseColors(str) {
+            const map = {
+                'white':'#f3f3f3','black':'#161616','red':'#c1121f','blue':'#1d4ed8','navy':'#0a1f44',
+                'navy blue':'#0a1f44','royal blue':'#1e3a8a','sky blue':'#38bdf8','light blue':'#7dd3fc',
+                'dark blue':'#102a54','yellow':'#ffd60a','gold':'#d4af37','green':'#15803d','dark green':'#0f5132',
+                'orange':'#ff7a00','maroon':'#7a263a','claret':'#7a263a','burgundy':'#6b1f2e','purple':'#6b21a8',
+                'pink':'#ec4899','grey':'#9ca3af','gray':'#9ca3af','silver':'#cbd5e1','brown':'#8b5e34'
+            };
+            const out = [];
+            String(str || '').toLowerCase().split(/[\/,]| and /).forEach(t => {
+                t = t.trim();
+                if (map[t] && out.length < 2 && out.indexOf(map[t]) === -1) out.push(map[t]);
+            });
+            while (out.length < 2) out.push(out.length ? '#0a1f44' : '#ffd700');
+            return out;
+        }
+
+var TT={
+ fr:{load:"Chargement de la fiche de {n}…",found:"⭐ Fondé en {y}",cups:"🏆 Palmarès",leg:"⭐ Joueurs cultes",sq:"👥 L'effectif",story:"📜 L'histoire",nost:"Histoire indisponible pour ce club.",
+   goals:"⚽ Les plus beaux buts",city:"🌆 Visite de la ville",cityB:"🗺️ Voir la ville en 4K sur YouTube",stad:"🏟️ Visite du stade",stadB:"🏟️ Voir le stade sur YouTube",
+   chant:"🎺 Tifo sonore",read:"🔊 Raconter l'histoire",close:"✖ Fermer",more:"Lire la suite ↗",cheer:"Allez, allez, allez… {n} ! {n} !"},
+ ar:{load:"جاري سرد حكاية {n}…",found:"⭐ تأسس سنة {y}",cups:"🏆 الألقاب",leg:"⭐ نجوم النادي",sq:"👥 اللاعبون",story:"📜 الحكاية",nost:"الحكاية غير متوفرة حالياً لهذا النادي.",
+   goals:"⚽ أشهر الأهداف",city:"🌆 جولة في المدينة",cityB:"🗺️ شاهد المدينة 4K على يوتيوب",stad:"🏟️ جولة في الملعب",stadB:"🏟️ شاهد الملعب على يوتيوب",
+   chant:"🎺 تيفو صوتي",read:"🔊 احكِ القصة",close:"✖ إغلاق",more:"اقرأ المزيد ↗",cheer:"أولي، أولي، أولي... {n}! {n}!"},
+ en:{load:"Loading {n}…",found:"⭐ Founded in {y}",cups:"🏆 Honours",leg:"⭐ Club legends",sq:"👥 Squad",story:"📜 The story",nost:"Story unavailable for this club.",
+   goals:"⚽ Best goals",city:"🌆 City tour",cityB:"🗺️ See the city in 4K on YouTube",stad:"🏟️ Stadium tour",stadB:"🏟️ See the stadium on YouTube",
+   chant:"🎺 Sound tifo",read:"🔊 Tell the story",close:"✖ Close",more:"Read more ↗",cheer:"Olé, olé, olé… {n}! {n}!"},
+ zh:{load:"正在加载 {n}…",found:"⭐ 成立于 {y} 年",cups:"🏆 荣誉",leg:"⭐ 传奇球星",sq:"👥 阵容",story:"📜 球队故事",nost:"暂无该球队的故事。",
+   goals:"⚽ 精彩进球",city:"🌆 城市之旅",cityB:"🗺️ 在 YouTube 观看 4K 城市风光",stad:"🏟️ 球场之旅",stadB:"🏟️ 在 YouTube 观看球场",
+   chant:"🎺 助威声",read:"🔊 讲述故事",close:"✖ 关闭",more:"阅读全文 ↗",cheer:"加油，加油… {n}！{n}！"}};
+function tt(k,o){return String(TT[lg()][k]).replace(/\{(\w+)\}/g,function(_,x){return o&&o[x]!=null?o[x]:""})}
+var TTS={fr:"fr-FR",ar:"ar-SA",en:"en-GB",zh:"zh-CN"};
+function yts(q){return"https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
+function findClub(a,b){var hay=(String(a||"")+" "+String(b||"")).toLowerCase();
+  for(var i=0;i<CLUBS.length;i++)for(var j=0;j<CLUBS[i].k.length;j++)if(hay.indexOf(CLUBS[i].k[j])!==-1)return CLUBS[i];return null}
+function tAttr(x){return' data-tid="'+esc(x.id)+'" data-tn="'+esc(x.n)+'" data-tf="'+esc(x.f||"")+'" data-tc="'+esc(x.c||"")+'"'}
+var META={},STORY={};
+function teamMeta(id){if(!id)return Promise.resolve(null);if(META[id])return META[id];
+  return META[id]=get(API+"/team/"+id).then(function(d){return{name:d.name,short:d.shortName,crest:d.crest,founded:d.founded,colors:d.clubColors,venue:d.venue,website:d.website,squad:Array.isArray(d.squad)?d.squad:[]}}).catch(function(){META[id]=null;return null})}
+function cleanName(q){return String(q||"").replace(/\b(FC|CF|AFC|SC|AC|CD|RC|CP|BK|SK|VfL|VfB|TSG|SV|BSC|RCD|UD|SD|1\.)\b/gi,"").replace(/\s+/g," ").trim()}
+function isClub(sum){var desc=(sum.description||"").toLowerCase(),ex=sum.extract||"",head=ex.slice(0,130).toLowerCase();
+  var person=/لاعب|مدرب|footballer|football player|\bplayer\b|\bcoach\b|\bmanager\b|\bborn\b|من مواليد|وُلد|ولد في/;
+  if(person.test(desc)||person.test(head))return false;
+  var club=/نادي|نادٍ|فريق كرة|كرة القدم|football club|sports club|association football|club de football|\bclub\b|\bteam\b/;
+  return club.test(desc)||club.test(ex.toLowerCase())}
+// histoire : article anglais (les noms collent à football-data), vérifié « club », puis la même fiche dans la langue d'Alami
+async function teamStory(names){
+  var L=lg(),key=L+"|"+names.join("|");if(STORY[key]!==undefined)return STORY[key];
+  var list=[];names.concat(names.map(cleanName)).forEach(function(n){if(n&&list.indexOf(n)<0)list.push(n)});
+  for(var i=0;i<list.length;i++){
+    try{
+      var d=await get("https://en.wikipedia.org/w/api.php?action=query&redirects=1&format=json&origin=*&prop=langlinks&lllimit=1"+(L!=="en"?"&lllang="+L:"")+"&titles="+encodeURIComponent(list[i]));
+      var pg=d.query&&d.query.pages,p=pg&&pg[Object.keys(pg)[0]];if(!p||p.missing!==undefined)continue;
+      var en=null;try{en=await get("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(p.title))}catch(e){}
+      if(en&&!isClub(en))continue;
+      var lt=L!=="en"&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]["*"];
+      if(lt){try{var s=await get("https://"+L+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(lt));
+        if(s.extract)return STORY[key]={title:s.title||lt,extract:s.extract,page:s.content_urls&&s.content_urls.desktop&&s.content_urls.desktop.page||""}}catch(e){}}
+      if(en&&en.extract)return STORY[key]={title:L==="en"?en.title:"",extract:en.extract,page:en.content_urls&&en.content_urls.desktop&&en.content_urls.desktop.page||"",en:L!=="en"};
+    }catch(e){}
+  }
+  return STORY[key]=null;
+}
+var TDLG=null,curTeam=null,chantCtx=null;
+function stopSound(){try{speechSynthesis.cancel()}catch(e){}if(chantCtx){try{chantCtx.close()}catch(e){}chantCtx=null}}
+function teamDlg(){
+  if(TDLG)return TDLG;
+  var css=document.createElement("style");css.textContent=
+   "#teamDlg{width:min(480px,94vw);max-height:88vh;padding:0;overflow:hidden;border:1.5px solid #d9b45a;border-radius:18px;background:linear-gradient(170deg,#0d2457,#081640 70%);color:#fff;box-shadow:0 0 30px rgba(240,200,110,.35)}"
+   +"#teamDlg::backdrop{background:#000b}#teamDlg .tdb{max-height:88vh;overflow-y:auto;padding:16px 16px 18px}"
+   +"#teamDlg .tdx{position:sticky;top:0;float:right;width:40px;min-height:40px;border-radius:50%;background:#d9b45a;color:#1b1404;font-weight:800;z-index:3}[dir=rtl]#teamDlg .tdx{float:left}"
+   +".td-load{text-align:center;padding:44px 0;color:#f3d68c;font-weight:800}.td-spin{width:50px;height:50px;margin:0 auto 14px;border-radius:50%;border:4px solid rgba(217,180,90,.25);border-top-color:#d9b45a;animation:tdSpin 1s linear infinite}@keyframes tdSpin{to{transform:rotate(360deg)}}"
+   +".td-name{text-align:center;font:800 24px 'Schibsted Grotesk',Amiri,sans-serif;color:#f3d68c;text-shadow:0 0 18px rgba(255,215,0,.5);margin:4px 46px 4px}"
+   +".td-found{display:block;width:max-content;margin:4px auto 10px;padding:4px 14px;border:1.5px solid #d9b45a;border-radius:999px;font-weight:800;font-size:13px;color:#f3d68c}"
+   +".tm-tifo{position:relative;margin:6px 0 14px;padding:16px 16px 0;border-radius:16px;overflow:hidden;text-align:center;background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(13,26,110,.92),rgba(2,9,40,.97));border:2px solid #ffd700;box-shadow:0 0 26px rgba(255,215,0,.3),inset 0 0 30px rgba(255,215,0,.08)}"
+   +".tm-tifo::before{content:'';position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,240,.14) 48%,transparent 56%);animation:tifoShine 4.5s ease-in-out infinite;pointer-events:none}@keyframes tifoShine{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}"
+   +".tm-tifo-stars{color:#ffe566;letter-spacing:7px;font-size:13px;margin-bottom:8px}.tm-tifo-crest{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,215,0,.22),transparent 70%);border:2px solid #ffd700;box-shadow:0 0 22px rgba(255,215,0,.5)}"
+   +".tm-tifo-crest img{width:64px;height:64px;object-fit:contain}.tm-tifo-fallback{font-size:40px}.tm-tifo-name{font:700 1.35em Amiri,'Schibsted Grotesk',serif;color:#ffe566;text-shadow:0 0 18px rgba(255,215,0,.7);margin-bottom:12px}"
+   +".tm-tifo-scarf{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 6px;margin:0 -16px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);border-top:2px solid #ffd700;background:repeating-linear-gradient(45deg,var(--c1,#ffd700) 0 14px,var(--c2,#0a1f44) 14px 28px)}"
+   +".tm-tifo-scarf b{background:rgba(2,9,40,.65);padding:3px 14px;border-radius:20px;color:#ffe566;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm-tifo-scarf span{color:#ffe566}"
+   +".td-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.td-meta span{padding:5px 12px;border-radius:12px;background:rgba(255,215,0,.08);border:1px solid rgba(217,180,90,.4);font-size:13px}"
+   +".td-sec{text-align:center;color:#f3d68c;font-weight:900;font-size:15px;margin:16px 0 8px}.td-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}"
+   +".td-chips span,.td-chips a{padding:6px 12px;border-radius:12px;font-weight:800;font-size:13px;text-decoration:none}.td-chips span{color:#1a0f3a;background:linear-gradient(90deg,#d9b45a,#f3d68c)}.td-chips a{color:#f3d68c;border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.05)}"
+   +".td-story{line-height:1.8;font-size:14.5px;color:#f5efe0;text-align:justify}.td-story a{color:#f3d68c}.td-yt{display:block;text-align:center;text-decoration:none;font-weight:800;padding:11px;border-radius:12px;color:#fff;font-size:14px}"
+   +".td-yt.g{background:linear-gradient(135deg,#c1121f,#7a0a12)}.td-yt.c{background:linear-gradient(135deg,#0ea5e9,#075985)}.td-yt.s{background:linear-gradient(135deg,#16a34a,#0b5a2a)}"
+   +".td-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.td-btns button{flex:1;min-width:120px;min-height:46px;border-radius:12px;font-weight:800;background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}.td-btns .ch{background:linear-gradient(135deg,#16a34a,#0b5a2a);color:#fff}.td-btns .cl{background:rgba(255,255,255,.1);color:#fff}";
+  document.head.appendChild(css);
+  TDLG=document.createElement("dialog");TDLG.id="teamDlg";TDLG.setAttribute("data-notr","");document.body.appendChild(TDLG);
+  TDLG.addEventListener("click",function(e){if(e.target===TDLG||e.target.closest("[data-cl]")){TDLG.close();return}
+    if(e.target.closest("[data-chant]"))chant();if(e.target.closest("[data-read]"))readStory()});
+  TDLG.addEventListener("close",stopSound);
+  return TDLG;
+}
+function tifo(crest,name,cols){
+  return'<div class="tm-tifo" style="--c1:'+cols[0]+';--c2:'+cols[1]+'"><div class="tm-tifo-stars">★ ✦ ★</div><div class="tm-tifo-crest">'+
+    (crest?'<img src="'+esc(crest)+'" alt="" referrerpolicy="no-referrer">':'<span class="tm-tifo-fallback">⚽</span>')+'</div>'+
+    '<div class="tm-tifo-name">'+esc(name)+'</div><div class="tm-tifo-scarf"><span>★</span><b>'+esc(name)+'</b><span>★</span></div></div>'}
+async function openTeam(x){
+  var dl=teamDlg();stopSound();dl.dir=lg()==="ar"?"rtl":"ltr";
+  dl.innerHTML='<div class="tdb"><button type="button" class="tdx" data-cl aria-label="✖">✕</button><div class="td-load"><div class="td-spin"></div>'+esc(tt("load",{n:x.n}))+'</div></div>';
+  if(!dl.open)dl.showModal();
+  var club=findClub(x.f,x.n),ar=lg()==="ar";
+  var r=await Promise.allSettled([teamMeta(x.id),teamStory([x.f,x.n].filter(Boolean))]);
+  if(!dl.open)return;
+  var meta=r[0].value||null,story=r[1].value||null;
+  var name=(ar&&club&&club.ar)||(story&&story.title&&!story.en&&story.title)||(meta&&meta.name)||x.f||x.n;
+  var crest=x.c||(meta&&meta.crest)||"";
+  var text=(story&&story.extract)||(ar&&club&&club.hist)||"";
+  var cups=ar&&club&&club.cups?club.cups:[];
+  var legends=ar&&club&&club.legends&&club.legends.length?club.legends:[];
+  var squad=!legends.length&&meta&&meta.squad?meta.squad.map(function(p){return p&&p.name}).filter(Boolean).slice(0,12):[];
+  curTeam={name:name,text:text,cups:cups};
+  var base=(meta&&meta.name)||x.f||x.n;
+  var h='<div class="tdb"><button type="button" class="tdx" data-cl aria-label="✖">✕</button>'+
+    '<div class="td-name">'+esc(name)+'</div>'+(meta&&meta.founded?'<span class="td-found">'+esc(tt("found",{y:meta.founded}))+'</span>':'')+
+    tifo(crest,name,parseColors(meta&&meta.colors));
+  var mh=(meta&&meta.venue?'<span>🏟️ '+esc(meta.venue)+'</span>':'')+(meta&&meta.colors?'<span>🎨 '+esc(meta.colors)+'</span>':'')+
+    (meta&&/^https?:\/\//.test(meta.website||"")?'<span><a href="'+esc(meta.website)+'" target="_blank" rel="noopener" style="color:#f3d68c">🌐 '+esc(meta.website.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))+'</a></span>':'');
+  if(mh)h+='<div class="td-meta">'+mh+'</div>';
+  if(cups.length)h+='<div class="td-sec">'+esc(tt("cups"))+'</div><div class="td-chips">'+cups.map(function(c){return'<span>'+esc(c)+'</span>'}).join("")+'</div>';
+  var pl=legends.length?legends:squad;
+  if(pl.length)h+='<div class="td-sec">'+esc(tt(legends.length?"leg":"sq"))+'</div><div class="td-chips">'+pl.map(function(p){return'<a href="'+esc(yts(p+" football best goals skills"))+'" target="_blank" rel="noopener">🎥 '+esc(p)+'</a>'}).join("")+'</div>';
+  h+='<div class="td-sec">'+esc(tt("story"))+'</div>'+(text?'<div class="td-story">'+esc(text)+(story&&story.page?' <a href="'+esc(story.page)+'" target="_blank" rel="noopener">'+esc(tt("more"))+'</a>':'')+'</div>':'<div class="fmsg">'+esc(tt("nost"))+'</div>');
+  h+='<div class="td-sec">'+esc(tt("goals"))+'</div><a class="td-yt g" href="'+esc(yts((club&&club.yt)||base+" best goals"))+'" target="_blank" rel="noopener">▶ '+esc(tt("goals"))+'</a>';
+  h+='<div class="td-sec">'+esc(tt("city"))+'</div><a class="td-yt c" href="'+esc(yts((club&&club.city)||base+" city 4K"))+'" target="_blank" rel="noopener">'+esc(tt("cityB"))+'</a>';
+  h+='<div class="td-sec">'+esc(tt("stad"))+'</div><a class="td-yt s" href="'+esc(yts((club&&club.stadium)||((meta&&meta.venue)||base+" stadium")+" tour 4K"))+'" target="_blank" rel="noopener">'+esc(tt("stadB"))+'</a>';
+  h+='<div class="td-btns"><button type="button" class="ch" data-chant>'+esc(tt("chant"))+'</button>'+
+    '<button type="button" data-read'+(text||cups.length?'':' disabled style="opacity:.5"')+'>'+esc(tt("read"))+'</button>'+
+    '<button type="button" class="cl" data-cl>'+esc(tt("close"))+'</button></div></div>';
+  dl.innerHTML=h;
+}
+function say(text,lang){
+  stopSound();var parts=[],buf="";
+  String(text).split(/(?<=[.!?؟،。！？\n])\s*/).forEach(function(p){if((buf+" "+p).length>180){if(buf)parts.push(buf);buf=p}else buf=buf?buf+" "+p:p});
+  if(buf)parts.push(buf);var i=0;
+  (function next(){if(i>=parts.length)return;var u=new SpeechSynthesisUtterance(parts[i++]);u.lang=lang;u.rate=.9;u.onend=next;speechSynthesis.speak(u)})();
+}
+function readStory(){if(!curTeam||!("speechSynthesis" in window))return;var t2=curTeam.text||"";
+  if(curTeam.cups.length)t2+=" "+tt("cups").replace(/^\S+\s/,"")+": "+curTeam.cups.join("، ")+".";if(t2.trim())say(t2,TTS[lg()])}
+// tifo sonore : riff de stade + foule + chant du nom du club (généré, sans fichier)
+function chant(){
+  stopSound();var ctx;try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}chantCtx=ctx;
+  var t0=ctx.currentTime+.05,tm=t0,riff=[[164.81,.45],[164.81,.18],[196,.27],[164.81,.27],[146.83,.32],[130.81,.55]];
+  function note(f,s,d){var o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();o.type="sawtooth";o.frequency.value=f;lp.type="lowpass";lp.frequency.value=1300;
+    g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(lp);lp.connect(g);g.connect(ctx.destination);o.start(s);o.stop(s+d+.05)}
+  for(var r=0;r<3;r++){riff.forEach(function(n){note(n[0],tm,n[1]);tm+=n[1]});tm+=.25}
+  try{var dur=tm-t0,buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate),dt=buf.getChannelData(0);for(var i=0;i<dt.length;i++)dt[i]=(Math.random()*2-1)*.5;
+    var src=ctx.createBufferSource();src.buffer=buf;var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=500;bp.Q.value=.6;var ng=ctx.createGain();
+    ng.gain.setValueAtTime(.04,t0);ng.gain.linearRampToValueAtTime(.1,t0+dur/2);ng.gain.linearRampToValueAtTime(.02,t0+dur);src.connect(bp);bp.connect(ng);ng.connect(ctx.destination);src.start(t0);src.stop(t0+dur)}catch(e){}
+  if(curTeam&&curTeam.name&&"speechSynthesis" in window)setTimeout(function(){try{var u=new SpeechSynthesisUtterance(tt("cheer",{n:curTeam.name}));u.lang=TTS[lg()];u.rate=.95;speechSynthesis.speak(u)}catch(e){}},300);
+}
+
 /* ---- affichage ---- */
 var HOST,PANEL,BTN,on=false,slide=0,touched=0,timer=null;
 function fmtDay(iso){var d=new Date(iso),n=new Date(),k=function(x){return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()};
@@ -2262,7 +2450,7 @@ function fmtDay(iso){var d=new Date(iso),n=new Date(),k=function(x){return x.get
   return day+" · "+hr}
 function chan(code){var c=CH[code];return'<span class="ftv">📺 🇹🇳 '+esc(c.tn)+'</span><span class="ftv">🇫🇷 '+esc(c.fr)+'</span>'}
 function row(m){var sc=m.hg!=null?m.hg+" – "+m.ag:"–";
-  return'<div class="fm'+(LIVE[m.s]?" lv":"")+'"><span class="fh">'+esc(m.h.n)+'</span>'+img(m.h.c)+'<b>'+sc+'</b>'+img(m.a.c)+'<span class="fa">'+esc(m.a.n)+'</span></div>'}
+  return'<div class="fm'+(LIVE[m.s]?" lv":"")+'"><span class="fh"'+tAttr(m.h)+'>'+esc(m.h.n)+'</span><span'+tAttr(m.h)+'>'+img(m.h.c)+'</span><b>'+sc+'</b><span'+tAttr(m.a)+'>'+img(m.a.c)+'</span><span class="fa"'+tAttr(m.a)+'>'+esc(m.a.n)+'</span></div>'}
 function tableOf(c){return OFF[c]?OFF[c].tb:(D[c]&&D[c].table)||[]}
 function slideHtml(L){var d=D[L.c],n=L.n[lg()],tb=tableOf(L.c),off=!!OFF[L.c];
   var h='<div class="fsl" dir="'+(lg()==="ar"?"rtl":"ltr")+'"><div class="fsh"><b>'+L.f+" "+esc(n)+'</b><span>'+chan(L.c)+'</span></div>';
@@ -2272,7 +2460,7 @@ function slideHtml(L){var d=D[L.c],n=L.n[lg()],tb=tableOf(L.c),off=!!OFF[L.c];
   if(d.res.length)h+='<div class="fst">'+esc(t("res"))+(d.md?" · "+esc(t("md",{n:d.md})):"")+'</div><div class="fres">'+d.res.map(row).join("")+'</div>';
   if(tb.length){
     h+='<div class="fst">'+esc(t("tab"))+(off?"":' <small>('+esc(t("comp"))+')</small>')+'</div><div class="ftab"><table><thead><tr><th>#</th><th></th><th>'+esc(t("j"))+'</th><th>'+esc(t("dif"))+'</th><th>'+esc(t("pts"))+'</th></tr></thead><tbody>'+
-      tb.map(function(r){return'<tr class="'+(r.pos<=4?"top":"")+'"><td>'+r.pos+'</td><td class="ftn"><div>'+img(r.t.c)+'<span>'+esc(r.t.n)+'</span></div></td><td>'+r.p+'</td><td>'+(r.gd>0?"+":"")+r.gd+'</td><td><b>'+r.pts+'</b></td></tr>'}).join("")+'</tbody></table></div>';
+      tb.map(function(r){return'<tr class="'+(r.pos<=4?"top":"")+'"><td>'+r.pos+'</td><td class="ftn"><div'+tAttr(r.t)+'>'+img(r.t.c)+'<span>'+esc(r.t.n)+'</span></div></td><td>'+r.p+'</td><td>'+(r.gd>0?"+":"")+r.gd+'</td><td><b>'+r.pts+'</b></td></tr>'}).join("")+'</tbody></table></div>';
   }
   return h+'</div>'}
 /* la semaine comme la météo : 7 jours côte à côte ; on touche un jour → ses matchs, l'heure et la chaîne */
@@ -2296,7 +2484,7 @@ function week(){
   var mw='';
   if(best){var bm=best.m;
     mw='<div class="fmw"><div class="fmwh">'+esc(t("motw"))+'</div><div class="fmwl">'+best.L.f+" "+esc(best.L.n[lg()])+'</div>'+
-      '<div class="fmwt"><div>'+img(bm.h.c)+'<span>'+esc(bm.h.n)+'</span></div><b>vs</b><div>'+img(bm.a.c)+'<span>'+esc(bm.a.n)+'</span></div></div>'+
+      '<div class="fmwt"><div'+tAttr(bm.h)+'>'+img(bm.h.c)+'<span>'+esc(bm.h.n)+'</span></div><b>vs</b><div'+tAttr(bm.a)+'>'+img(bm.a.c)+'<span>'+esc(bm.a.n)+'</span></div></div>'+
       '<div class="fmwd">🗓️ '+esc(fmtDay(bm.d))+'</div><div class="fwc">'+chan(best.L.c)+'</div></div>'}
   var h='<div class="fwr">'+days.map(function(d,i){
     return'<div class="fwd'+(i===DAY?" sel":"")+(d.ms.length?"":" off")+'" data-d="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===DAY)+'">'+
@@ -2309,7 +2497,7 @@ function week(){
   if(!d.ms.length)h+='<div class="fmsg">'+esc(t("soon"))+'</div>';
   else h+=d.ms.map(function(e){var m=e.m;
     return'<div class="fwk'+(e.big?" big":"")+'"><div class="fwt"><b>'+esc(hhmm(m.d))+'</b><span class="fwl">'+e.L.f+" "+esc(e.L.n[lg()])+(e.big?' · '+esc(t("big")):"")+'</span></div>'+
-      '<div class="fm"><span class="fh">'+esc(m.h.n)+'</span>'+img(m.h.c)+'<b>vs</b>'+img(m.a.c)+'<span class="fa">'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(e.L.c)+'</div></div>'}).join("");
+      '<div class="fm"><span class="fh"'+tAttr(m.h)+'>'+esc(m.h.n)+'</span><span'+tAttr(m.h)+'>'+img(m.h.c)+'</span><b>vs</b><span'+tAttr(m.a)+'>'+img(m.a.c)+'</span><span class="fa"'+tAttr(m.a)+'>'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(e.L.c)+'</div></div>'}).join("");
   return h+'<div class="fwhint">'+esc(t("tapd"))+'</div></div>'+mw;
 }
 function draw(){
@@ -2358,6 +2546,7 @@ function start(){
    +".ftab{max-height:250px;overflow-y:auto;border-radius:10px;background:rgba(0,0,0,.18)}.ftab table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}"
    +".ftab th{position:sticky;top:0;background:#132a55;color:#9fd3ff;font-size:11px;padding:4px 3px;text-align:center}.ftab td{padding:3px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}"
    +".ftab table{table-layout:fixed}.ftab th:nth-child(1),.ftab td:nth-child(1){width:26px}.ftab th:nth-child(3),.ftab th:nth-child(4),.ftab th:nth-child(5){width:38px}.ftab td.ftn{text-align:start}.ftab td:nth-child(4){direction:ltr;unicode-bidi:isolate}.ftn div{display:flex;align-items:center;gap:6px;min-width:0}.ftn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ftab tr.top td:first-child{color:#f3d68c;font-weight:800}"
+   +"#wx7f [data-tid]{cursor:pointer}#wx7f span[data-tid]:hover,#wx7f div[data-tid]:hover span{text-decoration:underline dotted #d9b45a}.fm span[data-tid]:not(.fh):not(.fa){display:block}"
    +".fmsg{text-align:center;font-size:13px;opacity:.8;padding:14px 4px}"
    +".fdots{display:flex;justify-content:center;gap:5px;margin:6px 0 2px}.fdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.fdots i.on{background:#d9b45a;width:16px;border-radius:3px}"
    +".fwh{font:800 14px 'Schibsted Grotesk',sans-serif;color:#f3d68c;margin:10px 2px 6px}.fwl2{display:grid;gap:6px}"
@@ -2381,7 +2570,8 @@ function start(){
   PANEL=document.createElement("div");PANEL.id="wx7f";PANEL.hidden=true;HOST.appendChild(PANEL);
   BTN=document.createElement("button");BTN.type="button";BTN.className="wx7sw";HOST.appendChild(BTN);
   BTN.onclick=function(){setMode(!on)};
-  PANEL.addEventListener("click",function(e){var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i);return}
+  PANEL.addEventListener("click",function(e){var tm=e.target.closest("[data-tid]");if(tm&&tm.dataset.tid){touched=Date.now();openTeam({id:tm.dataset.tid,n:tm.dataset.tn,f:tm.dataset.tf,c:tm.dataset.tc});return}
+    var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i);return}
     var w=e.target.closest(".fwd");if(w){DAY=+w.dataset.d;var z=PANEL.querySelector(".fwl2");z.innerHTML=week()}});
   PANEL.addEventListener("keydown",function(e){var w=e.target.closest&&e.target.closest(".fwd");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();w.click()}});
   var m=null;try{m=localStorage.getItem("alami-wxmode")}catch(e){}
