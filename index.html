@@ -2416,7 +2416,7 @@ async function openTeam(x){
   var mh=(meta&&meta.venue?'<span>🏟️ '+esc(meta.venue)+'</span>':'')+(meta&&meta.colors?'<span>🎨 '+esc(meta.colors)+'</span>':'')+
     (meta&&/^https?:\/\//.test(meta.website||"")?'<span><a href="'+esc(meta.website)+'" target="_blank" rel="noopener" style="color:#f3d68c">🌐 '+esc(meta.website.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))+'</a></span>':'');
   if(mh)h+='<div class="td-meta">'+mh+'</div>';
-  if(cups.length)h+='<div class="td-sec">'+esc(tt("cups"))+'</div><div class="td-chips">'+cups.map(function(c){return'<span>'+esc(c)+'</span>'}).join("")+'</div><div class="td-src">'+esc(ht("src"))+'</div>';
+  if(cups.length)h+='<div class="td-sec">'+esc(tt("cups"))+'</div><div class="td-chips">'+cups.map(function(c){return'<span>'+esc(c)+'</span>'}).join("")+'</div>';
   var pl=legends.length?legends:squad;
   if(pl.length)h+='<div class="td-sec">'+esc(tt(legends.length?"leg":"sq"))+'</div><div class="td-chips">'+pl.map(function(p){return'<a href="'+esc(yts(p+" football best goals skills"))+'" target="_blank" rel="noopener">🎥 '+esc(p)+'</a>'}).join("")+'</div>';
   h+='<div class="td-sec">'+esc(tt("story"))+'</div>'+(text?'<div class="td-story">'+esc(text)+(story&&story.page?' <a href="'+esc(story.page)+'" target="_blank" rel="noopener">'+esc(tt("more"))+'</a>':'')+'</div>':'<div class="fmsg">'+esc(tt("nost"))+'</div>');
@@ -2514,7 +2514,7 @@ async function openMatch(i){
       '<div class="hh-list">'+list.slice(0,10).map(function(r){var win=r[3]>r[4]?r[1]:r[4]>r[3]?r[2]:null;
         return'<div class="hh-r"><small>'+esc(dfmt(r[0]))+'</small><div class="fm"><span class="fh'+(win==r[1]?" hw":"")+'">'+esc(name(r[1]))+'</span><i></i><b>'+scr(r[3],r[4])+'</b><i></i><span class="fa'+(win==r[2]?" hw":"")+'">'+esc(name(r[2]))+'</span></div></div>'}).join("")+'</div>';}
   h+='<div class="td-sec">'+esc(ht("pal"))+'</div><div class="hh-pal">'+[m.h,m.a].map(function(t){var c=cupsOf(t);
-    return'<div><div class="hh-pt"'+tAttr(t)+'>'+img(t.c)+'<b>'+esc(t.n)+'</b></div>'+(c.length?'<div class="td-chips">'+c.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div>':'<div class="fmsg" style="padding:4px">'+esc(ht("nopal"))+'</div>')+'</div>'}).join("")+'</div><div class="td-src">'+esc(ht("src"))+'</div>';
+    return'<div><div class="hh-pt"'+tAttr(t)+'>'+img(t.c)+'<b>'+esc(t.n)+'</b></div>'+(c.length?'<div class="td-chips">'+c.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div>':'<div class="fmsg" style="padding:4px">'+esc(ht("nopal"))+'</div>')+'</div>'}).join("")+'</div>';
   dl.innerHTML=h+'<div class="td-btns"><button type="button" class="cl" data-cl>'+esc(tt("close"))+'</button></div></div>';
 }
 /* ---- affichage ---- */
