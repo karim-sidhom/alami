@@ -361,7 +361,33 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .fr.off>span{color:var(--mute)}
 .fr-add .av{background:var(--brand2)!important;color:var(--brand);font:700 28px/1 Inter,sans-serif;border:2px dashed var(--brand)}
 .fr-add>span{color:var(--brand);font-weight:700}
-.fr-empty{align-self:center;color:var(--mute);font-size:14px;line-height:1.4;flex:1 1 200px;white-space:normal}
+/* ===== platine en or : les amis tournent en 3D sur un disque d'or ===== */
+.fr-plat{position:relative;height:270px;margin:0 -14px -12px;overflow:hidden;perspective:820px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  border-radius:0 0 14px 14px;background:radial-gradient(120% 90% at 50% 70%,#1b3a66 0%,#0b1d3d 55%,#060f22 100%)}
+.fr-plat::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 8%,rgba(255,226,150,.16),transparent 70%)}
+.fr-disc{position:absolute;left:50%;top:55%;width:340px;height:340px;border-radius:50%;transform:translate(-50%,-50%) rotateX(66deg);transform-style:preserve-3d;
+  background:repeating-radial-gradient(circle at 50% 50%,#b8860b 0 1.2px,#e9c46a 1.2px 2.4px,#a87a14 2.4px 3.4px,#f3d68c 3.4px 4.4px);
+  box-shadow:0 0 0 5px #8a5a12,0 0 0 9px #e9c46a,0 0 0 11px #7a4e10,0 0 60px 18px rgba(240,200,110,.55),0 40px 50px rgba(0,0,0,.6)}
+.fr-spin{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,250,220,.75) 18deg,rgba(255,255,255,0) 48deg,rgba(255,255,255,0) 180deg,rgba(255,250,220,.6) 198deg,rgba(255,255,255,0) 228deg);mix-blend-mode:screen}
+.fr-spin::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1d4aa0,#0d2457 60%,#081640);
+  box-shadow:0 0 0 3px #d9b45a,inset 0 0 0 6px rgba(217,180,90,.35)}
+.fr-hub{position:absolute;left:50%;top:55%;z-index:300;transform:translate(-50%,-62%);width:74px;height:74px;border-radius:50%;border:2px solid #f3d68c;
+  background:radial-gradient(circle at 35% 28%,#fff3c4,#e9c46a 34%,#b8860b 70%,#7a4e10);color:#1b1404;display:grid;place-content:center;line-height:1;
+  box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 22px rgba(255,215,0,.55),inset 0 0 0 4px rgba(255,255,255,.18);animation:catGlow 3s ease-in-out infinite}
+.fr-hub b{font:800 30px/1 Inter,sans-serif}.fr-hub span{font-weight:800;font-size:11.5px}
+.fr-hub:active{transform:translate(-50%,-62%) scale(.94)}
+.fr-items{position:absolute;inset:0}
+.fr-plat .fr{position:absolute;left:0;top:0;width:66px;transform-origin:50% 100%;will-change:transform,opacity;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+.fr-plat .fr img{-webkit-user-drag:none;pointer-events:none}
+.fr-plat .fr .av{box-shadow:0 0 0 3px #d9b45a,0 8px 14px rgba(0,0,0,.55)}
+.fr-plat .fr>span:last-child{background:rgba(6,15,34,.72);border:1px solid rgba(217,180,90,.45);border-radius:99px;padding:1px 7px;font-weight:600;color:#f3d68c;max-width:84px}
+.fr-plat .fr.off>span:last-child{color:#c9cfdd}
+.fr-plat .fr-av i{border-color:#0b1d3d}
+.fr-plat .fr.front .av{box-shadow:0 0 0 3px #ffe9a8,0 0 22px 6px rgba(255,215,0,.75),0 16px 22px rgba(0,0,0,.6)}
+.fr-plat .fr.front>span:last-child{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;font-weight:800}
+.fr-empty{position:absolute;left:12px;right:12px;bottom:10px;z-index:500;text-align:center;color:#f3d68c;font-size:13.5px;line-height:1.4;text-shadow:0 1px 3px #000}
+@media(max-width:600px){.fr-plat{height:275px;margin:0 -12px -10px}.fr-hub{width:64px;height:64px}.fr-hub b{font-size:26px}}
 .invc .row3{display:flex;gap:8px;flex-wrap:wrap}
 .invc .pub{display:inline-flex;align-items:center;text-decoration:none;margin:0}
 .invc .later{border:0;background:var(--hover);color:var(--ink);border-radius:8px;padding:0 18px;min-height:40px;font-weight:600}
@@ -501,7 +527,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     </section>
     <section class="card friends" id="friends">
       <div class="fr-head"><b>Mes amis</b><span class="when" id="frCount" data-notr></span><button type="button" class="fr-bell" id="frBell" hidden>🔔 Activer les notifications</button><a class="fr-open" id="frOpen" href="messagerie.html">Messagerie ↗</a></div>
-      <div class="fr-row" id="frRow"></div>
+      <div class="fr-plat" id="frRow"></div>
     </section>
     <section class="card join" id="join" hidden>
       <h2>Rejoins Alami</h2>
@@ -648,6 +674,9 @@ T.addDict({
  "Auto":{ar:"سيارات",en:"Cars",zh:"汽车"},
  "Électrique":{ar:"كهربائية",en:"Electric",zh:"电动"},
  "Moto":{ar:"دراجات نارية",en:"Motorbikes",zh:"摩托车"},
+ "🎬 Cinéma":{ar:"🎬 سينما",en:"🎬 Cinema",zh:"🎬 电影"},
+ "Actualité ciné":{ar:"أخبار السينما",en:"Film news",zh:"电影资讯"},
+ "Sorties & box-office":{ar:"أفلام جديدة وشباك التذاكر",en:"New releases & box office",zh:"新片与票房"},
  "Culture & Arts":{ar:"ثقافة وفنون",en:"Culture & Arts",zh:"文化艺术"},
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
@@ -1032,6 +1061,18 @@ const CATS=[
     {grp:'',id:'guardianart',lang:'en',name:'The Guardian Art',color:'#052962',url:'https://www.theguardian.com/artanddesign/rss'},
     {grp:'',id:'lemondecult',lang:'fr',name:'Le Monde Culture',color:'#212529',url:'https://www.lemonde.fr/culture/rss_full.xml'},
     {grp:'',id:'f24cult',lang:'fr',name:'France 24 Culture',color:'#1c7ed6',url:'https://www.france24.com/fr/culture/rss'},
+  ]},
+  {id:'cine',name:'🎬 Cinéma',feeds:[
+    // Variety et Deadline bloquent la lecture directe de leur flux : passage par Google News, limité à leur site
+    {grp:'Actualité ciné',id:'allocine',lang:'fr',name:'AlloCiné',color:'#f2b705',url:'https://www.allocine.fr/rss/news.xml'},
+    {grp:'Actualité ciné',id:'ecranlarge',lang:'fr',name:'Écran Large',color:'#e03131',url:'https://www.ecranlarge.com/rss'},
+    {grp:'Actualité ciné',id:'lemondecine',lang:'fr',name:'Le Monde Cinéma',color:'#212529',url:'https://www.lemonde.fr/cinema/rss_full.xml'},
+    {grp:'Actualité ciné',id:'collider',lang:'en',name:'Collider',color:'#1c3d6e',url:'https://collider.com/feed/category/movie-news/'},
+    {grp:'Actualité ciné',id:'variety',lang:'en',name:'Variety',color:'#343a40',url:'https://news.google.com/rss/search?q=site:variety.com+film+when:2d&hl=en-US&gl=US&ceid=US:en'},
+    {grp:'Actualité ciné',id:'deadline',lang:'en',name:'Deadline',color:'#c92a2a',url:'https://news.google.com/rss/search?q=site:deadline.com+movie+when:2d&hl=en-US&gl=US&ceid=US:en'},
+    {grp:'Actualité ciné',id:'ar_cine',lang:'ar',name:'سينما · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%B3%D9%8A%D9%86%D9%85%D8%A7+%D8%A3%D9%81%D9%84%D8%A7%D9%85+when:3d&hl=ar&gl=EG&ceid=EG:ar'},
+    {grp:'Sorties & box-office',id:'sortiesfr',lang:'fr',name:'Sorties de la semaine · Google Actualités',color:'#5f3dc4',url:'https://news.google.com/rss/search?q=%22sorties+cin%C3%A9ma%22+when:7d&hl=fr&gl=FR&ceid=FR:fr'},
+    {grp:'Sorties & box-office',id:'boxoffice',lang:'en',name:'Box office · Google News',color:'#2b8a3e',url:'https://news.google.com/rss/search?q=%22box+office%22+movie+when:3d&hl=en-US&gl=US&ceid=US:en'},
   ]},
   {id:'docs',name:'Documentaires',byLang:true,feeds:[
     // chaque langue a ses propres documentaires : le visiteur ne voit que ceux de sa langue
@@ -1871,6 +1912,43 @@ const friends=(()=>{
   const myName=()=>{if(me)return fullName(me).slice(0,20);try{return localStorage.getItem('pair_name')||''}catch(e){return''}};
   const ctName=c=>String(c?.alias||c?.name||'Contact').trim();
   let online={},avs={},url='';
+  /* ----- la platine en or : les amis tournent en 3D autour du disque ; on la fait tourner au doigt ----- */
+  const wheel=(()=>{
+    const box=$('frRow'),TILT=.4,still=matchMedia('(prefers-reduced-motion: reduce)');
+    let items=[],ang=-Math.PI/2,vel=0,AUTO=.25,drag=null,moved=0,raf=0,last=0,seen=true,G=null;
+    function geo(){const W=box.clientWidth,H=box.clientHeight,R=Math.max(90,Math.min(W/2-42,210));
+      G={W,H,R,cx:W/2,cy:H*.55};const d=box.querySelector('.fr-disc');
+      if(d){const D=2*R+64;d.style.width=d.style.height=D+'px'}}
+    function place(){
+      if(!G)geo();const n=items.length;if(!n)return;
+      const base=n>10?Math.max(.62,Math.sqrt(10/n)):1;let best=null,bd=-2;
+      items.forEach((el,i)=>{const a=ang+i*2*Math.PI/n,d=Math.sin(a),f=(d+1)/2;
+        const x=G.cx+G.R*Math.cos(a),y=G.cy+G.R*TILT*d,s=base*(.68+.5*f);
+        el.style.transform=`translate(${x-33}px,${y-82-14*Math.max(0,d)}px) scale(${s.toFixed(3)})`;
+        el.style.zIndex=d<0?100+Math.round(f*99):400+Math.round(f*99);
+        el.style.opacity=(.5+.5*f).toFixed(2);
+        el.classList.remove('front');if(d>bd){bd=d;best=el}});
+      if(best&&bd>.55)best.classList.add('front');
+      const sp=box.querySelector('.fr-spin');if(sp)sp.style.transform=`rotate(${ang}rad)`;
+    }
+    function tick(t){raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+      if(!drag){const target=still.matches?0:AUTO;vel+=(target-vel)*Math.min(1,dt*1.5);ang+=vel*dt}
+      place();if(seen&&!document.hidden)raf=requestAnimationFrame(tick);else last=0}
+    function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick)}
+    box.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,a:ang,t:performance.now(),lx:e.clientX};moved=0});
+    addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));
+      if(moved>6){ang=drag.a+dx/(G?G.R:150);const now=performance.now(),dtt=(now-drag.t)/1000;
+        if(dtt>0){vel=(e.clientX-drag.lx)/(G?G.R:150)/dtt;drag.t=now;drag.lx=e.clientX}place()}});
+    const up=()=>{if(!drag)return;drag=null;vel=Math.max(-6,Math.min(6,vel));go()};
+    addEventListener('pointerup',up);addEventListener('pointercancel',up);
+    // après un glissement, on n'ouvre pas l'ami ni l'invitation
+    box.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
+    box.addEventListener('dragstart',e=>e.preventDefault());
+    if(window.ResizeObserver)new ResizeObserver(()=>{geo();place()}).observe(box);
+    if(window.IntersectionObserver)new IntersectionObserver(es=>{seen=es[0].isIntersecting;go()}).observe(box);
+    document.addEventListener('visibilitychange',go);
+    return{bind(){items=[...box.querySelectorAll('.fr-items .fr')];geo();place();go()}};
+  })();
   async function keyFp(pk){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('shk-qr-v1|'+pk)));
     return btoa(String.fromCharCode(...h.subarray(0,12))).replace(/\+/g,'-').replace(/\//g,'_')}
   async function myUrl(){
@@ -1893,12 +1971,14 @@ const friends=(()=>{
     ids.sort((a,b)=>(ur[b]||0)-(ur[a]||0)||(online[b]?1:0)-(online[a]?1:0)||ctName(ct[a]).localeCompare(ctName(ct[b])));
     const on=ids.filter(k=>online[k]).length;
     $('frCount').textContent=ids.length?`· ${ids.length}${on?` · ${on} ${T.t?.('en ligne')??'en ligne'}`:''}`:'';
-    let h=`<button type="button" class="fr fr-add" id="frAdd"><span class="fr-av"><span class="av">+</span></span><span>${esc(T.t?.('Ajouter')??'Ajouter')}</span></button>`;
-    h+=ids.map(k=>{const c=ct[k],n=ctName(c);
+    // la platine en or : le disque, le macaron « + Ajouter » au centre, et les amis debout sur le disque
+    let h=`<div class="fr-disc" aria-hidden="true"><div class="fr-spin"></div></div>`+
+      `<button type="button" class="fr-hub" id="frAdd" aria-label="${esc(T.t?.('Ajouter un ami')??'Ajouter un ami')}"><b>+</b><span>${esc(T.t?.('Ajouter')??'Ajouter')}</span></button>`;
+    h+='<div class="fr-items">'+ids.map(k=>{const c=ct[k],n=ctName(c);
       const u=ur[k]||0;
-      return`<a class="fr${online[k]?'':' off'}${u?' unr':''}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr><span class="fr-av">${av(n,null,avs[k])}<i class="${online[k]?'on':''}"></i>${u?`<b class="nb">${u>99?'99+':u}</b>`:''}</span><span>${esc(n)}</span></a>`}).join('');
+      return`<a class="fr${online[k]?'':' off'}${u?' unr':''}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr draggable="false"><span class="fr-av">${av(n,null,avs[k])}<i class="${online[k]?'on':''}"></i>${u?`<b class="nb">${u>99?'99+':u}</b>`:''}</span><span>${esc(n)}</span></a>`}).join('')+'</div>';
     if(!ids.length)h+=`<span class="fr-empty">${esc(T.t?.("Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")??"Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")}</span>`;
-    $('frRow').innerHTML=h;$('frAdd').onclick=invite;
+    $('frRow').innerHTML=h;$('frAdd').onclick=invite;wheel.bind();
   }
   /* « X t'a ajouté » : reçu ici aussi (mêmes clés que la messagerie) */
   async function requests(){
