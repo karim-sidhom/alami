@@ -366,6 +366,9 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 /* prière, météo et amis : exactement la même hauteur que la case des horaires de prière (Salati) */
 #wx7,#friends{height:var(--salat-h,auto);box-sizing:border-box}
 #wx7{overflow-y:auto;scrollbar-width:none}#wx7::-webkit-scrollbar{display:none}
+/* football ou détail d'un jour : la case s'ouvre en grand et sort du cadre, comme avant */
+#wx7:has(#wx7f:not([hidden])),#wx7:has(.wx7z){height:auto;overflow:visible}
+#wx7:has(.wx7z) #wx7w{height:auto}
 #wx7 .wx7r .wx7p svg{width:var(--wxic,42px);max-width:100%}
 /* les 7 jours occupent toute la hauteur de la case, contenu réparti régulièrement */
 #wx7w:not([hidden]){height:100%;display:flex;flex-direction:column}
