@@ -2179,7 +2179,7 @@ start();
 /* ===== Football dans la carte météo : bouton ⇄ pour passer de la météo au foot (données de « راديو الكرة ») =====
    Source : le relais radiofoot (football-data.org) — /matches/{code} et /standings/{code}.
    Championnats qui défilent : derniers résultats + classement ; puis les grands matchs de la semaine et leurs chaînes.
-   Chaînes (saison 2026-27) — Tunisie/Maghreb : beIN Sports (Serie A : STARZPLAY) ; France : voir CH ci-dessous. */
+   Chaînes (saison 2026-27) — Tunisie/Maghreb : beIN Sports (Serie A : STARZPLAY ; Bundesliga : MBC Action / Shahid) ; France : voir CH ci-dessous. */
 (function(){
 "use strict";
 var API="https://radiofoot.lordsidhom78.workers.dev";
@@ -2191,7 +2191,7 @@ var LG=[
   {c:"FL1",f:"🇫🇷",n:{fr:"Ligue 1",ar:"الدوري الفرنسي",en:"Ligue 1",zh:"法甲"}},
   {c:"CL",f:"⭐",n:{fr:"Ligue des champions",ar:"دوري أبطال أوروبا",en:"Champions League",zh:"欧冠"}}];
 var CH={PL:{tn:"beIN Sports",fr:"Canal+"},PD:{tn:"beIN Sports",fr:"DAZN · Disney+"},SA:{tn:"STARZPLAY",fr:"DAZN"},
-  BL1:{tn:"beIN Sports",fr:"beIN Sports"},FL1:{tn:"beIN Sports",fr:"Ligue 1+"},CL:{tn:"beIN Sports",fr:"Canal+"}};
+  BL1:{tn:"MBC Action · Shahid",fr:"beIN Sports"},FL1:{tn:"beIN Sports",fr:"Ligue 1+"},CL:{tn:"beIN Sports",fr:"Canal+"}};
 var TX={
  fr:{t:"⚽ Football",wk:"📺 Les matchs de la semaine et où les regarder",motw:"⭐ Le match de la semaine",tods:"Auj.",tapd:"Touche un jour pour voir ses matchs",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
    j:"J",dif:"Diff",pts:"Pts",load:"Chargement du football…",err:"Football indisponible pour l'instant.",none:"Pas encore de grand match annoncé cette semaine.",
@@ -2380,6 +2380,7 @@ function teamDlg(){
    +".hh-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 10px;background:rgba(255,255,255,.1)}.hh-bar i:nth-child(1){background:#d9b45a}.hh-bar i:nth-child(2){background:#8a94b8}.hh-bar i:nth-child(3){background:#4fc3d9}"
    +".hh-list{display:grid;gap:2px}.hh-r small{display:block;text-align:center;font-size:11px;color:#9fd3ff;margin-top:4px}.hw{color:#f3d68c;font-weight:800}"
    +".hh-pal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hh-pt{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}.hh-pt img,.hh-pt i{width:36px;height:36px;object-fit:contain}.hh-pal .td-chips span{font-size:12px;padding:5px 9px}"
+   +".td-src{text-align:center;font-size:11px;opacity:.6;margin-top:8px}"
    +".td-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.td-btns button{flex:1;min-width:120px;min-height:46px;border-radius:12px;font-weight:800;background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}.td-btns .ch{background:linear-gradient(135deg,#16a34a,#0b5a2a);color:#fff}.td-btns .cl{background:rgba(255,255,255,.1);color:#fff}";
   document.head.appendChild(css);
   TDLG=document.createElement("dialog");TDLG.id="teamDlg";TDLG.setAttribute("data-notr","");document.body.appendChild(TDLG);
@@ -2404,7 +2405,7 @@ async function openTeam(x){
   var name=(ar&&club&&club.ar)||(story&&story.title&&!story.en&&story.title)||(meta&&meta.name)||x.f||x.n;
   var crest=x.c||(meta&&meta.crest)||"";
   var text=(story&&story.extract)||(ar&&club&&club.hist)||"";
-  var cups=cupsOf(club);
+  var cups=cupsOf(x);
   var legends=ar&&club&&club.legends&&club.legends.length?club.legends:[];
   var squad=!legends.length&&meta&&meta.squad?meta.squad.map(function(p){return p&&p.name}).filter(Boolean).slice(0,12):[];
   curTeam={name:name,text:text,cups:cups};
@@ -2415,7 +2416,7 @@ async function openTeam(x){
   var mh=(meta&&meta.venue?'<span>🏟️ '+esc(meta.venue)+'</span>':'')+(meta&&meta.colors?'<span>🎨 '+esc(meta.colors)+'</span>':'')+
     (meta&&/^https?:\/\//.test(meta.website||"")?'<span><a href="'+esc(meta.website)+'" target="_blank" rel="noopener" style="color:#f3d68c">🌐 '+esc(meta.website.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))+'</a></span>':'');
   if(mh)h+='<div class="td-meta">'+mh+'</div>';
-  if(cups.length)h+='<div class="td-sec">'+esc(tt("cups"))+'</div><div class="td-chips">'+cups.map(function(c){return'<span>'+esc(c)+'</span>'}).join("")+'</div>';
+  if(cups.length)h+='<div class="td-sec">'+esc(tt("cups"))+'</div><div class="td-chips">'+cups.map(function(c){return'<span>'+esc(c)+'</span>'}).join("")+'</div><div class="td-src">'+esc(ht("src"))+'</div>';
   var pl=legends.length?legends:squad;
   if(pl.length)h+='<div class="td-sec">'+esc(tt(legends.length?"leg":"sq"))+'</div><div class="td-chips">'+pl.map(function(p){return'<a href="'+esc(yts(p+" football best goals skills"))+'" target="_blank" rel="noopener">🎥 '+esc(p)+'</a>'}).join("")+'</div>';
   h+='<div class="td-sec">'+esc(tt("story"))+'</div>'+(text?'<div class="td-story">'+esc(text)+(story&&story.page?' <a href="'+esc(story.page)+'" target="_blank" rel="noopener">'+esc(tt("more"))+'</a>':'')+'</div>':'<div class="fmsg">'+esc(tt("nost"))+'</div>');
@@ -2449,23 +2450,32 @@ function chant(){
 }
 
 /* ---- fiche du match : face-à-face (historique des rencontres) + palmarès des deux équipes ---- */
-var CUPS={"الدوري الإنجليزي":{fr:"Championnat d'Angleterre",en:"English league titles",zh:"英格兰联赛冠军"},
-  "دوري أبطال أوروبا":{fr:"Ligue des champions",en:"Champions League",zh:"欧冠"},"كأس الاتحاد":{fr:"FA Cup",en:"FA Cup",zh:"足总杯"},
-  "الدوري الأوروبي":{fr:"Ligue Europa",en:"Europa League",zh:"欧联杯"},"الدوري الإسباني":{fr:"Championnat d'Espagne",en:"Spanish league titles",zh:"西甲冠军"},
-  "كأس الملك":{fr:"Coupe du Roi",en:"Copa del Rey",zh:"国王杯"},"الدوري الإيطالي":{fr:"Championnat d'Italie",en:"Italian league titles",zh:"意甲冠军"},
-  "كأس إيطاليا":{fr:"Coupe d'Italie",en:"Coppa Italia",zh:"意大利杯"},"الدوري الألماني":{fr:"Championnat d'Allemagne",en:"German league titles",zh:"德甲冠军"},
-  "كأس ألمانيا":{fr:"Coupe d'Allemagne",en:"DFB-Pokal",zh:"德国杯"},"الدوري الفرنسي":{fr:"Championnat de France",en:"French league titles",zh:"法甲冠军"},
-  "كأس فرنسا":{fr:"Coupe de France",en:"Coupe de France",zh:"法国杯"}};
-function cupsOf(club){if(!club||!club.cups)return[];var L=lg();
-  return club.cups.map(function(c){if(L==="ar")return c;var m=/^(.*?)\s*×(\d+)$/.exec(c),k=m?m[1]:c,n=m?m[2]:"";var tr=CUPS[k]&&CUPS[k][L];return tr?tr+(n?" ×"+n:""):c})}
+/* palmarès vérifié sur les listes Wikipédia des vainqueurs (championnats, coupes nationales, C1, C3) — à jour saison 2025-26 */
+var TITLES=[[["liverpool"],"eng",20,8,6,3],[["manchester united","man united"],"eng",20,13,3,1],[["arsenal"],"eng",14,14,0,0],[["manchester city","man city"],"eng",10,8,1,0],[["everton"],"eng",9,5,0,0],[["aston villa"],"eng",7,7,1,1],[["sunderland"],"eng",6,2,0,0],[["chelsea"],"eng",6,8,2,2],[["sheffield wednesday"],"eng",4,3,0,0],[["newcastle"],"eng",4,6,0,0],[["blackburn"],"eng",3,6,0,0],[["huddersfield"],"eng",3,1,0,0],[["wolverhampton","wolves"],"eng",3,4,0,0],[["leeds"],"eng",3,1,0,0],[["preston"],"eng",2,2,0,0],[["burnley"],"eng",2,1,0,0],[["portsmouth"],"eng",2,2,0,0],[["tottenham"],"eng",2,8,0,3],[["derby county"],"eng",2,1,0,0],[["sheffield united"],"eng",1,4,0,0],[["west bromwich"],"eng",1,5,0,0],[["ipswich"],"eng",1,1,0,1],[["nottingham forest"],"eng",1,2,2,0],[["leicester"],"eng",1,1,0,0],[["bolton"],"eng",0,4,0,0],[["west ham"],"eng",0,3,0,0],[["southampton"],"eng",0,1,0,0],[["cardiff"],"eng",0,1,0,0],[["blackpool"],"eng",0,1,0,0],[["crystal palace"],"eng",0,1,0,0],[["coventry"],"eng",0,1,0,0],[["wigan"],"eng",0,1,0,0],[["charlton"],"eng",0,1,0,0],[["barnsley"],"eng",0,1,0,0],[["bradford city"],"eng",0,1,0,0],[["notts county"],"eng",0,1,0,0],[["real madrid"],"esp",36,20,15,2],[["barcelona","barca"],"esp",29,32,5,0],[["atletico"],"esp",11,10,0,3],[["athletic club","athletic bilbao"],"esp",8,24,0,0],[["valencia"],"esp",6,8,0,1],[["real sociedad"],"esp",2,3,0,0],[["la coruna"],"esp",1,2,0,0],[["sevilla"],"esp",1,5,0,7],[["betis"],"esp",1,3,0,0],[["zaragoza"],"esp",0,6,0,0],[["espanyol"],"esp",0,4,0,0],[["mallorca"],"esp",0,1,0,0],[["villarreal"],"esp",0,0,0,1],[["juventus"],"ita",36,15,2,3],[["internazionale","inter milan"],"ita",21,10,3,3],[["ac milan"],"ita",19,5,7,0],[["genoa"],"ita",9,1,0,0],[["torino"],"ita",7,5,0,0],[["bologna"],"ita",7,3,0,0],[["napoli"],"ita",4,6,0,1],[["as roma"],"ita",3,9,0,0],[["lazio"],"ita",2,7,0,0],[["fiorentina"],"ita",2,6,0,0],[["cagliari"],"ita",1,0,0,0],[["hellas verona"],"ita",1,0,0,0],[["sampdoria"],"ita",1,4,0,0],[["parma"],"ita",0,3,0,2],[["atalanta"],"ita",0,1,0,1],[["venezia"],"ita",0,1,0,0],[["bayern"],"ger",35,21,6,1],[["nurnberg"],"ger",9,4,0,0],[["dortmund"],"ger",8,5,1,0],[["schalke"],"ger",7,5,0,1],[["hamburger"],"ger",6,3,1,0],[["stuttgart"],"ger",5,4,0,0],[["monchengladbach"],"ger",5,3,0,2],[["werder","bremen"],"ger",4,6,0,0],[["kaiserslautern"],"ger",4,2,0,0],[["koln"],"ger",3,4,0,0],[["furth"],"ger",3,0,0,0],[["hertha"],"ger",2,0,0,0],[["hannover"],"ger",2,1,0,0],[["leverkusen"],"ger",1,2,0,1],[["holstein kiel"],"ger",1,0,0,0],[["1860"],"ger",1,2,0,0],[["karlsruher"],"ger",1,2,0,0],[["dusseldorf"],"ger",1,2,0,0],[["eintracht frankfurt","frankfurt"],"ger",1,5,0,2],[["wolfsburg"],"ger",1,1,0,0],[["braunschweig"],"ger",1,0,0,0],[["rb leipzig","leipzig"],"ger",0,2,0,0],[["paris saint-germain","psg"],"fra",14,16,2,0],[["saint-etienne"],"fra",10,6,0,0],[["marseille"],"fra",9,10,1,0],[["monaco"],"fra",8,5,0,0],[["nantes"],"fra",8,4,0,0],[["lyon","lyonnais"],"fra",7,5,0,0],[["bordeaux"],"fra",6,4,0,0],[["reims"],"fra",6,2,0,0],[["lille"],"fra",5,6,0,0],[["nice"],"fra",4,3,0,0],[["sochaux"],"fra",2,2,0,0],[["lens"],"fra",1,1,0,0],[["strasbourg"],"fra",1,3,0,0],[["auxerre"],"fra",1,4,0,0],[["montpellier"],"fra",1,2,0,0],[["rennes","rennais"],"fra",0,3,0,0],[["metz"],"fra",0,2,0,0],[["guingamp"],"fra",0,2,0,0],[["le havre"],"fra",0,1,0,0],[["lorient"],"fra",0,1,0,0],[["toulouse"],"fra",0,1,0,0],[["bastia"],"fra",0,1,0,0],[["nancy"],"fra",0,1,0,0],[["red star"],"fra",0,5,0,0],[["ajax"],"",0,0,4,1],[["benfica"],"",0,0,2,0],[["porto"],"",0,0,2,2],[["celtic"],"",0,0,1,0],[["psv"],"",0,0,1,1],[["feyenoord"],"",0,0,1,2],[["crvena zvezda","red star belgrade"],"",0,0,1,0],[["steaua","fcsb"],"",0,0,1,0],[["galatasaray"],"",0,0,0,1],[["shakhtar"],"",0,0,0,1],[["zenit"],"",0,0,0,1],[["cska moscow"],"",0,0,0,1],[["anderlecht"],"",0,0,0,1],[["goteborg"],"",0,0,0,2]];
+var TLAB={L:{eng:{fr:"Championnat d'Angleterre",ar:"الدوري الإنجليزي",en:"English champions",zh:"英格兰联赛冠军"},esp:{fr:"Championnat d'Espagne",ar:"الدوري الإسباني",en:"Spanish champions",zh:"西甲冠军"},
+    ita:{fr:"Championnat d'Italie",ar:"الدوري الإيطالي",en:"Italian champions",zh:"意甲冠军"},ger:{fr:"Championnat d'Allemagne",ar:"الدوري الألماني",en:"German champions",zh:"德甲冠军"},fra:{fr:"Championnat de France",ar:"الدوري الفرنسي",en:"French champions",zh:"法甲冠军"}},
+  C:{eng:{fr:"FA Cup",ar:"كأس الاتحاد الإنجليزي",en:"FA Cup",zh:"足总杯"},esp:{fr:"Coupe du Roi",ar:"كأس ملك إسبانيا",en:"Copa del Rey",zh:"国王杯"},ita:{fr:"Coupe d'Italie",ar:"كأس إيطاليا",en:"Coppa Italia",zh:"意大利杯"},
+    ger:{fr:"Coupe d'Allemagne",ar:"كأس ألمانيا",en:"DFB-Pokal",zh:"德国杯"},fra:{fr:"Coupe de France",ar:"كأس فرنسا",en:"Coupe de France",zh:"法国杯"}},
+  U1:{fr:"Ligue des champions",ar:"دوري أبطال أوروبا",en:"Champions League",zh:"欧冠"},U3:{fr:"Ligue Europa / Coupe UEFA",ar:"الدوري الأوروبي / كأس الاتحاد الأوروبي",en:"Europa League / UEFA Cup",zh:"欧联杯/联盟杯"}};
+function tnorm(x){return String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function titlesOf(full,short){var hay=" "+tnorm(full)+" "+tnorm(short)+" ";
+  for(var i=0;i<TITLES.length;i++){var e=TITLES[i];
+    if(e[0].some(function(k){return new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9])").test(hay)}))return e}
+  return null}
+function cupsOf(t){var e=t&&titlesOf(t.f,t.n);if(!e)return[];var L=lg(),o=[];
+  if(e[4])o.push("⭐ "+TLAB.U1[L]+" ×"+e[4]);
+  if(e[2]&&e[1])o.push(TLAB.L[e[1]][L]+" ×"+e[2]);
+  if(e[5])o.push(TLAB.U3[L]+" ×"+e[5]);
+  if(e[3]&&e[1])o.push(TLAB.C[e[1]][L]+" ×"+e[3]);
+  return o}
 var HT={
- fr:{btn:"📊 Face-à-face & palmarès",h2h:"📊 Face-à-face",since:"En {l}, depuis la saison {y}",none:"Pas de confrontation récente entre ces deux équipes dans cette compétition.",
+ fr:{src:"Titres majeurs · source : Wikipédia, à jour saison 2025-26",btn:"📊 Face-à-face & palmarès",h2h:"📊 Face-à-face",since:"En {l}, depuis la saison {y}",none:"Pas de confrontation récente entre ces deux équipes dans cette compétition.",
    w:"victoires",d:"nuls",pal:"🏆 Palmarès",nopal:"Palmarès non disponible pour ce club.",load:"Chargement de l'historique…",when:"🗓️ {d}"},
- ar:{btn:"📊 المواجهات والألقاب",h2h:"📊 المواجهات المباشرة",since:"في {l} منذ موسم {y}",none:"لا توجد مواجهات حديثة بين الفريقين في هذه المسابقة.",
+ ar:{src:"الألقاب الكبرى · المصدر: ويكيبيديا، محدّثة حتى موسم \u20662025-26\u2069",btn:"📊 المواجهات والألقاب",h2h:"📊 المواجهات المباشرة",since:"في {l} منذ موسم {y}",none:"لا توجد مواجهات حديثة بين الفريقين في هذه المسابقة.",
    w:"انتصارات",d:"تعادلات",pal:"🏆 الألقاب",nopal:"الألقاب غير متوفرة لهذا النادي.",load:"جاري تحميل تاريخ المواجهات…",when:"🗓️ {d}"},
- en:{btn:"📊 Head-to-head & honours",h2h:"📊 Head-to-head",since:"In the {l}, since the {y} season",none:"No recent meeting between these teams in this competition.",
+ en:{src:"Major honours · source: Wikipedia, up to 2025-26",btn:"📊 Head-to-head & honours",h2h:"📊 Head-to-head",since:"In the {l}, since the {y} season",none:"No recent meeting between these teams in this competition.",
    w:"wins",d:"draws",pal:"🏆 Honours",nopal:"Honours not available for this club.",load:"Loading the history…",when:"🗓️ {d}"},
- zh:{btn:"📊 交锋与荣誉",h2h:"📊 历史交锋",since:"{l}，自 {y} 赛季起",none:"两队近期在该赛事中没有交锋。",
+ zh:{src:"主要荣誉 · 来源：维基百科，更新至 2025-26 赛季",btn:"📊 交锋与荣誉",h2h:"📊 历史交锋",since:"{l}，自 {y} 赛季起",none:"两队近期在该赛事中没有交锋。",
    w:"胜",d:"平",pal:"🏆 荣誉",nopal:"暂无该球队的荣誉数据。",load:"正在加载交锋记录…",when:"🗓️ {d}"}};
 function ht(k,o){return String(HT[lg()][k]).replace(/\{(\w+)\}/g,function(_,x){return o&&o[x]!=null?o[x]:""})}
 var MREG=[];
@@ -2496,15 +2506,15 @@ async function openMatch(i){
   var wa=0,wb=0,dr=0;list.forEach(function(r){var ga=r[1]==m.h.id?r[3]:r[4],gb=r[1]==m.h.id?r[4]:r[3];if(ga>gb)wa++;else if(gb>ga)wb++;else dr++});
   var name=function(id){return id==m.h.id?m.h.n:m.a.n};
   var dfmt=function(s){try{return new Intl.DateTimeFormat(LOC[lg()],{day:"numeric",month:"short",year:"numeric"}).format(new Date(s+"T12:00:00"))}catch(x){return s}};
-  var h=head+'<div class="td-sec">'+esc(ht("h2h"))+'</div><div class="fmsg" style="padding:0 0 8px">'+esc(ht("since",{l:L.n[lg()],y:(seasonNow()-4)+"-"+String(seasonNow()-3).slice(2)}))+'</div>';
+  var h=head+'<div class="td-sec">'+esc(ht("h2h"))+'</div><div class="fmsg" style="padding:0 0 8px">'+esc(ht("since",{l:L.n[lg()],y:"\u2066"+(seasonNow()-4)+"-"+String(seasonNow()-3).slice(2)+"\u2069"}))+'</div>';
   if(!list.length)h+='<div class="fmsg">'+esc(ht("none"))+'</div>';
   else{var tot=wa+wb+dr;
     h+='<div class="hh-sum"><div><b>'+wa+'</b><span>'+esc(m.h.n)+'<br>'+esc(ht("w"))+'</span></div><div><b>'+dr+'</b><span>'+esc(ht("d"))+'</span></div><div><b>'+wb+'</b><span>'+esc(m.a.n)+'<br>'+esc(ht("w"))+'</span></div></div>'+
       '<div class="hh-bar"><i style="width:'+(wa/tot*100)+'%"></i><i style="width:'+(dr/tot*100)+'%"></i><i style="width:'+(wb/tot*100)+'%"></i></div>'+
       '<div class="hh-list">'+list.slice(0,10).map(function(r){var win=r[3]>r[4]?r[1]:r[4]>r[3]?r[2]:null;
         return'<div class="hh-r"><small>'+esc(dfmt(r[0]))+'</small><div class="fm"><span class="fh'+(win==r[1]?" hw":"")+'">'+esc(name(r[1]))+'</span><i></i><b>'+scr(r[3],r[4])+'</b><i></i><span class="fa'+(win==r[2]?" hw":"")+'">'+esc(name(r[2]))+'</span></div></div>'}).join("")+'</div>';}
-  h+='<div class="td-sec">'+esc(ht("pal"))+'</div><div class="hh-pal">'+[m.h,m.a].map(function(t){var c=cupsOf(findClub(t.f,t.n));
-    return'<div><div class="hh-pt"'+tAttr(t)+'>'+img(t.c)+'<b>'+esc(t.n)+'</b></div>'+(c.length?'<div class="td-chips">'+c.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div>':'<div class="fmsg" style="padding:4px">'+esc(ht("nopal"))+'</div>')+'</div>'}).join("")+'</div>';
+  h+='<div class="td-sec">'+esc(ht("pal"))+'</div><div class="hh-pal">'+[m.h,m.a].map(function(t){var c=cupsOf(t);
+    return'<div><div class="hh-pt"'+tAttr(t)+'>'+img(t.c)+'<b>'+esc(t.n)+'</b></div>'+(c.length?'<div class="td-chips">'+c.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div>':'<div class="fmsg" style="padding:4px">'+esc(ht("nopal"))+'</div>')+'</div>'}).join("")+'</div><div class="td-src">'+esc(ht("src"))+'</div>';
   dl.innerHTML=h+'<div class="td-btns"><button type="button" class="cl" data-cl>'+esc(tt("close"))+'</button></div></div>';
 }
 /* ---- affichage ---- */
