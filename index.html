@@ -419,7 +419,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 @media(max-width:600px){.act-t{font-size:16.5px}}
 @media(max-width:600px){.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app{padding:14px 10px 10px}.app-ic{width:52px;height:52px;font-size:26px}.app-n{font-size:16px}.app-n span{display:none}.app-d{font-size:12.5px}}
 @media(max-width:600px){.qc{padding:12px 10px}.qtext{font-size:20px;padding:10px 12px}.qb{padding:0 11px;font-size:13.5px}.qc-row>span{font-size:12.5px}}
-/* ===== J'ai faim : la rubrique fast food de Farhoum (restaurants, menus et prix) ===== */
+/* ===== Restaurants : la rubrique fast food de Farhoum (restaurants, menus et prix) ===== */
 .faim{display:grid;gap:14px}
 .fm-sub{font-size:13px;color:#cdd6f5;margin:-4px 0 10px;line-height:1.45}
 .fm-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
@@ -632,7 +632,7 @@ T.addDict({
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
- "🍔 J'ai faim":{ar:"🍔 جعت",en:"🍔 I'm hungry",zh:"🍔 我饿了"},
+ "🍽️ Restaurants":{ar:"🍽️ مطاعم",en:"🍽️ Restaurants",zh:"🍽️ 餐厅"},
  "Mes applications":{ar:"تطبيقاتي",en:"My apps",zh:"我的应用"},
  "Mes activités":{ar:"نشاطاتي",en:"My activities",zh:"我的活动"},
  "Ouvrir ↗":{ar:"فتح ↗",en:"Open ↗",zh:"打开 ↗"},
@@ -912,7 +912,6 @@ const FEEDS=[
 const CATS=[
   {id:'coran',name:'Coran',view:'coran',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
-  {id:'faim',name:"🍔 J'ai faim",view:'faim',feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
     {grp:'',id:'marketwatch',lang:'en',name:'MarketWatch',color:'#2b8a3e',url:'https://feeds.content.dowjones.io/public/rss/mw_topstories'},
     {grp:'',id:'bbcbiz',lang:'en',name:'BBC Business',color:'#b80000',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
@@ -1034,6 +1033,7 @@ const CATS=[
   {id:'tv',name:'Télé',view:'tv',feeds:[]},
   {id:'apps',name:'Mes applications',view:'apps',feeds:[]},
   {id:'acts',name:'Mes activités',view:'acts',feeds:[]},
+  {id:'faim',name:'🍽️ Restaurants',view:'faim',feeds:[]},
 ];
 const ALL=CATS.flatMap(c=>c.feeds);
 let cat='une';try{const c=localStorage.getItem('aalami-cat');if(CATS.some(x=>x.id===c))cat=c}catch(e){}
@@ -1511,13 +1511,13 @@ const ACTS=(()=>{
     v.addEventListener('click',e=>{const b=e.target.closest('button.vid[data-i]');if(b)play(b)});
   }};
 })();
-/* ---------- J'ai faim : la rubrique fast food de Farhoum ----------
+/* ---------- Restaurants : la rubrique fast food de Farhoum ----------
    Mêmes données que Farhoum : base Supabase resto_menus (restaurants + GPS + menus et prix), sinon le worker Glovo.
    Restaurants autour de toi, menus complets, et recherche d'un plat (pizza, sandwich…) du moins cher au plus cher. */
 const FAIM=(()=>{
   const L=T.info?.c||'fr';
   const TX={
-    fr:{t:"🍔 J'ai faim — fast food",sub:"Les restaurants autour de toi, leurs menus et leurs prix (données Glovo, comme dans Farhoum).",
+    fr:{t:'🍽️ Restaurants & fast food',sub:"Les restaurants autour de toi, leurs menus et leurs prix.",
       city:'🏙️ Ville :',auto:'Automatique (ma position)',me:'📍 Ma position',ph:'Que veux-tu manger ? (pizza, sandwich…)',find:'🔎 Chercher',
       bud:'💰 Budget max',rad:'📏 Rayon :',km:'{r} km',load:'⏳ Farhoum cherche les restaurants…',menus:'⏳ Lecture des menus… {i}/{n}',
       list:'{n} restaurants à moins de {r} km · {m} avec menu',found:'« {q} » : {d} plats dans {n} restaurants, du moins cher au plus cher',
@@ -1525,7 +1525,7 @@ const FAIM=(()=>{
       menu:'📖 Menu',go:'🧭 Itinéraire',far:'distance inconnue',from:'{a} à {b} DT',nd:'{n} plats',noMenu:'Menu indisponible.',
       fail:'Impossible de charger les restaurants : vérifie la connexion.',noCity:'Pas de restaurants près de ta position : choisis une ville.',
       more:'Voir plus',close:'Fermer',posOk:'Position mise à jour',posNo:'Position indisponible',other:'Autres'},
-    ar:{t:'🍔 جعت — وجبات سريعة',sub:'المطاعم القريبة منك، قوائمها وأسعارها (بيانات Glovo، مثل فرحوم).',
+    ar:{t:'🍽️ مطاعم ووجبات سريعة',sub:'المطاعم القريبة منك، قوائمها وأسعارها.',
       city:'🏙️ المدينة:',auto:'تلقائي (موقعي)',me:'📍 موقعي',ph:'ماذا تريد أن تأكل؟ (بيتزا، ساندويتش…)',find:'🔎 ابحث',
       bud:'💰 الميزانية القصوى',rad:'📏 المسافة:',km:'{r} كم',load:'⏳ فرحوم يبحث عن المطاعم…',menus:'⏳ قراءة القوائم… {i}/{n}',
       list:'{n} مطعم على أقل من {r} كم · {m} بقائمة',found:'«{q}»: {d} طبق في {n} مطعم، من الأرخص إلى الأغلى',
@@ -1533,7 +1533,7 @@ const FAIM=(()=>{
       menu:'📖 القائمة',go:'🧭 الاتجاهات',far:'المسافة غير معروفة',from:'من {a} إلى {b} د.ت',nd:'{n} طبق',noMenu:'القائمة غير متوفرة.',
       fail:'تعذّر تحميل المطاعم، تحقق من الاتصال.',noCity:'لا توجد مطاعم قرب موقعك: اختر مدينة.',
       more:'المزيد',close:'إغلاق',posOk:'تم تحديث الموقع',posNo:'الموقع غير متاح',other:'أخرى'},
-    en:{t:"🍔 I'm hungry — fast food",sub:'Restaurants around you, with their menus and prices (Glovo data, as in Farhoum).',
+    en:{t:'🍽️ Restaurants & fast food',sub:'Restaurants around you, with their menus and prices.',
       city:'🏙️ City:',auto:'Automatic (my location)',me:'📍 My location',ph:'What do you want to eat? (pizza, sandwich…)',find:'🔎 Search',
       bud:'💰 Max budget',rad:'📏 Radius:',km:'{r} km',load:'⏳ Farhoum is looking for restaurants…',menus:'⏳ Reading menus… {i}/{n}',
       list:'{n} restaurants within {r} km · {m} with a menu',found:'“{q}”: {d} dishes in {n} restaurants, cheapest first',
@@ -1541,7 +1541,7 @@ const FAIM=(()=>{
       menu:'📖 Menu',go:'🧭 Directions',far:'distance unknown',from:'{a} to {b} DT',nd:'{n} dishes',noMenu:'Menu unavailable.',
       fail:'Could not load the restaurants, check your connection.',noCity:'No restaurants near your location: pick a city.',
       more:'Show more',close:'Close',posOk:'Location updated',posNo:'Location unavailable',other:'Other'},
-    zh:{t:'🍔 我饿了 — 快餐',sub:'你附近的餐厅、菜单和价格（Glovo 数据，与 Farhoum 相同）。',
+    zh:{t:'🍽️ 餐厅与快餐',sub:'你附近的餐厅、菜单和价格。',
       city:'🏙️ 城市：',auto:'自动（我的位置）',me:'📍 我的位置',ph:'想吃什么？（披萨、三明治…）',find:'🔎 搜索',
       bud:'💰 最高预算',rad:'📏 范围：',km:'{r} 公里',load:'⏳ Farhoum 正在查找餐厅…',menus:'⏳ 正在读取菜单… {i}/{n}',
       list:'{r} 公里内 {n} 家餐厅 · {m} 家有菜单',found:'“{q}”：{n} 家餐厅共 {d} 道菜，按价格从低到高',
@@ -1662,7 +1662,7 @@ const FAIM=(()=>{
     const pl=w?await plats(x.r,w.city):(x.r.plats||[]);
     const cats=[],by={};pl.forEach(p=>{const c=p.categorie||tr('other');if(!by[c]){by[c]=[];cats.push(c)}by[c].push(p)});
     dlg.innerHTML=head+`<div class="fmd-b">${pl.length?cats.map(c=>`<h4>${esc(c)}</h4><ul class="fm-d">${by[c].map(p=>`<li><span>${esc(p.nom)}</span>${isFinite(Number(p.prix))&&p.prix!=null?`<b>${fmtP(Number(p.prix))} DT</b>`:''}</li>`).join('')}</ul>`).join('')
-      :`<p>${esc(tr('noMenu'))}</p>`}${x.r.lien?`<p><a class="act-l" href="${esc(safeUrl(x.r.lien))}" target="_blank" rel="noopener">Glovo ↗</a></p>`:''}</div>`;
+      :`<p>${esc(tr('noMenu'))}</p>`}</div>`;
   }
 
   /* ----- restaurants autour de moi ----- */
