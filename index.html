@@ -346,11 +346,16 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 }
 @media(max-width:379px){.logo .lt{display:none}}
 /* ===== amis (mêmes contacts que la messagerie) ===== */
-.friends{padding:12px 14px;color:#fff;background:linear-gradient(160deg,#1d43a6,#132f7a 55%,#0d2457);border:1.5px solid #d9b45a;
+.friends{position:relative;overflow:hidden;isolation:isolate;padding:12px 14px;color:#fff;background:linear-gradient(160deg,#1d43a6,#132f7a 55%,#0d2457);border:1.5px solid #d9b45a;
   box-shadow:0 6px 22px rgba(9,24,45,.3),0 0 0 3px rgba(217,180,90,.15)}
 .friends .fr-head b{color:#f3d68c}.friends .when{color:#cdd6f5}
 .friends .fr-open{color:#f3d68c}
 .friends .fr-bell{background:rgba(255,255,255,.12);color:#f3d68c}
+/* fleurs de lys dorées qui tournent sur le bleu roi */
+.fr-lys{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fr-lys .ly{position:absolute;fill:#e9c46a;opacity:.32;transform:translate(-50%,-50%);animation:lysTurn 12s linear infinite;filter:drop-shadow(0 0 4px rgba(255,215,0,.5))}
+@keyframes lysTurn{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.friends>.fr-head,.friends>.fr-find,.friends>.fr-plat{position:relative;z-index:1}
 .fr-find{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 12px;min-height:42px;border-radius:12px;background:rgba(0,0,0,.25);border:1.5px solid rgba(217,180,90,.6);cursor:text}
 .fr-find:focus-within{border-color:#ffe9a8;box-shadow:0 0 0 3px rgba(217,180,90,.25)}
 .fr-find input{flex:1;min-width:0;border:0;background:none;color:#fff;font-size:16px;outline:0;padding:9px 0}
@@ -535,6 +540,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
       <div class="row3"><a class="pub" id="invAccept" href="messagerie.html">Accepter l'invitation</a><button type="button" class="later" id="invLater">Plus tard</button></div>
     </section>
     <section class="card friends" id="friends">
+      <div class="fr-lys" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="lys" viewBox="0 0 100 100"><path d="M50 4C60 18 64 34 56.5 54H43.5C36 34 40 18 50 4ZM42 54C30 53 16 45 13 31C11 21 20 15 27 20C21 23 21 31 27 35C33 39 38 40 41 43ZM58 54C70 53 84 45 87 31C89 21 80 15 73 20C79 23 79 31 73 35C67 39 62 40 59 43ZM29 55H71A3 3 0 0 1 71 63H29A3 3 0 0 1 29 55ZM44 64H56L57.5 78C61 86 69 87 74 81C73 93 59 96 50 87C41 96 27 93 26 81C31 87 39 86 42.5 78Z"/></symbol></svg><svg class="ly" style="left:6%;top:10%;width:30px;height:30px;animation-duration:11s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:30%;top:4%;width:22px;height:22px;animation-duration:14s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:55%;top:12%;width:34px;height:34px;animation-duration:12s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:82%;top:6%;width:26px;height:26px;animation-duration:10s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:94%;top:40%;width:30px;height:30px;animation-duration:13s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:70%;top:46%;width:22px;height:22px;animation-duration:9s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:18%;top:48%;width:26px;height:26px;animation-duration:15s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:42%;top:58%;width:30px;height:30px;animation-duration:12s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:4%;top:80%;width:24px;height:24px;animation-duration:10s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:28%;top:88%;width:34px;height:34px;animation-duration:13s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:58%;top:90%;width:26px;height:26px;animation-duration:11s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:86%;top:84%;width:32px;height:32px;animation-duration:14s;animation-direction:reverse"><use href="#lys"/></svg></div>
       <div class="fr-head"><b>Mes amis</b><span class="when" id="frCount" data-notr></span><button type="button" class="fr-bell" id="frBell" hidden>🔔 Activer les notifications</button><a class="fr-open" id="frOpen" href="messagerie.html">Messagerie ↗</a></div>
       <label class="fr-find"><span aria-hidden="true">🔍</span><input id="frQ" type="search" placeholder="Rechercher un ami" aria-label="Rechercher un ami" autocomplete="off" enterkeyhint="search"></label>
       <div class="fr-plat" id="frRow"></div>
