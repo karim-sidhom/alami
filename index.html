@@ -144,7 +144,6 @@ button,label{cursor:pointer}
 .salat-head #salatWhere{opacity:.85}
 .salat-head .hijri{opacity:.75;font-size:13px}
 .sbtn{border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.06);color:#f3d68c;border-radius:999px;padding:0 12px;min-height:34px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-#salatGps{margin-inline-start:auto}
 .sbtn.gold{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;border:0}
 .sbtn.gold img{height:22px}
 .salat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -339,7 +338,6 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   .salat{padding:10px 10px 10px}
   .salat-head{gap:6px 8px}
   .salat-head .hijri{flex:1 1 auto;font-size:12.5px}
-  #salatGps{margin-inline-start:0}
   .sbtn{min-height:32px;padding:0 11px;font-size:12.5px}
   .sbtn.gold{font-size:0;gap:0;padding:0 9px}
   .sbtn.gold::after{content:"↗";font-size:13px;margin-inline-start:2px}
@@ -365,6 +363,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .fr-ic[hidden]{display:none}
 /* prière, météo et amis : exactement la même hauteur que la case des horaires de prière (Salati) */
 #wx7,#friends{height:var(--salat-h,auto);box-sizing:border-box}
+#salat{min-height:var(--salat-h,auto);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 #wx7{overflow-y:auto;scrollbar-width:none}#wx7::-webkit-scrollbar{display:none}
 /* football ou détail d'un jour : la case s'ouvre en grand et sort du cadre, comme avant */
 #wx7:has(#wx7f:not([hidden])),#wx7:has(.wx7z){height:auto;overflow:visible}
@@ -579,7 +578,6 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <nav class="cats" id="cats" aria-label="Rubriques"></nav>
     <section class="salat" id="salat" aria-label="Horaires de prière">
       <div class="salat-head"><b>🕌 Horaires de prière</b><span id="salatWhere" data-notr></span><span id="salatHijri" class="hijri" data-notr></span>
-        <button type="button" id="salatGps" class="sbtn">📍 Ma position</button>
         <a class="sbtn gold" aria-label="Salati" title="Salati" href="https://salati.kieda.online/" target="_blank" rel="noopener" data-notr><img src="icons/sigle.png" alt="">Salati ↗</a></div>
       <div class="salat-row" id="salatRow"></div>
       <div class="mosque" id="mosque"></div>
@@ -909,34 +907,52 @@ T.addDict({
     try{localStorage.setItem(key,JSON.stringify({m,q}))}catch(e){}
     showIqama(m,q);
   }
-  function locate(manual){
-    if(!navigator.geolocation){if(manual)toast('Position indisponible');findMosque();return}
-    navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,gps:true,name:{ar:'موقعي',fr:'Ma position',en:'My location',zh:'我的位置'}[L]};
-      try{localStorage.setItem('alami-pos',JSON.stringify(pos))}catch(e){}draw();window.AlamiWx?.setPos(pos);if(manual)toast('Horaires calculés pour ta position');findMosque()},
-      ()=>{if(manual)toast('Position refusée : horaires de Tunis');findMosque()},{enableHighAccuracy:true,timeout:15000,maximumAge:600000});
+  // position automatique : prise au chargement, puis mise à jour toute seule (toutes les 10 min et quand on revient sur Alami)
+  let locBusy=false;
+  function locate(){
+    if(!navigator.geolocation||locBusy){findMosque();return}
+    locBusy=true;
+    navigator.geolocation.getCurrentPosition(p=>{locBusy=false;
+      const np={lat:p.coords.latitude,lng:p.coords.longitude,gps:true,name:{ar:'موقعي',fr:'Ma position',en:'My location',zh:'我的位置'}[L]};
+      const moved=!pos.gps||Math.abs(np.lat-pos.lat)>.002||Math.abs(np.lng-pos.lng)>.002;   // ~200 m
+      pos=np;try{localStorage.setItem('alami-pos',JSON.stringify(pos))}catch(e){}
+      if(moved){draw();window.AlamiWx?.setPos(pos)}findMosque()},
+      ()=>{locBusy=false;findMosque()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});   // position réelle, pas celle gardée en mémoire
   }
-  $('salatGps').onclick=()=>locate(true);
-  // au chargement : la position (demandée une fois), sinon Tunis — la mosquée et l'iqama s'affichent toujours
-  if(pos.gps)findMosque();else locate(false);
+  // au chargement : on affiche tout de suite la dernière position connue (ou Tunis), et on la met à jour automatiquement
+  if(pos.gps)findMosque();
+  locate();
+  setInterval(locate,600000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)locate()});
 }
 /* les trois cases (prière, météo, amis) ont exactement la hauteur de la case Salati */
-{const sb=$('salat'),fit=()=>{const h=sb.offsetHeight;if(h)document.documentElement.style.setProperty('--salat-h',h+'px')};
-  fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(sb);addEventListener('resize',fit)}
+{const sb=$('salat'),fit=()=>{
+    // hauteur naturelle de la case Salati (sans le complément), + ce qui manque à la météo pour garder ses dessins en entier
+    const kids=[...sb.children].filter(e=>e.offsetHeight);if(!kids.length)return;
+    const cs=getComputedStyle(sb),top=kids[0].offsetTop,bot=Math.max(...kids.map(e=>e.offsetTop+e.offsetHeight));
+    const nat=Math.ceil(bot-top+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth));
+    document.documentElement.style.setProperty('--salat-h',(nat+(window.__wxNeed||0))+'px')};
+  window.__alamiFit=fit;fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(sb);addEventListener('resize',fit)}
 /* la météo remplit toute sa case : les dessins de Farhoum grandissent tant qu'il reste de la place en bas */
 {const box=$('wx7');let busy=false;
-  const fill=()=>{const w=$('wx7w');if(busy||!w||w.hidden||!w.querySelector('.wx7r'))return;busy=true;
+  const fill=()=>{const w=$('wx7w');if(busy||!w||w.hidden||!w.querySelector('.wx7r')||w.querySelector('.wx7z'))return;busy=true;
+    // on repart de zéro à chaque fois : hauteur naturelle de Salati, puis on ajoute seulement ce qui manque vraiment
+    window.__wxNeed=0;window.__alamiFit?.();
     const day=()=>w.querySelector('.wx7d'),room=()=>{const d=day();if(!d)return 0;let h=0;for(const c of d.children)h+=c.offsetHeight;
       const cs=getComputedStyle(d);return d.clientHeight-h-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-6};
     const set=(k,v)=>box.style.setProperty(k,Math.round(v)+'px');
     const grow=()=>{set('--wxhd',48);let ic=42;set('--wxic',ic);
       for(let k=0;k<8;k++){const r=room(),sv=day()?.querySelector('.wx7p svg');
         if(Math.abs(r)<2)break;if(r>0&&sv&&sv.getBoundingClientRect().width<ic-2)break;   // la largeur de la colonne est atteinte
-        ic=Math.max(28,Math.min(110,ic+r*.9));set('--wxic',ic)}};
+        ic=Math.max(42,Math.min(110,ic+r*.9));set('--wxic',ic)}};   // jamais plus petits que leur taille d'origine (42 px)
     // d'abord Farhoum en haut et les 7 jours sur toute la largeur ; si ça dépasse (ordinateur, case basse) : côte à côte
     box.classList.remove('side');grow();
     if(innerWidth>600&&(w.scrollHeight>w.clientHeight+1||room()<0)){box.classList.add('side');grow();
       set('--wxhd',Math.max(48,Math.min(110,box.clientHeight*.42)))}
-    else if(room()>0){/* il reste de la hauteur : Farhoum en haut grandit un peu */
+    // téléphone : s'il manque de la place pour les dessins en entier, les trois cases grandissent ensemble du même nombre de pixels
+    if(!box.classList.contains('side')){const lack=Math.max(-room(),w.scrollHeight-w.clientHeight);   // ce qui dépasse vraiment
+      if(lack>0){window.__wxNeed=Math.ceil(lack)+1;window.__alamiFit?.();grow()}}
+    if(room()>0&&!box.classList.contains('side')){/* il reste de la hauteur : Farhoum en haut grandit un peu */
       const hd=Math.min(96,48+room());set('--wxhd',hd);if(w.scrollHeight>w.clientHeight+1||room()<0)set('--wxhd',48)}
     busy=false};
   const later=()=>requestAnimationFrame(fill);
@@ -1771,6 +1787,7 @@ const FAIM=(()=>{
   const zones={};   // slug de la ville → restaurants
   function readPos(){try{const p=JSON.parse(ls('alami-pos')||'null');if(p&&isFinite(p.lat)&&isFinite(p.lng))return{lat:p.lat,lon:p.lng}}catch(e){}return null}
   function where(){
+    pos=readPos()||pos;   // position automatique d'Alami (mise à jour toute seule)
     const c=CITIES.find(x=>x.slug===cityPick)||(pos&&near(pos.lat,pos.lon))||null;
     if(!c)return null;
     const p=pos&&dist(pos.lat,pos.lon,c.lat,c.lon)<=60000?pos:{lat:c.lat,lon:c.lon};
@@ -1884,7 +1901,7 @@ const FAIM=(()=>{
     built=true;pos=readPos();
     $('faimView').innerHTML=`<div class="faim" data-notr dir="${L==='ar'?'rtl':'ltr'}"><section class="qc" aria-label="${esc(tr('t'))}">
       <h3>${esc(tr('t'))}</h3><div class="fm-sub">${esc(tr('sub'))}</div>
-      <div class="qc-row"><span>${esc(tr('city'))}</span><select id="fm-city"><option value="">${esc(tr('auto'))}</option>${CITIES.map(c=>`<option value="${c.slug}">${esc(cname(c))}</option>`).join('')}</select><button type="button" class="qb" id="fm-me">${esc(tr('me'))}</button></div>
+      <div class="qc-row"><span>${esc(tr('city'))}</span><select id="fm-city"><option value="">${esc(tr('auto'))}</option>${CITIES.map(c=>`<option value="${c.slug}">${esc(cname(c))}</option>`).join('')}</select></div>
       <div class="qc-row"><span>${esc(tr('rad'))}</span><select id="fm-rad">${[1,3,5,10,15].map(r=>`<option value="${r}">${esc(tr('km',{r}))}</option>`).join('')}</select><input id="fm-bud" class="fm-q fm-num" type="number" inputmode="decimal" min="0" step="0.5" placeholder="${esc(tr('bud'))}" aria-label="${esc(tr('bud'))}"><span>DT</span></div>
       <div class="fm-chips" id="fm-chips">${CHIPS.map(c=>`<button type="button" class="fm-chip" data-k="${c[0]}">${c[1]} ${esc(c[2][L]||c[2].fr)}</button>`).join('')}</div>
       <form class="qc-row" id="fm-form"><input id="fm-q" class="fm-q" type="search" enterkeyhint="search" placeholder="${esc(tr('ph'))}" aria-label="${esc(tr('ph'))}" autocomplete="off"><button class="qb gold">${esc(tr('find'))}</button></form>
@@ -1894,7 +1911,6 @@ const FAIM=(()=>{
     $q('rad').value=String([1,3,5,10,15].includes(radius)?radius:3);radius=+$q('rad').value;
     $q('city').onchange=e=>{cityPick=e.target.value;ls('alami-faim-city',cityPick);lastQ?search(lastQ):around()};
     $q('rad').onchange=e=>{radius=+e.target.value;ls('alami-faim-rad',String(radius));lastQ?search(lastQ):around()};
-    $q('me').onclick=locate;
     $q('form').onsubmit=e=>{e.preventDefault();search($q('q').value)};
     $q('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
       if(norm(b.dataset.k)===norm(lastQ)){around();return}const lb=b.textContent.replace(/^\S+\s/,'');$q('q').value=lb;search(b.dataset.k,lb)};
