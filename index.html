@@ -377,6 +377,15 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 #wx7 .wx7vid{flex:none;display:block;margin-inline-start:auto;width:min(40%,calc((var(--wxhd,48px) + 6px) * 1.7778));height:auto;aspect-ratio:16/9;object-fit:cover;
   border-radius:10px;border:1.5px solid #d9b45a;box-shadow:0 0 10px rgba(240,200,110,.45);background:#000;cursor:pointer}
 #wx7.side .wx7vid{display:none}
+/* cercle allongé jusqu'au bas de la vidéo : icônes à leur place en haut, « FOOT » qui s'allume et s'éteint en or dans la partie vide */
+#wx7 .wx7sw .sw-top{display:flex;align-items:center;gap:2px}
+#wx7 .wx7sw .sw-foot{display:none}
+#wx7 .wx7sw.tall{flex-direction:column;align-items:center;justify-content:flex-start;padding:0 10px;border-radius:19px}
+#wx7 .wx7sw.tall .sw-top{min-height:35px}
+#wx7 .wx7sw.tall .sw-foot{display:grid;place-items:center;flex:1;position:relative;z-index:1;font:900 13px/1 'Schibsted Grotesk',Inter,sans-serif;letter-spacing:.06em;
+  margin-inline-end:-.06em;white-space:nowrap;color:#ffd700;animation:footBlink 1.1s steps(1,end) infinite}
+@keyframes footBlink{0%{color:#ffe566;opacity:1;text-shadow:0 0 6px #ffd700,0 0 14px rgba(255,200,0,.9),0 0 22px rgba(255,170,0,.6)}
+  50%{color:#5a4a14;opacity:.3;text-shadow:none}}
 /* météo : dessins à leur taille d'origine ; seulement la phrase d'aide en moins et les deux températures sur une ligne */
 #wx7 .wx7tp b{display:inline;margin-inline-end:3px}
 #wx7 .wx7r+.wx7k{display:none}
@@ -2851,7 +2860,8 @@ function go(i,smooth){var trk=PANEL.querySelector(".ftrk");if(!trk)return;slide=
 function auto(){clearInterval(timer);timer=setInterval(function(){if(on&&!document.hidden&&Date.now()-touched>20000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)go(slide+1)},9000)}
 function setMode(f){on=f;try{localStorage.setItem("alami-wxmode",f?"foot":"wx")}catch(e){}
   document.getElementById("wx7w").hidden=f;PANEL.hidden=!f;
-  BTN.innerHTML=f?'<i class="sun">🌤️</i><span>⇄</span>':'<i class="ball">⚽</i><span>⇄</span>';BTN.title=BTN.ariaLabel=t(f?"toW":"toF");
+  BTN.innerHTML=f?'<i class="sun">🌤️</i><span>⇄</span>':'<span class="sw-top"><i class="ball">⚽</i><span>⇄</span></span><b class="sw-foot" aria-hidden="true">FOOT</b>';
+  if(window.__swFit)window.__swFit();BTN.title=BTN.ariaLabel=t(f?"toW":"toF");
   HOST.setAttribute("aria-label",f?"Football":"Météo");
   if(f){draw();loadAll();loadStandings(LG[slide].c);auto()}else clearInterval(timer)
   var v=document.querySelector(".wx7vid");if(v){if(f)v.pause();else if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(function(){})}}
@@ -2912,8 +2922,18 @@ function start(){
   VID.setAttribute("muted","");VID.setAttribute("playsinline","");VID.setAttribute("aria-label",t("toF"));VID.title=t("toF");
   VID.addEventListener("click",function(){if(!on)setMode(true)});
   var still=matchMedia("(prefers-reduced-motion: reduce)");
+  /* le cercle doré descend jusqu'au niveau du bas de la vidéo ; les icônes ⇄⚽ restent à leur place en haut ;
+     dans la partie vide du cercle, en dessous, « FOOT » s'allume et s'éteint en or */
+  var swW=0;
+  function swFit(){var v=VID.getBoundingClientRect(),h=HOST.getBoundingClientRect();
+    if(!BTN.classList.contains("tall"))swW=BTN.offsetWidth;   // largeur d'origine du cercle
+    if(!on&&VID.isConnected&&v.height>0){var hh=Math.round(v.bottom-h.top)-BTN.offsetTop;
+      if(hh>48){BTN.classList.add("tall");BTN.style.height=hh+"px";BTN.style.width=swW+"px";return}}
+    BTN.classList.remove("tall");BTN.style.height="";BTN.style.width=""}
+  window.__swFit=swFit;
+  if(window.ResizeObserver)new ResizeObserver(swFit).observe(VID);addEventListener("resize",swFit);
   function dock(){var hd=document.querySelector("#wx7w .wx7t");if(!hd)return;
-    if(VID.parentNode!==hd)hd.appendChild(VID);
+    if(VID.parentNode!==hd)hd.appendChild(VID);requestAnimationFrame(swFit);
     if(!still.matches&&!on&&VID.paused)VID.play().catch(function(){})}
   new MutationObserver(dock).observe(document.getElementById("wx7w"),{childList:true});dock();
   PANEL.addEventListener("click",function(e){var mb=e.target.closest("[data-mi]");if(mb){touched=Date.now();openMatch(+mb.dataset.mi);return}
