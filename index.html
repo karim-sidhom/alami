@@ -52,6 +52,16 @@ button,label{cursor:pointer}
 @media(max-width:600px){.install{inset-inline-end:12px;bottom:12px;padding:6px 16px 6px 10px;font-size:14px}.install .sigil{height:46px}}
 #iosDlg .steps{margin:12px 0 0;padding-inline-start:20px;line-height:1.7}
 #iosDlg .sigil{height:80px;display:block;margin:0 auto 10px}
+/* partage : WhatsApp, Messenger… */
+#shareWhat{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#shareDlg .shr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+#shareDlg .shr a,#shareDlg .shr button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+#shareDlg .shr svg{width:22px;height:22px;flex:none}
+#shareDlg .shr-wa{background:#1fa855}
+#shareDlg .shr-ms{background:linear-gradient(135deg,#0099ff,#a033ff)}
+#shareDlg .shr-cp{grid-column:1/-1;background:var(--brand)}
+#shareDlg .shr-mo{grid-column:1/-1;background:var(--hover);color:var(--ink)!important}
+#shareDlg .shr-no{background:var(--hover);color:var(--ink)}
 
 /* ===== Radio (reprise de Qitari) ===== */
 .qradio{--gold:#ffd700;--gold2:#ffcc00;--gold3:#ffe566;--glass:rgba(255,255,255,.06);--glass-b:rgba(255,215,0,.25);display:grid;gap:16px}
@@ -274,7 +284,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 <body>
 <!-- intro au démarrage (une fois par ouverture d'Alami), avec bouton pour la passer -->
 <div id="intro" role="dialog" aria-label="Intro Alami">
-  <video id="introVid" src="media/intro.mp4" playsinline preload="auto"></video>
+  <video id="introVid" src="media/intro.mp4?v=2" playsinline preload="auto"></video>
   <button type="button" id="introSound" hidden>🔊 Activer le son</button>
   <button type="button" id="introSkip">Passer ⏭</button>
 </div>
@@ -341,6 +351,17 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
     <li>Touche « Ajouter ».</li>
   </ol>
   <button style="margin-top:16px">Compris</button>
+</form></dialog>
+<dialog id="shareDlg"><form method="dialog">
+  <h2>Partager</h2>
+  <p id="shareWhat" data-notr></p>
+  <div class="shr">
+    <a class="shr-wa" id="shareWa" target="_blank" rel="noopener" data-notr><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.3-1.5-.6-.6-1-1.2-1.2-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a>
+    <a class="shr-ms" id="shareMs" rel="noopener" data-notr><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2v3.1l3-1.6c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.7S17.6 2 12 2zm1 13-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7L13 15z"/></svg>Messenger</a>
+    <button type="button" class="shr-cp" id="shareCp">Copier le lien</button>
+    <button type="button" class="shr-mo" id="shareMo" hidden>Autres applis</button>
+  </div>
+  <button class="shr-no">Fermer</button>
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -481,6 +502,10 @@ T.addDict({
  "Monde arabe":{ar:"العالم العربي",en:"Arab world",zh:"阿拉伯世界"},
  "Russie":{ar:"روسيا",en:"Russia",zh:"俄罗斯"},
  "Chine":{ar:"الصين",en:"China",zh:"中国"},
+ "Copier le lien":{ar:"نسخ الرابط",en:"Copy link",zh:"复制链接"},
+ "Autres applis":{ar:"تطبيقات أخرى",en:"Other apps",zh:"其他应用"},
+ "Lien copié : colle-le dans Messenger":{ar:"تم نسخ الرابط: الصقه في ماسنجر",en:"Link copied: paste it in Messenger",zh:"链接已复制：请粘贴到 Messenger"},
+ "Messenger introuvable : lien copié":{ar:"لم يتم العثور على ماسنجر: تم نسخ الرابط",en:"Messenger not found: link copied",zh:"未找到 Messenger：链接已复制"},
 });
 /* horaires de prière : même calcul que salati.kieda.online (méthode « Tunisie et Maghreb » : Fajr 18°, Isha 17°) */
 {
@@ -581,6 +606,32 @@ $('installBtn').onclick=async()=>{
   if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);if(r?.outcome==='accepted')$('installBtn').hidden=true;installEvt=null}
   else if(isIOS)$('iosDlg').showModal();
 };
+/* partage d'un post ou d'un article : WhatsApp, Messenger, copie, autres applis */
+const isMobile=isIOS||/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+const ALAMI_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+const copyText=t=>navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject(new Error('clipboard'));
+function openShare(it){
+  // un article : son lien ; un post de membre : le lien d'Alami
+  const d=it.type==='news'
+    ?{title:it.title,text:it.title,url:safeUrl(it.link)==='#'?ALAMI_URL:it.link}
+    :{title:'Alami',text:`${fullName(U(it.userId))} sur Alami : ${String(it.text||'📷').slice(0,280)}`,url:ALAMI_URL};
+  const full=d.text+'\n'+d.url,e=encodeURIComponent,dlg=$('shareDlg');
+  $('shareWhat').textContent=d.text;
+  const wa=$('shareWa');wa.href='https://wa.me/?text='+e(full);wa.onclick=()=>dlg.close();
+  const ms=$('shareMs');
+  if(isMobile){   // l'appli Messenger ; si elle n'est pas installée, on copie le lien
+    ms.href='fb-messenger://share/?link='+e(d.url);ms.removeAttribute('target');
+    ms.onclick=()=>{dlg.close();setTimeout(()=>{if(!document.hidden)copyText(d.url).then(()=>toast('Messenger introuvable : lien copié'),()=>{})},1600)};
+  }else{          // ordinateur : Messenger n'accepte pas de lien en paramètre → lien copié, messenger.com ouvert
+    ms.href='https://www.messenger.com/';ms.target='_blank';
+    ms.onclick=()=>{dlg.close();copyText(d.url).then(()=>toast('Lien copié : colle-le dans Messenger'),()=>{})};
+  }
+  $('shareCp').onclick=()=>copyText(full).then(()=>{dlg.close();toast('Lien copié')},()=>toast('Copie impossible'));
+  const mo=$('shareMo');mo.hidden=!navigator.share;
+  mo.onclick=()=>{dlg.close();navigator.share({title:d.title,text:d.text,url:d.url}).catch(()=>{})};
+  dlg.showModal();
+}
+$('shareDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 /* horloge : heure, jour, date et année, dans la langue choisie */
 const LOC={ar:'ar-TN',fr:'fr-FR',en:'en-GB',zh:'zh-CN'}[T.info?.c||'fr'];
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -1001,8 +1052,7 @@ $('feed').addEventListener('click',async e=>{
     catch(err){toast(err.message)}}
   else if(a==='focus')art.querySelector('.cform input').focus();
   else if(a==='all'){open.add(it.id);render()}
-  else if(a==='share'){const t=it.type==='news'?`${it.title} ${it.link}`:`${fullName(U(it.userId))} : ${it.text||''}`;
-    navigator.clipboard?.writeText(t).then(()=>toast('Lien copié'),()=>toast('Copie impossible'))}
+  else if(a==='share')openShare(it);
   else if(a==='del'){const p=posts.find(x=>x.id===it.id);
     try{await A.put('aa_post',it.id,{userId:p.userId,t:p.t,deleted:true});posts=posts.filter(x=>x!==p);compose();toast('Post supprimé')}
     catch(err){toast(err.message)}}
