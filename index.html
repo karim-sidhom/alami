@@ -2228,7 +2228,8 @@ function compact(code,raw){
     .map(function(e,i){return{pos:i+1,t:e.t,p:e.p,gd:e.gd,pts:e.pts}});
   var now=Date.now(),fin=all.filter(function(m){return m.s==="FINISHED"}).sort(function(a,b){return new Date(b.d)-new Date(a.d)});
   var lastMd=fin.length?fin[0].md:null,res=code==="CL"||lastMd==null?fin.slice(0,8):fin.filter(function(m){return m.md===lastMd}).slice(0,10);
-  return{at:now,table:table,live:all.filter(function(m){return LIVE[m.s]}),res:res,md:code==="CL"?null:lastMd,
+  var finc=all.filter(function(m){return m.s==="FINISHED"&&m.hg!=null}).map(function(m){return[String(m.d).slice(0,10),m.h.id,m.a.id,m.hg,m.ag]});
+  return{at:now,table:table,fin:finc,live:all.filter(function(m){return LIVE[m.s]}),res:res,md:code==="CL"?null:lastMd,
     next:all.filter(function(m){var x=new Date(m.d)-now;return(m.s==="TIMED"||m.s==="SCHEDULED")&&x>-3600e3&&x<8*864e5})};
 }
 function loadLeague(code){
@@ -2374,10 +2375,16 @@ function teamDlg(){
    +".td-chips span,.td-chips a{padding:6px 12px;border-radius:12px;font-weight:800;font-size:13px;text-decoration:none}.td-chips span{color:#1a0f3a;background:linear-gradient(90deg,#d9b45a,#f3d68c)}.td-chips a{color:#f3d68c;border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.05)}"
    +".td-story{line-height:1.8;font-size:14.5px;color:#f5efe0;text-align:justify}.td-story a{color:#f3d68c}.td-yt{display:block;text-align:center;text-decoration:none;font-weight:800;padding:11px;border-radius:12px;color:#fff;font-size:14px}"
    +".td-yt.g{background:linear-gradient(135deg,#c1121f,#7a0a12)}.td-yt.c{background:linear-gradient(135deg,#0ea5e9,#075985)}.td-yt.s{background:linear-gradient(135deg,#16a34a,#0b5a2a)}"
+   +".fh2h{display:block;width:100%;margin-top:6px;min-height:34px;border-radius:10px;border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.06);color:#f3d68c;font-weight:800;font-size:13px}.fh2h:hover{background:rgba(217,180,90,.2)}"
+   +"#teamDlg [data-tid]{cursor:pointer}.hh-sum{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;text-align:center;direction:ltr}.hh-sum b{display:block;font:800 26px 'Schibsted Grotesk',sans-serif;color:#f3d68c}.hh-sum span{font-size:12px;color:#cdd6f5}"
+   +".hh-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 10px;direction:ltr;background:rgba(255,255,255,.1)}.hh-bar i:nth-child(1){background:#d9b45a}.hh-bar i:nth-child(2){background:#8a94b8}.hh-bar i:nth-child(3){background:#4fc3d9}"
+   +".hh-list{display:grid;gap:2px}.hh-r small{display:block;text-align:center;font-size:11px;color:#9fd3ff;margin-top:4px}.hh-r .fm{direction:ltr}.hw{color:#f3d68c;font-weight:800}"
+   +".hh-pal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hh-pt{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}.hh-pt img,.hh-pt i{width:36px;height:36px;object-fit:contain}.hh-pal .td-chips span{font-size:12px;padding:5px 9px}"
    +".td-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.td-btns button{flex:1;min-width:120px;min-height:46px;border-radius:12px;font-weight:800;background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}.td-btns .ch{background:linear-gradient(135deg,#16a34a,#0b5a2a);color:#fff}.td-btns .cl{background:rgba(255,255,255,.1);color:#fff}";
   document.head.appendChild(css);
   TDLG=document.createElement("dialog");TDLG.id="teamDlg";TDLG.setAttribute("data-notr","");document.body.appendChild(TDLG);
   TDLG.addEventListener("click",function(e){if(e.target===TDLG||e.target.closest("[data-cl]")){TDLG.close();return}
+    var tm=e.target.closest("[data-tid]");if(tm&&tm.dataset.tid){openTeam({id:tm.dataset.tid,n:tm.dataset.tn,f:tm.dataset.tf,c:tm.dataset.tc});return}
     if(e.target.closest("[data-chant]"))chant();if(e.target.closest("[data-read]"))readStory()});
   TDLG.addEventListener("close",stopSound);
   return TDLG;
@@ -2397,7 +2404,7 @@ async function openTeam(x){
   var name=(ar&&club&&club.ar)||(story&&story.title&&!story.en&&story.title)||(meta&&meta.name)||x.f||x.n;
   var crest=x.c||(meta&&meta.crest)||"";
   var text=(story&&story.extract)||(ar&&club&&club.hist)||"";
-  var cups=ar&&club&&club.cups?club.cups:[];
+  var cups=cupsOf(club);
   var legends=ar&&club&&club.legends&&club.legends.length?club.legends:[];
   var squad=!legends.length&&meta&&meta.squad?meta.squad.map(function(p){return p&&p.name}).filter(Boolean).slice(0,12):[];
   curTeam={name:name,text:text,cups:cups};
@@ -2441,6 +2448,65 @@ function chant(){
   if(curTeam&&curTeam.name&&"speechSynthesis" in window)setTimeout(function(){try{var u=new SpeechSynthesisUtterance(tt("cheer",{n:curTeam.name}));u.lang=TTS[lg()];u.rate=.95;speechSynthesis.speak(u)}catch(e){}},300);
 }
 
+/* ---- fiche du match : face-à-face (historique des rencontres) + palmarès des deux équipes ---- */
+var CUPS={"الدوري الإنجليزي":{fr:"Championnat d'Angleterre",en:"English league titles",zh:"英格兰联赛冠军"},
+  "دوري أبطال أوروبا":{fr:"Ligue des champions",en:"Champions League",zh:"欧冠"},"كأس الاتحاد":{fr:"FA Cup",en:"FA Cup",zh:"足总杯"},
+  "الدوري الأوروبي":{fr:"Ligue Europa",en:"Europa League",zh:"欧联杯"},"الدوري الإسباني":{fr:"Championnat d'Espagne",en:"Spanish league titles",zh:"西甲冠军"},
+  "كأس الملك":{fr:"Coupe du Roi",en:"Copa del Rey",zh:"国王杯"},"الدوري الإيطالي":{fr:"Championnat d'Italie",en:"Italian league titles",zh:"意甲冠军"},
+  "كأس إيطاليا":{fr:"Coupe d'Italie",en:"Coppa Italia",zh:"意大利杯"},"الدوري الألماني":{fr:"Championnat d'Allemagne",en:"German league titles",zh:"德甲冠军"},
+  "كأس ألمانيا":{fr:"Coupe d'Allemagne",en:"DFB-Pokal",zh:"德国杯"},"الدوري الفرنسي":{fr:"Championnat de France",en:"French league titles",zh:"法甲冠军"},
+  "كأس فرنسا":{fr:"Coupe de France",en:"Coupe de France",zh:"法国杯"}};
+function cupsOf(club){if(!club||!club.cups)return[];var L=lg();
+  return club.cups.map(function(c){if(L==="ar")return c;var m=/^(.*?)\s*×(\d+)$/.exec(c),k=m?m[1]:c,n=m?m[2]:"";var tr=CUPS[k]&&CUPS[k][L];return tr?tr+(n?" ×"+n:""):c})}
+var HT={
+ fr:{btn:"📊 Face-à-face & palmarès",h2h:"📊 Face-à-face",since:"En {l}, depuis la saison {y}",none:"Pas de confrontation récente entre ces deux équipes dans cette compétition.",
+   w:"victoires",d:"nuls",pal:"🏆 Palmarès",nopal:"Palmarès non disponible pour ce club.",load:"Chargement de l'historique…",when:"🗓️ {d}"},
+ ar:{btn:"📊 المواجهات والألقاب",h2h:"📊 المواجهات المباشرة",since:"في {l} منذ موسم {y}",none:"لا توجد مواجهات حديثة بين الفريقين في هذه المسابقة.",
+   w:"انتصارات",d:"تعادلات",pal:"🏆 الألقاب",nopal:"الألقاب غير متوفرة لهذا النادي.",load:"جاري تحميل تاريخ المواجهات…",when:"🗓️ {d}"},
+ en:{btn:"📊 Head-to-head & honours",h2h:"📊 Head-to-head",since:"In the {l}, since the {y} season",none:"No recent meeting between these teams in this competition.",
+   w:"wins",d:"draws",pal:"🏆 Honours",nopal:"Honours not available for this club.",load:"Loading the history…",when:"🗓️ {d}"},
+ zh:{btn:"📊 交锋与荣誉",h2h:"📊 历史交锋",since:"{l}，自 {y} 赛季起",none:"两队近期在该赛事中没有交锋。",
+   w:"胜",d:"平",pal:"🏆 荣誉",nopal:"暂无该球队的荣誉数据。",load:"正在加载交锋记录…",when:"🗓️ {d}"}};
+function ht(k,o){return String(HT[lg()][k]).replace(/\{(\w+)\}/g,function(_,x){return o&&o[x]!=null?o[x]:""})}
+var MREG=[];
+function mReg(m,L){MREG.push({m:m,L:L});return'<button type="button" class="fh2h" data-mi="'+(MREG.length-1)+'">'+esc(ht("btn"))+'</button>'}
+function seasonNow(){var n=new Date();return n.getMonth()>=6?n.getFullYear():n.getFullYear()-1}
+// saisons passées : gardées pour toujours (elles ne changent plus) ; saison en cours : celle déjà chargée
+function pastSeason(code,y){
+  var k="alami-foot-h-"+code+"-"+y,c=ls(k);if(c)return Promise.resolve(c);
+  return get(API+"/matches/"+code+"?season="+y).then(function(j){
+    var f=((j&&j.matches)||[]).filter(function(m){return m.status==="FINISHED"&&m.score&&m.score.fullTime&&m.score.fullTime.home!=null&&m.homeTeam&&m.awayTeam})
+      .map(function(m){return[String(m.utcDate).slice(0,10),m.homeTeam.id,m.awayTeam.id,m.score.fullTime.home,m.score.fullTime.away]});
+    ls(k,f);return f}).catch(function(){return[]});
+}
+async function h2h(code,a,b){
+  var y=seasonNow(),all=((D[code]&&D[code].fin)||[]).slice();
+  for(var s=y-1;s>=y-4;s--)all=all.concat(await pastSeason(code,s));
+  var seen={};return all.filter(function(r){var k=r.join("|");if(seen[k])return false;seen[k]=1;return(r[1]==a&&r[2]==b)||(r[1]==b&&r[2]==a)})
+    .sort(function(x,z){return x[0]<z[0]?1:-1});
+}
+async function openMatch(i){
+  var e=MREG[i];if(!e)return;var m=e.m,L=e.L,dl=teamDlg();stopSound();dl.dir=lg()==="ar"?"rtl":"ltr";
+  var head='<div class="tdb"><button type="button" class="tdx" data-cl aria-label="✖">✕</button>'+
+    '<div class="td-name" style="font-size:18px">'+L.f+" "+esc(L.n[lg()])+'</div><span class="td-found">'+esc(ht("when",{d:fmtDay(m.d)}))+'</span>'+
+    '<div class="fmwt" style="margin:10px 0"><div'+tAttr(m.h)+'>'+img(m.h.c)+'<span>'+esc(m.h.n)+'</span></div><b>vs</b><div'+tAttr(m.a)+'>'+img(m.a.c)+'<span>'+esc(m.a.n)+'</span></div></div>'+
+    '<div class="fwc">'+chan(L.c)+'</div>';
+  dl.innerHTML=head+'<div class="td-load"><div class="td-spin"></div>'+esc(ht("load"))+'</div></div>';if(!dl.open)dl.showModal();
+  var list=await h2h(L.c,m.h.id,m.a.id);if(!dl.open)return;
+  var wa=0,wb=0,dr=0;list.forEach(function(r){var ga=r[1]==m.h.id?r[3]:r[4],gb=r[1]==m.h.id?r[4]:r[3];if(ga>gb)wa++;else if(gb>ga)wb++;else dr++});
+  var name=function(id){return id==m.h.id?m.h.n:m.a.n};
+  var dfmt=function(s){try{return new Intl.DateTimeFormat(LOC[lg()],{day:"numeric",month:"short",year:"numeric"}).format(new Date(s+"T12:00:00"))}catch(x){return s}};
+  var h=head+'<div class="td-sec">'+esc(ht("h2h"))+'</div><div class="fmsg" style="padding:0 0 8px">'+esc(ht("since",{l:L.n[lg()],y:(seasonNow()-4)+"-"+String(seasonNow()-3).slice(2)}))+'</div>';
+  if(!list.length)h+='<div class="fmsg">'+esc(ht("none"))+'</div>';
+  else{var tot=wa+wb+dr;
+    h+='<div class="hh-sum"><div><b>'+wa+'</b><span>'+esc(m.h.n)+'<br>'+esc(ht("w"))+'</span></div><div><b>'+dr+'</b><span>'+esc(ht("d"))+'</span></div><div><b>'+wb+'</b><span>'+esc(m.a.n)+'<br>'+esc(ht("w"))+'</span></div></div>'+
+      '<div class="hh-bar"><i style="width:'+(wa/tot*100)+'%"></i><i style="width:'+(dr/tot*100)+'%"></i><i style="width:'+(wb/tot*100)+'%"></i></div>'+
+      '<div class="hh-list">'+list.slice(0,10).map(function(r){var win=r[3]>r[4]?r[1]:r[4]>r[3]?r[2]:null;
+        return'<div class="hh-r"><small>'+esc(dfmt(r[0]))+'</small><div class="fm"><span class="fh'+(win==r[1]?" hw":"")+'">'+esc(name(r[1]))+'</span><i></i><b>'+r[3]+' – '+r[4]+'</b><i></i><span class="fa'+(win==r[2]?" hw":"")+'">'+esc(name(r[2]))+'</span></div></div>'}).join("")+'</div>';}
+  h+='<div class="td-sec">'+esc(ht("pal"))+'</div><div class="hh-pal">'+[m.h,m.a].map(function(t){var c=cupsOf(findClub(t.f,t.n));
+    return'<div><div class="hh-pt"'+tAttr(t)+'>'+img(t.c)+'<b>'+esc(t.n)+'</b></div>'+(c.length?'<div class="td-chips">'+c.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div>':'<div class="fmsg" style="padding:4px">'+esc(ht("nopal"))+'</div>')+'</div>'}).join("")+'</div>';
+  dl.innerHTML=h+'<div class="td-btns"><button type="button" class="cl" data-cl>'+esc(tt("close"))+'</button></div></div>';
+}
 /* ---- affichage ---- */
 var HOST,PANEL,BTN,on=false,slide=0,touched=0,timer=null;
 function fmtDay(iso){var d=new Date(iso),n=new Date(),k=function(x){return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()};
@@ -2468,7 +2534,7 @@ var DAY=null;
 function dkey(x){x=new Date(x);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
 function hhmm(iso){return new Intl.DateTimeFormat(LOC[lg()],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(iso))}
 function week(){
-  var all=[],pending=LG.some(function(L){return!D[L.c]});
+  MREG=[];var all=[],pending=LG.some(function(L){return!D[L.c]});
   LG.forEach(function(L){var d=D[L.c];if(!d||d.err)return;var pos={};tableOf(L.c).forEach(function(r){pos[r.t.id]=r.pos});
     d.next.forEach(function(m){var a=pos[m.h.id]||30,b=pos[m.a.id]||30;all.push({m:m,L:L,big:a<=6&&b<=6,sc:a+b-(L.c==="CL"?8:0)})})});
   var days=[],n=new Date(),l=LOC[lg()];
@@ -2485,7 +2551,7 @@ function week(){
   if(best){var bm=best.m;
     mw='<div class="fmw"><div class="fmwh">'+esc(t("motw"))+'</div><div class="fmwl">'+best.L.f+" "+esc(best.L.n[lg()])+'</div>'+
       '<div class="fmwt"><div'+tAttr(bm.h)+'>'+img(bm.h.c)+'<span>'+esc(bm.h.n)+'</span></div><b>vs</b><div'+tAttr(bm.a)+'>'+img(bm.a.c)+'<span>'+esc(bm.a.n)+'</span></div></div>'+
-      '<div class="fmwd">🗓️ '+esc(fmtDay(bm.d))+'</div><div class="fwc">'+chan(best.L.c)+'</div></div>'}
+      '<div class="fmwd">🗓️ '+esc(fmtDay(bm.d))+'</div><div class="fwc">'+chan(best.L.c)+'</div>'+mReg(bm,best.L)+'</div>'}
   var h='<div class="fwr">'+days.map(function(d,i){
     return'<div class="fwd'+(i===DAY?" sel":"")+(d.ms.length?"":" off")+'" data-d="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===DAY)+'">'+
       '<div class="fwn">'+esc(d.lb)+'</div><div class="fwdn">'+d.dn+'</div>'+
@@ -2497,7 +2563,7 @@ function week(){
   if(!d.ms.length)h+='<div class="fmsg">'+esc(t("soon"))+'</div>';
   else h+=d.ms.map(function(e){var m=e.m;
     return'<div class="fwk'+(e.big?" big":"")+'"><div class="fwt"><b>'+esc(hhmm(m.d))+'</b><span class="fwl">'+e.L.f+" "+esc(e.L.n[lg()])+(e.big?' · '+esc(t("big")):"")+'</span></div>'+
-      '<div class="fm"><span class="fh"'+tAttr(m.h)+'>'+esc(m.h.n)+'</span><span'+tAttr(m.h)+'>'+img(m.h.c)+'</span><b>vs</b><span'+tAttr(m.a)+'>'+img(m.a.c)+'</span><span class="fa"'+tAttr(m.a)+'>'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(e.L.c)+'</div></div>'}).join("");
+      '<div class="fm"><span class="fh"'+tAttr(m.h)+'>'+esc(m.h.n)+'</span><span'+tAttr(m.h)+'>'+img(m.h.c)+'</span><b>vs</b><span'+tAttr(m.a)+'>'+img(m.a.c)+'</span><span class="fa"'+tAttr(m.a)+'>'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(e.L.c)+'</div>'+mReg(m,e.L)+'</div>'}).join("");
   return h+'<div class="fwhint">'+esc(t("tapd"))+'</div></div>'+mw;
 }
 function draw(){
@@ -2570,7 +2636,8 @@ function start(){
   PANEL=document.createElement("div");PANEL.id="wx7f";PANEL.hidden=true;HOST.appendChild(PANEL);
   BTN=document.createElement("button");BTN.type="button";BTN.className="wx7sw";HOST.appendChild(BTN);
   BTN.onclick=function(){setMode(!on)};
-  PANEL.addEventListener("click",function(e){var tm=e.target.closest("[data-tid]");if(tm&&tm.dataset.tid){touched=Date.now();openTeam({id:tm.dataset.tid,n:tm.dataset.tn,f:tm.dataset.tf,c:tm.dataset.tc});return}
+  PANEL.addEventListener("click",function(e){var mb=e.target.closest("[data-mi]");if(mb){touched=Date.now();openMatch(+mb.dataset.mi);return}
+    var tm=e.target.closest("[data-tid]");if(tm&&tm.dataset.tid){touched=Date.now();openTeam({id:tm.dataset.tid,n:tm.dataset.tn,f:tm.dataset.tf,c:tm.dataset.tc});return}
     var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i);return}
     var w=e.target.closest(".fwd");if(w){DAY=+w.dataset.d;var z=PANEL.querySelector(".fwl2");z.innerHTML=week()}});
   PANEL.addEventListener("keydown",function(e){var w=e.target.closest&&e.target.closest(".fwd");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();w.click()}});
