@@ -399,6 +399,16 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .hd-item{padding:10px 0;border-bottom:1px solid rgba(184,134,11,.2)}
 .hd-item:last-child{border-bottom:0}
 .hd-item .n{font-size:12px;color:#b8860b;font-weight:700;margin-bottom:2px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
+.app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
+.app-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle at 35% 28%,#1b3a66,#09182d 75%);border:2px solid #d9b45a;box-shadow:0 0 14px rgba(240,200,110,.3)}
+.app-n{font:800 18px 'Schibsted Grotesk',sans-serif;color:#f3d68c}
+.app-n span{font:700 15px 'Noto Kufi Arabic',sans-serif;opacity:.85;margin-inline-start:6px}
+.app-d{font-size:13.5px;color:#cdd6f5;line-height:1.4;flex:1}
+.app-u{font-size:12px;color:#cdb98a;opacity:.8}
+.app-go{display:block;width:100%;border-radius:10px;min-height:40px;line-height:40px;font-weight:700;font-size:14px;background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}
+@media(max-width:600px){.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app{padding:14px 10px 10px}.app-ic{width:52px;height:52px;font-size:26px}.app-n{font-size:16px}.app-n span{display:none}.app-d{font-size:12.5px}}
 @media(max-width:600px){.qc{padding:12px 10px}.qtext{font-size:20px;padding:10px 12px}.qb{padding:0 11px;font-size:13.5px}.qc-row>span{font-size:12.5px}}
 </style>
 </head>
@@ -466,6 +476,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <section id="radioView" hidden></section>
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
+    <section id="appsView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
   </main>
 </div>
@@ -578,6 +589,11 @@ T.addDict({
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
+ "Mes applications":{ar:"تطبيقاتي",en:"My apps",zh:"我的应用"},
+ "Ouvrir ↗":{ar:"فتح ↗",en:"Open ↗",zh:"打开 ↗"},
+ "Alerte danger sur la voie ferrée, radios et météo":{ar:"تنبيه خطر السكة الحديدية، إذاعات وطقس",en:"Railway danger alerts, radio and weather",zh:"铁路危险警报、电台与天气"},
+ "Le génie de la lampe : météo sur 3 jours, menus de restaurants et annonces":{ar:"جنّي المصباح: طقس 3 أيام، قوائم المطاعم والإعلانات",en:"The genie of the lamp: 3-day weather, restaurant menus and announcements",zh:"神灯精灵：三天天气、餐厅菜单与公告"},
+ "Horaires de prière, qibla, Coran, hadith du jour et mosquées historiques":{ar:"مواقيت الصلاة، القبلة، القرآن، حديث اليوم والمساجد التاريخية",en:"Prayer times, qibla, Quran, daily hadith and historic mosques",zh:"礼拜时间、朝向、古兰经、每日圣训与历史清真寺"},
  "● En direct":{ar:"● مباشر",en:"● Live",zh:"● 直播"},
  "Regarder sur le site officiel ↗":{ar:"شاهد على الموقع الرسمي ↗",en:"Watch on the official site ↗",zh:"在官方网站观看 ↗"},
  "Son":{ar:"الصوت",en:"Sound",zh:"声音"},
@@ -970,6 +986,7 @@ const CATS=[
   ]},
   {id:'radio',name:'Radio',view:'radio',feeds:[]},
   {id:'tv',name:'Télé',view:'tv',feeds:[]},
+  {id:'apps',name:'Mes applications',view:'apps',feeds:[]},
 ];
 const ALL=CATS.flatMap(c=>c.feeds);
 let cat='une';try{const c=localStorage.getItem('aalami-cat');if(CATS.some(x=>x.id===c))cat=c}catch(e){}
@@ -1404,10 +1421,27 @@ const BOOKS = {
   document.addEventListener('play',e=>{if(playing&&e.target!==audio)stopAudio()},true);
   return{show(){if(!built)build()}};
 })();
+/* ---------- Mes applications : pour en ajouter une, ajoute une ligne dans LIST ---------- */
+const APPS=(()=>{
+  const LIST=[
+    {name:'Quitari',ar:'قطاري',ic:'🚆',url:'https://quitari.kieda.online/',d:'Alerte danger sur la voie ferrée, radios et météo'},
+    {name:'Farhoum',ar:'فرحوم',ic:'🧞',url:'https://farhoum.kieda.online/',d:'Le génie de la lampe : météo sur 3 jours, menus de restaurants et annonces'},
+    {name:'Salati',ar:'صلاتي',ic:'🕌',url:'https://salati.kieda.online/',d:'Horaires de prière, qibla, Coran, hadith du jour et mosquées historiques'},
+  ];
+  let built=false;
+  return{show(){if(built)return;built=true;
+    $('appsView').innerHTML='<div class="apps">'+LIST.map(a=>`<a class="app" href="${esc(a.url)}" target="_blank" rel="noopener">
+      <span class="app-ic" aria-hidden="true">${a.ic}</span>
+      <span class="app-n" data-notr>${esc(a.name)}<span lang="ar" dir="rtl">${esc(a.ar)}</span></span>
+      <span class="app-d">${esc(a.d)}</span>
+      <span class="app-u" data-notr>${esc(new URL(a.url).host)}</span>
+      <span class="app-go">Ouvrir ↗</span></a>`).join('')+'</div>'}};
+})();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('appsView').hidden=v!=='apps';
   if(v==='coran')CORAN.show();
+  if(v==='apps')APPS.show();
   window.AlamiMedia?.show(v);
   if(v){if(me)$('comp').hidden=true;return}
   let all=[];
