@@ -419,6 +419,38 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 @media(max-width:600px){.act-t{font-size:16.5px}}
 @media(max-width:600px){.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app{padding:14px 10px 10px}.app-ic{width:52px;height:52px;font-size:26px}.app-n{font-size:16px}.app-n span{display:none}.app-d{font-size:12.5px}}
 @media(max-width:600px){.qc{padding:12px 10px}.qtext{font-size:20px;padding:10px 12px}.qb{padding:0 11px;font-size:13.5px}.qc-row>span{font-size:12.5px}}
+/* ===== J'ai faim : la rubrique fast food de Farhoum (restaurants, menus et prix) ===== */
+.faim{display:grid;gap:14px}
+.fm-sub{font-size:13px;color:#cdd6f5;margin:-4px 0 10px;line-height:1.45}
+.fm-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.fm-chips::-webkit-scrollbar{display:none}
+.fm-chip{flex:none;border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.07);color:#f3d68c;border-radius:999px;min-height:38px;padding:0 13px;font-weight:700;font-size:14px;white-space:nowrap}
+.fm-chip.on{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;border-color:transparent}
+.fm-q{flex:1;min-width:0;background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(217,180,90,.45);border-radius:9px;padding:8px 10px;font-size:16px}
+.fm-q::placeholder{color:#aab6dc}
+.fm-num{width:128px;flex:none!important}
+.fm-head{font-size:13.5px;color:#f3d68c;margin:0 0 8px;line-height:1.4}
+.fm-list{display:grid;gap:8px}
+.fm-r{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(217,180,90,.3);border-radius:12px;padding:10px}
+.fm-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9b45a;color:#1b1404;font:800 14px 'Schibsted Grotesk',sans-serif}
+.fm-img{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover;background:#0a1338}
+.fm-b{flex:1;min-width:0}
+.fm-name{font-weight:700;font-size:15.5px;color:#fff;overflow-wrap:anywhere}
+.fm-meta{font-size:12.5px;color:#cdd6f5;margin-top:1px}
+.fm-d{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.fm-d li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed rgba(217,180,90,.2)}
+.fm-d li:last-child{border-bottom:0}
+.fm-d b{color:#f3d68c;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fm-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fm-acts .qb{min-height:36px;font-size:13px;padding:0 11px;text-decoration:none;display:inline-flex;align-items:center}
+.fm-more{width:100%;margin-top:8px}
+#faimDlg{width:min(460px,94vw);max-height:84vh;padding:0;overflow:hidden;background:#0d1a4e;color:#fff;border:1.5px solid rgba(217,180,90,.6)}
+#faimDlg .fmd-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(217,180,90,.35)}
+#faimDlg .fmd-h b{flex:1;min-width:0;font:800 18px 'Schibsted Grotesk',sans-serif;color:#f3d68c;overflow-wrap:anywhere}
+#faimDlg .fmd-h button{width:40px;flex:none;background:#d9b45a;color:#1b1404;min-height:40px}
+#faimDlg .fmd-b{padding:6px 16px 16px;overflow-y:auto;max-height:calc(84vh - 70px)}
+#faimDlg h4{margin:14px 0 4px;color:#f3d68c;font-size:14.5px}
+#faimDlg .fm-d li{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -485,6 +517,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <section id="radioView" hidden></section>
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
+    <section id="faimView" hidden></section>
     <section id="appsView" hidden></section>
     <section id="actsView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
@@ -599,6 +632,7 @@ T.addDict({
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
+ "🍔 J'ai faim":{ar:"🍔 جعت",en:"🍔 I'm hungry",zh:"🍔 我饿了"},
  "Mes applications":{ar:"تطبيقاتي",en:"My apps",zh:"我的应用"},
  "Mes activités":{ar:"نشاطاتي",en:"My activities",zh:"我的活动"},
  "Ouvrir ↗":{ar:"فتح ↗",en:"Open ↗",zh:"打开 ↗"},
@@ -878,6 +912,7 @@ const FEEDS=[
 const CATS=[
   {id:'coran',name:'Coran',view:'coran',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
+  {id:'faim',name:"🍔 J'ai faim",view:'faim',feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
     {grp:'',id:'marketwatch',lang:'en',name:'MarketWatch',color:'#2b8a3e',url:'https://feeds.content.dowjones.io/public/rss/mw_topstories'},
     {grp:'',id:'bbcbiz',lang:'en',name:'BBC Business',color:'#b80000',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
@@ -1476,10 +1511,238 @@ const ACTS=(()=>{
     v.addEventListener('click',e=>{const b=e.target.closest('button.vid[data-i]');if(b)play(b)});
   }};
 })();
+/* ---------- J'ai faim : la rubrique fast food de Farhoum ----------
+   Mêmes données que Farhoum : base Supabase resto_menus (restaurants + GPS + menus et prix), sinon le worker Glovo.
+   Restaurants autour de toi, menus complets, et recherche d'un plat (pizza, sandwich…) du moins cher au plus cher. */
+const FAIM=(()=>{
+  const L=T.info?.c||'fr';
+  const TX={
+    fr:{t:"🍔 J'ai faim — fast food",sub:"Les restaurants autour de toi, leurs menus et leurs prix (données Glovo, comme dans Farhoum).",
+      city:'🏙️ Ville :',auto:'Automatique (ma position)',me:'📍 Ma position',ph:'Que veux-tu manger ? (pizza, sandwich…)',find:'🔎 Chercher',
+      bud:'💰 Budget max',rad:'📏 Rayon :',km:'{r} km',load:'⏳ Farhoum cherche les restaurants…',menus:'⏳ Lecture des menus… {i}/{n}',
+      list:'{n} restaurants à moins de {r} km · {m} avec menu',found:'« {q} » : {d} plats dans {n} restaurants, du moins cher au plus cher',
+      none:'Aucun plat « {q} » trouvé à moins de {r} km.',wide:'Rien à {a} km : recherche élargie à {r} km.',empty:'Aucun restaurant trouvé à moins de {r} km.',
+      menu:'📖 Menu',go:'🧭 Itinéraire',far:'distance inconnue',from:'{a} à {b} DT',nd:'{n} plats',noMenu:'Menu indisponible.',
+      fail:'Impossible de charger les restaurants : vérifie la connexion.',noCity:'Pas de restaurants près de ta position : choisis une ville.',
+      more:'Voir plus',close:'Fermer',posOk:'Position mise à jour',posNo:'Position indisponible',other:'Autres'},
+    ar:{t:'🍔 جعت — وجبات سريعة',sub:'المطاعم القريبة منك، قوائمها وأسعارها (بيانات Glovo، مثل فرحوم).',
+      city:'🏙️ المدينة:',auto:'تلقائي (موقعي)',me:'📍 موقعي',ph:'ماذا تريد أن تأكل؟ (بيتزا، ساندويتش…)',find:'🔎 ابحث',
+      bud:'💰 الميزانية القصوى',rad:'📏 المسافة:',km:'{r} كم',load:'⏳ فرحوم يبحث عن المطاعم…',menus:'⏳ قراءة القوائم… {i}/{n}',
+      list:'{n} مطعم على أقل من {r} كم · {m} بقائمة',found:'«{q}»: {d} طبق في {n} مطعم، من الأرخص إلى الأغلى',
+      none:'لم أجد «{q}» على أقل من {r} كم.',wide:'لا شيء على {a} كم: وسّعت البحث إلى {r} كم.',empty:'لا توجد مطاعم على أقل من {r} كم.',
+      menu:'📖 القائمة',go:'🧭 الاتجاهات',far:'المسافة غير معروفة',from:'من {a} إلى {b} د.ت',nd:'{n} طبق',noMenu:'القائمة غير متوفرة.',
+      fail:'تعذّر تحميل المطاعم، تحقق من الاتصال.',noCity:'لا توجد مطاعم قرب موقعك: اختر مدينة.',
+      more:'المزيد',close:'إغلاق',posOk:'تم تحديث الموقع',posNo:'الموقع غير متاح',other:'أخرى'},
+    en:{t:"🍔 I'm hungry — fast food",sub:'Restaurants around you, with their menus and prices (Glovo data, as in Farhoum).',
+      city:'🏙️ City:',auto:'Automatic (my location)',me:'📍 My location',ph:'What do you want to eat? (pizza, sandwich…)',find:'🔎 Search',
+      bud:'💰 Max budget',rad:'📏 Radius:',km:'{r} km',load:'⏳ Farhoum is looking for restaurants…',menus:'⏳ Reading menus… {i}/{n}',
+      list:'{n} restaurants within {r} km · {m} with a menu',found:'“{q}”: {d} dishes in {n} restaurants, cheapest first',
+      none:'No “{q}” found within {r} km.',wide:'Nothing within {a} km: search widened to {r} km.',empty:'No restaurants within {r} km.',
+      menu:'📖 Menu',go:'🧭 Directions',far:'distance unknown',from:'{a} to {b} DT',nd:'{n} dishes',noMenu:'Menu unavailable.',
+      fail:'Could not load the restaurants, check your connection.',noCity:'No restaurants near your location: pick a city.',
+      more:'Show more',close:'Close',posOk:'Location updated',posNo:'Location unavailable',other:'Other'},
+    zh:{t:'🍔 我饿了 — 快餐',sub:'你附近的餐厅、菜单和价格（Glovo 数据，与 Farhoum 相同）。',
+      city:'🏙️ 城市：',auto:'自动（我的位置）',me:'📍 我的位置',ph:'想吃什么？（披萨、三明治…）',find:'🔎 搜索',
+      bud:'💰 最高预算',rad:'📏 范围：',km:'{r} 公里',load:'⏳ Farhoum 正在查找餐厅…',menus:'⏳ 正在读取菜单… {i}/{n}',
+      list:'{r} 公里内 {n} 家餐厅 · {m} 家有菜单',found:'“{q}”：{n} 家餐厅共 {d} 道菜，按价格从低到高',
+      none:'{r} 公里内没有找到“{q}”。',wide:'{a} 公里内没有结果：已扩大到 {r} 公里。',empty:'{r} 公里内没有餐厅。',
+      menu:'📖 菜单',go:'🧭 路线',far:'距离未知',from:'{a} – {b} 第纳尔',nd:'{n} 道菜',noMenu:'暂无菜单。',
+      fail:'无法加载餐厅，请检查网络。',noCity:'你附近没有餐厅：请选择城市。',
+      more:'显示更多',close:'关闭',posOk:'位置已更新',posNo:'无法获取位置',other:'其他'}};
+  const S=TX[L]||TX.fr;
+  const tr=(k,o)=>String(S[k]??k).replace(/\{(\w+)\}/g,(_,x)=>o?.[x]??'');
+  // raccourcis : mot cherché + libellé dans chaque langue
+  const CHIPS=[['pizza','🍕',{fr:'Pizza',ar:'بيتزا',en:'Pizza',zh:'披萨'}],['sandwich','🥪',{fr:'Sandwich',ar:'ساندويتش',en:'Sandwich',zh:'三明治'}],
+    ['burger','🍔',{fr:'Burger',ar:'برجر',en:'Burger',zh:'汉堡'}],['tacos','🌮',{fr:'Tacos',ar:'تاكوس',en:'Tacos',zh:'塔可'}],
+    ['chawarma','🥙',{fr:'Chawarma',ar:'شاورما',en:'Shawarma',zh:'沙威玛'}],['poulet','🍗',{fr:'Poulet',ar:'دجاج',en:'Chicken',zh:'鸡肉'}],
+    ['pasta','🍝',{fr:'Pâtes',ar:'معكرونة',en:'Pasta',zh:'意面'}],['couscous','🥘',{fr:'Tunisien',ar:'تونسي',en:'Tunisian',zh:'突尼斯菜'}],
+    ['salade','🥗',{fr:'Salade',ar:'سلطة',en:'Salad',zh:'沙拉'}],['dessert','🍰',{fr:'Dessert',ar:'حلويات',en:'Dessert',zh:'甜点'}],
+    ['cafe','☕',{fr:'Café & jus',ar:'قهوة وعصير',en:'Coffee & juice',zh:'咖啡果汁'}]];
+  // mêmes synonymes que Farhoum (DISH_SYN)
+  const SYN=[
+    [['pizza','بيتزا','بيتسا','margherita'],['pizza','بيتزا','margherita','calzone']],
+    [['sandwich','ساندويتش','سندويتش','سندويش','كسرة','kosksi'],['sandwich','tacos','panini','baguette','ساندويتش','chawarma','shawarma','kebab']],
+    [['burger','برجر','هامبرجر','hamburger'],['burger','برجر','chicken burger']],
+    [['tacos','تاكوس'],['tacos']],
+    [['chawarma','shawarma','شاورما'],['chawarma','shawarma','شاورما']],
+    [['pasta','pates','pâtes','معكرونة','مكرونة','makarouna','spaghetti'],['pasta','pates','spaghetti','penne','lasagne','tagliatelle','carbonara']],
+    [['salade','سلطة','salad'],['salade','salad','سلطة']],
+    [['poulet','دجاج','فراخ','chicken','مقلي','frit'],['poulet','chicken','nuggets','دجاج','crispy','escalope']],
+    [['poisson','حوت','سمك','fish','fruits de mer'],['poisson','fish','crevette','calamar','dorade','loup','حوت']],
+    [['dessert','حلو','حلويات','crepe','كريب','gaufre','glace','gateau'],['dessert','crepe','gaufre','glace','gateau','tiramisu','cheesecake','brownie']],
+    [['petit dej','فطور','breakfast','brunch'],['petit dej','breakfast','omelette','croissant','brunch','فطور']],
+    [['cafe','قهوة','coffee','كافي','boisson','مشروب','jus','عصير','drink'],['cafe','coffee','capuccino','cappuccino','jus','boisson','smoothie','mojito']],
+    [['sushi','سوشي'],['sushi','maki','california','sashimi']],
+    [['healthy','دايت','diet','صحي','bowl'],['bowl','salade','healthy','poke','wrap']],
+    [['viande','لحم','grillade','مشوي','grill','كباب','kebab'],['grill','grillade','viande','kebab','brochette','steak','mechoui']],
+    [['couscous','كسكسي','tunisien','تونسي','ma9loub','lablabi','ojja','عجة','لبلابي'],['couscous','ojja','lablabi','brik','tajine','ma9loub','عجة','كسكسي']]];
+  const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function terms(text){
+    const t=norm(text),out=new Set();
+    SYN.forEach(g=>{if(g[0].some(w=>t.includes(norm(w))))g[0].concat(g[1]).forEach(w=>out.add(norm(w)))});
+    if(!out.size)t.split(/[^a-z0-9؀-ۿ]+/).forEach(w=>{if(w.length>=3&&!/^\d+$/.test(w))out.add(w)});
+    return[...out];
+  }
+  // sources de Farhoum
+  const SB='https://bzbfsppkhcucdgrnnryy.supabase.co/rest/v1/',SBK='sb_publishable_nloJs1HsR2mboC6qP9Xzyg_6Ptu2wHW';
+  const GLV='https://glovo.lordsidhom78.workers.dev';
+  const CITIES=[
+    {c:'TIS',slug:'tunis',fr:'Tunis',ar:'تونس',lat:36.80,lon:10.18},{c:'SFX',slug:'sfax',fr:'Sfax',ar:'صفاقس',lat:34.74,lon:10.76},
+    {c:'SOU',slug:'sousse',fr:'Sousse',ar:'سوسة',lat:35.83,lon:10.64},{c:'MDH',slug:'mahdia',fr:'Mahdia',ar:'المهدية',lat:35.50,lon:11.06},
+    {c:'GBS',slug:'gabes',fr:'Gabès',ar:'قابس',lat:33.88,lon:10.10},{c:'MST',slug:'monastir',fr:'Monastir',ar:'المنستير',lat:35.78,lon:10.83},
+    {c:'DJR',slug:'djerba',fr:'Djerba',ar:'جربة',lat:33.81,lon:10.85},{c:'NBL',slug:'nabeul-hammamet',fr:'Nabeul',ar:'نابل',lat:36.45,lon:10.73}];
+  const cname=c=>L==='ar'?c.ar:c.fr;
+  const rad=d=>d*Math.PI/180;
+  const dist=(a,b,c,d)=>{const x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 2*6371000*Math.asin(Math.sqrt(x))};
+  const near=(la,lo)=>{let b=null,bd=1e12;CITIES.forEach(c=>{const d=dist(la,lo,c.lat,c.lon);if(d<bd){bd=d;b=c}});return bd<=60000?b:null};
+  const fmtD=m=>m<1000?Math.max(10,Math.round(m/10)*10)+(L==='ar'?' م':' m'):(m/1000).toFixed(1).replace('.',L==='fr'?',':'.')+(L==='ar'?' كم':' km');
+  const fmtP=p=>String(Math.round(p*1000)/1000).replace('.',L==='fr'?',':'.');
+  const slugOf=l=>(/\/stores\/([^/?#]+)/.exec(l||'')||[])[1]||'';
+  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
+  const getJ=async(u,o)=>{const r=await fetch(u,{...o,signal:AbortSignal.timeout?.(20000)});if(!r.ok)throw new Error(r.status);return r.json()};
+
+  let pos=null,cityPick=ls('alami-faim-city')||'',radius=+ls('alami-faim-rad')||3,seq=0,shown=[],limit=20,lastQ='';
+  const zones={};   // slug de la ville → restaurants
+  function readPos(){try{const p=JSON.parse(ls('alami-pos')||'null');if(p&&isFinite(p.lat)&&isFinite(p.lng))return{lat:p.lat,lon:p.lng}}catch(e){}return null}
+  function where(){
+    const c=CITIES.find(x=>x.slug===cityPick)||(pos&&near(pos.lat,pos.lon))||null;
+    if(!c)return null;
+    const p=pos&&dist(pos.lat,pos.lon,c.lat,c.lon)<=60000?pos:{lat:c.lat,lon:c.lon};
+    return{city:c,lat:p.lat,lon:p.lon};
+  }
+  // 1) la base de Farhoum (une seule lecture) ; 2) sinon la liste Glovo de la ville (menus lus à la demande)
+  async function zone(city){
+    if(zones[city.slug])return zones[city.slug];
+    let rows=null;
+    try{const j=await getJ(SB+'resto_menus?city=eq.'+encodeURIComponent(city.slug)+'&select=slug,nom,lien,image,lat,lon,plats&limit=3000',{headers:{apikey:SBK}});
+      if(Array.isArray(j)&&j.length)rows=j.map(r=>({nom:r.nom,lien:r.lien||'',slug:r.slug||slugOf(r.lien),image:r.image||null,lat:r.lat,lon:r.lon,plats:Array.isArray(r.plats)?r.plats:null}))}catch(e){}
+    if(!rows){
+      let list=[];
+      if(city.c==='TIS'){const j=await getJ(GLV+'/restos');list=j.restos||[]}
+      else{const cap=city.slug.charAt(0).toUpperCase()+city.slug.slice(1);
+        const j=await getJ(GLV+'/restos?city='+city.c+'&lat='+city.lat+'&lng='+city.lon+'&addr='+encodeURIComponent(cap)+'&ville='+city.slug+'&cat=restaurants_1');list=j.restos||[]}
+      rows=list.map(x=>({nom:x.nom,lien:x.lien||'',slug:slugOf(x.lien),image:x.image||null,lat:null,lon:null,plats:null}));
+    }
+    if(!rows.length)throw new Error('vide');
+    return zones[city.slug]=rows;
+  }
+  async function plats(r,city){
+    if(r.plats)return r.plats;
+    if(!r.slug)return r.plats=[];
+    try{const j=await getJ(GLV+'/menu?slug='+encodeURIComponent(r.slug)+'&ville='+encodeURIComponent(city.slug));r.plats=(j&&j.plats)||[]}catch(e){r.plats=[]}
+    return r.plats;
+  }
+  const inR=(rs,w,m)=>rs.map(r=>({r,d:r.lat!=null&&r.lon!=null?dist(w.lat,w.lon,r.lat,r.lon):null})).filter(x=>x.d==null||x.d<=m);
+  const state=h=>{$q('state').innerHTML=h||''};
+  const $q=id=>document.getElementById('fm-'+id);
+
+  /* ----- affichage ----- */
+  function card(x,i){
+    const r=x.r,mt=x.dishes,pr=(r.plats||[]).map(p=>Number(p.prix)).filter(p=>isFinite(p)&&p>0);
+    const meta=[x.d!=null?'📏 '+fmtD(x.d):tr('far'),pr.length?'💰 '+tr('from',{a:fmtP(Math.min(...pr)),b:fmtP(Math.max(...pr))}):'',pr.length&&!mt?tr('nd',{n:pr.length}):''].filter(Boolean).join(' · ');
+    const go=r.lat!=null?'https://www.google.com/maps/dir/?api=1&destination='+r.lat+','+r.lon
+      :'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.nom+' '+x.city);
+    return`<div class="fm-r">${mt?`<span class="fm-n">${i+1}</span>`:r.image?`<img class="fm-img" src="${esc(safeUrl(r.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+      <div class="fm-b"><div class="fm-name">${esc(r.nom)}</div><div class="fm-meta">${esc(meta)}</div>
+      ${mt?`<ul class="fm-d">${mt.slice(0,4).map(d=>`<li><span>${esc(d.nom)}</span><b>${fmtP(d.prix)} DT</b></li>`).join('')}</ul>`:''}
+      <div class="fm-acts">${r.slug||r.plats?.length?`<button type="button" class="qb gold" data-m="${i}">${esc(tr('menu'))}</button>`:''}<a class="qb" href="${esc(go)}" target="_blank" rel="noopener">${esc(tr('go'))}</a></div></div></div>`;
+  }
+  function draw(head){
+    const v=shown.slice(0,limit);
+    $q('list').innerHTML=(head?`<div class="fm-head">${esc(head)}</div>`:'')+v.map(card).join('')+
+      (shown.length>limit?`<button type="button" class="qb fm-more" id="fm-more">${esc(tr('more'))} (${shown.length-limit})</button>`:'');
+  }
+  async function menu(i){
+    const x=shown[i];if(!x)return;const w=where();
+    let dlg=$('faimDlg');
+    if(!dlg){dlg=document.createElement('dialog');dlg.id='faimDlg';dlg.setAttribute('data-notr','');document.body.append(dlg);
+      dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close()})}
+    const head=`<div class="fmd-h"><b>📖 ${esc(x.r.nom)}</b><button type="button" data-x aria-label="${esc(tr('close'))}">✕</button></div>`;
+    dlg.dir=L==='ar'?'rtl':'ltr';dlg.innerHTML=head+`<div class="fmd-b"><p>⏳</p></div>`;if(!dlg.open)dlg.showModal();
+    const pl=w?await plats(x.r,w.city):(x.r.plats||[]);
+    const cats=[],by={};pl.forEach(p=>{const c=p.categorie||tr('other');if(!by[c]){by[c]=[];cats.push(c)}by[c].push(p)});
+    dlg.innerHTML=head+`<div class="fmd-b">${pl.length?cats.map(c=>`<h4>${esc(c)}</h4><ul class="fm-d">${by[c].map(p=>`<li><span>${esc(p.nom)}</span>${isFinite(Number(p.prix))&&p.prix!=null?`<b>${fmtP(Number(p.prix))} DT</b>`:''}</li>`).join('')}</ul>`).join('')
+      :`<p>${esc(tr('noMenu'))}</p>`}${x.r.lien?`<p><a class="act-l" href="${esc(safeUrl(x.r.lien))}" target="_blank" rel="noopener">Glovo ↗</a></p>`:''}</div>`;
+  }
+
+  /* ----- restaurants autour de moi ----- */
+  async function around(){
+    const id=++seq;lastQ='';$q('q').value='';chips();
+    const w=where();if(!w){shown=[];$q('list').innerHTML='';state(esc(tr('noCity')));return}
+    state(esc(tr('load')));$q('list').innerHTML='';
+    try{
+      const rs=await zone(w.city);if(id!==seq)return;
+      shown=inR(rs,w,radius*1000).sort((a,b)=>(a.d??1e12)-(b.d??1e12)||String(a.r.nom).localeCompare(String(b.r.nom))).map(x=>({...x,city:cname(w.city)}));
+      limit=20;state('');
+      if(!shown.length){$q('list').innerHTML='';state(esc(tr('empty',{r:radius})));return}
+      draw(tr('list',{n:shown.length,r:radius,m:shown.filter(x=>x.r.plats?.length).length}));
+    }catch(e){if(id===seq)state(esc(tr('fail')))}
+  }
+  /* ----- recherche d'un plat : comme Farhoum (rayon choisi, puis 15 km), du moins cher au plus cher ----- */
+  async function search(text,label){
+    text=String(text||'').trim();if(!text)return around();label=label||text;
+    const id=++seq;lastQ=text;chips();
+    const w=where();if(!w){state(esc(tr('noCity')));return}
+    const ks=terms(text),bud=parseFloat(String($q('bud').value).replace(',','.'))||0;
+    state(esc(tr('load')));$q('list').innerHTML='';
+    try{
+      const rs=await zone(w.city);if(id!==seq)return;
+      const run=async m=>{
+        const z=inR(rs,w,m),todo=z.filter(x=>!x.r.plats);let i=0,done=0;
+        await Promise.all(Array.from({length:8},async()=>{while(i<todo.length){const x=todo[i++];await plats(x.r,w.city);done++;if(id===seq)state(esc(tr('menus',{i:done,n:todo.length})))}}));
+        const out=[];
+        z.forEach(x=>{const ds=[];(x.r.plats||[]).forEach(p=>{const pr=Number(p.prix);if(!isFinite(pr)||pr<=0||(bud&&pr>bud))return;
+            const t=norm((p.nom||'')+' '+(p.categorie||''));if(ks.some(k=>t.includes(k)))ds.push({nom:p.nom,prix:pr})});
+          if(ds.length){ds.sort((a,b)=>a.prix-b.prix);out.push({...x,dishes:ds,city:cname(w.city)})}});
+        return out.sort((a,b)=>a.dishes[0].prix-b.dishes[0].prix||(a.d??1e12)-(b.d??1e12));
+      };
+      let r=radius,found=await run(r*1000),note='';if(id!==seq)return;
+      if(!found.length&&r<15){found=await run(15000);if(id!==seq)return;if(found.length){note=tr('wide',{a:r,r:15})+' ';r=15}}
+      state('');shown=found;limit=20;
+      if(!found.length){$q('list').innerHTML='';state(esc(tr('none',{q:label,r})));return}
+      draw(note+tr('found',{q:label,d:found.reduce((s,x)=>s+x.dishes.length,0),n:found.length}));
+    }catch(e){if(id===seq)state(esc(tr('fail')))}
+  }
+  function chips(){$q('chips').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',norm(b.dataset.k)===norm(lastQ)))}
+  function locate(){
+    if(!navigator.geolocation){toast(tr('posNo'));return}
+    navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lon:p.coords.longitude};
+      try{localStorage.setItem('alami-pos',JSON.stringify({lat:pos.lat,lng:pos.lon,gps:true,name:{ar:'موقعي',fr:'Ma position',en:'My location',zh:'我的位置'}[L]}))}catch(e){}
+      window.AlamiWx?.setPos?.();cityPick='';ls('alami-faim-city','');$q('city').value='';toast(tr('posOk'));lastQ?search(lastQ):around()},
+      ()=>toast(tr('posNo')),{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+  }
+
+  /* ----- construction (une fois) ----- */
+  let built=false;
+  function build(){
+    built=true;pos=readPos();
+    $('faimView').innerHTML=`<div class="faim" data-notr dir="${L==='ar'?'rtl':'ltr'}"><section class="qc" aria-label="${esc(tr('t'))}">
+      <h3>${esc(tr('t'))}</h3><div class="fm-sub">${esc(tr('sub'))}</div>
+      <div class="qc-row"><span>${esc(tr('city'))}</span><select id="fm-city"><option value="">${esc(tr('auto'))}</option>${CITIES.map(c=>`<option value="${c.slug}">${esc(cname(c))}</option>`).join('')}</select><button type="button" class="qb" id="fm-me">${esc(tr('me'))}</button></div>
+      <div class="qc-row"><span>${esc(tr('rad'))}</span><select id="fm-rad">${[1,3,5,10,15].map(r=>`<option value="${r}">${esc(tr('km',{r}))}</option>`).join('')}</select><input id="fm-bud" class="fm-q fm-num" type="number" inputmode="decimal" min="0" step="0.5" placeholder="${esc(tr('bud'))}" aria-label="${esc(tr('bud'))}"><span>DT</span></div>
+      <div class="fm-chips" id="fm-chips">${CHIPS.map(c=>`<button type="button" class="fm-chip" data-k="${c[0]}">${c[1]} ${esc(c[2][L]||c[2].fr)}</button>`).join('')}</div>
+      <form class="qc-row" id="fm-form"><input id="fm-q" class="fm-q" type="search" enterkeyhint="search" placeholder="${esc(tr('ph'))}" aria-label="${esc(tr('ph'))}" autocomplete="off"><button class="qb gold">${esc(tr('find'))}</button></form>
+      <div class="qc-state" id="fm-state" aria-live="polite"></div>
+      <div class="fm-list" id="fm-list"></div></section></div>`;
+    $q('city').value=CITIES.some(c=>c.slug===cityPick)?cityPick:'';
+    $q('rad').value=String([1,3,5,10,15].includes(radius)?radius:3);radius=+$q('rad').value;
+    $q('city').onchange=e=>{cityPick=e.target.value;ls('alami-faim-city',cityPick);lastQ?search(lastQ):around()};
+    $q('rad').onchange=e=>{radius=+e.target.value;ls('alami-faim-rad',String(radius));lastQ?search(lastQ):around()};
+    $q('me').onclick=locate;
+    $q('form').onsubmit=e=>{e.preventDefault();search($q('q').value)};
+    $q('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
+      if(norm(b.dataset.k)===norm(lastQ)){around();return}const lb=b.textContent.replace(/^\S+\s/,'');$q('q').value=lb;search(b.dataset.k,lb)};
+    $q('list').onclick=e=>{const m=e.target.closest('[data-m]');if(m){menu(+m.dataset.m);return}
+      if(e.target.id==='fm-more'){limit+=20;draw($q('list').querySelector('.fm-head')?.textContent)}};
+    around();
+  }
+  return{show(){if(!built)build()}};
+})();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';
   if(v==='coran')CORAN.show();
+  if(v==='faim')FAIM.show();
   if(v==='apps')APPS.show();
   if(v==='acts')ACTS.show();
   window.AlamiMedia?.show(v);
