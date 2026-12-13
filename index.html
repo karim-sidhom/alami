@@ -2148,7 +2148,7 @@ function load(){var p=POS,k="alami-wx7-"+pkey(p);
   .catch(function(){if(POS!==p)return;ERR=!DATA;render()})}
 function setPos(p){var nw=p||readPos(),ch=!POS||pkey(nw)!==pkey(POS);POS=nw;if(ch){DATA=null;SEL=null;ERR=false;render()}cityName();load()}
 window.AlamiWx={setPos:setPos};
-function start(){BOX=document.getElementById("wx7");if(!BOX)return;
+function start(){var host=document.getElementById("wx7");if(!host)return;BOX=document.createElement("div");BOX.id="wx7w";host.appendChild(BOX);
   var css=document.createElement("style");css.textContent=".wx7{margin:8px 0 12px;padding:8px 8px 6px;border-radius:18px;background:linear-gradient(140deg,rgba(28,64,120,.82),rgba(12,28,58,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}"
    +".wx7m{font-size:.85rem;opacity:.8;padding:4px 6px}"
    +".wx7t{display:flex;align-items:center;gap:6px;padding:0 4px 6px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px}.wx7f{width:48px;flex:none}.wx7f svg{width:48px;height:auto;display:block}"
@@ -2171,6 +2171,178 @@ function start(){BOX=document.getElementById("wx7");if(!BOX)return;
   var pick=function(e){var d=e.target.closest&&e.target.closest(".wx7d");if(!d||!BOX.contains(d))return;var i=+d.dataset.i;SEL=SEL===i?null:i;render();
     if(SEL!=null){var z=BOX.querySelector(".wx7z");if(z&&z.getBoundingClientRect().bottom>innerHeight)z.scrollIntoView({behavior:"smooth",block:"nearest"})}};
   BOX.addEventListener("click",pick);BOX.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+}
+start();
+})();
+</script>
+<script>
+/* ===== Football dans la carte météo : bouton ⇄ pour passer de la météo au foot (données de « راديو الكرة ») =====
+   Source : le relais radiofoot (football-data.org) — /matches/{code} et /standings/{code}.
+   Championnats qui défilent : derniers résultats + classement ; puis les grands matchs de la semaine et leurs chaînes.
+   Chaînes (saison 2026-27) — Tunisie/Maghreb : beIN Sports (Serie A : STARZPLAY) ; France : voir CH ci-dessous. */
+(function(){
+"use strict";
+var API="https://radiofoot.lordsidhom78.workers.dev";
+var LG=[
+  {c:"PL",f:"🇬🇧",n:{fr:"Premier League",ar:"الدوري الإنجليزي",en:"Premier League",zh:"英超"}},
+  {c:"PD",f:"🇪🇸",n:{fr:"LaLiga",ar:"الدوري الإسباني",en:"LaLiga",zh:"西甲"}},
+  {c:"SA",f:"🇮🇹",n:{fr:"Serie A",ar:"الدوري الإيطالي",en:"Serie A",zh:"意甲"}},
+  {c:"BL1",f:"🇩🇪",n:{fr:"Bundesliga",ar:"الدوري الألماني",en:"Bundesliga",zh:"德甲"}},
+  {c:"FL1",f:"🇫🇷",n:{fr:"Ligue 1",ar:"الدوري الفرنسي",en:"Ligue 1",zh:"法甲"}},
+  {c:"CL",f:"⭐",n:{fr:"Ligue des champions",ar:"دوري أبطال أوروبا",en:"Champions League",zh:"欧冠"}}];
+var CH={PL:{tn:"beIN Sports",fr:"Canal+"},PD:{tn:"beIN Sports",fr:"DAZN · Disney+"},SA:{tn:"STARZPLAY",fr:"DAZN"},
+  BL1:{tn:"beIN Sports",fr:"beIN Sports"},FL1:{tn:"beIN Sports",fr:"Ligue 1+"},CL:{tn:"beIN Sports",fr:"Canal+"}};
+var TX={
+ fr:{t:"⚽ Football",wk:"📺 Les grands matchs de la semaine",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
+   j:"J",dif:"Diff",pts:"Pts",load:"Chargement du football…",err:"Football indisponible pour l'instant.",none:"Pas encore de grand match annoncé cette semaine.",
+   toF:"Voir le football",toW:"Voir la météo",tod:"Aujourd'hui",tom:"Demain",big:"🔥 Choc",tv:"Chaîne",wait:"…",soon:"Aucun match à venir cette semaine.",comp:"Calculé d'après les résultats"},
+ ar:{t:"⚽ كرة القدم",wk:"📺 أهم مباريات الأسبوع",res:"آخر النتائج",md:"الجولة {n}",live:"🔴 مباشر",tab:"الترتيب",
+   j:"لعب",dif:"فارق",pts:"نقاط",load:"جارٍ تحميل كرة القدم…",err:"كرة القدم غير متاحة حاليًا.",none:"لا توجد قمة معلنة هذا الأسبوع بعد.",
+   toF:"عرض كرة القدم",toW:"عرض الطقس",tod:"اليوم",tom:"غدًا",big:"🔥 قمة",tv:"القناة",wait:"…",soon:"لا توجد مباريات هذا الأسبوع.",comp:"محسوب من النتائج"},
+ en:{t:"⚽ Football",wk:"📺 This week's big matches",res:"Latest results",md:"Matchday {n}",live:"🔴 Live",tab:"Table",
+   j:"P",dif:"GD",pts:"Pts",load:"Loading football…",err:"Football unavailable for now.",none:"No big match announced this week yet.",
+   toF:"Show football",toW:"Show weather",tod:"Today",tom:"Tomorrow",big:"🔥 Big game",tv:"Channel",wait:"…",soon:"No matches this week.",comp:"Calculated from results"},
+ zh:{t:"⚽ 足球",wk:"📺 本周焦点比赛",res:"最新赛果",md:"第 {n} 轮",live:"🔴 直播中",tab:"积分榜",
+   j:"赛",dif:"净",pts:"分",load:"正在加载足球…",err:"暂时无法获取足球数据。",none:"本周暂无焦点比赛。",
+   toF:"查看足球",toW:"查看天气",tod:"今天",tom:"明天",big:"🔥 焦点战",tv:"频道",wait:"…",soon:"本周没有比赛。",comp:"根据赛果计算"}};
+var LOC={fr:"fr-FR",en:"en-GB",ar:"ar-TN",zh:"zh-CN"};
+function lg(){var l=(window.AalamiLang&&AalamiLang.info&&AalamiLang.info.c)||"fr";return TX[l]?l:"fr"}
+function t(k,o){return String(TX[lg()][k]).replace(/\{(\w+)\}/g,function(_,x){return o&&o[x]!=null?o[x]:""})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function img(u){return /^https:\/\//.test(u||"")?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">':'<i></i>'}
+var LIVE={IN_PLAY:1,PAUSED:1};
+
+/* ---- données : un appel « matchs » par championnat (gardé 20 min), le classement officiel quand on le regarde ---- */
+var D={},ST={},OFF={},busy=false;
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
+function get(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function team(x){x=x||{};return{id:x.id,n:x.shortName||x.name||"?",c:x.crest||""}}
+function compact(code,raw){
+  var all=raw.map(function(m){var ft=(m.score&&m.score.fullTime)||{};return{d:m.utcDate,s:m.status,md:m.matchday,h:team(m.homeTeam),a:team(m.awayTeam),hg:ft.home,ag:ft.away}})
+    .filter(function(m){return m.h.id&&m.a.id});
+  // classement calculé (3/1/0, puis différence de buts, puis buts marqués) — remplacé par l'officiel dès qu'il arrive
+  var T={};all.forEach(function(m){if(m.s!=="FINISHED"||m.hg==null)return;
+    [[m.h,m.hg,m.ag],[m.a,m.ag,m.hg]].forEach(function(x){var e=T[x[0].id]||(T[x[0].id]={t:x[0],p:0,gd:0,gf:0,pts:0});
+      e.p++;e.gf+=x[1];e.gd+=x[1]-x[2];e.pts+=x[1]>x[2]?3:x[1]===x[2]?1:0})});
+  var table=Object.keys(T).map(function(k){return T[k]}).sort(function(a,b){return b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.t.n.localeCompare(b.t.n)})
+    .map(function(e,i){return{pos:i+1,t:e.t,p:e.p,gd:e.gd,pts:e.pts}});
+  var now=Date.now(),fin=all.filter(function(m){return m.s==="FINISHED"}).sort(function(a,b){return new Date(b.d)-new Date(a.d)});
+  var lastMd=fin.length?fin[0].md:null,res=code==="CL"||lastMd==null?fin.slice(0,8):fin.filter(function(m){return m.md===lastMd}).slice(0,10);
+  return{at:now,table:table,live:all.filter(function(m){return LIVE[m.s]}),res:res,md:code==="CL"?null:lastMd,
+    next:all.filter(function(m){var x=new Date(m.d)-now;return(m.s==="TIMED"||m.s==="SCHEDULED")&&x>-3600e3&&x<8*864e5})};
+}
+function loadLeague(code){
+  var c=ls("alami-foot-"+code);
+  if(c&&Date.now()-c.at<(c.live&&c.live.length?3:20)*6e4){D[code]=c;return Promise.resolve(c)}
+  return get(API+"/matches/"+code).then(function(j){var d=compact(code,(j&&j.matches)||[]);
+    D[code]=d;ls("alami-foot-"+code,d);return d})
+  .catch(function(){if(c){D[code]=c;return c}D[code]={err:1};return D[code]});
+}
+function loadStandings(code){
+  if(!OFF[code]){var c=ls("alami-foot-st-"+code);if(c&&c.tb)OFF[code]=c}
+  if(ST[code]||(OFF[code]&&Date.now()-OFF[code].at<20*6e4))return;ST[code]=1;
+  get(API+"/standings/"+code).then(function(j){var s=(j&&j.standings)||[],b=s.filter(function(x){return x.type==="TOTAL"})[0]||s[0];
+    if(!b||!b.table||!b.table.length)return;
+    var tb=b.table.map(function(r){return{pos:r.position,t:team(r.team),p:r.playedGames,gd:r.goalDifference,pts:r.points}});
+    OFF[code]={at:Date.now(),tb:tb};ls("alami-foot-st-"+code,OFF[code]);if(on)draw()})
+  .catch(function(){}).then(function(){ST[code]=0});
+}
+async function loadAll(){
+  if(busy)return;busy=true;
+  for(var i=0;i<LG.length;i++){await loadLeague(LG[i].c);if(on)draw()}   // l'un après l'autre, pour ménager le relais
+  busy=false;
+}
+
+/* ---- affichage ---- */
+var HOST,PANEL,BTN,on=false,slide=0,touched=0,timer=null;
+function fmtDay(iso){var d=new Date(iso),n=new Date(),k=function(x){return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()};
+  var tm=new Date(n);tm.setDate(n.getDate()+1);var l=LOC[lg()];
+  var hr=new Intl.DateTimeFormat(l,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);
+  var day=k(d)===k(n)?t("tod"):k(d)===k(tm)?t("tom"):(function(){var w=new Intl.DateTimeFormat(l,{weekday:"short",day:"numeric"}).format(d);return w.charAt(0).toUpperCase()+w.slice(1)})();
+  return day+" · "+hr}
+function chan(code){var c=CH[code];return'<span class="ftv">📺 🇹🇳 '+esc(c.tn)+'</span><span class="ftv">🇫🇷 '+esc(c.fr)+'</span>'}
+function row(m){var sc=m.hg!=null?m.hg+" – "+m.ag:"–";
+  return'<div class="fm'+(LIVE[m.s]?" lv":"")+'"><span class="fh">'+esc(m.h.n)+'</span>'+img(m.h.c)+'<b>'+sc+'</b>'+img(m.a.c)+'<span class="fa">'+esc(m.a.n)+'</span></div>'}
+function tableOf(c){return OFF[c]?OFF[c].tb:(D[c]&&D[c].table)||[]}
+function slideHtml(L){var d=D[L.c],n=L.n[lg()],tb=tableOf(L.c),off=!!OFF[L.c];
+  var h='<div class="fsl" dir="'+(lg()==="ar"?"rtl":"ltr")+'"><div class="fsh"><b>'+L.f+" "+esc(n)+'</b><span>'+chan(L.c)+'</span></div>';
+  if(!d)return h+'<div class="fmsg">'+esc(t("load"))+'</div></div>';
+  if(d.err)return h+'<div class="fmsg">'+esc(t("err"))+'</div></div>';
+  if(d.live.length)h+='<div class="fst">'+esc(t("live"))+'</div>'+d.live.map(row).join("");
+  if(d.res.length)h+='<div class="fst">'+esc(t("res"))+(d.md?" · "+esc(t("md",{n:d.md})):"")+'</div><div class="fres">'+d.res.map(row).join("")+'</div>';
+  if(tb.length){
+    h+='<div class="fst">'+esc(t("tab"))+(off?"":' <small>('+esc(t("comp"))+')</small>')+'</div><div class="ftab"><table><thead><tr><th>#</th><th></th><th>'+esc(t("j"))+'</th><th>'+esc(t("dif"))+'</th><th>'+esc(t("pts"))+'</th></tr></thead><tbody>'+
+      tb.map(function(r){return'<tr class="'+(r.pos<=4?"top":"")+'"><td>'+r.pos+'</td><td class="ftn"><div>'+img(r.t.c)+'<span>'+esc(r.t.n)+'</span></div></td><td>'+r.p+'</td><td>'+(r.gd>0?"+":"")+r.gd+'</td><td><b>'+r.pts+'</b></td></tr>'}).join("")+'</tbody></table></div>';
+  }
+  return h+'</div>'}
+function week(){
+  var all=[],pending=LG.some(function(L){return!D[L.c]});
+  LG.forEach(function(L){var d=D[L.c];if(!d||d.err)return;var pos={};tableOf(L.c).forEach(function(r){pos[r.t.id]=r.pos});
+    d.next.forEach(function(m){var a=pos[m.h.id]||30,b=pos[m.a.id]||30;all.push({m:m,L:L,big:a<=6&&b<=6,sc:a+b-(L.c==="CL"?8:0)})})});
+  if(!all.length)return'<div class="fmsg">'+esc(pending?t("load"):t("soon"))+'</div>';
+  var top=all.sort(function(x,y){return x.sc-y.sc}).slice(0,8).sort(function(x,y){return new Date(x.m.d)-new Date(y.m.d)});
+  return top.map(function(x){var m=x.m;
+    return'<div class="fwk"><div class="fwt"><span>'+esc(fmtDay(m.d))+'</span><span class="fwl">'+x.L.f+" "+esc(x.L.n[lg()])+(x.big?' · '+esc(t("big")):"")+'</span></div>'+
+      '<div class="fm"><span class="fh">'+esc(m.h.n)+'</span>'+img(m.h.c)+'<b>vs</b>'+img(m.a.c)+'<span class="fa">'+esc(m.a.n)+'</span></div><div class="fwc">'+chan(x.L.c)+'</div></div>'}).join("")}
+function draw(){
+  if(!PANEL)return;
+  var trk=PANEL.querySelector(".ftrk"),keep=trk?trk.scrollLeft:0,sc=PANEL.querySelectorAll(".ftab"),keepT=[].map.call(sc,function(e){return e.scrollTop});
+  PANEL.innerHTML='<div class="fhd"><b>'+esc(t("t"))+'</b></div>'+
+    '<div class="fchips">'+LG.map(function(L,i){return'<button type="button" class="fchip'+(i===slide?" on":"")+'" data-i="'+i+'">'+L.f+" "+esc(L.n[lg()])+'</button>'}).join("")+'</div>'+
+    '<div class="ftrk" dir="ltr">'+LG.map(slideHtml).join("")+'</div>'+
+    '<div class="fdots">'+LG.map(function(_,i){return'<i class="'+(i===slide?"on":"")+'"></i>'}).join("")+'</div>'+
+    '<div class="fwh" dir="'+(lg()==="ar"?"rtl":"ltr")+'">'+esc(t("wk"))+'</div><div class="fwl2" dir="'+(lg()==="ar"?"rtl":"ltr")+'">'+week()+'</div>';
+  trk=PANEL.querySelector(".ftrk");trk.scrollLeft=keep;
+  PANEL.querySelectorAll(".ftab").forEach(function(e,i){if(keepT[i])e.scrollTop=keepT[i]});
+  trk.addEventListener("scroll",onScroll,{passive:true});
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){trk.addEventListener(ev,function(){touched=Date.now()},{passive:true})});
+}
+var sT=null;
+function onScroll(){var trk=this;clearTimeout(sT);sT=setTimeout(function(){var i=Math.round(trk.scrollLeft/trk.clientWidth);if(i!==slide){slide=i;mark();loadStandings(LG[i].c)}},120)}
+function mark(){PANEL.querySelectorAll(".fchip").forEach(function(b,i){b.classList.toggle("on",i===slide)});PANEL.querySelectorAll(".fdots i").forEach(function(b,i){b.classList.toggle("on",i===slide)});
+  var c=PANEL.querySelector(".fchip.on");if(c&&c.scrollIntoView)c.parentNode.scrollTo({left:c.offsetLeft-c.parentNode.clientWidth/2+c.clientWidth/2,behavior:"smooth"})}
+function go(i,smooth){var trk=PANEL.querySelector(".ftrk");if(!trk)return;slide=(i+LG.length)%LG.length;
+  trk.scrollTo({left:slide*trk.clientWidth,behavior:smooth===false?"auto":"smooth"});mark();loadStandings(LG[slide].c)}
+// défilement automatique d'un championnat à l'autre (s'arrête 20 s quand on touche)
+function auto(){clearInterval(timer);timer=setInterval(function(){if(on&&!document.hidden&&Date.now()-touched>20000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)go(slide+1)},9000)}
+function setMode(f){on=f;try{localStorage.setItem("alami-wxmode",f?"foot":"wx")}catch(e){}
+  document.getElementById("wx7w").hidden=f;PANEL.hidden=!f;
+  BTN.innerHTML=f?'🌤️<span>⇄</span>':'⚽<span>⇄</span>';BTN.title=BTN.ariaLabel=t(f?"toW":"toF");
+  HOST.setAttribute("aria-label",f?"Football":"Météo");
+  if(f){draw();loadAll();loadStandings(LG[slide].c);auto()}else clearInterval(timer)}
+function start(){
+  HOST=document.getElementById("wx7");if(!HOST||!document.getElementById("wx7w"))return;
+  var css=document.createElement("style");css.textContent=
+   "#wx7{position:relative}.wx7sw{position:absolute;top:8px;inset-inline-end:8px;z-index:2;display:flex;align-items:center;gap:2px;min-height:38px;padding:0 10px;border-radius:999px;border:1.5px solid #d9b45a;background:radial-gradient(circle at 30% 20%,#1b3a66,#09182d);color:#f3d68c;font:700 17px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 10px rgba(240,200,110,.4)}"
+   +".wx7sw span{font-size:18px}.wx7sw:hover{box-shadow:0 0 16px rgba(240,200,110,.7)}#wx7w .wx7t{padding-inline-end:66px}"
+   +"#wx7f{color:#fff}.fhd{min-height:44px;display:flex;align-items:center;padding:0 70px 4px 4px;font:800 16px 'Schibsted Grotesk',sans-serif;color:#f3d68c}#wx7[dir=rtl] .fhd,[dir=rtl] #wx7 .fhd{padding:0 4px 4px 70px}"
+   +".fchips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px}.fchips::-webkit-scrollbar{display:none}"
+   +".fchip{flex:none;border:1px solid rgba(217,180,90,.5);background:rgba(255,255,255,.06);color:#f3d68c;border-radius:999px;min-height:32px;padding:0 11px;font-weight:700;font-size:12.5px;white-space:nowrap}.fchip.on{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;border-color:transparent}"
+   +".ftrk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}.ftrk::-webkit-scrollbar{display:none}"
+   +".fsl{flex:0 0 100%;scroll-snap-align:start;padding:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,180,90,.3);border-radius:14px;min-width:0}"
+   +".fsh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:4px}.fsh b{font-size:15px;color:#f3d68c}"
+   +".ftv{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:11.5px;background:rgba(0,0,0,.28);border-radius:99px;padding:1px 8px;margin:1px 2px;white-space:nowrap}"
+   +".fst{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#9fd3ff;margin:8px 0 3px}.fst small{text-transform:none;opacity:.7;font-weight:600}"
+   +".fm{display:grid;grid-template-columns:1fr 18px auto 18px 1fr;align-items:center;gap:5px;font-size:13px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.08)}.fm:last-child{border-bottom:0}"
+   +".fm .fh{text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fm .fa{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+   +".fm b{min-width:46px;text-align:center;background:rgba(0,0,0,.3);border-radius:6px;padding:1px 6px;font-variant-numeric:tabular-nums;color:#f3d68c}.fm.lv b{background:#c92a2a;color:#fff}"
+   +".fm img,.ftn img,.fm i{width:18px;height:18px;object-fit:contain;display:block}.fres{direction:ltr}"
+   +".ftab{max-height:250px;overflow-y:auto;border-radius:10px;background:rgba(0,0,0,.18)}.ftab table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}"
+   +".ftab th{position:sticky;top:0;background:#132a55;color:#9fd3ff;font-size:11px;padding:4px 3px;text-align:center}.ftab td{padding:3px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}"
+   +".ftab table{table-layout:fixed}.ftab th:nth-child(1),.ftab td:nth-child(1){width:26px}.ftab th:nth-child(3),.ftab th:nth-child(4),.ftab th:nth-child(5){width:38px}.ftab td.ftn{text-align:start}.ftab td:nth-child(4){direction:ltr;unicode-bidi:isolate}.ftn div{display:flex;align-items:center;gap:6px;min-width:0}.ftn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ftab tr.top td:first-child{color:#f3d68c;font-weight:800}"
+   +".fmsg{text-align:center;font-size:13px;opacity:.8;padding:14px 4px}"
+   +".fdots{display:flex;justify-content:center;gap:5px;margin:6px 0 2px}.fdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.fdots i.on{background:#d9b45a;width:16px;border-radius:3px}"
+   +".fwh{font:800 14px 'Schibsted Grotesk',sans-serif;color:#f3d68c;margin:10px 2px 6px}.fwl2{display:grid;gap:6px}"
+   +".fwk{background:rgba(255,255,255,.06);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:6px 8px}.fwt{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#cdd6f5;margin-bottom:2px}.fwl{color:#f3d68c;text-align:end}"
+   +".fwk .fm{border:0;direction:ltr}.fwc{text-align:center;margin-top:2px}";
+  document.head.appendChild(css);
+  PANEL=document.createElement("div");PANEL.id="wx7f";PANEL.hidden=true;HOST.appendChild(PANEL);
+  BTN=document.createElement("button");BTN.type="button";BTN.className="wx7sw";HOST.appendChild(BTN);
+  BTN.onclick=function(){setMode(!on)};
+  PANEL.addEventListener("click",function(e){var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i)}});
+  var m=null;try{m=localStorage.getItem("alami-wxmode")}catch(e){}
+  setMode(m==="foot");
+  setInterval(function(){if(on)loadAll()},5*6e4);
 }
 start();
 })();
