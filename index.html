@@ -408,6 +408,15 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .app-d{font-size:13.5px;color:#cdd6f5;line-height:1.4;flex:1}
 .app-u{font-size:12px;color:#cdb98a;opacity:.8}
 .app-go{display:block;width:100%;border-radius:10px;min-height:40px;line-height:40px;font-weight:700;font-size:14px;background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}
+.acts{display:grid;gap:14px}
+.actc{background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);color:#fff;border:1.5px solid rgba(217,180,90,.55);border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(9,24,45,.22)}
+.actc .vid{border-radius:0}
+.act-b{padding:12px 14px 14px;display:grid;gap:6px}
+.act-src{display:flex;align-items:center;gap:8px;font-size:13px;color:#f3d68c;font-weight:700}
+.act-src small{color:#cdd6f5;font-weight:500}
+.act-t{font:700 19px/1.5 'Noto Kufi Arabic',system-ui,sans-serif}
+.act-l{justify-self:start;color:#f3d68c;text-decoration:none;font-size:13.5px;font-weight:600;border-bottom:1px dotted rgba(243,214,140,.6)}
+@media(max-width:600px){.act-t{font-size:16.5px}}
 @media(max-width:600px){.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app{padding:14px 10px 10px}.app-ic{width:52px;height:52px;font-size:26px}.app-n{font-size:16px}.app-n span{display:none}.app-d{font-size:12.5px}}
 @media(max-width:600px){.qc{padding:12px 10px}.qtext{font-size:20px;padding:10px 12px}.qb{padding:0 11px;font-size:13.5px}.qc-row>span{font-size:12.5px}}
 </style>
@@ -477,6 +486,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
     <section id="appsView" hidden></section>
+    <section id="actsView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
   </main>
 </div>
@@ -590,6 +600,7 @@ T.addDict({
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
  "Mes applications":{ar:"تطبيقاتي",en:"My apps",zh:"我的应用"},
+ "Mes activités":{ar:"نشاطاتي",en:"My activities",zh:"我的活动"},
  "Ouvrir ↗":{ar:"فتح ↗",en:"Open ↗",zh:"打开 ↗"},
  "Alerte danger sur la voie ferrée, radios et météo":{ar:"تنبيه خطر السكة الحديدية، إذاعات وطقس",en:"Railway danger alerts, radio and weather",zh:"铁路危险警报、电台与天气"},
  "Le génie de la lampe : météo sur 3 jours, menus de restaurants et annonces":{ar:"جنّي المصباح: طقس 3 أيام، قوائم المطاعم والإعلانات",en:"The genie of the lamp: 3-day weather, restaurant menus and announcements",zh:"神灯精灵：三天天气、餐厅菜单与公告"},
@@ -987,6 +998,7 @@ const CATS=[
   {id:'radio',name:'Radio',view:'radio',feeds:[]},
   {id:'tv',name:'Télé',view:'tv',feeds:[]},
   {id:'apps',name:'Mes applications',view:'apps',feeds:[]},
+  {id:'acts',name:'Mes activités',view:'acts',feeds:[]},
 ];
 const ALL=CATS.flatMap(c=>c.feeds);
 let cat='une';try{const c=localStorage.getItem('aalami-cat');if(CATS.some(x=>x.id===c))cat=c}catch(e){}
@@ -1437,11 +1449,39 @@ const APPS=(()=>{
       <span class="app-u" data-notr>${esc(new URL(a.url).host)}</span>
       <span class="app-go">Ouvrir ↗</span></a>`).join('')+'</div>'}};
 })();
+/* ---------- Mes activités : passages radio (vidéos YouTube). Pour en ajouter un, ajoute une ligne dans LIST :
+   v = identifiant YouTube (après watch?v=), start = début en secondes (le &t=…s du lien), radio, title, dir (rtl pour l'arabe) ---------- */
+const ACTS=(()=>{
+  const LIST=[
+    {v:'CBxa6xhB7Sc',start:880,radio:'Radio Med Tunisie',title:'حين تصبح التكنولوجيا عيناً على الحياة',dir:'rtl'},
+    {v:'JbQrJx6a5n8',start:2050,radio:'Radio Med Tunisie',title:"نحكيو على تطبيق ''قطاري'' و ''فرهوم '' على مع صاحب التطبيقة عبد الكريم سيدهم",dir:'rtl'},
+    {v:'tGJGxKfDacg',start:66,radio:'Radio Tunis Chaîne Internationale (RTCI)',title:'Quitari et Farhoum : deux applications tunisiennes au service de la sécurité et de l’autonomie',dir:'ltr'},
+  ];
+  const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  let built=false;
+  function play(btn){
+    window.AlamiMedia?.pauseAll?.();
+    const a=LIST[+btn.dataset.i],l=T.info?T.info.c:'fr';
+    const f=document.createElement('iframe');
+    f.src=`https://www.youtube-nocookie.com/embed/${a.v}?autoplay=1&rel=0&playsinline=1&start=${a.start||0}&hl=${l}`;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.title;
+    const box=document.createElement('div');box.className='vid';box.append(f);btn.replaceWith(box);
+  }
+  return{show(){if(built)return;built=true;const v=$('actsView');
+    v.innerHTML='<div class="acts">'+LIST.map((a,i)=>`<article class="actc">
+      <button class="vid" data-i="${i}" aria-label="Lire la vidéo"><img src="https://i.ytimg.com/vi/${esc(a.v)}/hqdefault.jpg" alt="" loading="lazy"><span class="playb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <div class="act-b"><div class="act-src">📻 <span data-notr>${esc(a.radio)}</span>${a.start?`<small data-notr>· ▶ ${mmss(a.start)}</small>`:''}</div>
+      <div class="act-t" data-notr dir="${a.dir||'auto'}">${esc(a.title)}</div>
+      <a class="act-l" href="https://www.youtube.com/watch?v=${esc(a.v)}${a.start?'&t='+a.start+'s':''}" target="_blank" rel="noopener">Regarder sur YouTube ↗</a></div></article>`).join('')+'</div>';
+    v.addEventListener('click',e=>{const b=e.target.closest('button.vid[data-i]');if(b)play(b)});
+  }};
+})();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('appsView').hidden=v!=='apps';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';
   if(v==='coran')CORAN.show();
   if(v==='apps')APPS.show();
+  if(v==='acts')ACTS.show();
   window.AlamiMedia?.show(v);
   if(v){if(me)$('comp').hidden=true;return}
   let all=[];
