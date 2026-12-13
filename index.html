@@ -366,15 +366,24 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 /* prière, météo et amis : exactement la même hauteur que la case des horaires de prière (Salati) */
 #wx7,#friends{height:var(--salat-h,auto);box-sizing:border-box}
 #wx7{overflow-y:auto;scrollbar-width:none}#wx7::-webkit-scrollbar{display:none}
-/* météo compacte, pour tenir entière dans la hauteur de Salati */
-#wx7 .wx7t{padding:0 2px 4px;margin-bottom:4px;gap:6px}
-#wx7 .wx7f,#wx7 .wx7f svg{width:34px}
-#wx7 .wx7h{font-size:.66rem}#wx7 .wx7s{font-size:.8rem;line-height:1.2}
-#wx7 .wx7d{padding:2px 1px}
-#wx7 .wx7p svg{max-width:28px;margin:0 auto}
-#wx7 .wx7tp{font-size:.68rem}#wx7 .wx7tp b{font-size:.8rem;display:inline;margin-inline-end:3px}
-#wx7 .wx7x{font-size:.6rem;min-height:0}
+/* météo : dessins à leur taille d'origine ; seulement la phrase d'aide en moins et les deux températures sur une ligne */
+#wx7 .wx7tp b{display:inline;margin-inline-end:3px}
 #wx7 .wx7r+.wx7k{display:none}
+/* ordinateur : la place libre à droite de Farhoum sert aux 7 jours (côte à côte) */
+@media(min-width:601px){
+  #wx7w{display:grid;grid-template-columns:minmax(190px,30%) 1fr;column-gap:10px;align-items:center}
+  #wx7 #wx7w>.wx7t{border-bottom:0;margin:0;padding:0 8px 0 0;border-inline-end:1px solid rgba(255,255,255,.1);align-self:stretch}
+  #wx7w>.wx7r{padding-inline-end:58px}
+  #wx7w>.wx7z,#wx7w>.wx7m{grid-column:1/-1}
+}
+/* téléphone : on resserre seulement les marges de l'en-tête */
+@media(max-width:600px){
+  #wx7 .wx7t{padding-bottom:3px;margin-bottom:3px}
+  #wx7 .wx7f{margin-block:-7px -5px}   /* Farhoum garde sa taille, il déborde juste un peu sur la marge */
+  #wx7 .wx7d{padding-top:2px;padding-bottom:1px}
+  #wx7 .wx7x{line-height:1.1}#wx7 .wx7n{line-height:1.25}
+  #wx7 .wx7s{font-size:.8rem;line-height:1.2}
+}
 #friends{display:flex;flex-direction:column}
 #friends>.fr-plat{flex:1;min-height:0;padding:0;gap:0}
 .fr-find{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 12px;min-height:42px;border-radius:12px;background:rgba(0,0,0,.25);border:1.5px solid rgba(217,180,90,.6);cursor:text}
@@ -2044,7 +2053,7 @@ const friends=(()=>{
     $('frCount').title=on?on+' '+(T.t?.('en ligne')??'en ligne'):'';
     // le disque du compteur : les noms des amis sont posés sur sa tranche
     const items=shown.map(k=>{const c=ct[k],n=ctName(c),u=ur[k]||0;
-      return`<a class="fr${online[k]?'':' off'}${u?' unr':''}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr draggable="false"><i class="fr-dot${online[k]?' on':''}"></i><span class="fr-nm">${esc(n)}</span>${u?`<b class="nb">${u>99?'99+':u}</b>`:''}</a>`}).join('');
+      return`<a class="fr${online[k]?'':' off'}${u?' unr':''}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr draggable="false"><i class="fr-dot${online[k]?' on':''}"></i><span class="fr-nm">${esc(fitName(n))}</span>${u?`<b class="nb">${u>99?'99+':u}</b>`:''}</a>`}).join('');
     const box=$('frRow'),first=!box.querySelector('.fr-win');
     if(first)box.innerHTML=`<div class="fr-meter"><div class="fr-win"><svg aria-hidden="true"></svg><div class="fr-ticks" aria-hidden="true"></div><div class="fr-names"></div><div class="fr-glass" aria-hidden="true"></div></div></div>`;
     box.querySelector('.fr-names').innerHTML=items;
@@ -2052,6 +2061,19 @@ const friends=(()=>{
     if(ids.length&&!shown.length)box.insertAdjacentHTML('beforeend',`<span class="fr-empty">${esc((T.t?.('Aucun ami ne porte ce nom')??'Aucun ami ne porte ce nom')+' : « '+$('frQ').value.trim()+' »')}</span>`);
     if(!ids.length)box.insertAdjacentHTML('beforeend',`<span class="fr-empty">${esc(T.t?.("Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")??"Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")}</span>`);
     $('frAdd').onclick=invite;wheel.bind(!first&&!fq);
+  }
+  // nom trop long pour la plaque : le prénom en entier + l'initiale du nom (« Sami Ben Ali » → « Sami B. »)
+  let fitCtx=null;
+  function fitName(n){
+    n=String(n||'').trim().replace(/\s+/g,' ');
+    try{fitCtx=fitCtx||document.createElement('canvas').getContext('2d');fitCtx.font="900 18px 'Schibsted Grotesk',Amiri,sans-serif"}catch(e){}
+    const w=t=>fitCtx?fitCtx.measureText(t).width+t.length*.9:t.length*11,MAX=120;
+    if(w(n)<=MAX)return n;
+    const p=n.split(' ');if(p.length<2)return n;   // un seul mot : il sera coupé par « … »
+    const ini=x=>(x.match(/\p{L}|\d/u)||[x[0]])[0].toUpperCase()+'.';
+    const a=p[0]+' '+ini(p[1]);if(w(a)<=MAX)return a;   // Prénom + initiale du nom
+    const b=ini(p[0])+' '+p.slice(1).join(' ');if(w(b)<=MAX)return b;   // sinon initiale du prénom + nom
+    return a;
   }
   // sans accents ni majuscules : « hedi » trouve « Hédi »
   function fnorm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
