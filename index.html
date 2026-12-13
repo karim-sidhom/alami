@@ -374,6 +374,9 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 #wx7w>.wx7r{flex:1 0 auto}
 #wx7 .wx7d{display:flex;flex-direction:column;justify-content:space-evenly}
 #wx7 .wx7f,#wx7 .wx7f svg{width:var(--wxhd,48px)}
+#wx7 .wx7vid{flex:none;display:block;margin-inline-start:auto;width:min(40%,calc((var(--wxhd,48px) + 6px) * 1.7778));height:auto;aspect-ratio:16/9;object-fit:cover;
+  border-radius:10px;border:1.5px solid #d9b45a;box-shadow:0 0 10px rgba(240,200,110,.45);background:#000;cursor:pointer}
+#wx7.side .wx7vid{display:none}
 /* météo : dessins à leur taille d'origine ; seulement la phrase d'aide en moins et les deux températures sur une ligne */
 #wx7 .wx7tp b{display:inline;margin-inline-end:3px}
 #wx7 .wx7r+.wx7k{display:none}
@@ -2850,7 +2853,8 @@ function setMode(f){on=f;try{localStorage.setItem("alami-wxmode",f?"foot":"wx")}
   document.getElementById("wx7w").hidden=f;PANEL.hidden=!f;
   BTN.innerHTML=f?'<i class="sun">🌤️</i><span>⇄</span>':'<i class="ball">⚽</i><span>⇄</span>';BTN.title=BTN.ariaLabel=t(f?"toW":"toF");
   HOST.setAttribute("aria-label",f?"Football":"Météo");
-  if(f){draw();loadAll();loadStandings(LG[slide].c);auto()}else clearInterval(timer)}
+  if(f){draw();loadAll();loadStandings(LG[slide].c);auto()}else clearInterval(timer)
+  var v=document.querySelector(".wx7vid");if(v){if(f)v.pause();else if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(function(){})}}
 function start(){
   HOST=document.getElementById("wx7");if(!HOST||!document.getElementById("wx7w"))return;
   var css=document.createElement("style");css.textContent=
@@ -2901,6 +2905,17 @@ function start(){
   PANEL=document.createElement("div");PANEL.id="wx7f";PANEL.hidden=true;HOST.appendChild(PANEL);
   BTN=document.createElement("button");BTN.type="button";BTN.className="wx7sw";HOST.appendChild(BTN);
   BTN.onclick=function(){setMode(!on)};
+  /* la vidéo de Farhoum gardien de but, dans l'espace libre de la case météo (entre sa phrase et le bouton ⚽) ;
+     elle tourne en boucle sans le son ; la toucher ouvre le football */
+  var VID=document.createElement("video");VID.className="wx7vid";VID.src="media/farhoum-foot.mp4?v=1";
+  VID.muted=true;VID.defaultMuted=true;VID.loop=true;VID.playsInline=true;VID.preload="auto";
+  VID.setAttribute("muted","");VID.setAttribute("playsinline","");VID.setAttribute("aria-label",t("toF"));VID.title=t("toF");
+  VID.addEventListener("click",function(){if(!on)setMode(true)});
+  var still=matchMedia("(prefers-reduced-motion: reduce)");
+  function dock(){var hd=document.querySelector("#wx7w .wx7t");if(!hd)return;
+    if(VID.parentNode!==hd)hd.appendChild(VID);
+    if(!still.matches&&!on&&VID.paused)VID.play().catch(function(){})}
+  new MutationObserver(dock).observe(document.getElementById("wx7w"),{childList:true});dock();
   PANEL.addEventListener("click",function(e){var mb=e.target.closest("[data-mi]");if(mb){touched=Date.now();openMatch(+mb.dataset.mi);return}
     var tm=e.target.closest("[data-tid]");if(tm&&tm.dataset.tid){touched=Date.now();openTeam({id:tm.dataset.tid,n:tm.dataset.tn,f:tm.dataset.tf,c:tm.dataset.tc});return}
     var b=e.target.closest(".fchip");if(b){touched=Date.now();go(+b.dataset.i);return}
