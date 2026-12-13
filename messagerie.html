@@ -234,6 +234,10 @@ button{font-family:inherit}
 #qmRsec{font-size:12px;font-weight:700;text-align:center;margin-bottom:6px}
 #vcSec{font-size:12px;font-weight:700;margin-top:3px;min-height:0}
 #meCard .mc .lk{margin-inline-start:4px}
+#backAlami{position:fixed!important;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:99980;display:flex!important;flex-direction:column;align-items:center;gap:3px;min-width:84px;padding:10px 14px;border-radius:20px;background:linear-gradient(160deg,#f3d97a,#c79a1c);color:#241b00;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.5);text-decoration:none;font:800 14px/1.1 system-ui,sans-serif;text-align:center}
+#backAlami .ic{width:26px;height:26px;stroke-width:2.6}
+#backAlami small{font:700 13px/1.1 system-ui,sans-serif}
+#backAlami:active{transform:scale(.94)}
 /* ===== contacts par QR code + groupes ===== */
 #tabs{display:none;margin:8px 12px 0;gap:6px;padding:4px;border-radius:14px;background:rgba(5,10,43,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #tabs button{flex:1;border:0;border-radius:10px;padding:9px 6px;font:700 14px system-ui,sans-serif;color:#fff;background:transparent;cursor:pointer}
@@ -312,6 +316,7 @@ button{font-family:inherit}
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
 <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3M20 17v.01"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
 </defs></svg>
 
@@ -390,6 +395,7 @@ button{font-family:inherit}
 <div id="vcVid"><video id="vcRemote" autoplay playsinline muted></video><video id="vcLocal" autoplay playsinline muted></video></div>
 <div id="vcCard" role="dialog" aria-live="assertive"><div id="vcWho"></div><div id="vcSec"></div><div id="vcSub"></div><div id="vcRec"></div><div id="vcBtns"></div><button id="vcTap">🔊 المس لتفعيل الصوت / Touchez pour activer le son</button></div>
 <audio id="vcAudio" autoplay playsinline></audio>
+<a id="backAlami" href="./" aria-label="Retour à Alami"><svg class="ic"><use href="#i-back"/></svg>Alami<small>عالمي</small></a>
 <a id="mapFab" href="https://farhoum2.kieda.online" aria-label="Carte"><svg class="ic"><use href="#i-map"/></svg>Carte<small>الخريطة</small></a>
 <div id="grpCard"><div id="grpTtl"></div><div id="grpList"></div><div id="grpBtns"></div></div>
 <div id="grpAudio" style="display:none"></div>
@@ -2119,6 +2125,12 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
 })();
 </script>
 <script>
+/* Retour à Alami : bouton toujours affiché, toujours au même endroit */
+(function(){
+  var a=document.getElementById('backAlami'); a.hidden=false;
+  a.href=location.pathname.replace(/[^\/]*$/,'')||'./';
+  var lg=document.querySelector('#top .logo'); if(lg){ lg.style.cursor='pointer'; lg.onclick=function(){ location.href=a.href; }; }
+})();
 /* PWA : bouton ⬇️ = installation directe */
 (function(){
   if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }

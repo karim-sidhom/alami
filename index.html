@@ -1283,6 +1283,7 @@ const friends=(()=>{
   $('invAccept').addEventListener('click',()=>{try{localStorage.removeItem('alami-inv')}catch(e){}});
   $('invLater').onclick=()=>{$('inviteCard').hidden=true};
   function refresh(){url='';render();showInvite();poll()}
+  try{localStorage.setItem('alami-site','1')}catch(e){}   // la messagerie de ce site affiche le bouton « Alami »
   render();showInvite();poll();setInterval(poll,20000);
   window.addEventListener('storage',e=>{if(e.key==='ct_list')render()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
