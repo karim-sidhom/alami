@@ -781,6 +781,7 @@ T.addDict({
  "Métro, Marmaray, tram, funiculaire et Metrobüs d’Istanbul : itinéraires":{ar:"مترو ومرمراي وترام وفونيكولار وميتروبوس إسطنبول: المسارات",en:"Istanbul metro, Marmaray, tram, funicular and Metrobüs: routes",zh:"伊斯坦布尔地铁、Marmaray、电车、缆车和快速公交：路线"},
  "Métro (lignes rouge et verte) et tram de Dubaï : itinéraires, horaires et alarme du dernier métro":{ar:"مترو دبي (الخطان الأحمر والأخضر) والترام: المسارات، المواعيد ومنبّه آخر مترو",en:"Dubai Metro (Red and Green lines) and tram: routes, timetables and last-train alarm",zh:"迪拜地铁（红线和绿线）及电车：路线、时刻表和末班车提醒"},
  "Alerte quand un train approche des voies et des passages à niveau, avec les trains SNCF en direct":{ar:"تنبيه عند اقتراب قطار من السكة والمعابر، مع قطارات SNCF الفرنسية مباشرة",en:"Alert when a train approaches tracks and level crossings, with live SNCF trains",zh:"火车接近铁轨和道口时发出警报，含法国国铁（SNCF）实时数据"},
+ "Les coiffeurs et salons de beauté les plus proches de toi, horaires de prière et itinéraire":{ar:"أقرب الحلاقين وصالونات التجميل إليك، مواقيت الصلاة والاتجاهات",en:"The barbers and beauty salons nearest to you, prayer times and directions",zh:"离你最近的理发店和美容院、礼拜时间和路线"},
  "● En direct":{ar:"● مباشر",en:"● Live",zh:"● 直播"},
  "Regarder sur le site officiel ↗":{ar:"شاهد على الموقع الرسمي ↗",en:"Watch on the official site ↗",zh:"在官方网站观看 ↗"},
  "Son":{ar:"الصوت",en:"Sound",zh:"声音"},
@@ -1678,6 +1679,7 @@ const APPS=(()=>{
     {name:'Salati',ar:'صلاتي',ic:'🕌',url:'https://salati.kieda.online/',d:'Horaires de prière, qibla, Coran, hadith du jour et mosquées historiques'},
     {name:'Saydaliati',ar:'صيدليتي',ic:'💊',url:'https://saydaliati.kieda.online/',d:'Les pharmacies les plus proches de toi, horaires de prière et numéros d’urgence'},
     {name:'Mahattati',ar:'محطتي',ic:'⛽',url:'https://mahattati.kieda.online/',d:'Les stations-service les plus proches de toi, horaires de prière et numéros d’urgence'},
+    {name:'Salouni',ar:'صالوني',ic:'💈',url:'https://hallaqui.kieda.online/',d:'Les coiffeurs et salons de beauté les plus proches de toi, horaires de prière et itinéraire'},
     {name:'Idhaati',ar:'إذاعتي',ic:'📻',url:'https://idhaati.kieda.online/',d:'Radio en direct 24h/24 : musique, clips et créations'},
     {name:'Quitari Suisse',ar:'قطاري سويسرا',ic:'🇨🇭',url:'https://trainsuisse.kieda.online/',d:'Alerte quand un train approche des voies, avec les trains suisses (CFF) en direct'},
     {name:'Quitari France',ar:'قطاري فرنسا',ic:'🇫🇷',url:'https://quitarifrance.kieda.online/',d:'Alerte quand un train approche des voies et des passages à niveau, avec les trains SNCF en direct'},
@@ -2464,21 +2466,20 @@ var LG=[
   {c:"PD",f:"🇪🇸",n:{fr:"LaLiga",ar:"الدوري الإسباني",en:"LaLiga",zh:"西甲"}},
   {c:"SA",f:"🇮🇹",n:{fr:"Serie A",ar:"الدوري الإيطالي",en:"Serie A",zh:"意甲"}},
   {c:"BL1",f:"🇩🇪",n:{fr:"Bundesliga",ar:"الدوري الألماني",en:"Bundesliga",zh:"德甲"}},
-  {c:"FL1",f:"🇫🇷",n:{fr:"Ligue 1",ar:"الدوري الفرنسي",en:"Ligue 1",zh:"法甲"}},
-  {c:"CL",f:"⭐",n:{fr:"Ligue des champions",ar:"دوري أبطال أوروبا",en:"Champions League",zh:"欧冠"}}];
+  {c:"FL1",f:"🇫🇷",n:{fr:"Ligue 1",ar:"الدوري الفرنسي",en:"Ligue 1",zh:"法甲"}}];
 var CH={PL:{tn:"beIN Sports",fr:"Canal+"},PD:{tn:"beIN Sports",fr:"DAZN · Disney+"},SA:{tn:"STARZPLAY",fr:"DAZN"},
   BL1:{tn:"MBC Action · Shahid",fr:"beIN Sports"},FL1:{tn:"beIN Sports",fr:"Ligue 1+"},CL:{tn:"beIN Sports",fr:"Canal+"}};
 var TX={
- fr:{t:"⚽ Football",ucl:"⭐ Ligue des champions sur Google ↗",wk:"📺 Les matchs de la semaine et où les regarder",motw:"⭐ Le match de la semaine",tods:"Auj.",tapd:"Touche un jour pour voir ses matchs",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
+ fr:{t:"⚽ Football",wk:"📺 Les matchs de la semaine et où les regarder",motw:"⭐ Le match de la semaine",tods:"Auj.",tapd:"Touche un jour pour voir ses matchs",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
    j:"J",dif:"Diff",pts:"Pts",load:"Chargement du football…",err:"Football indisponible pour l'instant.",none:"Pas encore de grand match annoncé cette semaine.",
    toF:"Voir le football",toW:"Voir la météo",tod:"Aujourd'hui",tom:"Demain",big:"🔥 Choc",tv:"Chaîne",wait:"…",soon:"Aucun match à venir cette semaine.",comp:"Calculé d'après les résultats"},
- ar:{t:"⚽ كرة القدم",ucl:"⭐ دوري أبطال أوروبا على غوغل ↗",wk:"📺 مباريات الأسبوع وأين تشاهدها",motw:"⭐ مباراة الأسبوع",tods:"اليوم",tapd:"المس يومًا لعرض مبارياته",res:"آخر النتائج",md:"الجولة {n}",live:"🔴 مباشر",tab:"الترتيب",
+ ar:{t:"⚽ كرة القدم",wk:"📺 مباريات الأسبوع وأين تشاهدها",motw:"⭐ مباراة الأسبوع",tods:"اليوم",tapd:"المس يومًا لعرض مبارياته",res:"آخر النتائج",md:"الجولة {n}",live:"🔴 مباشر",tab:"الترتيب",
    j:"لعب",dif:"فارق",pts:"نقاط",load:"جارٍ تحميل كرة القدم…",err:"كرة القدم غير متاحة حاليًا.",none:"لا توجد قمة معلنة هذا الأسبوع بعد.",
    toF:"عرض كرة القدم",toW:"عرض الطقس",tod:"اليوم",tom:"غدًا",big:"🔥 قمة",tv:"القناة",wait:"…",soon:"لا توجد مباريات هذا الأسبوع.",comp:"محسوب من النتائج"},
- en:{t:"⚽ Football",ucl:"⭐ Champions League on Google ↗",wk:"📺 This week's matches and where to watch",motw:"⭐ Match of the week",tods:"Today",tapd:"Tap a day to see its matches",res:"Latest results",md:"Matchday {n}",live:"🔴 Live",tab:"Table",
+ en:{t:"⚽ Football",wk:"📺 This week's matches and where to watch",motw:"⭐ Match of the week",tods:"Today",tapd:"Tap a day to see its matches",res:"Latest results",md:"Matchday {n}",live:"🔴 Live",tab:"Table",
    j:"P",dif:"GD",pts:"Pts",load:"Loading football…",err:"Football unavailable for now.",none:"No big match announced this week yet.",
    toF:"Show football",toW:"Show weather",tod:"Today",tom:"Tomorrow",big:"🔥 Big game",tv:"Channel",wait:"…",soon:"No matches this week.",comp:"Calculated from results"},
- zh:{t:"⚽ 足球",ucl:"⭐ 在谷歌查看欧冠 ↗",wk:"📺 本周比赛及收看频道",motw:"⭐ 本周焦点之战",tods:"今天",tapd:"点按某一天查看比赛",res:"最新赛果",md:"第 {n} 轮",live:"🔴 直播中",tab:"积分榜",
+ zh:{t:"⚽ 足球",wk:"📺 本周比赛及收看频道",motw:"⭐ 本周焦点之战",tods:"今天",tapd:"点按某一天查看比赛",res:"最新赛果",md:"第 {n} 轮",live:"🔴 直播中",tab:"积分榜",
    j:"赛",dif:"净",pts:"分",load:"正在加载足球…",err:"暂时无法获取足球数据。",none:"本周暂无焦点比赛。",
    toF:"查看足球",toW:"查看天气",tod:"今天",tom:"明天",big:"🔥 焦点战",tv:"频道",wait:"…",soon:"本周没有比赛。",comp:"根据赛果计算"}};
 var LOC={fr:"fr-FR",en:"en-GB",ar:"ar-TN",zh:"zh-CN"};
@@ -2487,7 +2488,6 @@ function t(k,o){return String(TX[lg()][k]).replace(/\{(\w+)\}/g,function(_,x){re
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function img(u){return /^https:\/\//.test(u||"")?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">':'<i></i>'}
 var LIVE={IN_PLAY:1,PAUSED:1};
-var UCL_GOOGLE='https://www.google.com/search?q=ligue+des+chalmpions+europe&oq=ligue+des+chalmpions+europe&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIJCAEQABgNGIAEMgkIAhAAGA0YgAQyCQgDEAAYDRiABDIMCAQQABgNGIAEGLQHMggIBRAAGA0YHjIICAYQABgNGB4yCAgHEAAYFhgeMggICBAAGBYYHjIICAkQABgWGB7SAQk0MTIyajBqMTWoAgiwAgE&sourceid=chrome&source=chrome.rb&ie=UTF-8#sie=lg;/g/11wvlyd_75;2;/m/0c1q0;mt;fp;1;;;;-1';
 
 /* ---- données : un appel « matchs » par championnat (gardé 20 min), le classement officiel quand on le regarde ---- */
 var D={},ST={},OFF={},busy=false;
@@ -2808,8 +2808,6 @@ function scr(a,b){return'<span dir="ltr">'+(lg()==="ar"?b+" – "+a:a+" – "+b)
 function tableOf(c){return OFF[c]?OFF[c].tb:(D[c]&&D[c].table)||[]}
 function slideHtml(L){var d=D[L.c],n=L.n[lg()],tb=tableOf(L.c),off=!!OFF[L.c];
   var h='<div class="fsl" dir="'+(lg()==="ar"?"rtl":"ltr")+'"><div class="fsh"><b>'+L.f+" "+esc(n)+'</b><span>'+chan(L.c)+'</span></div>';
-  // Ligue des champions : la page Google (matchs, classement de la phase de ligue)
-  if(L.c==="CL")h+='<a class="fgo" href="'+esc(UCL_GOOGLE)+'" target="_blank" rel="noopener">'+esc(t("ucl"))+'</a>';
   if(!d)return h+'<div class="fmsg">'+esc(t("load"))+'</div></div>';
   if(d.err)return h+'<div class="fmsg">'+esc(t("err"))+'</div></div>';
   if(d.live.length)h+='<div class="fst">'+esc(t("live"))+'</div>'+d.live.map(row).join("");
@@ -2913,7 +2911,6 @@ function start(){
    +".ftab table{table-layout:fixed}.ftab th:nth-child(1),.ftab td:nth-child(1){width:26px}.ftab th:nth-child(3),.ftab th:nth-child(4),.ftab th:nth-child(5){width:38px}.ftab td.ftn{text-align:start}.ftab td:nth-child(4){direction:ltr;unicode-bidi:isolate}.ftn div{display:flex;align-items:center;gap:6px;min-width:0}.ftn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ftab tr.top td:first-child{color:#f3d68c;font-weight:800}"
    +"#wx7f [data-tid]{cursor:pointer}#wx7f span[data-tid]:hover,#wx7f div[data-tid]:hover span{text-decoration:underline dotted #d9b45a}.fm span[data-tid]:not(.fh):not(.fa){display:block}"
    +".fmsg{text-align:center;font-size:13px;opacity:.8;padding:14px 4px}"
-   +".fgo{display:block;margin:6px 0 4px;padding:9px 10px;border-radius:12px;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;color:#1b1404;background:linear-gradient(90deg,#b8860b,#d9b45a,#f3d68c);box-shadow:0 0 10px rgba(240,200,110,.45)}"
    +".fdots{display:flex;justify-content:center;gap:5px;margin:6px 0 2px}.fdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.fdots i.on{background:#d9b45a;width:16px;border-radius:3px}"
    +".fwh{font:800 14px 'Schibsted Grotesk',sans-serif;color:#f3d68c;margin:10px 2px 6px}.fwl2{display:grid;gap:6px}"
    +".fwk{background:rgba(255,255,255,.06);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:6px 8px}.fwt{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#cdd6f5;margin-bottom:2px}.fwl{color:#f3d68c;text-align:end}"
