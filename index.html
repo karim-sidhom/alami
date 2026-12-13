@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Alami">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1f0,#0e1513);--card:light-dark(#fff,#18211f);--ink:light-dark(#14201d,#e6eeeb);--mute:light-dark(#5d6b67,#93a39e);--line:light-dark(#dfe5e3,#26322f);--brand:#0b6e69;--brand2:light-dark(#d7efec,#123a37);--acc:#ff6b3d;--hover:light-dark(#f1f4f3,#212c29)}
 *{box-sizing:border-box;min-width:0}
@@ -354,6 +354,44 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .invc .later{border:0;background:var(--hover);color:var(--ink);border-radius:8px;padding:0 18px;min-height:40px;font-weight:600}
 .invc h2 span{color:var(--brand)}
 @media(max-width:600px){.friends{padding:10px 12px;margin-bottom:10px}}
+/* ===== Coran (repris de Salati) : 60 hizb, lectures Hafs / Qalun, tafsir, et Sahih al-Boukhari ===== */
+.coran{display:grid;gap:14px}
+.qc{background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);color:#fff;border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:14px;box-shadow:0 6px 22px rgba(9,24,45,.22)}
+.qc h3{margin:0 0 10px;color:#f3d68c;font:800 18px 'Schibsted Grotesk',sans-serif;display:flex;align-items:center;gap:8px}
+.qc-today{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(217,180,90,.16);border:1px solid rgba(217,180,90,.45);border-radius:10px;padding:7px 8px 7px 12px;margin-bottom:10px;font-size:14px}
+.qc-today b{color:#f3d68c;font-variant-numeric:tabular-nums}
+.qc-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.qc-row>span{font-size:13px;color:#cdd6f5;flex:none}
+.qc select{flex:1;min-width:0;background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(217,180,90,.45);border-radius:9px;padding:8px 10px;font-size:16px}
+.qc select option{color:#111}
+.qb{flex:none;border:1px solid rgba(217,180,90,.6);background:rgba(255,255,255,.07);color:#f3d68c;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px}
+.qb:hover{background:rgba(217,180,90,.2)}
+.qb.gold{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404;border:0}
+.qb.on{background:rgba(217,180,90,.3);border-color:#d9b45a}
+.qb.wide{width:100%;margin-bottom:8px}
+.qb.done{background:rgba(47,191,113,.18);border-color:#2fbf71;color:#a9f0c8;cursor:default}
+.qc-note{font-size:12.5px;color:#cdd6f5;margin:-4px 0 10px;line-height:1.45}
+.qc-status{font-size:12.5px;color:#f3d68c;flex:1;min-width:0}
+.qc-state{font-size:13px;color:#cdd6f5;text-align:center;padding:4px 0 10px}
+.qc-state:empty{display:none}
+.qc-prog{font-size:13px;color:#cdd6f5;text-align:center}
+.qc-prog b{color:#f3d68c}
+.qtext{background:light-dark(#fbf6e9,#0a1430);color:light-dark(#1d1a12,#f5efe0);border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:12px 16px;max-height:65vh;overflow-y:auto;font:22px/2.2 Amiri,'Noto Kufi Arabic',serif;margin-bottom:10px;text-align:justify}
+.qtext .sh{display:block;text-align:center;color:#b8860b;font-size:19px;font-weight:700;border-block:1px solid rgba(184,134,11,.35);padding:4px 0;margin:10px 0}
+.qtext .an{color:#b8860b;font-size:17px;margin:0 2px}
+.qtext .tr{display:block;font:14.5px/1.6 Inter,system-ui,sans-serif;color:light-dark(#5d5a4c,#b9c2dd);margin:2px 0 12px;padding-inline-start:8px;border-inline-start:2px solid rgba(184,134,11,.45);text-align:start}
+.qtext .tf{display:block;direction:rtl;text-align:right;font:15px/1.8 'Noto Kufi Arabic',system-ui,sans-serif;font-weight:400;color:light-dark(#0b4f4b,#a8e6df);background:light-dark(#e9f4f1,#10263a);border-radius:8px;padding:8px 10px;margin:2px 0 12px}
+.qtext .tf b{color:#b8860b}
+.hd-daily{background:light-dark(#fbf6e9,#0a1430);color:light-dark(#1d1a12,#f5efe0);border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.hd-daily .t{font-size:12.5px;font-weight:700;color:#b8860b;margin-bottom:4px}
+.hd-txt{font:17px/1.95 Amiri,serif}
+.hd-txt[dir=ltr]{font:15px/1.6 Inter,system-ui,sans-serif}
+.hd-ref{font-size:12px;color:light-dark(#7a735c,#9aa6c8);margin-top:6px}
+.hd-list{background:light-dark(#fbf6e9,#0a1430);color:light-dark(#1d1a12,#f5efe0);border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:2px 14px;max-height:65vh;overflow-y:auto;margin-top:10px}
+.hd-item{padding:10px 0;border-bottom:1px solid rgba(184,134,11,.2)}
+.hd-item:last-child{border-bottom:0}
+.hd-item .n{font-size:12px;color:#b8860b;font-weight:700;margin-bottom:2px}
+@media(max-width:600px){.qc{padding:12px 10px}.qtext{font-size:20px;padding:10px 12px}.qb{padding:0 11px;font-size:13.5px}.qc-row>span{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -417,6 +455,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <div id="feed"><div class="card empty">Chargement du fil…</div></div>
     <section id="radioView" hidden></section>
     <section id="tvView" hidden></section>
+    <section id="coranView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
   </main>
 </div>
@@ -528,6 +567,7 @@ T.addDict({
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
+ "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
  "● En direct":{ar:"● مباشر",en:"● Live",zh:"● 直播"},
  "Regarder sur le site officiel ↗":{ar:"شاهد على الموقع الرسمي ↗",en:"Watch on the official site ↗",zh:"在官方网站观看 ↗"},
  "Son":{ar:"الصوت",en:"Sound",zh:"声音"},
@@ -793,6 +833,7 @@ const FEEDS=[
 /* rubriques : chacune a ses propres sources */
 const CATS=[
   {id:'une',name:'À la une',feeds:FEEDS},
+  {id:'coran',name:'Coran',view:'coran',feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
     {grp:'',id:'marketwatch',lang:'en',name:'MarketWatch',color:'#2b8a3e',url:'https://feeds.content.dowjones.io/public/rss/mw_topstories'},
     {grp:'',id:'bbcbiz',lang:'en',name:'BBC Business',color:'#b80000',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
@@ -1113,9 +1154,243 @@ async function loadSocial(){
   likes=l.map(r=>r.data).filter(x=>x&&x.on);
   cmts=c.map(r=>r.data).filter(x=>x&&x.item).sort((a,b)=>a.t-b.t);
 }
+/* ---------- Coran (repris de Salati) : 60 hizb, Hafs / Qalun, récitations, tafsir + Sahih al-Boukhari ---------- */
+const CORAN=(()=>{
+  const L=T.info?.c||'fr';
+  const S={
+    fr:{qt:'📖 Le Coran — 60 hizb',today:'📅 Hizb du jour :',go:'Y aller',riw:'📜 Lecture :',hafs:'Hafs ’an Assim',qalun:'Qalun ’an Nafi’ (Tunisie / Maghreb)',
+      qnote:'Lecture Qalun : texte issu d’une source indépendante, pouvant différer légèrement de Hafs à quelques endroits — le tafsir affiché reste le même.',
+      rec:'🎙️ Récitateur :',deban:'Ahmed Deban',barrak:'Ali Al Barrak (Kairouan, Tunisie)',playH:'▶️ Écouter (Al-Afasy)',playQ:'▶️ Écouter (Qalun)',pause:'⏸️ Pause',
+      tfOff:'📘 Tafsir',tfOn:'📘 Masquer le tafsir',tfLbl:'التفسير الميسر:',show:'📖 Afficher le texte',hide:'📖 Masquer le texte',
+      done:'✓ J’ai terminé ce hizb',doneM:'✓ Hizb {n} lu ({d})',prog:'<b>{c}</b> hizb sur 60 terminés',comp:' — Coran achevé, qu’Allah l’accepte 🤲',
+      hz:'Hizb {n}',loading:'Chargement du hizb {n}…',err:'Impossible de charger le texte, vérifiez la connexion.',tfErr:'Impossible de charger le tafsir de ce hizb',
+      aLoad:'Chargement de la récitation…',aEnd:'✓ Hizb terminé',aErr:'Impossible de charger la récitation',ayah:'Verset {i} / {n}',surah:'Sourate {i} / {n}',
+      ht:'📜 Sahih al-Boukhari — intégral',hDay:'🌟 Hadith du jour',hLoad:'Chargement…',hDayErr:'Impossible de charger le hadith du jour — vérifiez la connexion',
+      hRef:'Sahih al-Boukhari — hadith n° {n}',hSel:'📚 Choisissez un livre parmi les 97…',hOpt:'{n}. {name}',hBook:'Chargement du livre « {name} »…',
+      hCount:'📜 {n} hadiths dans ce livre',hErr:'Impossible de charger le livre, vérifiez la connexion',hNum:'Hadith {n}'},
+    ar:{qt:'📖 القرآن الكريم — 60 حزباً',today:'📅 حزب اليوم:',go:'انتقل إليه',riw:'📜 الرواية:',hafs:'حفص عن عاصم',qalun:'قالون عن نافع (تونس والمغرب العربي)',
+      qnote:'رواية قالون: النص من مصدر مستقل قد يختلف طفيفاً عن رواية حفص في بعض المواضع — التفسير المعروض واحد في الروايتين.',
+      rec:'🎙️ القارئ:',deban:'أحمد ديبان',barrak:'علي البراق (القيروان، تونس)',playH:'▶️ استماع (العفاسي)',playQ:'▶️ استماع (برواية قالون)',pause:'⏸️ إيقاف',
+      tfOff:'📘 التفسير الميسر',tfOn:'📘 إخفاء التفسير',tfLbl:'التفسير الميسر:',show:'📖 عرض النص',hide:'📖 إخفاء النص',
+      done:'✓ أتممت قراءة هذا الحزب',doneM:'✓ الحزب {n} مقروء ({d})',prog:'أتممت <b>{c}</b> من 60 حزباً',comp:' — ختمة مباركة، تقبل الله 🤲',
+      hz:'الحزب {n}',loading:'جاري تحميل نص الحزب {n}...',err:'تعذّر تحميل النص، تحقق من الاتصال ثم أعد المحاولة.',tfErr:'تعذّر تحميل التفسير لهذا الحزب',
+      aLoad:'جاري تحميل التلاوة...',aEnd:'✓ انتهى الحزب',aErr:'تعذّر تحميل التلاوة',ayah:'آية {i} / {n}',surah:'سورة {i} / {n}',
+      ht:'📜 صحيح البخاري — كاملاً',hDay:'🌟 حديث اليوم',hLoad:'جاري التحميل...',hDayErr:'تعذّر تحميل حديث اليوم — تحقق من الاتصال',
+      hRef:'صحيح البخاري — حديث رقم {n}',hSel:'📚 اختر كتاباً من الكتب السبعة والتسعين...',hOpt:'{n}. كتاب {name}',hBook:'جاري تحميل كتاب {name}...',
+      hCount:'📜 {n} حديثاً في هذا الكتاب',hErr:'تعذّر تحميل الكتاب، تحقق من الاتصال ثم أعد المحاولة',hNum:'حديث {n}'},
+    en:{qt:'📖 The Quran — 60 hizb',today:'📅 Today’s hizb:',go:'Go to it',riw:'📜 Reading:',hafs:'Hafs ’an Asim',qalun:'Qalun ’an Nafi’ (Tunisia / Maghreb)',
+      qnote:'Qalun reading: text from an independent source, which may differ slightly from Hafs in a few places — the tafsir shown is the same for both.',
+      rec:'🎙️ Reciter:',deban:'Ahmed Deban',barrak:'Ali Al Barrak (Kairouan, Tunisia)',playH:'▶️ Listen (Al-Afasy)',playQ:'▶️ Listen (Qalun)',pause:'⏸️ Pause',
+      tfOff:'📘 Tafsir',tfOn:'📘 Hide tafsir',tfLbl:'التفسير الميسر:',show:'📖 Show text',hide:'📖 Hide text',
+      done:'✓ I finished this hizb',doneM:'✓ Hizb {n} read ({d})',prog:'<b>{c}</b> of 60 hizb completed',comp:' — Quran completed, may Allah accept it 🤲',
+      hz:'Hizb {n}',loading:'Loading hizb {n}…',err:'Could not load the text, check your connection.',tfErr:'Could not load the tafsir for this hizb',
+      aLoad:'Loading recitation…',aEnd:'✓ Hizb finished',aErr:'Could not load the recitation',ayah:'Verse {i} / {n}',surah:'Surah {i} / {n}',
+      ht:'📜 Sahih al-Bukhari — complete',hDay:'🌟 Hadith of the day',hLoad:'Loading…',hDayErr:'Could not load today’s hadith — check your connection',
+      hRef:'Sahih al-Bukhari — hadith no. {n}',hSel:'📚 Choose a book from the 97…',hOpt:'{n}. {name}',hBook:'Loading “{name}”…',
+      hCount:'📜 {n} hadiths in this book',hErr:'Could not load the book, check your connection',hNum:'Hadith {n}'},
+    zh:{qt:'📖 古兰经 — 60 个希兹卜',today:'📅 今日希兹卜：',go:'前往',riw:'📜 诵读传本：',hafs:'哈夫斯传本（Hafs）',qalun:'嘎伦传本（Qalun，突尼斯/马格里布）',
+      qnote:'嘎伦传本：经文来自独立来源，个别地方可能与哈夫斯传本略有不同；经注两者相同。',
+      rec:'🎙️ 诵经者：',deban:'Ahmed Deban',barrak:'Ali Al Barrak（突尼斯凯鲁万）',playH:'▶️ 收听（阿法西）',playQ:'▶️ 收听（嘎伦传本）',pause:'⏸️ 暂停',
+      tfOff:'📘 经注',tfOn:'📘 隐藏经注',tfLbl:'التفسير الميسر:',show:'📖 显示经文',hide:'📖 隐藏经文',
+      done:'✓ 我已读完这个希兹卜',doneM:'✓ 希兹卜 {n} 已读（{d}）',prog:'已完成 <b>{c}</b> / 60 个希兹卜',comp:' — 通读全经，愿主悦纳 🤲',
+      hz:'希兹卜 {n}',loading:'正在加载希兹卜 {n}…',err:'无法加载经文，请检查网络。',tfErr:'无法加载本希兹卜的经注',
+      aLoad:'正在加载诵读…',aEnd:'✓ 本希兹卜已结束',aErr:'无法加载诵读',ayah:'第 {i} / {n} 节',surah:'第 {i} / {n} 章',
+      ht:'📜 布哈里圣训实录 — 全本',hDay:'🌟 每日圣训',hLoad:'加载中…',hDayErr:'无法加载每日圣训，请检查网络',
+      hRef:'布哈里圣训实录 — 第 {n} 段',hSel:'📚 从 97 卷中选择一卷…',hOpt:'{n}. {name}',hBook:'正在加载“{name}”…',
+      hCount:'📜 本卷共 {n} 段圣训',hErr:'无法加载此卷，请检查网络',hNum:'圣训 {n}'},
+  }[L]||null;
+  const tr=(k,o)=>String((S||{})[k]??k).replace(/\{(\w+)\}/g,(_,x)=>o?.[x]??'');
+  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
+  const getJ=async(url,ms)=>{const r=await fetch(url,{signal:AbortSignal.timeout?.(ms||15000)});if(!r.ok)throw new Error(r.status);return r.json()};
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+  /* ----- Coran : texte quran-uthmani + audio Al-Afasy (api.alquran.cloud), hizb n = quarts 4n-3 → 4n ----- */
+  const N=60;
+  const QALUN_TEXT='https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranqaloon';
+  const RECITERS={deban:'https://server16.mp3quran.net/deban/Rewayat-Qalon-A-n-Nafi/',barrak:'https://dl.suratmp3.com/mp3/reciter/66/64/'};
+  const TRANS={fr:'fr.hamidullah',en:'en.sahih',zh:'zh.jian'}[L];
+  let hizb=1,reading=ls('quran_reading')==='qalun'?'qalun':'hafs',reciter=RECITERS[ls('quran_qalun_reciter')]?ls('quran_qalun_reciter'):'deban';
+  let showTafsir=ls('quran_tafsir_on')==='1',textOpen=false,audio=null,queue=[],qi=0,playing=false,aSeq=0,tSeq=0;
+  const qalunCache=new Map();
+  const todayHizb=()=>{const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);return((doy-1)%N+N)%N+1};
+  const doneMap=()=>{try{return JSON.parse(ls('quran_hizb_done')||'{}')||{}}catch(e){return{}}};
+  async function fetchHizb(h,ed){
+    const q0=(h-1)*4+1;
+    return(await Promise.all([0,1,2,3].map(k=>getJ(`https://api.alquran.cloud/v1/hizbQuarter/${q0+k}/${ed}`).then(d=>d?.data?.ayahs||[])))).flat();
+  }
+  async function qalunSurah(n){
+    if(qalunCache.has(n))return qalunCache.get(n);
+    try{const d=await getJ(`${QALUN_TEXT}/${n}.min.json`);const list=Array.isArray(d)?d:Array.isArray(d?.quran)?d.quran:null;if(!list)throw 0;
+      const m=new Map();for(const v of list){const k=v.verse??v.numberInSurah??v.ayah,t=v.text??v.arabic;if(k!=null&&t)m.set(Number(k),t)}
+      qalunCache.set(n,m);return m}catch(e){qalunCache.set(n,null);return null}
+  }
+  const surahs=ay=>[...new Set(ay.filter(a=>a.surah).map(a=>a.surah.number))];
+  const $q=id=>document.getElementById('qc-'+id);
+  const state=m=>{$q('state').textContent=m||''};
+  function playLabel(){if(!playing)$q('play').textContent=tr(reading==='qalun'?'playQ':'playH')}
+  function progress(){
+    const d=doneMap(),c=Object.keys(d).length,b=$q('done');
+    $q('prog').innerHTML=tr('prog',{c})+(c>=N?tr('comp'):'');
+    b.classList.toggle('done',!!d[hizb]);b.textContent=d[hizb]?tr('doneM',{n:hizb,d:d[hizb]}):tr('done');
+  }
+  async function loadText(){
+    const h=hizb,r=reading,seq=++tSeq,box=$q('text');
+    textOpen=true;box.hidden=false;$q('load').textContent=tr('hide');state(tr('loading',{n:h}));
+    try{
+      const [ay,tra,taf]=await Promise.all([fetchHizb(h,'quran-uthmani'),TRANS?fetchHizb(h,TRANS).catch(()=>null):null,showTafsir?fetchHizb(h,'ar.muyassar').catch(()=>null):null]);
+      let qal=null;
+      if(r==='qalun'){const ns=surahs(ay),ms=await Promise.all(ns.map(qalunSurah));qal=new Map(ns.map((n,i)=>[n,ms[i]]))}
+      if(seq!==tSeq)return;
+      const f=document.createDocumentFragment();let last=null;
+      ay.forEach((a,i)=>{
+        if(a.surah&&a.surah.number!==last){last=a.surah.number;f.append(el('span','sh',a.surah.name))}
+        const qt=qal&&a.surah&&qal.get(a.surah.number)?.get(a.numberInSurah);
+        f.append(el('span','',(qt||a.text)+' '),el('span','an',`﴿${a.numberInSurah}﴾ `));
+        const t=tra?.[i]?.text;if(t){const e=el('span','tr',t);e.dir='ltr';e.lang=L;f.append(e)}
+        const tf=taf?.[i]?.text;if(tf){const e=el('span','tf');e.append(el('b','',tr('tfLbl')+' '),tf);f.append(e)}
+      });
+      box.replaceChildren(f);box.scrollTop=0;
+      state(showTafsir&&!taf?tr('tfErr'):'');
+    }catch(e){if(seq===tSeq)state(tr('err'))}
+  }
+  function hideText(){textOpen=false;tSeq++;$q('text').hidden=true;$q('load').textContent=tr('show');state('')}
+  function stopAudio(){playing=false;aSeq++;if(audio){audio.pause();audio=null}playLabel();$q('astat').textContent=''}
+  function next(){
+    if(!playing||qi>=queue.length){if(playing)$q('astat').textContent=tr('aEnd');playing=false;playLabel();return}
+    $q('astat').textContent=tr(reading==='qalun'?'surah':'ayah',{i:qi+1,n:queue.length});
+    const a=new Audio(queue[qi]);audio=a;a.dataset.coran='1';
+    a.onended=a.onerror=()=>{if(audio===a){qi++;next()}};
+    a.play().catch(()=>{if(audio===a){qi++;next()}});
+  }
+  async function toggleAudio(){
+    if(playing){stopAudio();return}
+    window.AlamiMedia?.pauseAll?.();
+    const h=hizb,r=reading,seq=++aSeq;
+    playing=true;$q('play').textContent=tr('pause');$q('astat').textContent=tr('aLoad');
+    try{
+      if(r==='qalun'){const ay=await fetchHizb(h,'quran-uthmani');if(seq!==aSeq)return;
+        queue=surahs(ay).map(n=>RECITERS[reciter]+String(n).padStart(3,'0')+'.mp3')}
+      else{const ay=await fetchHizb(h,'ar.alafasy');if(seq!==aSeq)return;queue=ay.map(a=>a.audio).filter(Boolean)}
+      qi=0;next();
+    }catch(e){if(seq!==aSeq)return;playing=false;playLabel();$q('astat').textContent=tr('aErr')}
+  }
+  function selectHizb(h){
+    hizb=Math.min(N,Math.max(1,h));$q('hizb').value=String(hizb);
+    stopAudio();progress();
+    if(textOpen)loadText();else state('');
+  }
+  function setReading(r){
+    reading=r==='qalun'?'qalun':'hafs';ls('quran_reading',reading);
+    $q('qnote').hidden=$q('recrow').hidden=reading!=='qalun';
+    stopAudio();if(textOpen)loadText();
+  }
+
+  /* ----- Sahih al-Boukhari : fawazahmed0/hadith-api, un livre = un fichier ----- */
+  const ED={ar:'ara-bukhari',fr:'fra-bukhari',en:'eng-bukhari',zh:'eng-bukhari'}[L]||'fra-bukhari';
+  const HBASE=`https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/${ED}`,HDIR=ED.startsWith('ara')?'rtl':'ltr';
+const BOOKS = {
+    ar: [
+        'بدء الوحي','الإيمان','العلم','الوضوء','الغسل','الحيض','التيمم','الصلاة','مواقيت الصلاة','الأذان',
+        'الجمعة','صلاة الخوف','العيدين','الوتر','الاستسقاء','الكسوف','سجود القرآن','التقصير','التهجد','فضل الصلاة في مسجد مكة والمدينة',
+        'العمل في الصلاة','السهو','الجنائز','الزكاة','الحج','العمرة','المحصر','جزاء الصيد','فضائل المدينة','الصوم',
+        'صلاة التراويح','فضل ليلة القدر','الاعتكاف','البيوع','السلم','الشفعة','الإجارة','الحوالات','الكفالة','الوكالة',
+        'المزارعة','المساقاة','الاستقراض وأداء الديون','الخصومات','اللقطة','المظالم','الشركة','الرهن','العتق','المكاتب',
+        'الهبة وفضلها','الشهادات','الصلح','الشروط','الوصايا','الجهاد والسير','فرض الخمس','الجزية والموادعة','بدء الخلق','أحاديث الأنبياء',
+        'المناقب','فضائل أصحاب النبي ﷺ','مناقب الأنصار','المغازي','التفسير','فضائل القرآن','النكاح','الطلاق','النفقات','الأطعمة',
+        'العقيقة','الذبائح والصيد','الأضاحي','الأشربة','المرضى','الطب','اللباس','الأدب','الاستئذان','الدعوات',
+        'الرقاق','القدر','الأيمان والنذور','كفارات الأيمان','الفرائض','الحدود','الديات','استتابة المرتدين','الإكراه','الحيل',
+        'التعبير','الفتن','الأحكام','التمني','أخبار الآحاد','الاعتصام بالكتاب والسنة','التوحيد'
+    ],
+    fr: [
+        'La Révélation','La Foi','La Science','Les Ablutions','Le Grand Lavage (Ghusl)','Les Règles (menstrues)','Le Tayammum','La Prière','Les Heures de prière','L\u2019Appel à la prière (Adhan)',
+        'La Prière du vendredi','La Prière de la peur','Les Deux Fêtes (Aïds)','Le Witr','La Prière pour la pluie (Istisqa)','Les Éclipses','La Prosternation de récitation','Le Raccourcissement de la prière','La Prière nocturne (Tahajjud)','Le Mérite de la prière à La Mecque et à Médine',
+        'Les Actes pendant la prière','L\u2019Oubli dans la prière','Les Funérailles','L\u2019Aumône légale (Zakat)','Le Pèlerinage (Hajj)','La Omra','L\u2019Empêchement d\u2019achever le pèlerinage','La Compensation pour le gibier chassé en état de sacralisation','Les Mérites de Médine','Le Jeûne',
+        'La Prière des Tarawih','Le Mérite de la Nuit du Destin','La Retraite pieuse (I\u2019tikaf)','Les Ventes et le commerce','La Vente par avance (Salam)','Le Droit de préemption (Chouf\u2019a)','La Location','Le Transfert de dette (Hawala)','Le Cautionnement (Kafala)','Le Mandat',
+        'L\u2019Agriculture','Le Partage de l\u2019eau','Les Prêts, le remboursement des dettes et la faillite','Les Litiges','Les Objets trouvés (Luqata)','Les Injustices','L\u2019Association (Chirka)','Le Gage','L\u2019Affranchissement des esclaves','Al-Mukatab',
+        'Les Dons','Les Témoignages','La Réconciliation','Les Conditions','Les Testaments','Le Jihad','Le Cinquième du butin (Khoms)','La Jizya et la trêve','Le Commencement de la création','Les Récits des prophètes',
+        'Les Mérites du Prophète et de ses Compagnons','Les Compagnons du Prophète','Les Mérites des Ansars','Les Expéditions militaires (Maghazi)','Le Commentaire prophétique du Coran (Tafsir)','Les Mérites du Coran','Le Mariage','Le Divorce','L\u2019Entretien de la famille','La Nourriture',
+        'L\u2019Aqiqa','La Chasse et l\u2019abattage','Le Sacrifice de l\u2019Aïd al-Adha','Les Boissons','Les Malades','La Médecine','Le Vêtement','Les Bonnes manières','La Demande de permission','Les Invocations',
+        'L\u2019Attendrissement des cœurs','Le Destin (Al-Qadar)','Les Serments et les vœux','L\u2019Expiation des serments non tenus','Les Lois de l\u2019héritage','Les Peines légales (Houdoud)','Le Prix du sang (Diya)','Le Traitement des apostats','La Contrainte','Les Ruses',
+        'L\u2019Interprétation des rêves','Les Épreuves et la fin des temps','Les Jugements','Les Souhaits','L\u2019Acceptation du rapport d\u2019une personne digne de confiance','L\u2019Attachement au Coran et à la Sunna','L\u2019Unicité d\u2019Allah (Tawhid)'
+    ],
+    en: [
+        'Revelation','Belief (Faith)','Knowledge','Ablutions (Wudu\u2019)','Bathing (Ghusl)','Menstrual Periods','Tayammum (Dry Ablution)','Prayer (Salat)','Times of the Prayers','Call to Prayer (Adhan)',
+        'Friday Prayer','Fear Prayer','The Two Festivals (Eids)','Witr Prayer','Invoking Allah for Rain (Istisqa)','Eclipses','Prostration of Recitation','Shortening the Prayer (Taqsir)','Tahajjud (Night Prayer)','Excellence of Prayer in Makkah and Madinah Mosques',
+        'Actions While Praying','Forgetfulness in Prayer','Funerals (Al-Jana\u2019iz)','Obligatory Charity (Zakat)','Hajj (Pilgrimage)','Umrah (Minor Pilgrimage)','Being Detained from Completing the Hajj','Penalty of Hunting while on Pilgrimage','Virtues of Madinah','Fasting',
+        'Tarawih Prayer','Excellence of the Night of Qadr','I\u2019tikaf (Seclusion in the Mosque)','Sales and Trade','Salam (Advance Payment)','Shuf\u2019ah (Pre-emption)','Hiring','Transfer of Debt (Hawalah)','Kafalah (Guarantee)','Agency',
+        'Agriculture','Distribution of Water','Loans, Debts and Bankruptcy','Litigation','Lost and Found Property (Luqatah)','Oppressions','Partnership','Mortgaging','Freeing Slaves','Al-Mukatab (Slave under a Contract of Emancipation)',
+        'Gifts','Witnesses','Reconciliation','Conditions','Wills and Testaments','Jihad (Fighting for the Cause of Allah)','One-Fifth of Booty (Khumus)','Jizyah and Truce','Beginning of Creation','Stories of the Prophets',
+        'Virtues and Merits of the Prophet and his Companions','Companions of the Prophet','Merits of the Ansar (Helpers of Madinah)','Military Expeditions (Al-Maghazi)','Prophetic Commentary on the Qur\u2019an (Tafsir)','Virtues of the Qur\u2019an','Marriage (Nikah)','Divorce','Supporting the Family','Food and Meals',
+        'Aqiqah','Hunting and Slaughtering','Al-Adha Sacrifice','Drinks','Patients','Medicine','Dress','Good Manners (Al-Adab)','Asking Permission','Invocations',
+        'Softening of the Hearts (Ar-Riqaq)','Divine Decree (Al-Qadar)','Oaths and Vows','Expiation for Unfulfilled Oaths','Laws of Inheritance (Al-Fara\u2019id)','Punishments (Hudud)','Blood Money (Diyat)','Dealing with Apostates','Duress (Al-Ikrah)','Tricks',
+        'Interpretation of Dreams','Afflictions and the End of the World','Judgments (Al-Ahkam)','Wishes','Accepting Information Given by a Truthful Person','Holding Fast to the Qur\u2019an and Sunnah','Oneness of Allah (Tawhid)'
+    ],
+};
+  const books=BOOKS[L]||BOOKS.en,TOTAL=7563;let hSeq=0;
+  async function daily(){
+    const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5),num=((doy*131+n.getFullYear()*7)%TOTAL)+1;
+    try{const d=await getJ(`${HBASE}/${num}.min.json`),h=d?.hadiths?.[0];if(!h)throw 0;
+      $q('hday').textContent=h.text;$q('href').textContent=tr('hRef',{n:h.hadithnumber})}
+    catch(e){$q('hday').textContent=tr('hDayErr')}
+  }
+  async function loadBook(b){
+    const list=$q('hlist'),st=$q('hstate'),seq=++hSeq;list.hidden=true;list.replaceChildren();
+    if(!b){st.textContent='';return}
+    st.textContent=tr('hBook',{name:books[b-1]});
+    try{const d=await getJ(`${HBASE}/sections/${b}.min.json`,20000);if(seq!==hSeq)return;
+      const hs=d?.hadiths||[],f=document.createDocumentFragment();
+      for(const h of hs){if(!h.text)continue;const it=el('div','hd-item');const tx=el('div','hd-txt',h.text);tx.dir=HDIR;it.append(el('div','n',tr('hNum',{n:h.hadithnumber})),tx);f.append(it)}
+      list.append(f);list.hidden=false;list.scrollTop=0;st.textContent=tr('hCount',{n:hs.length});
+    }catch(e){if(seq===hSeq)st.textContent=tr('hErr')}
+  }
+
+  /* ----- construction de la rubrique (une fois, au premier affichage) ----- */
+  let built=false;
+  function build(){
+    built=true;const today=todayHizb(),v=$('coranView');
+    v.innerHTML=`<div class="coran" data-notr>
+  <section class="qc" aria-label="${esc(tr('qt'))}">
+    <h3>${esc(tr('qt'))}</h3>
+    <div class="qc-today"><span>${esc(tr('today'))} <b>${today}</b></span><button type="button" class="qb gold" id="qc-today">${esc(tr('go'))}</button></div>
+    <div class="qc-row"><span>${esc(tr('riw'))}</span><select id="qc-reading"><option value="hafs">${esc(tr('hafs'))}</option><option value="qalun">${esc(tr('qalun'))}</option></select></div>
+    <div class="qc-note" id="qc-qnote" hidden>${esc(tr('qnote'))}</div>
+    <div class="qc-row" id="qc-recrow" hidden><span>${esc(tr('rec'))}</span><select id="qc-reciter"><option value="deban">${esc(tr('deban'))}</option><option value="barrak">${esc(tr('barrak'))}</option></select></div>
+    <div class="qc-row"><button type="button" class="qb" id="qc-prev" aria-label="‹">${document.dir==='rtl'?'›':'‹'}</button><select id="qc-hizb" aria-label="Hizb">${Array.from({length:N},(_,i)=>`<option value="${i+1}">${esc(tr('hz',{n:i+1}))}</option>`).join('')}</select><button type="button" class="qb" id="qc-next" aria-label="›">${document.dir==='rtl'?'‹':'›'}</button></div>
+    <div class="qc-row"><button type="button" class="qb gold" id="qc-play"></button><button type="button" class="qb" id="qc-tafsir"></button><span class="qc-status" id="qc-astat" aria-live="polite"></span></div>
+    <div class="qtext" id="qc-text" dir="rtl" lang="ar" hidden></div>
+    <div class="qc-state" id="qc-state" aria-live="polite"></div>
+    <button type="button" class="qb wide" id="qc-load">${esc(tr('show'))}</button>
+    <button type="button" class="qb wide" id="qc-done"></button>
+    <div class="qc-prog" id="qc-prog"></div>
+  </section>
+  <section class="qc" aria-label="${esc(tr('ht'))}">
+    <h3>${esc(tr('ht'))}</h3>
+    <div class="hd-daily"><div class="t">${esc(tr('hDay'))}</div><div class="hd-txt" id="qc-hday" dir="${HDIR}">${esc(tr('hLoad'))}</div><div class="hd-ref" id="qc-href"></div></div>
+    <div class="qc-row" style="margin:0"><select id="qc-book"><option value="">${esc(tr('hSel'))}</option>${books.map((n,i)=>`<option value="${i+1}">${esc(tr('hOpt',{n:i+1,name:n}))}</option>`).join('')}</select></div>
+    <div class="qc-state" id="qc-hstate" style="padding:8px 0 0"></div>
+    <div class="hd-list" id="qc-hlist" hidden></div>
+  </section>
+</div>`;
+    $q('reading').value=reading;$q('reading').onchange=e=>setReading(e.target.value);
+    $q('reciter').value=reciter;$q('reciter').onchange=e=>{reciter=RECITERS[e.target.value]?e.target.value:'deban';ls('quran_qalun_reciter',reciter);stopAudio()};
+    $q('hizb').onchange=e=>selectHizb(+e.target.value);
+    $q('prev').onclick=()=>selectHizb(hizb-1);$q('next').onclick=()=>selectHizb(hizb+1);$q('today').onclick=()=>selectHizb(today);
+    const tb=$q('tafsir'),tfl=()=>{tb.classList.toggle('on',showTafsir);tb.textContent=tr(showTafsir?'tfOn':'tfOff')};tfl();
+    tb.onclick=()=>{showTafsir=!showTafsir;ls('quran_tafsir_on',showTafsir?'1':'0');tfl();if(textOpen)loadText()};
+    $q('load').onclick=()=>textOpen?hideText():loadText();
+    $q('play').onclick=toggleAudio;
+    $q('done').onclick=()=>{const d=doneMap();if(d[hizb])return;d[hizb]=new Date().toLocaleDateString(LOC);ls('quran_hizb_done',JSON.stringify(d));progress()};
+    $q('book').onchange=e=>loadBook(+e.target.value||0);
+    setReading(reading);selectHizb(today);daily();
+  }
+  // une autre lecture (radio, vidéo…) démarre : la récitation s'arrête
+  document.addEventListener('play',e=>{if(playing&&e.target!==audio)stopAudio()},true);
+  return{show(){if(!built)build()}};
+})();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';
+  if(v==='coran')CORAN.show();
   window.AlamiMedia?.show(v);
   if(v){if(me)$('comp').hidden=true;return}
   let all=[];
