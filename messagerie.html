@@ -1297,8 +1297,9 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   function hAll(){ return hTx('readonly',function(os){ return os.getAll(); }).then(function(a){ return (a||[]).sort(function(x,y){ return (y.t||0)-(x.t||0); }); }).catch(function(){ return []; }); }
   function hDel(id){ return hTx('readwrite',function(os){ return os.delete(id); }).catch(function(){}); }
   function hClearAll(){ return hTx('readwrite',function(os){ return os.clear(); }).catch(function(){}); }
-  function hSave(d,dir,who){
+  function hSave(d,dir,who,dev){
     var m={id:dir+'_'+d.id,t:Number(d.t)||Date.now(),dir:dir,who:who||'',text:d.text||'',seen:dir==='out',e2e:d.__e2e?1:0};
+    if(dev) m.dev=dev;
     ['photo','video','audio','file'].forEach(function(k){ if(d[k]) m[k]=d[k]; });
     return hPut(m);
   }
@@ -1396,7 +1397,11 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   function markSeen(id){ id=String(id); if(isSeen(id)) return; seenIds.push(id); if(seenIds.length>600) seenIds=seenIds.slice(-500); lsSet('qm_seen_ids',seenIds); }
   var queue=[];
   function showNext(){ if($('qmRecv').style.display==='flex') return; var d=queue.shift(); if(d) show(d); }
+  /* message lu dans la fenêtre (OK) : il ne compte plus comme non lu, ici et dans Alami */
+  var curShown=null;
+  function hSeenOne(id){ return hTx('readwrite',function(os){ var g=os.get(id); g.onsuccess=function(){ var m=g.result; if(m&&!m.seen){ m.seen=true; os.put(m); } }; }).then(hBadge).catch(function(){}); }
   function show(d){
+    curShown=d;
     $('qmRfrom').textContent=d.from?('👤 '+d.from):'';
     var rs=$('qmRsec'), es=d.__e2e&&d.__e2e.state;
     if(!d.__e2e){ rs.className='sec-plain'; rs.textContent='🔓 Non chiffré de bout en bout · غير مشفّر'; }
@@ -1422,7 +1427,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
     $('qmRecv').style.display='flex';
     try{ if(navigator.vibrate) navigator.vibrate([300,150,300,150,600]); }catch(e){}
   }
-  $('qmOk').onclick=function(){ try{ $('qmRaud').pause(); $('qmRvid').pause(); }catch(e){} $('qmRecv').style.display='none'; setTimeout(showNext,200); };
+  $('qmOk').onclick=function(){ if(curShown&&curShown.id) hSeenOne('in_'+curShown.id); curShown=null; try{ $('qmRaud').pause(); $('qmRvid').pause(); }catch(e){} $('qmRecv').style.display='none'; setTimeout(showNext,200); };
   var mBusy=false;
   async function poll(){
     if(mBusy) return; mBusy=true;
@@ -1436,7 +1441,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
       catch(err){ markSeen(oid); queue.push({text:'⚠️ Message chiffré illisible (falsifié, ou navigateur trop ancien) · رسالة مشفّرة غير قابلة للقراءة',__e2e:{state:'bad'}}); return; } }
     markSeen(oid);
     if(!(d.text||d.audio||d.photo||d.video||d.file)) return;
-    hSave(d,'in',d.from||''); queue.push(d);
+    var sdv=d.__e2e&&d.__e2e.dev; hSave(d,'in',d.from||'',sdv); queue.push(d);
   }
   /* boîte aux lettres : tous les messages reçus pendant que j'étais hors ligne (gardés 30 jours) */
   async function poll1(){

@@ -256,6 +256,14 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
   .clock b{font-size:17px}.clock span{font-size:11.5px}.langbtn{padding:0 10px;font-size:14px}.msgbtn{padding:0 11px}}
 .msgbtn{display:flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;text-decoration:none;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
 .msgbtn svg{width:20px;height:20px}
+/* pastilles rouges des messages non lus (comme Messenger) */
+.msgbtn{position:relative}
+.nb{position:absolute;top:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e41e3f;color:#fff;font:700 12px/16px Inter,system-ui,sans-serif;text-align:center;border:2px solid #163683;box-shadow:0 1px 3px #0005;animation:nbIn .25s ease-out}
+@keyframes nbIn{from{transform:scale(.4)}}
+.fr-av b.nb{top:-3px;inset-inline-end:-3px;border-color:var(--card)}
+.fr.unr>span:last-child{font-weight:700;color:var(--ink)}
+.fr-bell{border:0;background:var(--brand2);color:var(--brand);border-radius:999px;padding:0 12px;min-height:32px;font-weight:600;font-size:13px;white-space:nowrap}
+@media(max-width:600px){.fr-head{flex-wrap:wrap}.fr-bell{order:5;flex:1 0 100%;margin-top:2px}}
 .me{margin-inline-start:4px}
 @media(max-width:600px){.msgbtn span{display:none}}
 .av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
@@ -412,7 +420,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
   <div class="clock" id="clock" data-notr aria-live="off"></div>
   <button class="langbtn" id="langBtn" type="button" data-notr aria-label="Langue · اللغة · Language · 语言"></button>
-  <a class="msgbtn" id="msgBtn" href="messagerie.html?code=alami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span></a>
+  <a class="msgbtn" id="msgBtn" href="messagerie.html?code=alami" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span><b class="nb" id="msgN" data-notr hidden></b></a>
   <a class="me" id="me" href="memoire.html" title="Mon parcours" hidden></a>
 </header>
 
@@ -436,7 +444,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
       <div class="row3"><a class="pub" id="invAccept" href="messagerie.html">Accepter l'invitation</a><button type="button" class="later" id="invLater">Plus tard</button></div>
     </section>
     <section class="card friends" id="friends">
-      <div class="fr-head"><b>Mes amis</b><span class="when" id="frCount" data-notr></span><a class="fr-open" id="frOpen" href="messagerie.html">Messagerie ↗</a></div>
+      <div class="fr-head"><b>Mes amis</b><span class="when" id="frCount" data-notr></span><button type="button" class="fr-bell" id="frBell" hidden>🔔 Activer les notifications</button><a class="fr-open" id="frOpen" href="messagerie.html">Messagerie ↗</a></div>
       <div class="fr-row" id="frRow"></div>
     </section>
     <section class="card join" id="join" hidden>
@@ -643,6 +651,13 @@ T.addDict({
  "Inviter un ami":{ar:"دعوة صديق",en:"Invite a friend",zh:"邀请好友"},
  "Envoie ce lien : en l'ouvrant, ton ami devient ton contact.":{ar:"أرسل هذا الرابط: عندما يفتحه صديقك يصبح من جهات اتصالك.",en:"Send this link: when your friend opens it, you become contacts.",zh:"发送此链接：好友打开后，你们就成为联系人。"},
  "en ligne":{ar:"متصل",en:"online",zh:"在线"},
+ "🔔 Activer les notifications":{ar:"🔔 تفعيل الإشعارات",en:"🔔 Turn on notifications",zh:"🔔 开启通知"},
+ "Notifications activées":{ar:"تم تفعيل الإشعارات",en:"Notifications on",zh:"通知已开启"},
+ "Notifications bloquées : autorise-les dans les réglages du navigateur":{ar:"الإشعارات محظورة: اسمح بها من إعدادات المتصفح",en:"Notifications blocked: allow them in your browser settings",zh:"通知被阻止：请在浏览器设置中允许"},
+ "Nouveau message":{ar:"رسالة جديدة",en:"New message",zh:"新消息"},
+ "nouveau message":{ar:"رسالة جديدة",en:"new message",zh:"条新消息"},
+ "nouveaux messages":{ar:"رسائل جديدة",en:"new messages",zh:"条新消息"},
+ "Un ami":{ar:"صديق",en:"A friend",zh:"一位好友"},
 });
 /* horaires de prière : même calcul que salati.kieda.online (méthode « Tunisie et Maghreb » : Fajr 18°, Isha 17°) */
 {
@@ -1510,12 +1525,14 @@ const friends=(()=>{
   }
   function render(){
     const ct=lsJ('ct_list',{}),ids=Object.keys(ct).filter(okDev);
-    ids.sort((a,b)=>(online[b]?1:0)-(online[a]?1:0)||ctName(ct[a]).localeCompare(ctName(ct[b])));
+    const ur=window.alamiUnreadBy?.()||{};
+    ids.sort((a,b)=>(ur[b]||0)-(ur[a]||0)||(online[b]?1:0)-(online[a]?1:0)||ctName(ct[a]).localeCompare(ctName(ct[b])));
     const on=ids.filter(k=>online[k]).length;
     $('frCount').textContent=ids.length?`· ${ids.length}${on?` · ${on} ${T.t?.('en ligne')??'en ligne'}`:''}`:'';
     let h=`<button type="button" class="fr fr-add" id="frAdd"><span class="fr-av"><span class="av">+</span></span><span>${esc(T.t?.('Ajouter')??'Ajouter')}</span></button>`;
     h+=ids.map(k=>{const c=ct[k],n=ctName(c);
-      return`<a class="fr${online[k]?'':' off'}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr><span class="fr-av">${av(n,null,avs[k])}<i class="${online[k]?'on':''}"></i></span><span>${esc(n)}</span></a>`}).join('');
+      const u=ur[k]||0;
+      return`<a class="fr${online[k]?'':' off'}${u?' unr':''}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr><span class="fr-av">${av(n,null,avs[k])}<i class="${online[k]?'on':''}"></i>${u?`<b class="nb">${u>99?'99+':u}</b>`:''}</span><span>${esc(n)}</span></a>`}).join('');
     if(!ids.length)h+=`<span class="fr-empty">${esc(T.t?.("Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")??"Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")}</span>`;
     $('frRow').innerHTML=h;$('frAdd').onclick=invite;
   }
@@ -1564,8 +1581,91 @@ const friends=(()=>{
   render();showInvite();poll();setInterval(poll,20000);
   window.addEventListener('storage',e=>{if(e.key==='ct_list')render()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-  return{refresh,invite};
+  return{refresh,invite,render};
 })();
+/* ---------- messages non lus : pastille, notification, nombre sur l'icône (comme Messenger) ----------
+   Alami ne fait que compter : les messages restent sur le serveur jusqu'à ce que la messagerie les reçoive.
+   Non lus = en attente sur le serveur (pas encore reçus) + reçus dans la messagerie mais pas encore lus. */
+const unread=(()=>{
+  const REST='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',KEY='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+  const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
+  const tt=s=>T.t?.(s)??s;
+  const BASE=document.title;
+  let total=0,by={},first=true,busy=false;
+  const dev=()=>{try{return localStorage.getItem('shk_dev')||''}catch(e){return''}};
+  // historique de la messagerie (même base IndexedDB, même site)
+  function hist(){return new Promise(res=>{
+    if(!window.indexedDB)return res([]);
+    let r;try{r=indexedDB.open('qm_hist',1)}catch(e){return res([])}
+    r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('msgs'))r.result.createObjectStore('msgs',{keyPath:'id'})};
+    r.onerror=()=>res([]);
+    r.onsuccess=()=>{const db=r.result;try{const q=db.transaction('msgs','readonly').objectStore('msgs').getAll();
+      q.onsuccess=()=>{db.close();res(q.result||[])};q.onerror=()=>{db.close();res([])}}catch(e){db.close();res([])}};
+  })}
+  async function pending(d){
+    const H={headers:{apikey:KEY},cache:'no-store'},SEL='&select=key,mid:data->>id,mt:data->>t,sd:data->>sd,fr:data->>from,tx:data->>text,e2:data->>e2e';
+    const [a,b]=await Promise.all([
+      fetch(REST+'?kind=eq.msg&key=like.'+encodeURIComponent(d+'.*')+SEL+'&limit=200',H).then(r=>r.ok?r.json():[]),
+      fetch(REST+'?kind=eq.msg&key=eq.'+encodeURIComponent(d)+SEL+'&limit=1',H).then(r=>r.ok?r.json():[])]);
+    const seen=new Set((lsJ('qm_seen_ids',[])||[]).map(String)),ids=new Set();
+    return a.concat(b).filter(x=>{if(!x||!x.mid||seen.has(String(x.mid))||ids.has(x.mid))return false;ids.add(x.mid);
+      return Math.abs(Date.now()-Number(x.mt))<30*864e5});
+  }
+  const ctName=c=>String(c?.alias||c?.name||'').trim();
+  function nameOf(x,ct){return x.sd&&ct[x.sd]?ctName(ct[x.sd]):(x.fr||'')}
+  function devOf(name,ct){if(!name)return'';for(const k in ct)if(ctName(ct[k])===name||String(ct[k]?.name||'').trim()===name)return k;return''}
+  /* notification : sur le téléphone, elle passe par le service worker (obligatoire sur Android) */
+  async function notify(x,ct){
+    const n=nameOf(x,ct)||tt('Un ami'),plain=!x.e2&&x.tx;
+    const title='💬 '+n,body=plain?String(x.tx).slice(0,120):tt('Nouveau message'),url=new URL('messagerie.html'+(x.sd?'?ecrire='+encodeURIComponent(x.sd):''),location.href).href;
+    toast(title+(plain?' : '+String(x.tx).slice(0,60):''));
+    ding();try{navigator.vibrate?.([200,100,200])}catch(e){}
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const o={body,tag:'alami-msg-'+(x.sd||n),renotify:true,icon:'icons/apple-touch-icon.png',badge:'icons/favicon-64.png',data:{url}};
+    try{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg){await reg.showNotification(title,o);return}}catch(e){}
+    try{const no=new Notification(title,o);no.onclick=()=>{window.focus();location.href=url;no.close()}}catch(e){}
+  }
+  let actx=null;
+  function ding(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')return;
+    const t=actx.currentTime;[880,1320].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+      g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.18,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.25);o.start(t+i*.12);o.stop(t+i*.12+.3)})}catch(e){}}
+  addEventListener('pointerdown',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume?.()}catch(e){}},{once:true});
+  function show(){
+    const b=$('msgN');b.textContent=total>99?'99+':String(total);b.hidden=!total;
+    $('msgBtn').setAttribute('aria-label',(tt('Messagerie'))+(total?` (${total})`:''));
+    document.title=(total?`(${total>99?'99+':total}) `:'')+BASE;
+    try{if(total)navigator.setAppBadge?.(total);else navigator.clearAppBadge?.()}catch(e){}
+    friends.render();
+  }
+  async function check(){
+    if(busy)return;const d=dev();if(!d)return;busy=true;
+    try{
+      const ct=lsJ('ct_list',{}),[p,h]=await Promise.all([pending(d).catch(()=>null),hist()]);
+      if(p===null){busy=false;return}
+      const nb={},add=k=>{if(k)nb[k]=(nb[k]||0)+1};
+      p.forEach(x=>add(x.sd&&ct[x.sd]?x.sd:devOf(x.fr,ct)));
+      const hu=h.filter(m=>m&&m.dir==='in'&&!m.seen);hu.forEach(m=>add(m.dev&&ct[m.dev]?m.dev:devOf(m.who,ct)));
+      total=p.length+hu.length;by=nb;
+      // nouveaux depuis la dernière fois : notification (jamais deux fois le même)
+      let done=lsJ('alami-notified',[]);if(!Array.isArray(done))done=[];const ds=new Set(done);
+      const fresh=p.filter(x=>!ds.has(String(x.mid)));
+      if(fresh.length){fresh.forEach(x=>done.push(String(x.mid)));if(done.length>400)done=done.slice(-300);try{localStorage.setItem('alami-notified',JSON.stringify(done))}catch(e){}
+        if(!first)fresh.sort((a,b)=>a.mt-b.mt).slice(-3).forEach(x=>notify(x,ct));
+        else if(fresh.length&&document.visibilityState==='visible')toast('💬 '+fresh.length+' '+tt(fresh.length>1?'nouveaux messages':'nouveau message'));}
+      first=false;show();
+    }finally{busy=false}
+  }
+  /* bouton « 🔔 Activer les notifications » (le navigateur ne demande qu'après un toucher) */
+  function bell(){const b=$('frBell');b.hidden=!('Notification' in window)||Notification.permission!=='default'}
+  $('frBell').onclick=async()=>{try{const r=await Notification.requestPermission();toast(tt(r==='granted'?'Notifications activées':'Notifications bloquées : autorise-les dans les réglages du navigateur'))}catch(e){}bell()};
+  bell();check();setInterval(check,15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  addEventListener('storage',e=>{if(e.key==='qm_seen_ids'||e.key==='ct_list')check()});
+  addEventListener('pageshow',e=>{if(e.persisted)check()});
+  return{get by(){return by},check};
+})();
+window.alamiUnreadBy=()=>unread.by;
+
 renderCats();renderSources();
 (async()=>{
   $('feed').innerHTML='<div class="card empty">Chargement du fil…</div>';
