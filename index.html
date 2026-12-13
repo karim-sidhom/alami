@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="aalami-lang.js?v=9"></script>
 <title>Alami · عالمي</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -257,7 +257,7 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .msgbtn{display:flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;text-decoration:none;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
 .msgbtn svg{width:20px;height:20px}
 .me{margin-inline-start:4px}
-@media(max-width:600px){.msgbtn span{display:none}.search{display:none}}
+@media(max-width:600px){.msgbtn span{display:none}}
 .av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .av{overflow:hidden}
 .mem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 10px;border-radius:10px;text-align:start;min-height:44px}
@@ -279,6 +279,59 @@ dialog{border:0;border-radius:14px;padding:24px;background:var(--card);color:var
 dialog::backdrop{background:#0008}
 dialog h2{margin:0 0 6px;font:800 22px 'Schibsted Grotesk',sans-serif}
 dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radius:10px;min-height:44px;font-weight:600}
+
+/* ===== téléphone ===== */
+header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.langbtn .ls{display:none}
+@media(max-width:900px){
+  .wrap{gap:6px;padding:10px 10px calc(90px + env(safe-area-inset-bottom))}
+  /* rubriques : une seule ligne qu'on fait glisser, qui reste collée sous l'en-tête */
+  .cats{position:sticky;top:var(--hh,58px);z-index:4;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-10px -10px 4px;padding:10px;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+  .cats::-webkit-scrollbar,.srcs::-webkit-scrollbar{display:none}
+  .cat{flex:none;min-height:38px;padding:0 15px;font-size:14.5px}
+  /* sources : petites pastilles */
+  .srcs{scrollbar-width:none;padding:2px 0 6px}
+  .src{min-height:38px;padding:4px 14px 4px 5px;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px}
+  .src .av{width:28px;height:28px;font-size:10.5px}
+  .src.on{border-color:var(--brand)}
+}
+@media(max-width:600px){
+  header{gap:6px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  .langbtn,.msgbtn{flex:none;width:38px;min-height:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;justify-content:center}
+  .langbtn .lf{display:none}.langbtn .ls{display:inline;font-size:18px}
+  .me .av{width:36px;height:36px;font-size:13px}
+  /* recherche toujours visible : une ligne entière sous l'en-tête */
+  header{flex-wrap:wrap;row-gap:6px}
+  header .search{display:block;order:10;flex:1 0 100%;max-width:none;padding:8px 16px;margin-bottom:2px}
+  .card{margin-bottom:10px}
+  .salat{margin-bottom:10px}
+  .post>header{padding:12px 14px 4px}
+  .ntitle{font-size:17.5px;padding-inline:14px}
+  .nsum,.body{padding-inline:14px}
+  .nsum{font-size:14.5px}
+  .pic{max-height:300px}
+  .read{padding:9px 14px}
+  .acts{margin:0 6px}
+  .act{gap:6px;font-size:14px}
+  .cmts{padding:8px 12px 12px}
+  /* la barre de commentaire n'apparaît que si on touche « Commenter » (ou s'il y a déjà des commentaires) */
+  .post:not(.cm-open) .cmts:not(:has(.cm)){display:none}
+  .comp{padding:12px}
+  .install{bottom:calc(12px + env(safe-area-inset-bottom));padding:5px 14px 5px 8px}
+  .install small{display:none}
+  .install .sigil{height:38px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);text-align:center}
+}
+@media(max-width:600px){
+  .salat{padding:10px 10px 10px}
+  .salat-head{gap:6px 8px}
+  .salat-head .hijri{flex:1 1 auto;font-size:12.5px}
+  #salatGps{margin-inline-start:0}
+  .sbtn{min-height:32px;padding:0 11px;font-size:12.5px}
+  .sbtn.gold{font-size:0;gap:0;padding:0 9px}
+  .sbtn.gold::after{content:"↗";font-size:13px;margin-inline-start:2px}
+}
+@media(max-width:379px){.logo .lt{display:none}}
 </style>
 </head>
 <body>
@@ -295,7 +348,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
 }
 </script>
 <header>
-  <div class="logo" data-notr><span class="sigil"><img src="icons/sigle.png" alt="" width="27" height="42"></span>Alami<span class="ar" lang="ar" dir="rtl">عالمي</span></div>
+  <div class="logo" data-notr><span class="sigil"><img src="icons/sigle.png" alt="" width="27" height="42"></span><span class="lt">Alami</span><span class="ar" lang="ar" dir="rtl">عالمي</span></div>
   <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
   <div class="clock" id="clock" data-notr aria-live="off"></div>
   <button class="langbtn" id="langBtn" type="button" data-notr aria-label="Langue · اللغة · Language · 语言"></button>
@@ -310,7 +363,7 @@ dialog button{width:100%;border:0;background:var(--brand);color:#fff;border-radi
     <section class="salat" id="salat" aria-label="Horaires de prière">
       <div class="salat-head"><b>🕌 Horaires de prière</b><span id="salatWhere" data-notr></span><span id="salatHijri" class="hijri" data-notr></span>
         <button type="button" id="salatGps" class="sbtn">📍 Ma position</button>
-        <a class="sbtn gold" href="https://salati.kieda.online/" target="_blank" rel="noopener" data-notr><img src="icons/sigle.png" alt="">Salati ↗</a></div>
+        <a class="sbtn gold" aria-label="Salati" title="Salati" href="https://salati.kieda.online/" target="_blank" rel="noopener" data-notr><img src="icons/sigle.png" alt="">Salati ↗</a></div>
       <div class="salat-row" id="salatRow"></div>
       <div class="mosque" id="mosque"></div>
       <div class="mosque iq" id="iqama"></div>
@@ -642,7 +695,7 @@ function tick(){
     `<span class="s">${esc(cap(f({weekday:'short',day:'numeric',month:'short',year:'numeric'})))}</span>`;
 }
 tick();setTimeout(()=>{tick();setInterval(tick,60000)},(60-new Date().getSeconds())*1000);
-$('langBtn').textContent=T.info?T.info.n:'Langue';
+$('langBtn').innerHTML=`<span class="lf">${esc(T.info?T.info.n:'Langue')}</span><span class="ls" aria-hidden="true">🌐</span>`;
 $('langBtn').onclick=()=>T.picker();
 
 
@@ -883,7 +936,7 @@ async function loadNews(){
 }
 
 let me=null,users=[],sources=ALL.map(f=>({id:f.id,name:f.name,color:f.color})),filter='all',query='',items=[],img=null,photo=null;
-const open=new Set();
+const open=new Set(),cmOpen=new Set();
 const U=id=>users.find(u=>u.id===id);
 const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
 
@@ -982,9 +1035,9 @@ function card(it){
       ${me&&it.userId===me.id?`<button class="menu" data-a="del">Supprimer</button>`:''}</header>
       ${it.text?`<div class="body">${esc(it.text)}</div>`:''}
       ${it.image?`<img class="pic" src="${esc(it.image)}" alt="">`:''}`;
-  return `<article class="card post" data-id="${esc(it.id)}">${head}
-  <div class="stats"><span>${it.likes?`${heart.replace('currentColor','var(--acc)').replace('<svg','<svg width="14" height="14"')} ${it.liked?(it.likes>1?`Toi et ${it.likes-1} autre${it.likes>2?'s':''}`:'Toi'):it.likes}`:''}</span>
-  <span>${it.comments.length?`${it.comments.length} commentaire${it.comments.length>1?'s':''}`:''}</span></div>
+  return `<article class="card post${cmOpen.has(it.id)?' cm-open':''}" data-id="${esc(it.id)}">${head}
+  ${it.likes||it.comments.length?`<div class="stats"><span>${it.likes?`${heart.replace('currentColor','var(--acc)').replace('<svg','<svg width="14" height="14"')} ${it.liked?(it.likes>1?`Toi et ${it.likes-1} autre${it.likes>2?'s':''}`:'Toi'):it.likes}`:''}</span>
+  <span>${it.comments.length?`${it.comments.length} commentaire${it.comments.length>1?'s':''}`:''}</span></div>`:''}
   <div class="acts">
     <button class="act ${it.liked?'liked':''}" data-a="like" aria-pressed="${it.liked}">${heart}J'aime</button>
     <button class="act" data-a="focus">${bubble}Commenter</button>
@@ -1050,7 +1103,7 @@ $('feed').addEventListener('click',async e=>{
     try{await A.put('aa_like',it.id+'~'+me.id,{item:it.id,userId:me.id,on,t:Date.now()});
       likes=likes.filter(x=>!(x.item===it.id&&x.userId===me.id));if(on)likes.push({item:it.id,userId:me.id,on});compose()}
     catch(err){toast(err.message)}}
-  else if(a==='focus')art.querySelector('.cform input').focus();
+  else if(a==='focus'){cmOpen.add(it.id);art.classList.add('cm-open');art.querySelector('.cform input').focus()}
   else if(a==='all'){open.add(it.id);render()}
   else if(a==='share')openShare(it);
   else if(a==='del'){const p=posts.find(x=>x.id===it.id);
@@ -1087,6 +1140,17 @@ pub.onclick=async()=>{
 };
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value.trim();compose()},250)});
 
+/* téléphone : rubriques en tête (barre collée sous l'en-tête) */
+{
+  const hd=document.querySelector('body>header'),cats=$('cats'),aside=document.querySelector('.wrap>aside'),main=document.querySelector('.wrap>main');
+  const setHH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');
+  setHH();if(window.ResizeObserver)new ResizeObserver(setHH).observe(hd);
+  const mq=matchMedia('(max-width:900px)');
+  const place=()=>{if(mq.matches){if(cats.parentNode!==aside.parentNode)aside.before(cats)}else if(cats.parentNode!==main)main.prepend(cats)};
+  place();mq.addEventListener?.('change',place);
+  // la rubrique choisie reste visible dans la barre
+  $('cats').addEventListener('click',()=>setTimeout(()=>$('cats').querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}),0));
+}
 renderCats();renderSources();
 (async()=>{
   $('feed').innerHTML='<div class="card empty">Chargement du fil…</div>';
