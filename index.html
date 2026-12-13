@@ -332,6 +332,28 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   .sbtn.gold::after{content:"↗";font-size:13px;margin-inline-start:2px}
 }
 @media(max-width:379px){.logo .lt{display:none}}
+/* ===== amis (mêmes contacts que la messagerie) ===== */
+.friends{padding:12px 14px}
+.fr-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fr-head b{font:800 17px 'Schibsted Grotesk',sans-serif}
+.fr-open{margin-inline-start:auto;color:var(--brand);font-weight:600;text-decoration:none;font-size:14px;white-space:nowrap}
+.fr-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.fr-row::-webkit-scrollbar{display:none}
+.fr{flex:none;width:66px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;color:var(--ink);text-decoration:none}
+.fr-av{position:relative}
+.fr .av{width:54px;height:54px;font-size:18px}
+.fr-av i{position:absolute;right:0;bottom:0;width:14px;height:14px;border-radius:50%;background:#9aa5a1;border:2.5px solid var(--card)}
+.fr-av i.on{background:#2fbf71}
+.fr>span{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr.off>span{color:var(--mute)}
+.fr-add .av{background:var(--brand2)!important;color:var(--brand);font:700 28px/1 Inter,sans-serif;border:2px dashed var(--brand)}
+.fr-add>span{color:var(--brand);font-weight:700}
+.fr-empty{align-self:center;color:var(--mute);font-size:14px;line-height:1.4;flex:1 1 200px;white-space:normal}
+.invc .row3{display:flex;gap:8px;flex-wrap:wrap}
+.invc .pub{display:inline-flex;align-items:center;text-decoration:none;margin:0}
+.invc .later{border:0;background:var(--hover);color:var(--ink);border-radius:8px;padding:0 18px;min-height:40px;font-weight:600}
+.invc h2 span{color:var(--brand)}
+@media(max-width:600px){.friends{padding:10px 12px;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -367,6 +389,15 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
       <div class="salat-row" id="salatRow"></div>
       <div class="mosque" id="mosque"></div>
       <div class="mosque iq" id="iqama"></div>
+    </section>
+    <section class="card join invc" id="inviteCard" hidden>
+      <h2>🤝 <span id="invName" data-notr></span></h2>
+      <p>t'invite à devenir ami : vous pourrez vous écrire et vous appeler dans la messagerie.</p>
+      <div class="row3"><a class="pub" id="invAccept" href="messagerie.html">Accepter l'invitation</a><button type="button" class="later" id="invLater">Plus tard</button></div>
+    </section>
+    <section class="card friends" id="friends">
+      <div class="fr-head"><b>Mes amis</b><span class="when" id="frCount" data-notr></span><a class="fr-open" id="frOpen" href="messagerie.html">Messagerie ↗</a></div>
+      <div class="fr-row" id="frRow"></div>
     </section>
     <section class="card join" id="join" hidden>
       <h2>Rejoins Alami</h2>
@@ -559,6 +590,17 @@ T.addDict({
  "Autres applis":{ar:"تطبيقات أخرى",en:"Other apps",zh:"其他应用"},
  "Lien copié : colle-le dans Messenger":{ar:"تم نسخ الرابط: الصقه في ماسنجر",en:"Link copied: paste it in Messenger",zh:"链接已复制：请粘贴到 Messenger"},
  "Messenger introuvable : lien copié":{ar:"لم يتم العثور على ماسنجر: تم نسخ الرابط",en:"Messenger not found: link copied",zh:"未找到 Messenger：链接已复制"},
+ "Mes amis":{ar:"أصدقائي",en:"My friends",zh:"我的好友"},
+ "Messagerie ↗":{ar:"الرسائل ↗",en:"Messages ↗",zh:"消息 ↗"},
+ "Ajouter":{ar:"إضافة",en:"Add",zh:"添加"},
+ "Ajouter un ami":{ar:"أضف صديقًا",en:"Add a friend",zh:"添加好友"},
+ "Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.":{ar:"ادعُ أصدقاءك: أرسل لهم رابطك، وسيمكنهم مراسلتك والاتصال بك.",en:"Invite your friends: send them your link and they can message and call you.",zh:"邀请好友：把你的链接发给他们，他们就能给你发消息、打电话。"},
+ "t'invite à devenir ami : vous pourrez vous écrire et vous appeler dans la messagerie.":{ar:"يدعوك لتصبحا صديقين: ستتمكنان من المراسلة والاتصال في الرسائل.",en:"invites you to be friends: you'll be able to message and call each other.",zh:"邀请你成为好友：你们可以在消息中互相发消息和通话。"},
+ "Accepter l'invitation":{ar:"قبول الدعوة",en:"Accept the invitation",zh:"接受邀请"},
+ "Plus tard":{ar:"لاحقًا",en:"Later",zh:"稍后"},
+ "Inviter un ami":{ar:"دعوة صديق",en:"Invite a friend",zh:"邀请好友"},
+ "Envoie ce lien : en l'ouvrant, ton ami devient ton contact.":{ar:"أرسل هذا الرابط: عندما يفتحه صديقك يصبح من جهات اتصالك.",en:"Send this link: when your friend opens it, you become contacts.",zh:"发送此链接：好友打开后，你们就成为联系人。"},
+ "en ligne":{ar:"متصل",en:"online",zh:"在线"},
 });
 /* horaires de prière : même calcul que salati.kieda.online (méthode « Tunisie et Maghreb » : Fajr 18°, Isha 17°) */
 {
@@ -665,11 +707,15 @@ const ALAMI_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const copyText=t=>navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject(new Error('clipboard'));
 function openShare(it){
   // un article : son lien ; un post de membre : le lien d'Alami
-  const d=it.type==='news'
+  shareBox(it.type==='news'
     ?{title:it.title,text:it.title,url:safeUrl(it.link)==='#'?ALAMI_URL:it.link}
-    :{title:'Alami',text:`${fullName(U(it.userId))} sur Alami : ${String(it.text||'📷').slice(0,280)}`,url:ALAMI_URL};
+    :{title:'Alami',text:`${fullName(U(it.userId))} sur Alami : ${String(it.text||'📷').slice(0,280)}`,url:ALAMI_URL});
+}
+function shareBox(d){
   const full=d.text+'\n'+d.url,e=encodeURIComponent,dlg=$('shareDlg');
-  $('shareWhat').textContent=d.text;
+  $('shareWhat').textContent=d.what||d.text;
+  const h2=dlg.querySelector('h2');if(h2.dataset.orig==null)h2.dataset.orig=h2.textContent;
+  h2.textContent=d.head?(T.t?.(d.head)??d.head):h2.dataset.orig;
   const wa=$('shareWa');wa.href='https://wa.me/?text='+e(full);wa.onclick=()=>dlg.close();
   const ms=$('shareMs');
   if(isMobile){   // l'appli Messenger ; si elle n'est pas installée, on copie le lien
@@ -948,8 +994,14 @@ async function syncMessagerie(){
   if(!me)return;
   let small='';if(me.photo){try{const r=await fetch(me.photo);small=await square(await r.blob(),128)}catch(e){}}
   try{localStorage.setItem('pair_name',fullName(me).slice(0,20));localStorage.setItem('pair_code',CANAL);
-    if(small)localStorage.setItem('pair_avatar',small)}catch(e){}
-  $('msgBtn').href=`messagerie.html?name=${encodeURIComponent(fullName(me).slice(0,20))}&code=${CANAL}`;
+    if(small)localStorage.setItem('pair_avatar',small);
+    // le canal « alami » devient le groupe « Alami » des membres (déjà là pour la messagerie)
+    let g=[];try{g=JSON.parse(localStorage.getItem('gr_list')||'[]')}catch(e){}
+    if(!Array.isArray(g))g=[];
+    if(!g.some(x=>x&&x.code===CANAL)){g.push({code:CANAL,name:'Alami · عالمي',added:Date.now()});localStorage.setItem('gr_list',JSON.stringify(g))}
+  }catch(e){}
+  $('msgBtn').href=`messagerie.html?name=${encodeURIComponent(fullName(me).slice(0,20))}`;
+  friends.refresh();
 }
 function setMe(u){me=u;const n=fullName(u);
   $('me').hidden=false;$('me').href='memoire.html?u='+encodeURIComponent(u.id);$('me').innerHTML=av(n,null,u.photo);$('me').title='Mon parcours : '+n;
@@ -1151,6 +1203,91 @@ let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q
   // la rubrique choisie reste visible dans la barre
   $('cats').addEventListener('click',()=>setTimeout(()=>$('cats').querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}),0));
 }
+
+/* ---------- amis : mêmes contacts et mêmes invitations que la messagerie ---------- */
+const friends=(()=>{
+  const REST='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',KEY='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+  const MSG='messagerie.html';
+  const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
+  const okDev=d=>/^[A-Za-z0-9_-]{3,40}$/.test(String(d||''));
+  // identifiant du téléphone : le même que celui de la messagerie
+  const myDev=()=>{let d='';try{d=localStorage.getItem('shk_dev');if(!d){d='s'+Math.random().toString(36).slice(2,10);localStorage.setItem('shk_dev',d)}}catch(e){d=d||'s'+Math.random().toString(36).slice(2,10)}return d};
+  const myName=()=>{if(me)return fullName(me).slice(0,20);try{return localStorage.getItem('pair_name')||''}catch(e){return''}};
+  const ctName=c=>String(c?.alias||c?.name||'Contact').trim();
+  let online={},avs={},url='';
+  async function keyFp(pk){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('shk-qr-v1|'+pk)));
+    return btoa(String.fromCharCode(...h.subarray(0,12))).replace(/\+/g,'-').replace(/\//g,'_')}
+  async function myUrl(){
+    const dev=myDev(),n=myName();let u=ALAMI_URL+'?ajout='+encodeURIComponent(dev)+'&n='+encodeURIComponent(n);
+    try{const r=await fetch(REST+'?kind=eq.e2ekey&key=eq.'+encodeURIComponent(dev)+'&select=data&limit=1',{headers:{apikey:KEY},cache:'no-store'});
+      const pk=r.ok?(await r.json())[0]?.data?.pk:'';if(typeof pk==='string'&&pk.length===88&&crypto.subtle)u+='&k='+await keyFp(pk)}catch(e){}
+    return u;
+  }
+  async function invite(){
+    if(!myName()){toast('Remplis ton parcours de vie pour rejoindre Alami');return}
+    if(!url||!url.includes('&n='+encodeURIComponent(myName())))url=await myUrl();
+    const n=myName();
+    shareBox({head:'Inviter un ami',title:'Alami',url,
+      what:T.t?.("Envoie ce lien : en l'ouvrant, ton ami devient ton contact.")??"Envoie ce lien : en l'ouvrant, ton ami devient ton contact.",
+      text:`${n} t'invite à devenir ami sur Alami 🤝 Ouvre le lien pour l'ajouter :\n${n} يدعوك لتصبحا صديقين على عالمي 🤝 افتح الرابط لإضافته:`});
+  }
+  function render(){
+    const ct=lsJ('ct_list',{}),ids=Object.keys(ct).filter(okDev);
+    ids.sort((a,b)=>(online[b]?1:0)-(online[a]?1:0)||ctName(ct[a]).localeCompare(ctName(ct[b])));
+    const on=ids.filter(k=>online[k]).length;
+    $('frCount').textContent=ids.length?`· ${ids.length}${on?` · ${on} ${T.t?.('en ligne')??'en ligne'}`:''}`:'';
+    let h=`<button type="button" class="fr fr-add" id="frAdd"><span class="fr-av"><span class="av">+</span></span><span>${esc(T.t?.('Ajouter')??'Ajouter')}</span></button>`;
+    h+=ids.map(k=>{const c=ct[k],n=ctName(c);
+      return`<a class="fr${online[k]?'':' off'}" href="${MSG}?ecrire=${encodeURIComponent(k)}" title="${esc(n)}" data-notr><span class="fr-av">${av(n,null,avs[k])}<i class="${online[k]?'on':''}"></i></span><span>${esc(n)}</span></a>`}).join('');
+    if(!ids.length)h+=`<span class="fr-empty">${esc(T.t?.("Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")??"Invite tes amis : envoie-leur ton lien, ils pourront t'écrire et t'appeler.")}</span>`;
+    $('frRow').innerHTML=h;$('frAdd').onclick=invite;
+  }
+  /* « X t'a ajouté » : reçu ici aussi (mêmes clés que la messagerie) */
+  async function requests(){
+    const dev=myDev();
+    try{const r=await fetch(REST+'?kind=eq.cadd&key=like.'+encodeURIComponent(dev+'-*')+'&select=key,data&limit=100',{headers:{apikey:KEY},cache:'no-store'});
+      if(!r.ok)return;const ct=lsJ('ct_list',{}),seen=lsJ('ct_reqseen',{});let ch=false;
+      for(const x of await r.json()){const d=x.data,sk='cadd|'+x.key,t=Number(d?.t)||0;
+        if(!d||!okDev(d.from)||d.from===dev||(seen[sk]&&seen[sk]>=t))continue;seen[sk]=t;ch=true;
+        if(Date.now()-t>14*864e5||ct[d.from])continue;
+        ct[d.from]={dev:d.from,name:String(d.name||'').trim().slice(0,20),added:Date.now(),sent:1};toast('🤝 '+ct[d.from].name)}
+      if(ch){localStorage.setItem('ct_list',JSON.stringify(ct));localStorage.setItem('ct_reqseen',JSON.stringify(seen))}
+    }catch(e){}
+  }
+  async function poll(){
+    await requests();
+    const ct=lsJ('ct_list',{}),ids=Object.keys(ct).filter(okDev);
+    if(ids.length){
+      try{const r=await fetch(REST+'?kind=eq.pres&key=in.('+ids.join(',')+')&select=key,data&limit=500',{headers:{apikey:KEY},cache:'no-store'});
+        if(r.ok){const now=Date.now(),o={};for(const x of await r.json())if(x.data&&now-Number(x.data.t)<90000)o[x.key]=1;online=o}}catch(e){}
+      const miss=ids.filter(k=>!avs[k]);
+      if(miss.length)try{const r=await fetch(REST+'?kind=eq.avatar&key=in.('+miss.join(',')+')&select=key,data&limit=500',{headers:{apikey:KEY},cache:'no-store'});
+        if(r.ok)for(const x of await r.json()){const a=x.data?.a;if(typeof a==='string'&&/^data:image\/(png|jpe?g|webp);base64,/.test(a)&&a.length<40000)avs[x.key]=a}}catch(e){}
+    }
+    render();
+  }
+  /* invitation reçue : ?ajout=… dans l'adresse d'Alami */
+  let inv=null;
+  try{const u=new URLSearchParams(location.search),a=u.get('ajout');
+    if(a&&okDev(a)){inv={dev:a,n:(u.get('n')||'').slice(0,20),k:(u.get('k')||'').slice(0,24)};localStorage.setItem('alami-inv',JSON.stringify(inv));
+      ['ajout','n','k'].forEach(p=>u.delete(p));const r=u.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}
+    else inv=lsJ('alami-inv',null)}catch(e){}
+  function showInvite(){
+    const card=$('inviteCard');
+    if(!inv||!okDev(inv.dev)||inv.dev===myDev()||lsJ('ct_list',{})[inv.dev]){card.hidden=true;if(inv&&lsJ('ct_list',{})[inv.dev])try{localStorage.removeItem('alami-inv')}catch(e){}return}
+    $('invName').textContent=inv.n||'Un ami';
+    const n=myName();
+    $('invAccept').href=`${MSG}?ajout=${encodeURIComponent(inv.dev)}&n=${encodeURIComponent(inv.n||'')}${inv.k?'&k='+encodeURIComponent(inv.k):''}${n?'&name='+encodeURIComponent(n):''}`;
+    card.hidden=false;
+  }
+  $('invAccept').addEventListener('click',()=>{try{localStorage.removeItem('alami-inv')}catch(e){}});
+  $('invLater').onclick=()=>{$('inviteCard').hidden=true};
+  function refresh(){url='';render();showInvite();poll()}
+  render();showInvite();poll();setInterval(poll,20000);
+  window.addEventListener('storage',e=>{if(e.key==='ct_list')render()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  return{refresh,invite};
+})();
 renderCats();renderSources();
 (async()=>{
   $('feed').innerHTML='<div class="card empty">Chargement du fil…</div>';
