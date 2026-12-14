@@ -1055,7 +1055,8 @@ T.addDict({
 {const B=$('netBtn'),LV=$('netLvl'),NU=$('netNum'),PING='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store?select=key&limit=1&kind=eq.ping',PK='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
   const tr=x=>T.t?.(x)??x;let busy=false,last=null;
   async function ping(){const t0=performance.now();const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
-    try{const r=await fetch(PING+'&_='+Date.now(),{headers:{apikey:PK},cache:'no-store',signal:c.signal});await r.arrayBuffer();return r.ok?performance.now()-t0:null}catch(e){return null}finally{clearTimeout(to)}}
+    // pas de paramètre en plus dans l'adresse : la base refuse les paramètres inconnus (erreur 400). Toute réponse du serveur = internet passe
+    try{const r=await fetch(PING,{headers:{apikey:PK},cache:'no-store',signal:c.signal});await r.arrayBuffer();return performance.now()-t0}catch(e){return null}finally{clearTimeout(to)}}
   function show(st){last=st;B.dataset.lvl=st.lvl;LV.textContent=tr(st.name);
     const mb=st.mbps?(st.mbps>=10?Math.round(st.mbps):st.mbps.toFixed(1))+' Mb/s':'';
     NU.innerHTML=st.lvl===0?'':Math.round(st.ms)+' ms'+(mb?'<span class="mb"> · '+mb+'</span>':'');   // sur téléphone, le débit est dans le message
