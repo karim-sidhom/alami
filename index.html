@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f0,#0e1513);--card:light-dark(#fff,#18211f);--ink:light-dark(#14201d,#e6eeeb);--mute:light-dark(#5d6b67,#93a39e);--line:light-dark(#dfe5e3,#26322f);--brand:#0b6e69;--brand2:light-dark(#d7efec,#123a37);--acc:#ff6b3d;--hover:light-dark(#f1f4f3,#212c29)}
+:root{color-scheme:light;--bg:#eef1f0;--card:#fff;--ink:#14201d;--mute:#5d6b67;--line:#dfe5e3;--brand:#0b6e69;--brand2:#d7efec;--acc:#ff6b3d;--hover:#f1f4f3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -54,6 +54,17 @@ button,label{cursor:pointer}
 #iosDlg .sigil{height:80px;display:block;margin:0 auto 10px}
 /* partage : WhatsApp, Messenger… */
 #shareWhat{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#frDlg{max-width:380px;width:calc(100% - 32px);border:1.5px solid #d9b45a;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,#0d2457,#132f7a 60%,#0b1d4a);box-shadow:0 0 0 4px rgba(217,180,90,.15),0 20px 50px rgba(0,0,0,.5)}
+#frDlg::backdrop{background:rgba(5,12,30,.6)}
+#frDlg .frd-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#frDlg .frd-head .av{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 3px #d9b45a}
+#frDlg h2{margin:0;font-size:1.25rem;color:#f3d68c}
+#frDlg .frd-go{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;margin:0 0 10px;border-radius:14px;text-decoration:none;color:#1b1404;
+  background:linear-gradient(180deg,#f7e2a0,#e2b54a 45%,#b8860b);border:1px solid #6b430c;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(0,0,0,.4)}
+#frDlg .frd-go .ic{font-size:26px}#frDlg .frd-go b{display:block;font-size:1.02rem}#frDlg .frd-go small{display:block;font-size:.8rem;opacity:.8}
+#frDlg .frd-go[aria-disabled="true"]{filter:grayscale(.8);opacity:.55;pointer-events:none}
+#frDlg .frd-no{margin:-2px 2px 10px;font-size:.82rem;color:#cdd6f5}
+#frDlg .frd-close{width:100%;min-height:42px;border-radius:12px;border:1.5px solid rgba(217,180,90,.6);background:transparent;color:#f3d68c;font-weight:700}
 #shareDlg .shr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
 #shareDlg .shr a,#shareDlg .shr button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
 #shareDlg .shr svg{width:22px;height:22px;flex:none}
@@ -249,6 +260,18 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .join{padding:20px}.join h2{margin:0 0 6px;font:800 22px 'Schibsted Grotesk',sans-serif}.join p{margin:0 0 14px;color:var(--mute)}
 .join .pub{display:inline-flex;align-items:center;text-decoration:none;margin:0}
 .langbtn{border:0;background:#ffffff26;color:#fff;border-radius:22px;padding:0 14px;min-height:40px;font-weight:600}
+.netbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:38px;padding:3px 10px;border-radius:12px;border:1.5px solid rgba(217,180,90,.7);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.netbtn svg{width:22px;height:18px;flex:none}
+.netbtn rect{fill:rgba(255,255,255,.25)}
+.netbtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.netbtn b{font-size:12.5px}.netbtn small{font-size:10.5px;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
+.netbtn[data-lvl="3"] rect{fill:#3ddc84}
+.netbtn[data-lvl="2"] rect:nth-child(-n+2){fill:#ffb020}
+.netbtn[data-lvl="1"] rect:nth-child(1){fill:#ff5a52}
+.netbtn[data-lvl="0"]{border-color:rgba(255,255,255,.35)}
+.netbtn.busy svg{animation:netPulse 1s ease-in-out infinite}
+@keyframes netPulse{50%{opacity:.4}}
+@media(max-width:600px){.netbtn{padding:3px 6px;gap:4px;min-height:34px}.netbtn svg{width:17px;height:14px}.netbtn .mb{display:none}}
 .clock{margin-inline:auto;display:flex;flex-direction:column;align-items:center;line-height:1.15;color:#fff;white-space:nowrap;text-align:center}
 .clock b{font:800 20px 'Schibsted Grotesk',sans-serif;font-variant-numeric:tabular-nums}
 .clock span{font-size:13px;opacity:.9}
@@ -493,21 +516,65 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .qc-state:empty{display:none}
 .qc-prog{font-size:13px;color:#cdd6f5;text-align:center}
 .qc-prog b{color:#f3d68c}
-.qtext{background:light-dark(#fbf6e9,#0a1430);color:light-dark(#1d1a12,#f5efe0);border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:12px 16px;max-height:65vh;overflow-y:auto;font:22px/2.2 Amiri,'Noto Kufi Arabic',serif;margin-bottom:10px;text-align:justify}
+.qtext{background:#fbf6e9;color:#1d1a12;border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:12px 16px;max-height:65vh;overflow-y:auto;font:22px/2.2 Amiri,'Noto Kufi Arabic',serif;margin-bottom:10px;text-align:justify}
 .qtext .sh{display:block;text-align:center;color:#b8860b;font-size:19px;font-weight:700;border-block:1px solid rgba(184,134,11,.35);padding:4px 0;margin:10px 0}
 .qtext .an{color:#b8860b;font-size:17px;margin:0 2px}
-.qtext .tr{display:block;font:14.5px/1.6 Inter,system-ui,sans-serif;color:light-dark(#5d5a4c,#b9c2dd);margin:2px 0 12px;padding-inline-start:8px;border-inline-start:2px solid rgba(184,134,11,.45);text-align:start}
-.qtext .tf{display:block;direction:rtl;text-align:right;font:15px/1.8 'Noto Kufi Arabic',system-ui,sans-serif;font-weight:400;color:light-dark(#0b4f4b,#a8e6df);background:light-dark(#e9f4f1,#10263a);border-radius:8px;padding:8px 10px;margin:2px 0 12px}
+.qtext .tr{display:block;font:14.5px/1.6 Inter,system-ui,sans-serif;color:#5d5a4c;margin:2px 0 12px;padding-inline-start:8px;border-inline-start:2px solid rgba(184,134,11,.45);text-align:start}
+.qtext .tf{display:block;direction:rtl;text-align:right;font:15px/1.8 'Noto Kufi Arabic',system-ui,sans-serif;font-weight:400;color:#0b4f4b;background:#e9f4f1;border-radius:8px;padding:8px 10px;margin:2px 0 12px}
 .qtext .tf b{color:#b8860b}
-.hd-daily{background:light-dark(#fbf6e9,#0a1430);color:light-dark(#1d1a12,#f5efe0);border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.hd-daily{background:#fbf6e9;color:#1d1a12;border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .hd-daily .t{font-size:12.5px;font-weight:700;color:#b8860b;margin-bottom:4px}
 .hd-txt{font:17px/1.95 Amiri,serif}
 .hd-txt[dir=ltr]{font:15px/1.6 Inter,system-ui,sans-serif}
-.hd-ref{font-size:12px;color:light-dark(#7a735c,#9aa6c8);margin-top:6px}
-.hd-list{background:light-dark(#fbf6e9,#0a1430);color:light-dark(#1d1a12,#f5efe0);border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:2px 14px;max-height:65vh;overflow-y:auto;margin-top:10px}
+.hd-ref{font-size:12px;color:#7a735c;margin-top:6px}
+.hd-list{background:#fbf6e9;color:#1d1a12;border:1px solid rgba(217,180,90,.5);border-radius:12px;padding:2px 14px;max-height:65vh;overflow-y:auto;margin-top:10px}
 .hd-item{padding:10px 0;border-bottom:1px solid rgba(184,134,11,.2)}
 .hd-item:last-child{border-bottom:0}
 .hd-item .n{font-size:12px;color:#b8860b;font-weight:700;margin-bottom:2px}
+.mu-head h2{margin:0 0 4px;color:#132f7a}.mu-head p{margin:0 0 6px;color:var(--mute)}
+.mu-g{margin:16px 2px 8px;font-size:1rem;color:#8a5a12}
+.mu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mu-a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 10px;border-radius:16px;cursor:pointer;text-align:center;color:#fff;
+  background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);box-shadow:0 4px 14px rgba(9,24,45,.18)}
+.mu-a:active{transform:scale(.97)}
+/* chaque artiste = un disque vinyle, étiquette dorée (ou sa photo), il tourne pendant l'écoute */
+.mu-disc{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle,#0b0b0b 0 31%,transparent 32%),repeating-radial-gradient(circle,#151515 0 1.5px,#262626 1.5px 3px);
+  box-shadow:0 3px 10px rgba(0,0,0,.55),inset 0 0 0 2px #050505}
+.mu-disc::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 12%,transparent 18% 50%,rgba(255,255,255,.12) 62%,transparent 68%)}
+.mu-lab{position:relative;width:38px;height:38px;border-radius:50%;overflow:hidden;display:block;text-align:center;padding-top:6px;line-height:1;box-sizing:border-box;
+  background:radial-gradient(circle at 35% 30%,#fbe7a6,#d9b04a 55%,#a97c1c);color:#3a2700;font-weight:800;font-size:10px;letter-spacing:.3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.mu-lab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mu-lab::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#0b0b0b;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.mu-disc.spin{animation:muSpin 1.8s linear infinite}
+@keyframes muSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mu-disc.spin{animation-duration:6s}}
+.mu-a.on{border-color:#e9c46a;box-shadow:0 0 0 2px #e9c46a,0 6px 18px rgba(233,196,106,.35)}
+.mu-a.on small{color:#f3d68c;font-weight:600}
+.mu-ic .mu-eq i{background:#5a3d00}
+.mu-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:900 20px 'Schibsted Grotesk',sans-serif;color:#1b1404;
+  background:radial-gradient(circle at 35% 28%,#fff3c4,#e9c46a 40%,#b8860b 80%);box-shadow:0 0 0 2px #f3d68c,0 0 14px rgba(255,215,0,.45)}
+.mu-a b{font-size:.98rem;color:#f3d68c}.mu-a small{font-size:.78rem;color:#cdd6f5;min-height:1em}
+.mu-lh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.mu-lh h2{margin:0;color:#132f7a}
+.mu-back{border:1.5px solid #d9b45a;background:#fff;color:#132f7a;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+.mu-wait{color:var(--mute)}
+.mu-st{display:flex;flex-direction:column;gap:8px}
+.mu-s{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(217,180,90,.5);background:var(--card);color:var(--ink);cursor:pointer;text-align:start}
+.mu-s img,.mu-s i{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;display:grid;place-items:center;font-style:normal;font-size:22px;background:#eef1f0}
+.mu-s span{flex:1;min-width:0;display:flex;flex-direction:column}.mu-s b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu-s small{color:var(--mute);font-size:.8rem}
+.mu-s em{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#1b1404;background:linear-gradient(135deg,#f3d68c,#b8860b)}
+.mu-s.on{border-color:#b8860b;box-shadow:0 0 0 3px rgba(217,180,90,.35)}
+.mu-play{position:sticky;bottom:10px;z-index:4;margin-top:14px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;color:#fff;
+  background:linear-gradient(135deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid #d9b45a;box-shadow:0 8px 24px rgba(9,24,45,.35)}
+.mu-play[hidden]{display:none}
+.mu-pn{flex:1;min-width:0;display:flex;flex-direction:column}.mu-pn b{color:#f3d68c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu-pn small{color:#cdd6f5}
+.mu-pp,.mu-x{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid #d9b45a;cursor:pointer;font-size:18px}
+.mu-pp{background:linear-gradient(135deg,#f3d68c,#b8860b);color:#1b1404}.mu-x{background:transparent;color:#f3d68c}
+.mu-eq{display:flex;align-items:flex-end;gap:3px;height:22px;width:22px}.mu-eq i{flex:1;background:#f3d68c;height:30%;border-radius:2px}
+.mu-eq.on i{animation:muEq .9s ease-in-out infinite}.mu-eq.on i:nth-child(2){animation-delay:.2s}.mu-eq.on i:nth-child(3){animation-delay:.4s}
+@keyframes muEq{50%{height:100%}}
+@media(max-width:600px){.mu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
 .app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
@@ -569,6 +636,10 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   <button type="button" id="introSound" hidden>🔊 Activer le son</button>
   <button type="button" id="introSkip">Passer ⏭</button>
 </div>
+<script>/* « Passer » marche toujours, même si une autre partie d'Alami a un problème ; et l'intro ne bloque jamais plus de 15 s */
+(function(){var b=document.getElementById('intro'),k=document.getElementById('introSkip');if(!b||!k)return;
+  function hide(){if(!b.isConnected)return;try{document.getElementById('introVid').pause()}catch(e){}b.classList.add('out');setTimeout(function(){if(b.isConnected)b.remove()},650)}
+  k.addEventListener('click',hide);setTimeout(hide,15000)})();</script>
 <script>
 { // déjà vue pendant cette ouverture (retour depuis le parcours ou la messagerie) : pas d'intro
   let seen=false;try{seen=sessionStorage.getItem('alami-intro')==='1'}catch(e){}
@@ -579,6 +650,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   <div class="logo" data-notr><span class="sigil"><img src="icons/sigle.png" alt="" width="27" height="42"></span><span class="lt">Alami</span><span class="ar" lang="ar" dir="rtl">عالمي</span></div>
   <input class="search" id="q" type="search" placeholder="Rechercher dans le fil" aria-label="Rechercher">
   <div class="clock" id="clock" data-notr aria-live="off"></div>
+  <button class="netbtn" id="netBtn" type="button" title="Connexion internet" aria-label="Connexion internet" data-lvl="?"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="11" width="4" height="5" rx="1"/><rect x="8" y="6" width="4" height="10" rx="1"/><rect x="15" y="1" width="4" height="15" rx="1"/></svg><span><b id="netLvl">…</b><small id="netNum" data-notr></small></span></button>
   <button class="langbtn" id="langBtn" type="button" data-notr aria-label="Langue · اللغة · Language · 语言"></button>
   <a class="msgbtn" id="msgBtn" href="messagerie.html" title="Messagerie" aria-label="Messagerie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 11.8c0 2.6 1.3 4.9 3.4 6.5V22l3.3-1.8c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-8.8S17.5 3 12 3z"/></svg><span>Messagerie</span><b class="nb" id="msgN" data-notr hidden></b></a>
   <a class="me" id="me" href="memoire.html" title="Mon parcours" hidden></a>
@@ -628,6 +700,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     </section>
     <div id="feed"><div class="card empty">Chargement du fil…</div></div>
     <section id="radioView" hidden></section>
+    <section id="musicView" hidden></section>
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
     <section id="faimView" hidden></section>
@@ -652,6 +725,13 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
   </ol>
   <button style="margin-top:16px">Compris</button>
 </form></dialog>
+<dialog id="frDlg" aria-labelledby="frDlgN"><form method="dialog">
+  <div class="frd-head"><span id="frDlgAv"></span><h2 id="frDlgN" data-notr></h2></div>
+  <a class="frd-go frd-msg" id="frDlgMsg"><span class="ic" aria-hidden="true">💬</span><span><b>Messagerie</b><small>Écrire, appeler</small></span></a>
+  <a class="frd-go frd-mem" id="frDlgMem"><span class="ic" aria-hidden="true">📖</span><span><b>Ses souvenirs</b><small>Son parcours de vie, en lecture seule</small></span></a>
+  <p class="frd-no" id="frDlgNo" hidden>Ses souvenirs ne sont pas encore reliés : ils le seront dès que ton ami ouvrira Alami.</p>
+  <button class="frd-close" value="close">Fermer</button>
+</form></dialog>
 <dialog id="shareDlg"><form method="dialog">
   <h2>Partager</h2>
   <p id="shareWhat" data-notr></p>
@@ -666,8 +746,9 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 <div class="toast" id="toast" role="status"></div>
 
 <script src="aalami-store.js?v=8"></script>
-<script src="alami-media.js?v=12"></script>
+<script src="alami-media.js?v=13"></script>
 <script src="alami-mosque.js?v=9"></script>
+<script src="kieda-compte.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -680,7 +761,9 @@ const ini=n=>String(n).trim().split(/\s+/).map(w=>(w.replace(/^ال(?=\p{L}{2})/
 const isImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u||'');
 const av=(name,col,photo)=>`<div class="av" data-notr style="background:${col||colorOf(name)}">${isImg(photo)?`<img src="${photo}" alt="">`:esc(ini(name))}</div>`;
 const fullName=u=>u?[u.first,u.last].filter(Boolean).join(' '):'Membre';
-const A=window.AalamiStore;
+// si aalami-store.js ne se charge pas (réseau coupé, lent…), une roue de secours : le site reste utilisable (actus, rubriques, musique)
+const A=window.AalamiStore||{uid:()=>{try{return localStorage.getItem('aalami-uid')}catch(e){return null}},newId:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+  users:async()=>[],list:async()=>[],get:async()=>null,put:async()=>{throw new Error('Connexion à la base impossible pour le moment')}};
 /* ---------- chaque compte Alami a SES amis ----------
    Les amis (contacts de la messagerie), l'identité de messagerie et les demandes sont rangés par compte.
    Si un autre compte s'ouvre sur ce téléphone, on range les données du précédent et on sort celles du nouveau :
@@ -700,7 +783,13 @@ const A=window.AalamiStore;
   }catch(e){}
 }
 /* ---------- traductions de l'interface ---------- */
-const T=window.AalamiLang;
+/* Langues : si aalami-lang.js n'a pas pu se charger (fichier absent, ancienne copie, coupure), Alami démarre quand même en français
+   au lieu de s'arrêter net, et on retente une seule fois de charger le fichier. */
+const T=window.AalamiLang||(()=>{
+  try{if(!sessionStorage.getItem('alami-lang-retry')){sessionStorage.setItem('alami-lang-retry','1');
+    const x=document.createElement('script');x.src='aalami-lang.js?v=9&r='+Date.now();x.onload=()=>{if(window.AalamiLang)location.reload()};document.head.appendChild(x)}}catch(e){}
+  return {info:{c:'fr',n:'Français',g:'fr'},t:s=>s,addDict(){},picker(){try{toast('🌐 Langues indisponibles pour le moment')}catch(e){}}};
+})();
 T.addDict({
  "Rechercher dans le fil":{ar:"ابحث في الأخبار",en:"Search the feed",zh:"搜索动态"},
  "Rechercher":{ar:"بحث",en:"Search",zh:"搜索"},
@@ -782,6 +871,21 @@ T.addDict({
  "Métro (lignes rouge et verte) et tram de Dubaï : itinéraires, horaires et alarme du dernier métro":{ar:"مترو دبي (الخطان الأحمر والأخضر) والترام: المسارات، المواعيد ومنبّه آخر مترو",en:"Dubai Metro (Red and Green lines) and tram: routes, timetables and last-train alarm",zh:"迪拜地铁（红线和绿线）及电车：路线、时刻表和末班车提醒"},
  "Alerte quand un train approche des voies et des passages à niveau, avec les trains SNCF en direct":{ar:"تنبيه عند اقتراب قطار من السكة والمعابر، مع قطارات SNCF الفرنسية مباشرة",en:"Alert when a train approaches tracks and level crossings, with live SNCF trains",zh:"火车接近铁轨和道口时发出警报，含法国国铁（SNCF）实时数据"},
  "Les coiffeurs et salons de beauté les plus proches de toi, horaires de prière et itinéraire":{ar:"أقرب الحلاقين وصالونات التجميل إليك، مواقيت الصلاة والاتجاهات",en:"The barbers and beauty salons nearest to you, prayer times and directions",zh:"离你最近的理发店和美容院、礼拜时间和路线"},
+ "Ses souvenirs":{ar:"ذكرياته",en:"Their memories",zh:"TA的回忆"},
+ "Son parcours de vie, en lecture seule":{ar:"مسار حياته، للقراءة فقط",en:"Their life journey, read-only",zh:"TA的人生历程（只读）"},
+ "Écrire, appeler":{ar:"الكتابة، الاتصال",en:"Write, call",zh:"发消息、打电话"},
+ "Ses souvenirs ne sont pas encore reliés : ils le seront dès que ton ami ouvrira Alami.":{ar:"ذكرياته غير مرتبطة بعد: ستُربط بمجرد أن يفتح صديقك عالمي.",en:"Their memories aren't linked yet: they will be as soon as your friend opens Alami.",zh:"TA的回忆尚未关联：好友打开 Alami 后即可关联。"},
+ "Connexion internet":{ar:"الاتصال بالإنترنت",en:"Internet connection",zh:"网络连接"},
+ "Fort":{ar:"قوي",en:"Strong",zh:"强"},"Moyen":{ar:"متوسط",en:"Medium",zh:"中"},"Faible":{ar:"ضعيف",en:"Weak",zh:"弱"},"Hors ligne":{ar:"غير متصل",en:"Offline",zh:"离线"},
+ "🎵 Légendes de l’art":{ar:"🎵 أساطير الفن",en:"🎵 Art Legends",zh:"🎵 艺术传奇"},
+ "Touche un artiste pour l’écouter, en direct, 24h/24.":{ar:"المس فنانًا لتستمع إليه، مباشرة على مدار الساعة.",en:"Tap an artist to listen, live, 24/7.",zh:"点击艺人即可收听，全天候直播。"},"En direct":{ar:"مباشر",en:"Live",zh:"直播中"},"Connexion…":{ar:"جارٍ الاتصال…",en:"Connecting…",zh:"连接中…"},"Écouter":{ar:"استمع",en:"Listen",zh:"收听"},"Indisponible pour le moment, réessaie dans un instant.":{ar:"غير متاح حاليًا، أعد المحاولة بعد قليل.",en:"Unavailable right now, try again in a moment.",zh:"暂时无法播放，请稍后再试。"},
+ "Monde arabe":{ar:"العالم العربي",en:"Arab world",zh:"阿拉伯世界"},"International":{ar:"عالمي",en:"International",zh:"国际"},"Chanson française":{ar:"الأغنية الفرنسية",en:"French song",zh:"法国香颂"},"Classique":{ar:"كلاسيكي",en:"Classical",zh:"古典"},
+ "radios":{ar:"إذاعات",en:"radios",zh:"个电台"},"radio":{ar:"إذاعة",en:"radio",zh:"个电台"},"Pas de radio":{ar:"لا توجد إذاعة",en:"No radio",zh:"暂无电台"},
+ "Artistes":{ar:"الفنانون",en:"Artists",zh:"艺人"},"Recherche de ses radios…":{ar:"جارٍ البحث عن إذاعاته…",en:"Looking for their radios…",zh:"正在查找电台…"},
+ "Aucune radio dédiée à cet artiste pour le moment.":{ar:"لا توجد إذاعة مخصصة لهذا الفنان حاليًا.",en:"No dedicated radio for this artist yet.",zh:"暂时没有该艺人的专属电台。"},
+ "Impossible de joindre l’annuaire des radios. Vérifie ta connexion.":{ar:"تعذّر الوصول إلى دليل الإذاعات. تحقّق من اتصالك.",en:"Can't reach the radio directory. Check your connection.",zh:"无法连接电台目录，请检查网络。"},
+ "Cette radio ne répond pas, essaie une autre.":{ar:"هذه الإذاعة لا تستجيب، جرّب أخرى.",en:"This radio isn't responding, try another.",zh:"该电台无响应，请换一个。"},
+ "Écouter":{ar:"استمع",en:"Play",zh:"播放"},"Arrêter":{ar:"إيقاف",en:"Stop",zh:"停止"},
  "● En direct":{ar:"● مباشر",en:"● Live",zh:"● 直播"},
  "Regarder sur le site officiel ↗":{ar:"شاهد على الموقع الرسمي ↗",en:"Watch on the official site ↗",zh:"在官方网站观看 ↗"},
  "Son":{ar:"الصوت",en:"Sound",zh:"声音"},
@@ -946,6 +1050,32 @@ T.addDict({
   setInterval(locate,600000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)locate()});
 }
+/* Connexion internet : niveau (fort, moyen, faible, hors ligne) + chiffres.
+   Temps de réponse : mesuré vers le serveur d'Alami (médiane de 3 essais). Débit : donné par le téléphone quand il le permet (Android/Chrome). */
+{const B=$('netBtn'),LV=$('netLvl'),NU=$('netNum'),PING='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store?select=key&limit=1&kind=eq.ping',PK='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+  const tr=x=>T.t?.(x)??x;let busy=false,last=null;
+  async function ping(){const t0=performance.now();const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
+    try{const r=await fetch(PING+'&_='+Date.now(),{headers:{apikey:PK},cache:'no-store',signal:c.signal});await r.arrayBuffer();return r.ok?performance.now()-t0:null}catch(e){return null}finally{clearTimeout(to)}}
+  function show(st){last=st;B.dataset.lvl=st.lvl;LV.textContent=tr(st.name);
+    const mb=st.mbps?(st.mbps>=10?Math.round(st.mbps):st.mbps.toFixed(1))+' Mb/s':'';
+    NU.innerHTML=st.lvl===0?'':Math.round(st.ms)+' ms'+(mb?'<span class="mb"> · '+mb+'</span>':'');   // sur téléphone, le débit est dans le message
+    B.title=tr('Connexion internet')+' : '+tr(st.name)+(st.lvl?' ('+Math.round(st.ms)+' ms'+(mb?' · '+mb:'')+')':'')}
+  async function measure(){if(busy)return last;busy=true;B.classList.add('busy');
+    try{if(navigator.onLine===false){show({lvl:0,name:'Hors ligne'});return last}
+      const a=[];for(let i=0;i<3;i++){const v=await ping();if(v!=null)a.push(v)}
+      if(!a.length){show({lvl:0,name:'Hors ligne'});return last}
+      a.sort((x,y)=>x-y);const ms=a[Math.floor(a.length/2)],cn=navigator.connection||{},mbps=typeof cn.downlink==='number'&&cn.downlink>0?cn.downlink:null;
+      let lvl=ms<150?3:ms<400?2:1;
+      if(mbps!=null){if(mbps<1)lvl=1;else if(mbps<3)lvl=Math.min(lvl,2)}
+      if(cn.effectiveType==='2g'||cn.effectiveType==='slow-2g')lvl=1;
+      show({lvl,name:['Hors ligne','Faible','Moyen','Fort'][lvl],ms,mbps});return last}
+    finally{busy=false;B.classList.remove('busy')}}
+  B.addEventListener('click',async()=>{const st=await measure();if(st)toast('📶 '+B.title)});
+  addEventListener('online',measure);addEventListener('offline',()=>show({lvl:0,name:'Hors ligne'}));
+  navigator.connection?.addEventListener?.('change',measure);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)measure()});
+  setInterval(()=>{if(!document.hidden)measure()},30000);
+  window.__netMeasure=measure;measure()}
 /* les trois cases (prière, météo, amis) ont exactement la hauteur de la case Salati */
 {const sb=$('salat'),fit=()=>{
     // hauteur naturelle de la case Salati (sans le complément), + ce qui manque à la météo pour garder ses dessins en entier
@@ -990,12 +1120,14 @@ T.addDict({
   v.play().catch(()=>{v.muted=true;$('introSound').hidden=false;v.play().catch(end)});
 })();
 /* application installable (PWA) */
-if('serviceWorker' in navigator){
+// blindé : dans certains navigateurs (aperçus, navigateurs intégrés de Facebook/Instagram, navigation privée)
+// le simple fait de lire navigator.serviceWorker plante ; sans ce try, tout le reste du site s'arrêtait
+try{if('serviceWorker' in navigator&&navigator.serviceWorker){const SW=navigator.serviceWorker;
   // quand une nouvelle version d'Alami est mise en ligne, la page se recharge une fois toute seule
-  const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded){reloaded=true;location.reload()}});
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-}
+  const hadController=!!SW.controller;let reloaded=false;
+  SW.addEventListener('controllerchange',()=>{if(hadController&&!reloaded){reloaded=true;location.reload()}});
+  window.addEventListener('load',()=>{try{SW.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}catch(e){}});
+}}catch(e){}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let installEvt=null;
@@ -1229,6 +1361,7 @@ const CATS=[
     {grp:'',id:'lemondesante',lang:'fr',name:'Le Monde Santé',color:'#212529',url:'https://www.lemonde.fr/sante/rss_full.xml'},
   ]},
   {id:'radio',name:'Radio',view:'radio',feeds:[]},
+  {id:'music',name:'🎵 Légendes de l’art',view:'music',feeds:[]},
   {id:'tv',name:'Télé',view:'tv',feeds:[]},
   {id:'faim',name:'🍽️ Restaurants',view:'faim',feeds:[]},
   {id:'apps',name:'Mes applications',view:'apps',mine:true,feeds:[]},
@@ -1305,6 +1438,9 @@ async function loadNews(){
 let me=null,users=[],sources=ALL.map(f=>({id:f.id,name:f.name,color:f.color})),filter='all',query='',items=[],img=null,photo=null;
 const open=new Set(),cmOpen=new Set();
 const U=id=>users.find(u=>u.id===id);
+// Compte Kieda (empreinte ou schéma) : bouton 👤 dans l'en-tête, avant la messagerie
+try{if(window.KiedaCompte){KiedaCompte.mount(document.querySelector('header'),document.getElementById('msgBtn'));
+  KiedaCompte.suggestName=()=>{const u=U(A.uid());return u?[u.first,u.last].filter(Boolean).join('.'):''}}}catch(e){}
 const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
 
 const square=(file,Z)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=Z;const m=Math.min(im.width,im.height);
@@ -1672,6 +1808,82 @@ const BOOKS = {
   return{show(){if(!built)build()}};
 })();
 /* ---------- Mes applications : pour en ajouter une, ajoute une ligne dans LIST ---------- */
+/* ===== 🎵 Légendes de l’art (أساطير الفن, Art Legends) : les radios dédiées à un artiste (24h/24, rien que lui), via Radio Browser — gratuit, sans clé, légal ===== */
+const MUSIC=(()=>{
+  // Radios VÉRIFIÉES le 14/12/2026 (flux https qui diffusent vraiment) : [id, nom, flux, pays, kb/s, logo]
+  // la liste est dans le site : plus besoin de joindre l'annuaire pour l'afficher
+  const ART=[
+    {g:"Monde arabe",a:[
+      {"n":"Oum Kalthoum","ar":"أم كلثوم","s":[["d792c407-26af-4bd4-9ad5-6a9c23c704f7","OM Kalthom","https://stream.zeno.fm/zsgrfxg71s8uv","EG",128,"https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICwmLXj6gkMCxIOU3RhdGlvblByb2ZpbGUYgICwnNazygoMogEEemVubw/image/?u=1660862760000"]]},
+      {"n":"Fairuz","ar":"فيروز","s":[["215dd8ad-56af-4234-9ace-573b20567d28","فيروز","https://stream.zeno.fm/9vrahqqfuuhvv","LB",128,""],["f0d6b0a0-a6b7-4574-8921-f581357ea998","Fairuz فيروز","https://stream.zeno.fm/xkhnk4vee18uv","LB",128,"https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICQr4HTxQsMCxIOU3RhdGlvblByb2ZpbGUYgICw9euSvggMogEEemVubw/image/?u=166170323300"],["0ae44e68-7bce-4ecd-8ec3-2b3435c4fd6a","Fairouz","https://stream-155.zeno.fm/9vrahqqfuuhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI5dnJhaHFxZnV1aHZ2IiwiaG9zdCI6InN0cmVhbS0xNTUuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IlJWZ1h0SmNZUlZxUm9XeTd6amlkTVEiLCJpYXQiOjE3NDg2Nzg2NTksImV4cCI6MTc0ODY3ODcxOX0.JUJKFflQ3A2RrO_QB-EmeqGocncaUaCXOs_tSTYAqAA","LB",128,""]]},
+      {"n":"Amr Diab","ar":"عمرو دياب","s":[["39215908-b5f6-40d9-875c-57248dfe314a","Amr Diab Radio","https://stream-40.zeno.fm/xa4yhh4k838uv?zs=gojgaFRaRrK1wgGIwdv6xA","EG",128,""],["82496629-2eeb-4ed7-8dc5-e72a8a3b4fa5","Diab FM","https://stream-34.zeno.fm/rf64mx02qa0uv?zs=-xjlLLwRS8uKrffFxK4vLA","EG",128,""]]},
+      {"n":"Elissa","ar":"إليسا","s":[["7eb9e8cd-bf7f-4bcc-afe2-3f56608911e6","Elissa FM","https://stream.zeno.fm/v7n499m8ckhvv","EG",128,"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Elissa_-_August_24,_2012_(2).jpg"]]},
+      {"n":"Tarab","ar":"الطرب","en":"Tarab classics","zh":"阿拉伯古典 Tarab","s":[["26c23dc4-1b31-473c-a9c4-746d9c7ae77b","Tarab Radio","https://stream.zeno.fm/fy8achbq97zuv","MA",128,"https://non-stop-radio.blr1.cdn.digitaloceanspaces.com/new_images/radio/64429.png"],["064734c4-5ca8-4b17-b1ad-587e1c2896d6","Mosaique FM Tarab","https://radio.mosaiquefm.net/mosatarab","TN",128,""],["9e88f54e-7a06-4225-a01e-9644a48d8499","Medina FM Tarab (128 kbps)","https://medinatarab.ice.infomaniak.ch/medinatarab-128.mp3","MA",128,"https://api.medinafm.ma/uploads/f0b5829f-c5ed-4acc-a775-d921ecd2edc7-w320.webp"],["2067f466-399f-440b-9b32-70d8832eb46b","Medi1 Tarab","https://cdn.live.easybroadcast.io/medi1radio/Tarab","MA",128,""]]}]},
+    {g:"International",a:[
+      {"n":"Bob Marley","ar":"بوب مارلي","s":[["f9fe49ba-0806-4d31-a478-c24bfb0b78ac","Exclusive Radio – Bob Marley","https://streaming.exclusive.radio/er/bobmarley/icecast.audio","AE",128,"https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png"],["87909fed-caa3-4803-b728-3a756abe1742","Bob Marley","https://stream.pcradio.ru/bob_marley-hi","ID",0,"https://fmcube.net/images/stations/61b09d201ca25.jpg"],["dd5a1bb3-ac10-4d77-9b65-e7e7d3d5a952","Exclusively - Bob Marley Hits","https://streaming.exclusive.radio/er/bobmarleyhits/icecast.audio","AE",128,""]]},
+      {"n":"Michael Jackson","ar":"مايكل جاكسون","s":[["fad0240c-67fa-4d87-bf11-44ceed779c2d","Exclusively Michael Jackson","https://streaming.exclusive.radio/er/michaeljackson/icecast.audio","AE",128,""],["c674f9e9-2a24-444b-9381-5730900573eb","Nostalgie Michael Jackson","https://streaming.nrjaudio.fm/ou87iagk7oiu","FR",128,""],["b1bbe84c-8d49-422a-a28d-69ae197c2dfa","Michael Jackson","https://stream.pcradio.ru/Michael_Jackson-hi","DE",0,"https://media.pcradio.app/media/logos/180/1006419/logo_dHQUEIT9BA.jpg?v=20260529-media-restore"],["53debfac-ca0b-4009-a98d-42c5f8f56282","Radio Michael Jackson","https://stream.zeno.fm/pgute1ygd0hvv","US",128,"https://ui-avatars.com/api/?name=Radio+Michael+Jackson&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"],["19ad26a2-ed3e-49a2-bf2e-300b7b862f73","Radio 105 Music Star Michael Jackson","https://icy.unitedradio.it/um2908.mp3","IT",128,""]]},
+      {"n":"Elvis Presley","ar":"إلفيس بريسلي","s":[["ea949437-acea-40e1-ab43-045fb7aed40b","Always ELVIS Radio","https://radioserver.dk/alwayselvisradio","DK",256,""],["1d787b67-3ae5-4f40-8dfd-d1e91052994e","Elvis And Company","https://sp0.wlservices.org/9978/stream","US",320,"https://networkjamz.com/wp-content/uploads/2020/11/Elvis-company.png"],["c84bbe81-f049-46fd-b393-1a49cfdc92d1","Elvis Presley","https://stream.pcradio.ru/Elvis_Presley-hi","US",0,""],["e7761500-0299-47c2-8873-713d32ba66eb","Exclusively Elvis Presley","https://streaming.exclusive.radio/er/elvispresley/icecast.audio","",128,""]]},
+      {"n":"The Beatles","ar":"البيتلز","s":[["c9b65784-d744-4ab9-b3b6-1a36bba493f2","Beatles (181.FM USA)","https://listen.181fm.com/181-beatles_128k.mp3","US",128,"https://images-eu.ssl-images-amazon.com/images/I/51pW6eg5pLL._UL1000_.jpg"],["5b360f56-f1f0-4324-b41b-5b695d843a80","Exclusively - Beatles Hits","https://streaming.exclusive.radio/er/thebeatleshits/icecast.audio","AE",128,""],["620bfdce-d62b-4b51-8125-3b6fde79a2b0","The Beatles","https://stream.pcradio.ru/The_Beatles-hi","GB",0,""],["c177f52c-a3f0-4477-8837-e40990c68232","Rádio Joli Beatles","https://stream.zeno.fm/3hgez706e3quv?zs","BR",128,"https://img.radios.com.br/radio/lg/radio111501_1560523801.png"],["54c99abb-1bf7-4a6f-bc7a-ee5384a87b50","Beatles-A-Rama","https://stream.radio.co/se13369565/listen","US",128,""]]},
+      {"n":"ABBA","ar":"آبا","s":[["9479da9d-8253-47c9-925c-46fe2e101757","Exclusively ABBA","https://streaming.exclusive.radio/er/abba/icecast.audio","AE",128,"https://d3kle7qwymxpcy.cloudfront.net/images/broadcasts/05/11/127542/1/c300.png"],["13a10fcb-2a7c-4e94-8dcb-a18f9b5e54bd","Exclusively ABBA","https://2.mystreaming.net/er/abba/icecast.audio","AE",128,"https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/6b8adb31-5021-4e82-ad27-8f176caf9e91.jpg"],["16f6e420-72a4-45d8-99bc-6e4c0a30ee45","101.ru ABBA","https://srv01.gpmradio.ru/stream/pro/aac/64/104","RU",64,"https://101.ru/proxy/vardata/modules/channel/image/296e04f171392830df1ac1c183ea817f.png"],["8ef7c364-430d-4d09-b9ef-66e8c2d3b803","ABBA","https://stream.pcradio.ru/abba-hi","RU",0,"https://media.pcradio.app/media/logos/180/1006364/logo_MaqqHMSZ01.jpg?v=20260529-media-restore"]]},
+      {"n":"Queen","ar":"كوين","s":[["2ed65643-da7e-4f65-8cab-4dae12063718","Exclusively Queen - HITS","https://streaming.exclusive.radio/er-app/queenhits/icecast.audio","AE",128,""],["5e044680-0a7b-45a5-a3ee-3d46ba544193","Exclusively Queen","https://nl4.mystreaming.net/er/queen/icecast.audio","AE",128,"https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/a939910d-b074-4dbb-884f-69d0aab6cb14.jpg"]]},
+      {"n":"Pink Floyd","ar":"بينك فلويد","s":[["39c07f86-2d14-469a-994b-968de965e75a","Pink Floyd","https://stream.pcradio.ru/Pink_Floyd-hi","GB",0,""],["babc5512-1063-452e-92ce-36aaa9d44da4","Exclusively Pink Floyd - HITS","https://streaming.exclusive.radio/er-app/pinkfloydhits/icecast.audio","AE",128,""],["7e595aa8-9cf7-460b-ad7d-22d06613fc6c","Exclusively Pink Floyd","https://streaming.exclusive.radio/er/pinkfloyd/icecast.audio","AE",128,"https://s1.qwant.com/thumbr/474x316/9/c/c7c07b531c2a5efb3f78e3e05fe286b3efb3f51ca0450cd2b875c5c724dd38/OIP.iAveVg4WM9IyCkPL_0w-mwHaE8.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.iAveVg4WM9IyCkPL_0w-mwHaE8%3Fpid%3DApi&q=0&b=1&p=0&a=0"],["0b7938b0-230f-4e3b-aea7-d5c3439969b9","KAOS Sound - Pink Floyd Radio","https://s3.myradiostream.com/:59506/stream/1/","GB",128,"https://cdn-profiles.tunein.com/s140303/images/logog.png?t=160685"]]},
+      {"n":"Elton John","ar":"إلتون جون","s":[["4ab0fa4d-f598-48e4-9bfc-7ef4cb622277","Exclusively Elton John","https://2.mystreaming.net/er/eltonjohn/icecast.audio","AE",128,""],["3beed1cd-8434-489d-b9de-97fd018f105a","Exclusively Elton John","https://streaming.exclusive.radio/er/eltonjohn/icecast.audio","",128,""],["84bf5715-b2a4-4da2-9f41-949a0cf57a63","Radio Elton John","https://hq3.yesstreaming.net/5/stream","GB",128,"https://hq3.yesstreaming.net/media/scripteaseltd/station_5/logos/logo_1783642319725.png"],["944fe3d2-1684-4c49-8d6c-a37e26bc6ede","Radio Elton John • REJ.World","https://radio.rej.world/57018431","GB",128,""]]},
+      {"n":"Madonna","ar":"مادونا","s":[["319a9758-9b6b-4aa6-8415-432e43c46d1e","Exclusively Madonna","https://streaming.exclusive.radio/er/madonna/icecast.audio","AE",128,"https://manager.uber.radio/static/uploads/brand/af0845bf-87b2-4abd-a401-8e0029bb2696.png"]]},
+      {"n":"Whitney Houston","ar":"ويتني هيوستن","s":[["4ad6f53f-bad7-4fb4-8e85-ba4a01ed9e16","Exclusively Whitney Houston","https://streaming.exclusive.radio/er/whitneyhouston/icecast.audio","AE",128,"https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png"]]},
+      {"n":"Frank Sinatra","ar":"فرانك سيناترا","s":[["392993a8-7601-4d2f-bda7-c6798406db1b","Exclusively Frank Sinatra","https://2.mystreaming.net/er/franksinatra/icecast.audio","AE",128,"https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/c1dddbeb-24eb-4f77-8fe4-594956fc5c68.jpg"],["77b3af62-0519-479e-a18f-476d65a1d148","Mostly Sinatra Channel","https://ice23.securenetsystems.net/GABMS","US",32,"https://www.radio.net/175/gabms-mostly-sinatra-247.jpeg?version=42cbdf9976ef1f559dcf22d9f4a9ed68581de0f3"],["c06d36ff-c556-4334-93af-27a31c49cef0","TuneIn Frank Sinatra Radio","https://streaming.exclusive.radio/er/franksinatra/icecast.audio","US",128,""],["2420a31e-c83e-49f4-b51f-308c4d21ac39","Radio Art - Sinatra Style","https://live.radioart.com/fSinatra_style.mp3","GR",96,"https://www.radioart.com/images/channels/151_sinatra_st-600x400.jpg"]]},
+      {"n":"Shakira","ar":"شاكيرا","s":[["2e0dc72a-7adf-49f5-aa7d-d6212175e6c5","+Exclusively Shakira","https://streaming.exclusive.radio/er-app/shakira/icecast.audio","MX",128,"https://you.radio/cdn-cgi/image/width=300,quality=60/https://manager.uber.radio/static/uploads/station/7cd12f20-f694-4d65-8171-6ddd7c9f0b38.jpg"],["d52a564e-5117-4b65-a8ea-a84405ab7e86","Exclusively Shakira","https://streaming.exclusive.radio/er/shakira/icecast.audio","AE",128,"https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png"],["965d2da6-8a62-405e-a6ac-7dafde5d6a46","NRJ Shakira","https://streaming.nrjaudio.fm/ou8754gk7oiu","FR",128,""]]},
+      {"n":"Adele","ar":"أديل","s":[["299d8b04-3df9-431f-83f5-2033b30eae94","+Exclusively Adele","https://streaming.exclusive.radio/er-app/adele/icecast.audio","MX",128,"https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/f045db74-8996-498a-a3a9-c0c677ece874.jpg"],["022ee895-a532-45d1-8f59-f5cb50764f20","Exclusively Adele (Only Hits)","https://streaming.exclusive.radio/er/adelehits/icecast.audio","AE",128,""],["751c4733-6b5a-4abb-8b31-198afb27f3a2","Exclusively Adele","https://streaming.exclusive.radio/er/adele/icecast.audio","AE",128,"https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png"]]},
+      {"n":"Bee Gees","ar":"بي جيز","s":[["197bb600-d9e5-4cdc-8071-e65c798ae12f","Exclusively Bee Gees","https://streaming.exclusive.radio/er/beegees/icecast.audio","AE",128,"https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png"],["82e64078-241f-492b-ac97-d26a95993f51","Exclusively Bee Gees - HITS","https://nl4.mystreaming.net/er/thebeegeeshits/icecast.audio","AE",128,""]]},
+      {"n":"Eminem","ar":"إمينيم","s":[["d3e78f38-2c05-4fb9-913f-754a01186167","Exclusively - Eminem","https://streaming.exclusive.radio/er/eminem/icecast.audio","AE",128,""]]},
+      {"n":"Louis Armstrong","ar":"لويس أرمسترونغ","s":[["dedbb1ea-e5b2-4b05-918b-f6ce10166b0a","Exclusively Louis Armstrong","https://nl4.mystreaming.net/er/louisarmstrong/icecast.audio","AE",128,"https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/9dd7f32f-79dc-42c5-b479-005ecdbe3483.jpg"]]}]},
+    {g:"Chanson française",a:[
+      {"n":"Johnny Hallyday","ar":"جوني هاليداي","s":[["30c235ae-fbaf-4209-b4d8-163a3aa89fe6","100% Johnny","https://listen.radioking.com/radio/330148/stream/383350","FR",192,"https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fradioking.com&size=128"],["34992881-ee9a-4c55-abad-21ee8285fa14","Allzic Radio Hommage Johnny","https://allzic56.ice.infomaniak.ch/allzic56.aac","FR",64,""]]},
+      {"n":"Céline Dion","ar":"سيلين ديون","s":[["6e167ffc-16a6-4fc0-b69f-7deedc6e7aa6","Exclusively Celine Dion Hits","https://streaming.exclusive.radio/er/celinedionhits/icecast.audio","AE",128,""],["f20b0e6c-a9fb-406b-af93-bb909defd328","Nostalgie Celine Dion","https://streaming.nrjaudio.fm/ou2q4fpw5hs7","FR",128,""]]},
+      {"n":"Georges Brassens","ar":"جورج براسنس","s":[["c2cf59db-ff09-4d5f-a3b4-ec36ab559bb8","Radio Brassens","https://www.zestream.eu/listen/radiobrassens/radio.mp3","FR",192,"https://www.radiobrassens.com/wp-content/uploads/2024/02/cropped-logo-radio-brassens-1-1.png"]]},
+      {"n":"Chansons françaises","ar":"الأغنية الفرنسية","en":"French chanson","zh":"法国香颂","s":[["5817a0cb-5418-4f00-adb6-31ea6aca63d9","Nostalgie Chansons Françaises","https://streaming.nrjaudio.fm/ou3ci9uizv6i","FR",128,""],["73035976-2f68-4095-92a9-eb00e017fee6","ICI 100% Chansons françaises","https://icecast.radiofrance.fr/fbchansonfrancaise-hifi.aac","FR",192,"https://upload.wikimedia.org/wikipedia/commons/c/c6/Logo_ICI_par_France_Bleu_et_France_3.svg"],["4112af28-5d3a-4b3c-b867-01cab457ed79","France Bleu 100% chanson française","https://icecast.radiofrance.fr/fbchansonfrancaise-midfi.mp3","FR",128,"https://www.francebleu.fr/radio-chanson-francaise"],["f9dc86c4-48db-4679-a5a5-fcb5c87bafa0","Vieilles Chansons Françaises (Stupid Potato)","https://stupidpotato.com/vieilles-chansons-francaises/live","US",48,"https://stupidpotato.com/vieilles-chansons-francaises/brand/cover-600.jpg"],["d2cb76d8-b283-4942-a3cf-c4830c1aeb9e","Radio Chanson d'Autrefois","https://stream10.vestaradio.com/radiochansondautrefoisfr","FR",192,""]]}]},
+    {g:"Classique",a:[
+      {"n":"Mozart","ar":"موتسارت","s":[["8e0f1ea7-495d-495e-9f49-1a320e2bc5d1","0R - MOZART - CLASSICAL || Orchestra, Piano, Strings, Chambe","https://0nlineradio.radioho.st/0r-mozart?ref=radio-browser26","DE",192,"https://i.ibb.co/Z67qTCXr/Mozart-KL.png"],["1ab7c1a5-8ce7-4bf2-a8b1-3e390811d9bf","Mozart - Classical Radio","https://drive.uber.radio/uber/crmozart/icecast.audio","AE",128,"https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240617_115035284.png?alt=media&token=602cf807-c36e-4ffb-841e-e7484f4bd0b4"],["237f28d3-cfc3-4fa2-9311-b8590308b3c6","Clasic Radio_Mozart -București","https://live.radioclasic.com/listen/radio_clasic_mozart/live.mp3","RO",128,"https://www.clasicradio.ro/logo/mozart.jpg"],["2929b616-4cad-40fd-9d9e-42e5cd1d9bc8","0nlineradio MOZART","https://stream.0nlineradio.com/mozart?ref=radiobrowser","DE",192,""]]},
+      {"n":"Beethoven","ar":"بيتهوفن","s":[["a3923012-3b2c-4930-87b2-00058121709c","Beethoven Piano Sonatas","https://mpc1.mediacp.eu/stream/globaltopcharts","JP",128,"https://cdn.radoxo.com/images/japan/beethoven-piano-sonatas.webp?v=1791194402"],["c52e6b55-85d2-4fe8-bcbf-68ed86a56138","0R - BEETHOVEN - CLASSICAL || Classical, Orchestra, Symphony","https://0nlineradio.radioho.st/0r-beethoven?ref=radio-browser26","DE",192,"https://i.ibb.co/6JrNQTzQ/BEETHOVEN-KL.png"],["2c3589b8-bed1-4d10-8031-8675a8efc930","Beethoven - Santiago FM","https://unlimited4-us.dps.live/beethovenfm/aac/icecast.audio","CL",0,"https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Logo_Radio_Beethoven_FM.png/800px-Logo_Radio_Beethoven_FM.png"],["a3a70ee8-6dd5-4d23-aa22-29a671dfc239","Classical Radio - Beethoven","https://drive.uber.radio/uber/crbeethoven/icecast.audio","AE",128,"https://cdn.audioaddict.com/classicalradio.com/assets/apple-touch-icon-120x120-7922555f3bb73e6e492c46abda410434ea8ca2dd3349ce116a1511dde6f4f584.png"],["3f1f769c-b986-4fe4-abb9-fdafd1927b70","Clasic Radio_Beethoven -București","https://live.radioclasic.com/listen/radio_clasic_beethoven/live.mp3","RO",128,"https://www.clasicradio.ro/logo/beethoven.jpg"],["51247a1f-6e65-4663-bfc6-af0efbdea129","UC Radio Beethoven","https://unlimited5-us.dps.live/beethovenfm/aac/icecast.audio","CL",0,"https://i.postimg.cc/1tDdNTFb/Radio-Beethoven.png"],["85d2d485-6f31-44da-97f5-251006c75142","0nlineradio Beethoven","https://stream.0nlineradio.com/beethoven?ref=radiobrowser","DE",192,""]]},
+      {"n":"Bach","ar":"باخ","s":[["dd514cb7-fca6-427a-add8-bcf5892b6c3d","0R - BACH - CLASSICAL || Classical, Baroque, Orchestra, Pian","https://0nlineradio.radioho.st/0r-bach?ref=radio-browser26","DE",192,"https://i.ibb.co/FbmVd1LG/Bach-KL.png"],["74b4fdcd-4da1-4ed2-bdc7-368dc9dc9a12","Bach - Radio Clasic","https://live.radioclasic.com/listen/radio_clasic_bach/live.mp3","RO",128,"https://www.clasicradio.ro/wp-content/uploads/2026/02/Logo-site-Radio-Clasic-FM-2.avif"],["31eff943-7604-46e1-858b-02f2a31027be","0nlineradio BACH","https://stream.0nlineradio.com/bach?ref=radiobrowser","DE",192,"https://i.ibb.co/n1CQpDf/BACH-NEW.jpg"],["136d2ab8-ffe2-4d17-ba04-c5ac65bc368c","JS Bach - Classical Radio","https://drive.uber.radio/uber/crjsbach/icecast.audio","AE",128,"https://cdn.onlineradiobox.com/img/apple-touch-icon-120x120.png"],["33090635-ce86-4a64-b7f2-412530dde927","WGBH-WCRB Bach Channel","https://audio.wgbh.org/Bach-8108","US",192,"https://www.classicalwcrb.org/apple-touch-icon.png"],["86dbe614-19c3-44c7-8b36-b9acb94e3dde","CRB - Bach Channel","https://wgbh-live.streamguys1.com/Bach-8108-aac","US",128,"https://www.classicalwcrb.org/apple-touch-icon.png"]]},
+      {"n":"Chopin","ar":"شوبان","s":[["ae29bf78-4b5f-41bf-ac3a-3ac3743d0885","Classical Radio - Chopin","https://drive.uber.radio/uber/crchopin/icecast.audio","AE",128,"https://cdn.audioaddict.com/classicalradio.com/assets/apple-touch-icon-120x120-7922555f3bb73e6e492c46abda410434ea8ca2dd3349ce116a1511dde6f4f584.png"],["b5857153-18f6-4df8-8c8b-df0dd1a680b5","Clasic Radio_Chopin -București","https://live.radioclasic.com/listen/radio_clasic_chopin/live.mp3","RO",128,"https://www.clasicradio.ro/logo/chopin.jpg"],["6816e8cd-8b06-4d68-b61f-4d9f54015f95","CHOPIN by Epic Piano","https://stream.epic-piano.com/chopin?ref=radiobrowser","DE",192,""],["3189f01c-7b84-48a9-8c35-c2a31a53d04f","Allzic Radio Chopin","https://allzicradiochopin.ice.infomaniak.ch/allzicradiochopin-128.mp3","FR",128,"https://covers.eg-ad.fr/195x195_chopin-portrait.png"]]}]}];
+  const tr=x=>T.t?.(x)??x,isAr=()=>(document.documentElement.lang||'').startsWith('ar');
+  let built=false,audio=null,playing=null;
+  const nm=a=>{const c=(document.documentElement.lang||'fr').slice(0,2);return c==='ar'?a.ar:(c==='en'||c==='zh')?(a[c]||a.en||a.n):a.n};
+  // UN artiste = UN son. On touche l'artiste, ça joue. Les adresses de secours (s[1], s[2]…) restent cachées :
+  // si la première ne répond pas, on passe toute seule à la suivante, sans rien montrer.
+  const ini=a=>a.n.split(' ').map(w=>w[0]).filter(c=>/\p{L}/u.test(c)).slice(0,2).join('');
+  const on=a=>playing&&playing.n===a.n;
+  // photo facultative sur l'étiquette du disque : photos/oum-kalthoum.jpg, photos/bob-marley.jpg… (sinon les initiales)
+  const slug=a=>a.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  function cardH(a){const live=on(a)&&audio&&!audio.paused,wait=on(a)&&!live;
+    return `<button type="button" class="mu-a${on(a)?' on':''}" data-a="${esc(a.n)}"><span class="mu-disc${live?' spin':''}" aria-hidden="true"><span class="mu-lab">${esc(ini(a))}<img src="photos/${slug(a)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></span><b data-notr>${esc(nm(a))}</b><small>${live?'⏸ '+esc(tr('En direct')):wait?esc(tr('Connexion…')):'▶ '+esc(tr('Écouter'))}</small></button>`}
+  function home(){const V=$('musicView');
+    V.innerHTML=`<div class="mu-head"><h2>${esc(tr('🎵 Légendes de l’art'))}</h2><p>${esc(tr('Touche un artiste pour l’écouter, en direct, 24h/24.'))}</p></div>`+
+      ART.map(g=>`<h3 class="mu-g">${esc(tr(g.g))}</h3><div class="mu-grid">${g.a.map(cardH).join('')}</div>`).join('')+`<div class="mu-play" id="muPlay" hidden></div>`;
+    bar();}
+  function cards(){const V=$('musicView');if(!V)return;V.querySelectorAll('.mu-a').forEach(e=>{const a=ART.flatMap(g=>g.a).find(x=>x.n===e.dataset.a);if(a)e.outerHTML=cardH(a)})}
+  function bar(){const b=$('muPlay');if(b){if(!playing)b.hidden=true;else{b.hidden=false;const live=audio&&!audio.paused;
+    b.innerHTML=`<span class="mu-eq${live?' on':''}" aria-hidden="true"><i></i><i></i><i></i></span><span class="mu-pn"><b data-notr>${esc(nm(playing))}</b><small>${esc(tr(live?'En direct':'Connexion…'))}</small></span><button type="button" class="mu-pp" aria-label="${esc(tr(live?'Pause':'Écouter'))}">${live?'⏸':'▶'}</button><button type="button" class="mu-x" aria-label="${esc(tr('Arrêter'))}">✕</button>`}}
+    cards()}
+  let guard=0;
+  function tryUrl(){clearTimeout(guard);const p=playing;if(!p)return;const x=p.s[p.k];
+    if(!x){toast('🎵 '+tr('Indisponible pour le moment, réessaie dans un instant.'));playing=null;audio.pause();audio.removeAttribute('src');bar();return}
+    audio.src=x[2];audio.play().catch(()=>{});bar();
+    guard=setTimeout(()=>{if(playing===p&&(audio.paused||audio.currentTime<0.2)){p.k++;tryUrl()}},10000)}   // rien au bout de 10 s : adresse suivante
+  function play(a){
+    document.querySelectorAll('audio,video').forEach(m=>{if(m!==audio&&!m.muted&&!m.paused)m.pause()});
+    if(!audio){audio=new Audio();audio.preload='none';
+      audio.addEventListener('playing',()=>{clearTimeout(guard);bar()});audio.addEventListener('pause',bar);
+      audio.addEventListener('error',()=>{if(playing){playing.k++;tryUrl()}})}
+    if(on(a)){if(audio.paused)audio.play().catch(()=>{});else audio.pause();return}
+    playing={n:a.n,ar:a.ar,en:a.en,zh:a.zh,s:a.s,k:0};tryUrl()}
+  function stop(){clearTimeout(guard);if(audio){audio.pause();audio.removeAttribute('src');audio.load()}playing=null;bar()}
+  function build(){built=true;home();const V=$('musicView');
+    V.addEventListener('click',e=>{const c=e.target.closest('.mu-a');if(c){const a=ART.flatMap(g=>g.a).find(x=>x.n===c.dataset.a);if(a)play(a);return}
+      if(e.target.closest('.mu-pp')){if(playing){if(audio.paused)audio.play().catch(()=>{});else audio.pause()}return}
+      if(e.target.closest('.mu-x'))stop()});
+  }
+  return{show(){if(!built)build();else bar()},leave(){},stop,_art:ART}})();
 const APPS=(()=>{
   const LIST=[
     {name:'Quitari',ar:'قطاري',ic:'🚆',url:'https://quitari.kieda.online/',d:'Alerte danger sur la voie ferrée, radios et météo'},
@@ -1952,10 +2164,11 @@ const FAIM=(()=>{
 })();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';
   if(v==='coran')CORAN.show();
   if(v==='faim')FAIM.show();
   if(v==='apps')APPS.show();
+  if(v==='music')MUSIC.show();else MUSIC.leave?.();
   if(v==='acts')ACTS.show();
   window.AlamiMedia?.show(v);
   if(v){if(me)$('comp').hidden=true;return}
@@ -2152,12 +2365,23 @@ const friends=(()=>{
     const b=ini(p[0])+' '+p.slice(1).join(' ');if(w(b)<=MAX)return b;   // sinon initiale du prénom + nom
     return a;
   }
+  // toucher un ami (celui du milieu) : deux choix, la messagerie et ses souvenirs en lecture seule
+  function openFriend(k){const ct=lsJ('ct_list',{}),c=ct[k];if(!c)return;const n=ctName(c),u=uidOf(k,c);
+    $('frDlgN').textContent=n;$('frDlgAv').innerHTML=av(n,null,avs[k]);
+    $('frDlgMsg').href=MSG+'?ecrire='+encodeURIComponent(k);
+    const mem=$('frDlgMem');if(u){mem.href='memoire.html?u='+encodeURIComponent(u)+'&lecture=1';mem.removeAttribute('aria-disabled');mem.tabIndex=0}
+    else{mem.removeAttribute('href');mem.setAttribute('aria-disabled','true');mem.tabIndex=-1}
+    $('frDlgNo').hidden=!!u;
+    const d=$('frDlg');if(d.showModal&&!d.open)d.showModal()}
+  $('frRow').addEventListener('click',e=>{const f=e.target.closest('.fr-names .fr');if(!f||!f.classList.contains('front'))return;
+    e.preventDefault();const k=decodeURIComponent((f.getAttribute('href').match(/ecrire=([^&]+)/)||[])[1]||'');openFriend(k)});
+  $('frDlg').addEventListener('click',e=>{if(e.target===$('frDlg'))$('frDlg').close()});   // toucher à côté : fermer
   // sans accents ni majuscules : « hedi » trouve « Hédi »
   function fnorm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
   $('frQ').addEventListener('input',()=>render());
   // Entrée : s'il ne reste qu'un ami, on ouvre sa conversation
   $('frQ').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
-    const a=$('frRow').querySelectorAll('.fr-names .fr');if(a.length===1)location.href=a[0].href});
+    const a=$('frRow').querySelectorAll('.fr-names .fr');if(a.length===1)openFriend(decodeURIComponent((a[0].getAttribute('href').match(/ecrire=([^&]+)/)||[])[1]||''))});
   /* « X t'a ajouté » : reçu ici aussi (mêmes clés que la messagerie) */
   async function requests(){
     const dev=myDev();
@@ -2170,12 +2394,25 @@ const friends=(()=>{
       if(ch){localStorage.setItem('ct_list',JSON.stringify(ct));localStorage.setItem('ct_reqseen',JSON.stringify(seen))}
     }catch(e){}
   }
+  // chaque appareil publie à quel compte Alami il appartient : mes amis peuvent ainsi ouvrir mes souvenirs (et moi les leurs)
+  let uids={};
+  async function publishMe(){const uid=A.uid&&A.uid(),dev=myDev();if(!uid||!okDev(dev))return;
+    const tag=dev+'>'+uid;try{if(sessionStorage.getItem('alami-uidpub')===tag)return}catch(e){}
+    try{const r=await fetch(REST+'?on_conflict=kind,key',{method:'POST',cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify([{kind:'alamiu',key:dev,data:{u:String(uid),t:Date.now()},updated_at:new Date().toISOString()}])});
+      if(r.ok)try{sessionStorage.setItem('alami-uidpub',tag)}catch(e){}}catch(e){}}
+  function uidOf(k,c){if(uids[k])return uids[k];
+    // pas encore publié : on cherche un membre d'Alami qui porte exactement le même nom
+    const n=fnorm(ctName(c||{}));const m=(typeof users!=='undefined'?users:[]).filter(u=>fnorm(fullName(u))===n||fnorm(fullName(u)).slice(0,20)===n);
+    return m.length===1?m[0].id:null}
   async function poll(){
-    await requests();
+    await requests();publishMe();
     const ct=lsJ('ct_list',{}),ids=Object.keys(ct).filter(okDev);
     if(ids.length){
       try{const r=await fetch(REST+'?kind=eq.pres&key=in.('+ids.join(',')+')&select=key,data&limit=500',{headers:{apikey:KEY},cache:'no-store'});
         if(r.ok){const now=Date.now(),o={};for(const x of await r.json())if(x.data&&now-Number(x.data.t)<90000)o[x.key]=1;online=o}}catch(e){}
+      try{const r=await fetch(REST+'?kind=eq.alamiu&key=in.('+ids.join(',')+')&select=key,data&limit=500',{headers:{apikey:KEY},cache:'no-store'});
+        if(r.ok)for(const x of await r.json()){const u=x.data?.u;if(typeof u==='string'&&u.length<80)uids[x.key]=u}}catch(e){}
       const miss=ids.filter(k=>!avs[k]);
       if(miss.length)try{const r=await fetch(REST+'?kind=eq.avatar&key=in.('+miss.join(',')+')&select=key,data&limit=500',{headers:{apikey:KEY},cache:'no-store'});
         if(r.ok)for(const x of await r.json()){const a=x.data?.a;if(typeof a==='string'&&/^data:image\/(png|jpe?g|webp);base64,/.test(a)&&a.length<40000)avs[x.key]=a}}catch(e){}
@@ -2291,11 +2528,12 @@ window.alamiUnreadBy=()=>unread.by;
 renderCats();renderSources();
 (async()=>{
   $('feed').innerHTML='<div class="card empty">Chargement du fil…</div>';
-  await loadUsers();
-  const id=A.uid(),u=id&&U(id);
-  if(u)setMe(u);else $('join').hidden=false;
-  await load();
-  await loadNews();compose();
+  // chaque étape est isolée : si l'une échoue, les autres s'affichent quand même (plus jamais bloqué sur « Chargement du fil… »)
+  try{await loadUsers()}catch(e){}
+  try{const id=A.uid(),u=id&&U(id);if(u)setMe(u);else $('join').hidden=false}catch(e){}
+  try{await load()}catch(e){}
+  try{await loadNews()}catch(e){}
+  compose();
 })();
 setInterval(async()=>{await loadUsers();await loadNews();if(!txt.value&&document.activeElement?.tagName!=='INPUT')load()},120000);
 }

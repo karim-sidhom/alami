@@ -112,11 +112,23 @@
         listEl.appendChild(item);
       });
     }
+    var wTry = null, wTryIdx = 0;
+    function secureUrls(u) {
+      if (/^https:/i.test(u)) return [u];
+      var m = /^http:\/\/([^\/:]+)(:\d+)?(\/.*)?$/i.exec(u); if (!m) return [u];
+      var host = m[1], port = m[2] || '', path = m[3] || '/', out = [];
+      if (/tanitweb\.com$/i.test(host) && host.indexOf('rtstream') === 0) out.push('https://radio.radiotunisienne.tn' + path);
+      if (/mosaiquefm\.net$/i.test(host)) out.push('https://radio.mosaiquefm.net' + path);
+      out.push('https://' + host + path, 'https://' + host + port + path);
+      return out.filter(function (v, i) { return out.indexOf(v) === i; });
+    }
     function playStation(idx) {
       var st = currentStations[idx]; if (!st) return;
       var url = st.url_resolved || st.url; if (!url) return;
       api.pauseAll('world');
-      currentPlayingIdx = idx; wAudio.src = url; wAudio.load();
+      // site en https : un son en http:// est bloqué par le navigateur. On essaie les adresses sécurisées (vérifiées le 14/12/2026)
+      wTry = secureUrls(url); wTryIdx = 0;
+      currentPlayingIdx = idx; wAudio.src = wTry[0]; wAudio.load();
       var p = wAudio.play(); isPlaying = true;
       playerBar.style.display = 'flex'; playerToggle.textContent = '⏸️'; nowPlayingEl.textContent = '📻 ' + (st.name || '');
       if (p && p.catch) p.catch(function () { isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة'; });
@@ -126,7 +138,7 @@
       if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; }
       else { api.pauseAll('world'); var p = wAudio.play(); isPlaying = true; playerToggle.textContent = '⏸️'; if (p && p.catch) p.catch(function () {}); }
     });
-    wAudio.addEventListener('error', function () { isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة، جرّب إذاعة أخرى'; });
+    wAudio.addEventListener('error', function () { if (wTry && ++wTryIdx < wTry.length) { wAudio.src = wTry[wTryIdx]; wAudio.load(); var q = wAudio.play(); if (q && q.catch) q.catch(function () {}); return; } isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة، جرّب إذاعة أخرى'; });
     stoppers.world = function () { if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; } };
     function codeToFlag(cc) { if (!cc || cc.length !== 2) return ''; var A = 0x1F1E6; cc = cc.toUpperCase(); return String.fromCodePoint(A + cc.charCodeAt(0) - 65) + String.fromCodePoint(A + cc.charCodeAt(1) - 65); }
     function mapStation(s) { return { name: s.name, url: s.url, url_resolved: s.url_resolved, favicon: s.favicon, country: s.country, countrycode: s.countrycode, bitrate: s.bitrate, countryFlag: s.countrycode ? codeToFlag(s.countrycode) : '' }; }

@@ -1,0 +1,38 @@
+COMPTE KIEDA : EMPREINTE OU SCHÉMA
+==================================
+
+A. Réglages dans Supabase (une seule fois)
+------------------------------------------
+1. Authentication > Sign In / Providers > Email
+   - laisser "Email" activé
+   - DÉSACTIVER "Confirm email"  -> Save
+   (aucun e-mail n'est jamais envoyé : l'adresse identifiant@compte.kieda.online est technique et invisible)
+
+2. Authentication > Passkeys
+   - activer "Enable Passkey authentication"
+   - Relying Party Display Name : Kieda
+   - Relying Party ID           : kieda.online      (NE PLUS JAMAIS LE CHANGER : toutes les empreintes deviendraient inutilisables)
+   - Relying Party Origins (10 maximum, séparées par des virgules) :
+     https://alami.kieda.online,https://kieda.online,https://quitari.kieda.online,https://farhoum.kieda.online,https://salati.kieda.online
+   -> Save
+
+3. Authentication > URL Configuration
+   - Site URL : https://alami.kieda.online
+
+B. Hébergement
+--------------
+L'empreinte marche UNIQUEMENT sur kieda.online et ses sous-domaines (règle des navigateurs).
+Sur une adresse ...netlify.app, seul le schéma marche.
+-> Dans Netlify : Domain management > Add a domain > alami.kieda.online, puis faire pointer le DNS.
+
+C. Fichiers
+-----------
+kieda-compte.js : le module de compte (le même fichier servira à toutes les applis Kieda).
+Dans une autre appli Kieda, il suffit de :
+  <script src="kieda-compte.js"></script>
+  <script>KiedaCompte.mount(document.querySelector('header'));</script>
+
+D. Ce qui reste à faire
+-----------------------
+- Récupération par amis de confiance (si on perd son téléphone ET oublie son schéma).
+- Protection de la base (qui peut écrire quoi), comme convenu : à la fin.

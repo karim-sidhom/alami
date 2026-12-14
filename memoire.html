@@ -9,8 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Retrouver la mémoire</title>
 <style>
-:root{--bg:#faf7f2;--surface:#fff;--text:#2b2622;--muted:#7a7068;--accent:#c2562d;--line:#e6ded3;--chip:#f3ece2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a18;--surface:#262320;--text:#f1ebe4;--muted:#a79d93;--accent:#ee8a5e;--line:#3a352f;--chip:#322e29;color-scheme:dark}}
+:root{color-scheme:light;--bg:#faf7f2;--surface:#fff;--text:#2b2622;--muted:#7a7068;--accent:#c2562d;--line:#e6ded3;--chip:#f3ece2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#1c1a18;--surface:#262320;--text:#f1ebe4;--muted:#a79d93;--accent:#ee8a5e;--line:#3a352f;--chip:#322e29;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0}
@@ -58,6 +57,7 @@ label{display:block;margin:10px 0 3px;font-size:13px;color:var(--muted)}
 .gal figcaption{padding:4px 8px;font-size:12px;color:var(--muted)}
 .pick{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;margin-bottom:10px}
 .mk{font-size:19px;background:rgba(255,255,255,.92);border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.ro-bar{margin:-4px 0 12px;padding:8px 12px;border-radius:10px;background:#132f7a;color:#f3d68c;font-weight:700;border:1px solid #d9b45a}
 .notice{background:var(--chip);padding:8px 10px;border-radius:10px;margin-bottom:10px;font-size:13px}
 /* Leaflet minimal */
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-layer{position:absolute;left:0;top:0}
@@ -101,6 +101,11 @@ const QS=[
  {k:'other',i:'⭐',t:'Un autre lieu important'}
 ];
 const S={places:[],media:[],people:[],psel:null,patient:{},view:'list',sel:null,pick:null,pend:null};
+/* Lecture seule : ouvert depuis « Mes amis » d'Alami (…&lecture=1). On peut tout regarder (carte, lieux, photos, proches, film),
+   mais aucun bouton ni champ ne permet de modifier, et toute écriture est bloquée dans la page. */
+const RO=(()=>{try{return new URLSearchParams(location.search).get('lecture')==='1'}catch(e){return false}})();
+const WRITE=new Set(['place','save','upload','wadd','padd','psave','gsearch','gpick']);
+if(RO)document.documentElement.classList.add('ro');
 let db=null,assets=null,author='';
 try{author=localStorage.getItem('mem_author')||''}catch(e){}
 const $=s=>document.querySelector(s);
@@ -114,7 +119,7 @@ let sat=true;
 $('#sat').onclick=()=>{sat=!sat;if(sat){map.removeLayer(PLAN);SAT.addTo(map);$('#sat').textContent='🗺️ Plan'}else{map.removeLayer(SAT);PLAN.addTo(map);$('#sat').textContent='🛰️ Satellite'}};
 const layer=L.layerGroup().addTo(map);
 map.on('click',e=>{
-  if(!S.pick)return;
+  if(RO||!S.pick)return;
   S.pend={lat:e.latlng.lat,lng:e.latlng.lng};S.view='form';document.body.classList.remove('picking');render();
 });
 
@@ -138,6 +143,7 @@ function period(p){return p.from?(p.to&&p.to!==p.from?`${p.from} – ${p.to}`:`$
 function render(){
   const P=$('#panel');
   $('#who').textContent=S.patient.name?'Les souvenirs de '+S.patient.name:'';
+  if(RO)return renderRO(P);
   const notice=db?'':'<div class="notice">Mode local : les souvenirs sont enregistrés sur cet appareil (dans ce navigateur), mais pas partagés avec les proches.</div>';
   if(S.view==='people'||S.view==='pform'||S.view==='pdetail')return renderPeople(P);
   if(S.view==='form'){
@@ -181,6 +187,7 @@ function render(){
 $('#panel').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a;
+  if(RO&&WRITE.has(a))return;   // lecture seule
   if(a==='place'){S.pt='';S.pick=b.dataset.k;S.view='list';document.body.classList.add('picking');render()}
   else if(a==='cancel'){S.pick=null;S.pend=null;S.view='list';document.body.classList.remove('picking');render()}
   else if(a==='back'){S.view='list';render()}
@@ -238,6 +245,7 @@ $('#panel').addEventListener('click',async e=>{
 });
 $('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gq'){e.preventDefault();document.querySelector('[data-a=gsearch]').click()}});
 $('#panel').addEventListener('change',async e=>{
+  if(RO)return;   // lecture seule
   if(e.target.id==='pn'||e.target.id==='pb'||e.target.id==='pc'){
     S.patient={name:$('#pn').value.trim(),birth:$('#pb').value,country:$('#pc').value};
     $('#who').textContent=S.patient.name?'Les souvenirs de '+S.patient.name:'';
@@ -263,7 +271,7 @@ const IDB={
  async get(k){const d=await this.open();return new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})},
  async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 };
-async function persist(){if(db)return;try{await IDB.set('places',S.places);await IDB.set('patient',S.patient);await IDB.set('people',S.people);await IDB.set('media',S.media.map(m=>{if(!m.blob)return m;const{url,...r}=m;return r}))}catch(e){}}
+async function persist(){if(db||RO)return;try{await IDB.set('places',S.places);await IDB.set('patient',S.patient);await IDB.set('people',S.people);await IDB.set('media',S.media.map(m=>{if(!m.blob)return m;const{url,...r}=m;return r}))}catch(e){}}
 async function loadLocal(){try{S.places=(await IDB.get('places'))||[];S.patient=(await IDB.get('patient'))||{};S.people=(await IDB.get('people'))||[];S.media=((await IDB.get('media'))||[]).map(m=>({...m,url:m.blob?URL.createObjectURL(m.blob):(m.url||'')}));drawMarkers();render()}catch(e){}}
 /* ===== Faits de chaque année : [monde, Tunisie, France] ===== */
 const EV={
@@ -373,6 +381,31 @@ async function attach(files,t){
     }catch(err){alert('Envoi impossible : '+(err.message||err.code||'erreur'));return false}
   }
   if(!db)persist();return true}
+/* ===== Lecture seule : mêmes souvenirs, sans rien pour modifier ===== */
+function renderRO(P){
+  const head='<div class="ro-bar">📖 Lecture seule'+(S.patient.name?' · les souvenirs de '+esc(S.patient.name):'')+'</div>';
+  if(S.view==='detail'){
+    const p=S.places.find(x=>x.id===S.sel);if(!p){S.view='list';return renderRO(P)}
+    const q=qOf(p.q),ms=S.media.filter(m=>m.placeId===p.id).sort((a,b)=>a.ts-b.ts);
+    P.innerHTML=head+`<button data-a="back">← Parcours</button>
+    <h2 style="margin-top:12px">${q.i} ${esc(p.title||q.t)}</h2><div class="muted">${esc(q.t)}</div>
+    <div class="muted">${esc(period(p))} ${ageTxt(p)?'· '+esc(ageTxt(p)):''}</div>
+    ${p.note?`<p>${esc(p.note)}</p>`:''}${yearsHtml(p)}${peopleChips(p)}${p.info?`<div class="notice" style="margin-top:8px"><b>Détails du lieu</b><br>${esc(p.info)}</div>`:''}
+    <hr style="border:0;border-top:1px solid var(--line)"><b>Photos et vidéos (${ms.length})</b>${galHtml(ms)}`;return}
+  if(S.view==='pdetail'){
+    const x=S.people.find(y=>y.id===S.psel);if(!x){S.view='people';return renderRO(P)}
+    const pl=S.places.find(p=>p.id===x.placeId),ms=S.media.filter(m=>m.personId===x.id).sort((a,b)=>a.ts-b.ts),per=x.from?(x.to&&x.to!==x.from?`${x.from} – ${x.to}`:`${x.from}`):'';
+    P.innerHTML=head+`<button data-a="tab" data-t="people">← Proches</button><h2 style="margin-top:12px">👤 ${esc(pname(x))}</h2>
+    <div class="muted">${esc(x.rel||'')}${per?' · '+esc(per):''}</div>${pl?`<span class="pl" data-a="open" data-id="${pl.id}">📍 ${esc(pl.title||qOf(pl.q).t)}</span>`:''}
+    ${x.note?`<p>${esc(x.note)}</p>`:''}<hr style="border:0;border-top:1px solid var(--line)"><b>Photos et vidéos (${ms.length})</b>${galHtml(ms)}`;return}
+  if(S.view==='people'){
+    P.innerHTML=head+tabs('people')+(S.people.length?S.people.map(x=>{const m=S.media.find(m=>m.personId===x.id&&m.kind==='photo'),u=m?(m.url||'/_blob/'+m.assetId):'';return `<div class="q" data-a="popen" data-id="${x.id}" style="cursor:pointer"><div class="row">${u?`<img src="${esc(u)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover">`:'<div style="width:48px;height:48px;border-radius:50%;background:var(--chip);text-align:center;line-height:48px">👤</div>'}<div><b>${esc(pname(x))}</b><div class="muted">${esc(x.rel||'')}${x.from?' · '+esc(x.from):''}</div></div></div></div>`}).join(''):'<p class="muted" style="margin-top:12px">Aucune fiche de proche.</p>');return}
+  const b=parseInt(S.patient.birth),ctry={tn:'Tunisie',fr:'France'}[S.patient.country]||'';
+  const qs=QS.map(q=>({q,ps:S.places.filter(p=>p.q===q.k)})).filter(x=>x.ps.length);
+  P.innerHTML=head+tabs('list')+`<h2>Le parcours de vie${S.patient.name?' de '+esc(S.patient.name):''}</h2>
+  <div class="muted" style="margin-bottom:8px">${b?'Né(e) en '+b:''}${b&&ctry?' · ':''}${esc(ctry)}</div>
+  ${qs.length?qs.map(({q,ps})=>`<div class="q"><div class="lbl">${q.i} ${esc(q.t)}</div>${ps.map(p=>`<span class="pl" data-a="open" data-id="${p.id}">${esc(p.title||'Lieu')}${S.media.filter(m=>m.placeId===p.id).length?' · '+S.media.filter(m=>m.placeId===p.id).length+' 📷':''}</span>`).join('')}</div>`).join(''):'<p class="muted">Aucun lieu dans ce parcours pour l’instant.</p>'}`;
+}
 /* ===== Fiches des proches ===== */
 const REL=['Mari','Épouse','Fils','Fille','Père','Mère','Frère','Sœur','Grand-père','Grand-mère','Oncle','Tante','Cousin','Cousine','Ami','Amie','Collègue','Voisin','Voisine','Autre'];
 const pname=x=>[x.first,x.last].filter(Boolean).join(' ');
