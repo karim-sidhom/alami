@@ -96,18 +96,35 @@
     }
     function setStatus(txt) { statusEl.textContent = txt; }
     function safe(u) { return /^https?:\/\//.test(u || '') ? u : ''; }
+    /* radios déjà essayées sur ce téléphone : celles qui marchent montent, celles qui ne marchent pas descendent */
+    var RK = 'alami-radio-ok', RB = 'alami-radio-bad', rOk = {}, rBad = {};
+    try { rOk = JSON.parse(localStorage.getItem(RK) || '{}') || {}; rBad = JSON.parse(localStorage.getItem(RB) || '{}') || {}; } catch (e) {}
+    function keyOf(st) { return st.url_resolved || st.url || ''; }
+    function remember(st, good) {
+      var k = keyOf(st); if (!k) return;
+      if (good) { rOk[k] = Date.now(); delete rBad[k]; } else { rBad[k] = Date.now(); delete rOk[k]; }
+      try { localStorage.setItem(RK, JSON.stringify(rOk)); localStorage.setItem(RB, JSON.stringify(rBad)); } catch (e) {}
+    }
+    function isBad(st) { var t = rBad[keyOf(st)]; return !!t && Date.now() - t < 7 * 864e5; }   // on réessaie au bout de 7 jours
+    function rank(st) { return isBad(st) ? 3 : rOk[keyOf(st)] ? 0 : /^https:/i.test(keyOf(st)) ? 1 : 2; }
+    function sortStations(list) {
+      return list.map(function (s, i) { return { s: s, i: i }; })
+        .sort(function (a, b) { return rank(a.s) - rank(b.s) || a.i - b.i; }).map(function (x) { return x.s; });
+    }
     function renderStations(stations) {
       currentStations = stations; listEl.innerHTML = '';
       if (!stations.length) { setStatus('لا توجد نتائج'); return; }
-      setStatus(stations.length + ' إذاعة');
+      var bad = stations.filter(isBad).length;
+      setStatus(stations.length + ' إذاعة' + (bad ? ' · ' + bad + ' ❌ لا تعمل (في الأسفل)' : ''));
       stations.forEach(function (st, idx) {
-        var item = document.createElement('div');
+        var item = document.createElement('div'), b = isBad(st);
         item.className = 'world-radio-item' + (idx === currentPlayingIdx ? ' playing' : '');
+        if (b) item.style.opacity = '.45';
         var fav = safe(st.favicon);
         item.innerHTML = (fav ? '<img class="wr-fav" src="' + esc(fav) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<div class="wr-fav"></div>') +
           '<div class="wr-info"><div class="wr-name" data-notr>' + esc(st.name || '—') + '</div>' +
-          '<div class="wr-meta">' + esc((st.countryFlag || '') + (st.country ? ' ' + st.country : '') + (st.bitrate ? ' · ' + st.bitrate + 'kbps' : '')) + '</div></div>' +
-          '<div class="wr-play">' + (idx === currentPlayingIdx && isPlaying ? '🔊' : '▶️') + '</div>';
+          '<div class="wr-meta">' + esc((st.countryFlag || '') + (st.country ? ' ' + st.country : '') + (st.bitrate ? ' · ' + st.bitrate + 'kbps' : '')) + (b ? ' · ❌ لا تعمل' : rOk[keyOf(st)] ? ' · ✅' : '') + '</div></div>' +
+          '<div class="wr-play">' + (idx === currentPlayingIdx && isPlaying ? '🔊' : b ? '❌' : '▶️') + '</div>';
         item.addEventListener('click', function () { playStation(idx); });
         listEl.appendChild(item);
       });
@@ -122,32 +139,91 @@
       out.push('https://' + host + path, 'https://' + host + port + path);
       return out.filter(function (v, i) { return out.indexOf(v) === i; });
     }
+    /* HLS (.m3u8) : lu nativement sur iPhone ; ailleurs avec hls.js, chargé seulement quand il faut */
+    var hlsLib = null, hls = null, waitT = null, curSt = null;
+    function loadHls() {
+      if (window.Hls) return Promise.resolve(window.Hls);
+      return hlsLib || (hlsLib = new Promise(function (res, rej) {
+        var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+        sc.onload = function () { window.Hls ? res(window.Hls) : rej(new Error('hls')); }; sc.onerror = rej; document.head.appendChild(sc);
+      }));
+    }
+    function isHls(u, st) { return /\.m3u8(\?|$)/i.test(u) || (st && st.hls); }
+    function killHls() { if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } }
+    /* on essaie toutes les adresses EN MÊME TEMPS : la première qui donne du son gagne ;
+       si aucune ne répond en 6 secondes → « pas disponible » tout de suite */
+    var probes = [], race = 0;
+    function stopProbes() { probes.forEach(function (a) { try { a.removeAttribute('src'); a.load(); } catch (e) {} }); probes = []; }
+    function start(urls) {
+      var my = ++race, done = false;
+      killHls(); stopProbes(); clearTimeout(waitT);
+      function direct(u) {   // une seule adresse (le cas le plus courant) : lecture directe, erreur = réponse immédiate
+        if (isHls(u, curSt) && !wAudio.canPlayType('application/vnd.apple.mpegurl')) { playHls(u, my); return; }
+        // 8 s sans réponse → pas disponible ; si la radio a commencé à répondre, on lui laisse 7 s de plus
+        waitT = setTimeout(function () { if (my !== race || wAudio.currentTime >= 0.2) return; if (wAudio.readyState >= 1 || wAudio.buffered.length) waitT = setTimeout(function () { if (my === race && wAudio.currentTime < 0.2) fail(my); }, 7000); else fail(my); }, 8000);
+        wAudio.src = u; var p = wAudio.play(); if (p && p.catch) p.catch(function (e) { if (my === race && (!e || e.name !== 'AbortError')) fail(my); });
+      }
+      if (urls.length === 1) { direct(urls[0]); return; }
+      // plusieurs adresses possibles : toutes essayées en même temps (son coupé), la première qui joue gagne
+      var left = urls.length;
+      function win(u) { if (done || my !== race) return; done = true; clearTimeout(waitT); stopProbes(); direct(u); }
+      function lose() { if (!done && my === race && --left <= 0) { done = true; clearTimeout(waitT); fail(my); } }
+      waitT = setTimeout(function () {
+        if (done || my !== race) return;
+        if (probes.some(function (a) { return a.readyState >= 1 || a.buffered.length; })) { waitT = setTimeout(function () { if (!done && my === race) { done = true; stopProbes(); fail(my); } }, 7000); return; }
+        done = true; stopProbes(); fail(my);
+      }, 8000);
+      urls.forEach(function (u) {
+        if (isHls(u, curSt)) { win(u); return; }
+        var a = new Audio(); a.muted = true; a.preload = 'auto'; probes.push(a);
+        a.addEventListener('playing', function () { win(u); }, { once: true });
+        a.addEventListener('error', lose, { once: true });
+        a.src = u; var q = a.play(); if (q && q.catch) q.catch(function (e) { if (!e || e.name !== 'AbortError') lose(); });
+      });
+    }
+    function playHls(u, my) {
+      clearTimeout(waitT); waitT = setTimeout(function () { if (my === race && wAudio.currentTime < 0.2) fail(my); }, 8000);
+      loadHls().then(function (H) {
+        if (my !== race) return; if (!H.isSupported()) { fail(my); return; }
+        hls = new H({ lowLatencyMode: false }); hls.loadSource(u); hls.attachMedia(wAudio);
+        hls.on(H.Events.MANIFEST_PARSED, function () { var q = wAudio.play(); if (q && q.catch) q.catch(function () {}); });
+        hls.on(H.Events.ERROR, function (e, d) { if (d && d.fatal && my === race) fail(my); });
+      }).catch(function () { if (my === race) fail(my); });
+    }
+    function fail(my) {
+      if (my !== undefined && my !== race) return;
+      clearTimeout(waitT); stopProbes(); killHls(); isPlaying = false; playerToggle.textContent = '▶️';
+      nowPlayingEl.textContent = '❌ ' + (curSt && curSt.name ? curSt.name + ' : ' : '') + 'غير متاحة، جرّب إذاعة أخرى';
+      if (curSt) { remember(curSt, false); renderStations(currentStations); }
+    }
     function playStation(idx) {
       var st = currentStations[idx]; if (!st) return;
       var url = st.url_resolved || st.url; if (!url) return;
-      api.pauseAll('world');
-      // site en https : un son en http:// est bloqué par le navigateur. On essaie les adresses sécurisées (vérifiées le 14/12/2026)
-      wTry = secureUrls(url); wTryIdx = 0;
-      currentPlayingIdx = idx; wAudio.src = wTry[0]; wAudio.load();
-      var p = wAudio.play(); isPlaying = true;
-      playerBar.style.display = 'flex'; playerToggle.textContent = '⏸️'; nowPlayingEl.textContent = '📻 ' + (st.name || '');
-      if (p && p.catch) p.catch(function () { isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة'; });
+      api.pauseAll('world'); try { wAudio.pause(); } catch (e) {}
+      // site en https : un son en http:// est bloqué par le navigateur ; on essaie les adresses sécurisées
+      curSt = st; currentPlayingIdx = idx; isPlaying = true;
+      playerBar.style.display = 'flex'; playerToggle.textContent = '⏸️'; nowPlayingEl.textContent = '⏳ ' + (st.name || '');
+      start(secureUrls(url));
       renderStations(currentStations);
     }
+    wAudio.addEventListener('playing', function () {
+      clearTimeout(waitT);
+      if (curSt) { nowPlayingEl.textContent = '📻 ' + (curSt.name || ''); if (!rOk[keyOf(curSt)]) { remember(curSt, true); } }
+    });
     playerToggle.addEventListener('click', function () {
       if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; }
       else { api.pauseAll('world'); var p = wAudio.play(); isPlaying = true; playerToggle.textContent = '⏸️'; if (p && p.catch) p.catch(function () {}); }
     });
-    wAudio.addEventListener('error', function () { if (wTry && ++wTryIdx < wTry.length) { wAudio.src = wTry[wTryIdx]; wAudio.load(); var q = wAudio.play(); if (q && q.catch) q.catch(function () {}); return; } isPlaying = false; playerToggle.textContent = '▶️'; nowPlayingEl.textContent = 'تعذّر تشغيل هذه الإذاعة، جرّب إذاعة أخرى'; });
-    stoppers.world = function () { if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; } };
+    wAudio.addEventListener('error', function () { if (isPlaying && !hls && wAudio.getAttribute('src')) fail(); });
+    stoppers.world = function () { race++; clearTimeout(waitT); stopProbes(); killHls(); if (isPlaying) { wAudio.pause(); isPlaying = false; playerToggle.textContent = '▶️'; } };
     function codeToFlag(cc) { if (!cc || cc.length !== 2) return ''; var A = 0x1F1E6; cc = cc.toUpperCase(); return String.fromCodePoint(A + cc.charCodeAt(0) - 65) + String.fromCodePoint(A + cc.charCodeAt(1) - 65); }
-    function mapStation(s) { return { name: s.name, url: s.url, url_resolved: s.url_resolved, favicon: s.favicon, country: s.country, countrycode: s.countrycode, bitrate: s.bitrate, countryFlag: s.countrycode ? codeToFlag(s.countrycode) : '' }; }
+    function mapStation(s) { return { name: s.name, url: s.url, url_resolved: s.url_resolved, favicon: s.favicon, country: s.country, countrycode: s.countrycode, bitrate: s.bitrate, hls: s.hls === 1, countryFlag: s.countrycode ? codeToFlag(s.countrycode) : '' }; }
     // règle reprise de Qitari : Israël exclu des pays et des radios
     function excludeIsrael(st) { return (st || []).filter(function (s) { return s.countrycode !== 'IL' && s.country !== 'Israel'; }); }
     function loadTunisia() {
       setStatus('جاري تحميل إذاعات تونس...'); listEl.innerHTML = '';
       apiFetch('/json/stations/bycountrycodeexact/TN?hidebroken=true&order=clickcount&reverse=true&limit=150')
-        .then(function (d) { var s = (d || []).map(mapStation); if (!s.length) { setStatus('لم يتم العثور على إذاعات تونسية حالياً'); return; } renderStations(s); })
+        .then(function (d) { var s = (d || []).map(mapStation); if (!s.length) { setStatus('لم يتم العثور على إذاعات تونسية حالياً'); return; } currentPlayingIdx = -1; renderStations(sortStations(s)); })
         .catch(function () { setStatus('تعذّر الاتصال بخدمة الإذاعات، تحقق من الإنترنت'); });
     }
     function loadCountries() {
@@ -166,14 +242,14 @@
     function loadByCountry(name) {
       setStatus('جاري تحميل إذاعات ' + name + '...'); listEl.innerHTML = '';
       apiFetch('/json/stations/bycountry/' + encodeURIComponent(name) + '?hidebroken=true&order=clickcount&reverse=true&limit=200')
-        .then(function (d) { var s = excludeIsrael((d || []).map(mapStation)); if (!s.length) { setStatus('لا توجد إذاعات لهذه الدولة'); return; } renderStations(s); })
+        .then(function (d) { var s = excludeIsrael((d || []).map(mapStation)); if (!s.length) { setStatus('لا توجد إذاعات لهذه الدولة'); return; } currentPlayingIdx = -1; renderStations(sortStations(s)); })
         .catch(function () { setStatus('تعذّر الاتصال بخدمة الإذاعات'); });
     }
     function searchStations(term) {
       if (!term) { renderStations(currentStations); return; }
       setStatus('جاري البحث...');
       apiFetch('/json/stations/search?name=' + encodeURIComponent(term) + '&hidebroken=true&order=clickcount&reverse=true&limit=100')
-        .then(function (d) { renderStations(excludeIsrael((d || []).map(mapStation))); })
+        .then(function (d) { currentPlayingIdx = -1; renderStations(sortStations(excludeIsrael((d || []).map(mapStation)))); })
         .catch(function () { setStatus('تعذّر البحث'); });
     }
     var deb = null;

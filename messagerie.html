@@ -388,6 +388,7 @@ button{font-family:inherit}
   <div id="qmRfrom"></div><div id="qmRsec"></div><div id="qmRtx"></div>
   <img id="qmRimg" alt=""><video id="qmRvid" controls playsinline></video><audio id="qmRaud" controls></audio>
   <a id="qmRfile" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg><span id="qmRfname"></span><b>⬇️ Ouvrir</b></a>
+  <button id="qmCall" type="button" style="display:none;width:100%;margin-top:8px;background:#1fb35a;color:#fff">📞 Rappeler · معاودة الاتصال</button>
   <button id="qmOk">OK</button>
 </div></div>
 
@@ -1400,7 +1401,21 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   /* message lu dans la fenêtre (OK) : il ne compte plus comme non lu, ici et dans Alami */
   var curShown=null;
   function hSeenOne(id){ return hTx('readwrite',function(os){ var g=os.get(id); g.onsuccess=function(){ var m=g.result; if(m&&!m.seen){ m.seen=true; os.put(m); } }; }).then(hBadge).catch(function(){}); }
+  /* appel sans réponse → « appel manqué » déposé dans la boîte aux lettres de la personne */
+  window.sendMissed=async function(to,video,sid){
+    try{
+      if(!to||!pairName) return;
+      var dd={t:Date.now(),id:Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''),from:pairName,
+        text:(video?'🎥 Appel vidéo manqué':'📞 Appel manqué')+' · مكالمة فائتة',missed:{v:video?1:0,dev:DEV,sid:String(sid||'')}};
+      var pk=E2E.ok()?await E2E.peerKey(to,true):'', payload=pk?await E2E.encMsg(to,pk,dd):dd;
+      await fetch(REST+'?on_conflict=kind,key',{method:'POST',headers:Object.assign({Prefer:'resolution=merge-duplicates,return=minimal'},HJ),
+        body:JSON.stringify([{kind:'msg',key:to+'.'+dd.id,data:payload,updated_at:new Date().toISOString()}])});
+    }catch(e){}
+  };
   function show(d){
+    var qc=$('qmCall'), mdev=d.missed?((d.__e2e&&d.__e2e.dev)||d.missed.dev):'';
+    if(mdev&&/^[A-Za-z0-9_-]{3,40}$/.test(String(mdev))&&window.vcCall){ qc.style.display='block'; qc.onclick=function(){ $('qmRecv').style.display='none'; window.vcCall(mdev,d.from||'',pairName,!!d.missed.v); }; }
+    else qc.style.display='none';
     curShown=d;
     $('qmRfrom').textContent=d.from?('👤 '+d.from):'';
     var rs=$('qmRsec'), es=d.__e2e&&d.__e2e.state;
@@ -1408,7 +1423,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
     else if(es==='changed'){ rs.className='sec-warn'; rs.textContent='⚠️ La clé de sécurité de '+(d.from||'cette personne')+' a changé – vérifiez-la · تغيّر المفتاح'; }
     else { rs.className='sec-ok'; rs.textContent=(es==='verified'?'🔒 Chiffré de bout en bout ✅':'🔒 Chiffré de bout en bout')+' · مشفّر'; }
     var df=(d.file&&d.file.data)?d.file:null;
-    $('qmRtx').textContent=(d.video?'🎥 ':d.photo?'📷 ':d.audio?'🎤 ':df?'📎 ':'✉️ ')+(((d.photo&&d.text==='📷 Photo')||(d.video&&d.text==='🎥 Vidéo')||(df&&d.text==='📎 '+df.name))?'':(d.text||''));
+    $('qmRtx').textContent=(d.missed?'':d.video?'🎥 ':d.photo?'📷 ':d.audio?'🎤 ':df?'📎 ':'✉️ ')+(((d.photo&&d.text==='📷 Photo')||(d.video&&d.text==='🎥 Vidéo')||(df&&d.text==='📎 '+df.name))?'':(d.text||''));
     var rf=$('qmRfile');
     if(df){
       var fname=String(df.name||'fichier'), furl=dataToFileUrl(df.data,df.type);
@@ -1441,6 +1456,11 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
       catch(err){ markSeen(oid); queue.push({text:'⚠️ Message chiffré illisible (falsifié, ou navigateur trop ancien) · رسالة مشفّرة غير قابلة للقراءة',__e2e:{state:'bad'}}); return; } }
     markSeen(oid);
     if(!(d.text||d.audio||d.photo||d.video||d.file)) return;
+    if(d.missed){ var md=(d.__e2e&&d.__e2e.dev)||d.missed.dev, csid=String(d.missed.sid||('m'+d.id)).replace(/[^A-Za-z0-9_-]/g,'').slice(0,40)||('m'+d.id);
+      /* déjà vu sonner (j'étais connecté) → pas de doublon */
+      var had=null; try{ had=await hTx('readonly',function(os){ return os.get('c_'+csid); }); }catch(e){}
+      if(had) return;
+      if(window.qHistCall) window.qHistCall({sid:csid,t:Number(d.t),dir:'in',who:d.from||'',dev:md,video:!!d.missed.v,status:'missed'}); queue.push(d); return; }
     var sdv=d.__e2e&&d.__e2e.dev; hSave(d,'in',d.from||'',sdv); queue.push(d);
   }
   /* boîte aux lettres : tous les messages reçus pendant que j'étais hors ligne (gardés 30 jours) */
@@ -1801,6 +1821,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
       else if(S.role==='callee'){ st=S.byMe?'declined':(S.acc?'failed':'missed'); }
       else { st=/refus/i.test(m)?'declined':/Occup/i.test(m)?'busy':/Erreur/i.test(m)?'failed':'noanswer'; }
       window.qHistCall({sid:S.sid,t:S.cs,dir:S.role==='callee'?'in':'out',who:S.name,dev:S.peer,video:!!S.v0,status:st,dur:dur});
+      if(S.role!=='callee'&&(st==='noanswer'||st==='failed')&&window.sendMissed) window.sendMissed(S.peer,!!S.v0,S.sid);
     }catch(e){}
   }
   function cleanup(msg){
