@@ -1600,7 +1600,7 @@ const PHOTO=(()=>{
   // porte d'entrée : sans photo, l'identifiant et la messagerie demandent d'abord la photo, puis s'ouvrent
   let gates=[],pass=false;
   addEventListener('click',e=>{if(pass||has()||e.button||!e.target.closest)return;
-    const t=gates.find(g=>g.contains(e.target))?e.target:e.target.closest('a[href^="messagerie.html"]');if(!t)return;
+    const t=gates.find(g=>g.contains(e.target))?(e.target.closest('button,a')||e.target):e.target.closest('a[href^="messagerie.html"]');if(!t)return;
     e.preventDefault();e.stopImmediatePropagation();ask(()=>{pass=true;try{t.click()}finally{pass=false}})},true);
   addEventListener('online',()=>{if(get('alami-photo-todo'))publish()});
   if(get('alami-photo-todo'))setTimeout(publish,3000);
@@ -1611,6 +1611,13 @@ const PHOTO=(()=>{
 })();
 /* passe l'identité Alami à la messagerie (même nom, même photo, même canal) */
 PHOTO.gate(kbtn);   // le bouton de l'identifiant demande la photo
+/* …et il montre cette photo à la place du petit bonhomme */
+const kface=(()=>{const b=document.getElementById('kcBtn'),vide=b?b.innerHTML:'';let vu='';
+  return()=>{if(!b)return;const p=PHOTO.mine();if(p===vu)return;vu=p;
+    if(!p){b.innerHTML=vide;return}
+    const i=new Image();i.alt='';i.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #d9b45a';
+    i.onload=()=>{if(vu===p)b.replaceChildren(i)};i.onerror=()=>{if(vu===p)b.innerHTML=vide};i.src=p}})();
+kface();addEventListener('alami-photo',kface);addEventListener('storage',kface);addEventListener('pageshow',kface);
 const CANAL='alami';
 async function syncMessagerie(){
   if(!me)return;
@@ -1627,7 +1634,7 @@ async function syncMessagerie(){
   $('msgBtn').href=`messagerie.html?name=${encodeURIComponent(fullName(me).slice(0,20))}`;
   friends.refresh();
 }
-function setMe(u){me=u;if(!('photo0' in u))u.photo0=u.photo||'';u.photo=PHOTO.own(u)||u.photo0;const n=fullName(u);
+function setMe(u){me=u;if(!('photo0' in u))u.photo0=u.photo||'';u.photo=PHOTO.own(u)||u.photo0;kface();const n=fullName(u);
   $('me').hidden=false;$('me').href='memoire.html?u='+encodeURIComponent(u.id);$('me').innerHTML=av(n,null,u.photo);$('me').title='Mon parcours : '+n;
   $('meav').innerHTML=av(n,null,u.photo);$('join').hidden=true;$('comp').hidden=false;
   $('txt').placeholder=`Quoi de neuf, ${u.first||n} ?`;syncMessagerie();compose()}
