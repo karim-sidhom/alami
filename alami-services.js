@@ -1,0 +1,206 @@
+/* Alami — 📍 services proches : une rue tunisienne la nuit, une enseigne au néon par service, du plus proche au plus loin.
+   Recherche : la même que Farhoum (applications de Kieda + 3 serveurs OpenStreetMap interrogés en même temps).
+   En même temps : lieux-tunisie.json (© contributeurs OpenStreetMap, ODbL ; compléments Overture Maps, CDLA-Permissive-2.0).
+   Ouverte par le bouton « Services proches » (comme les autres rubriques). Tant qu'elle est ouverte, elle suit la personne qui bouge ;
+   dès qu'on la quitte, plus de GPS ni de recherche. */
+(function () {
+  'use strict';
+  var box = document.getElementById('servProches'); if (!box) return;
+  var lang = String((window.AalamiLang && AalamiLang.info && AalamiLang.info.c) || document.documentElement.lang || 'fr').slice(0, 2);
+  var S = {
+    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 100 km', go: 'Y aller', call: 'Appeler', menu: 'Menu', no: 'Menu indisponible pour le moment.', oth: 'Autres', cl: 'Fermer', x: 'Position à confirmer : appelle avant d’y aller', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
+    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 100 كم', go: 'اذهب', call: 'اتصل', menu: 'القائمة', no: 'القائمة غير متوفرة حاليًا.', oth: 'أخرى', cl: 'إغلاق', x: 'الموقع غير مؤكد: اتصل قبل الذهاب', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
+    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 100 km', go: 'Directions', call: 'Call', menu: 'Menu', no: 'Menu unavailable right now.', oth: 'Other', cl: 'Close', x: 'Location to confirm: call before going', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
+    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '100 公里内没有找到', go: '前往', call: '拨打', menu: '菜单', no: '暂无菜单。', oth: '其他', cl: '关闭', x: '位置待确认：请先致电', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
+  }, L = S[lang] ? lang : 'fr', t = S[L];
+  var I = {
+pharmacie:'M16.5 4.300A8.800 8.800 0 1 0 16.500 19.700A8.600 8.600 0 0 1 16.500 4.300z',hopital:'M4 3h16v18H4zM9 8v8M15 8v8M9 12h6',dentiste:'M7 3c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 7-1 3-1.500 4-2 7-.4 3-1 4-2 4-1.500 0-1.500-6-4-6s-2.500 6-4 6c-1 0-1.600-1-2-4-.5-3-1-4-2-7C3 6 4 3 7 3z',
+opticien:'M2.500 14a4 4 0 108 0a4 4 0 10-8 0M13.500 14a4 4 0 108 0a4 4 0 10-8 0M10.500 13q1.500-1.500 3 0M2.600 13L5 6M21.400 13L19 6',veto:'M12 12c-3 0-6 4-5.500 6.500C7 21 10 20 12 20s5 1 5.500-1.500C18 16 15 12 12 12zM4 11a1.600 2.200 0 103 0a1.600 2.200 0 10-3 0M8 6a1.600 2.300 0 103 0a1.600 2.300 0 10-3 0M13 6a1.600 2.300 0 103 0a1.600 2.300 0 10-3 0M17 11a1.600 2.200 0 103 0a1.600 2.200 0 10-3 0',
+dab:'M3 5h18v10H3zM3 8.500h18M8 15v6h8v-6M10.500 18h3',banque:'M3 9l9-6 9 6zM5.500 9v9M10 9v9M14 9v9M18.500 9v9M3 21h18M4 18h16',essence:'M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h12M6.500 7h5v4h-5zM14 12h2a2 2 0 012 2v3a1.500 1.500 0 003 0V9l-3-3',
+mosquee:'M5 21v-8c0-4 7-4 7-8 0 4 7 4 7 8v8zM12 5V2M10 21v-4a2 2 0 014 0v4M3 21h18',resto:'M4 3v5a2.500 2.500 0 005 0V3M6.500 3v18M17 21v-8c-3 0-3-10 0-10z',cafe:'M4 10h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 11h1.500a2.500 2.500 0 010 5H17M8 3q-1.500 2 0 4M12.500 3q-1.500 2 0 4',
+boucher:'M4 12C4 6 11 3 16 5c5 2 6 8 2 10-3 1.500-5 0-7 2-2 3-7 1-7-5zM13 9a2 2 0 104 0a2 2 0 10-4 0',marche:'M2 4h3l3 11h10l3-8H6M8.500 19a1.300 1.300 0 102.600 0a1.300 1.300 0 10-2.600 0M15 19a1.300 1.300 0 102.600 0a1.300 1.300 0 10-2.600 0',hotel:'M3 5v15M3 16h18v4M21 16v-3a3 3 0 00-3-3h-8v6M4.500 12a2 2 0 104 0a2 2 0 10-4 0',
+coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M8.500 7.500L21 18M8.500 16.500L21 6',poste:'M3 5h18v14H3zM3 6l9 7 9-7',mairie:'M4 21V11h16v10zM2.500 21h19M12 11V3l6 2-6 2.500M8 21v-5M12 21v-5M16 21v-5',police:'M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM12 8l1.200 2.600 2.800.3-2.100 1.900.6 2.800L12 14.200 9.500 15.600l.6-2.800L8 10.900l2.800-.3z',tribunal:'M12 3v18M7 21h10M4 7h16M4 7l-2.500 7h5zM20 7l-2.500 7h5z'};
+  // clé, fr, ar, en, zh, couleur, étiquette OpenStreetMap, application à interroger si rien n'est trouvé
+  var C = [
+    ['pharmacie', 'Pharmacie', 'صيدلية', 'Pharmacy', '药店', '#4dffa0', 'amenity=pharmacy', 'saydaliati'], ['cafe', 'Café', 'قهوة', 'Café', '咖啡馆', '#ffb35c', 'amenity=cafe'],
+    ['mosquee', 'Mosquée', 'جامع', 'Mosque', '清真寺', '#7dffb8', 'amenity=place_of_worship', 'salati'], ['dab', 'Distributeur', 'صرّاف', 'ATM', '取款机', '#63d8ff', 'amenity=atm', 'dabi'],
+    ['marche', 'Supermarché', 'سوق', 'Supermarket', '超市', '#ffe066', 'shop=supermarket'], ['coiffeur', 'Coiffeur', 'حلاق', 'Hairdresser', '理发店', '#ff7ab8', 'shop=hairdresser'],
+    ['resto', 'Restaurant', 'مطعم', 'Restaurant', '餐厅', '#ff8a5c', 'amenity=restaurant'], ['banque', 'Banque', 'بنك', 'Bank', '银行', '#8fb4ff', 'amenity=bank'],
+    ['boucher', 'Boucher', 'جزّار', 'Butcher', '肉店', '#ff6b6b', 'shop=butcher'], ['essence', 'Essence', 'محطة وقود', 'Fuel', '加油站', '#ffd24d', 'amenity=fuel', 'mahattati'],
+    ['poste', 'Poste', 'بريد', 'Post office', '邮局', '#ffe066', 'amenity=post_office'], ['dentiste', 'Dentiste', 'طبيب أسنان', 'Dentist', '牙医', '#b8f1ff', 'amenity=dentist'],
+    ['opticien', 'Opticien', 'نظارات', 'Optician', '眼镜店', '#c9a2ff', 'shop=optician'], ['mairie', 'Mairie', 'بلدية', 'Town hall', '市政厅', '#ff9d9d', 'amenity=townhall'],
+    ['police', 'Police', 'شرطة', 'Police', '警察局', '#6aa8ff', 'amenity=police'], ['hotel', 'Hôtel', 'نزل', 'Hotel', '酒店', '#ffc46b', 'tourism=hotel'],
+    ['veto', 'Vétérinaire', 'بيطري', 'Vet', '兽医', '#9dffcf', 'amenity=veterinary'], ['hopital', 'Hôpital', 'مستشفى', 'Hospital', '医院', '#ff7a7a', 'amenity=hospital'], ['tribunal', 'Tribunal', 'محكمة', 'Court', '法院', '#ffe9b0', 'amenity=courthouse']
+  ].map(function (c) { return { k: c[0], n: { fr: c[1], ar: c[2], en: c[3], zh: c[4] }[L], col: c[5], tag: c[6].split('='), app: c[7] }; });
+  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+
+  var st = document.createElement('style');
+  st.textContent = '#servProches{border-radius:14px;overflow:hidden;background:#0a1740;color:#fff;border:1.5px solid #d9b45a;margin:0 0 14px;scroll-margin-top:calc(var(--hh,58px) + 12px)}#servProches[hidden]{display:none}@media(max-width:900px){#servProches{scroll-margin-top:calc(var(--hh,58px) + 70px)}}#servProches .sv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 6px;min-height:44px}#servProches h2{margin:0;font-size:18px;color:#f6dc97}#servProches .sv-h button{min-height:36px;background:none;border:1px solid #d9b45a88;border-radius:9px;color:#f6dc97;font:700 13.5px system-ui,sans-serif;padding:4px 11px;cursor:pointer}#servProches .sv-h small{color:#cdd6f5;font-size:14px}'
+    + '#svRue{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}#svRue::-webkit-scrollbar{display:none}#svRue svg{display:block;height:220px;width:auto;max-width:none}#svRue{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#svRue .b{cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent}#svRue .neon{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#svRue .b:focus-visible .cad,#svRue .b.on .cad{stroke:#ffe9b0;stroke-width:2.5}#svRue .b.no{opacity:.45}'
+    + '#svRue.neuf .ens{animation:svAl 2.1s var(--d) 1 both}@keyframes svAl{0%,18%,26%,48%,56%{opacity:.12}20%,24%,50%,54%,62%,100%{opacity:1}}#svRue .b.on .ens{animation:svBat 1.1s 3}@keyframes svBat{50%{opacity:.35}}#svRue.cherche .ens{animation:svBat 1.4s infinite}'
+    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel{background:none;border:1.5px solid #f6dc97;color:#f6dc97}'
+    + '@media(prefers-reduced-motion:reduce){#svRue .ens{animation:none!important}}';
+  document.head.appendChild(st);
+  box.dir = L === 'ar' ? 'rtl' : 'ltr';
+  box.innerHTML = '<div class="sv-h"><h2>' + esc(t.t) + '</h2><small role="status">' + esc(t.tap) + '</small><button type="button" hidden>↻ ' + esc(t.again) + '</button><button type="button" class="sv-i" aria-label="Sources">ⓘ</button></div><div id="svRue" class="neuf"></div><div id="svInfo" hidden></div>';
+  var msg = box.querySelector('small'), again = box.querySelector('.sv-h button'), rue = document.getElementById('svRue'), info = document.getElementById('svInfo');
+
+  /* ----- la rue ----- */
+  var W = 132, H = 276, found = {}, cand = {}, pos = null, done = false, sel = '', order = C.slice();
+  var fmt = function (m) { return m < 995 ? Math.max(10, Math.round(m / 10) * 10) + t.m : (m / 1000).toFixed(m < 1e4 ? 1 : 0).replace('.', L === 'en' || L === 'zh' ? '.' : ',') + t.km; };
+  function draw() {
+    var r = 7, R = function () { return (r = r * 16807 % 2147483647) / 2147483647; }, w = order.length * W, sky = '', b = '', x, i;
+    for (i = 0; i < 150; i++) sky += '<circle cx="' + (R() * w).toFixed(1) + '" cy="' + (R() * 90).toFixed(1) + '" r="' + (.4 + R() * .9).toFixed(2) + '" fill="#fff" opacity="' + (.25 + R() * .6).toFixed(2) + '"/>';
+    var far = 'M0 150', pas = w / Math.round(w / 58); for (i = 0; i < Math.round(w / 58); i++) { var y = 92 + R() * 34; far += R() > .5 ? 'V' + (y + 14) + 'q' + pas / 2 + '-34 ' + pas + ' 0' : 'V' + y + 'h' + pas; } far += 'V276H0z';
+    order.forEach(function (s, i) {
+      var f = found[s.k], x = i * W, top = 64 + [10, 0, -8, 14, 4][i % 5], wall = ['#f4efe2', '#e9e4d8', '#f7f1e6', '#efe7d6'][i % 4], big = s.k === 'mosquee', blue = ['#1d5fa8', '#14508f', '#2a72bb'][i % 3], cx = x + W / 2, a, q, stu = '';
+      if (big) top = 62;
+      var roof = big ? '<path d="M' + (cx - 34) + ' ' + (top + 2) + 'q2-34 34-44q32 10 34 44z" fill="#e8e2d2"/><path d="M' + cx + ' ' + (top - 42) + 'v-9" stroke="#f6dc97" stroke-width="2"/><path d="M' + (x + W - 23) + ' ' + (top + 4) + 'V' + (top - 36) + 'h14V' + (top + 4) + 'z" fill="#efe9da"/><path d="M' + (x + W - 25) + ' ' + (top - 36) + 'l9-14 9 14z" fill="#1f7a54"/>' : i % 3 === 1 ? '<path d="M' + (x + 10) + ' ' + top + 'q20-24 40 0z" fill="' + wall + '"/>' : '';
+      var win = big ? '' : [x + 13, x + W - 35].map(function (a) { return '<path d="M' + a + ' ' + (top + 118) + 'v-20q11-15 22 0v20z" fill="#ffcf7a"/><path d="M' + a + ' ' + (top + 98) + 'q11-15 22 0M' + (a + 7.3) + ' ' + (top + 93) + 'v25M' + (a + 14.6) + ' ' + (top + 93) + 'v25M' + a + ' ' + (top + 106) + 'h22M' + a + ' ' + (top + 112) + 'h22" fill="none" stroke="' + blue + '" stroke-width="1.6"/>'; }).join('');
+      for (a = 0; a < 3; a++) for (q = 0; q < 4; q++) stu += '<circle cx="' + (cx - 11 + a * 11) + '" cy="' + (top + 119 + q * 11) + '" r="1.1" fill="#0b2545"/>';
+      var d = f ? fmt(f.d) : done ? '—' : '', p = I[s.k];
+      b += '<g class="b' + (done && !f ? ' no' : '') + (sel === s.k ? ' on' : '') + '" tabindex="0" role="button" aria-label="' + esc(s.n + (d ? ', ' + d : '')) + '" data-k="' + s.k + '" style="--d:' + (i % 6 * .22).toFixed(2) + 's">' + roof
+        + '<rect x="' + (x + 2) + '" y="' + top + '" width="' + (W - 4) + '" height="' + (236 - top) + '" fill="' + wall + '"/><rect x="' + (x + 2) + '" y="' + top + '" width="' + (W - 4) + '" height="' + (236 - top) + '" fill="url(#svNuit)"/><rect x="' + x + '" y="' + (top - 3) + '" width="' + W + '" height="6" rx="1" fill="#d8cfb9"/><rect x="' + (x + 2) + '" y="' + (top + 4) + '" width="' + (W - 4) + '" height="112" fill="url(#sv_' + s.k + ')" opacity=".55"/>' + win
+        + '<path d="M' + (cx - 21) + ' 236v-' + (124 - top) + 'q21-27 42 0V236z" fill="#d9b98a"/><path d="M' + (cx - 17) + ' 236v-' + (123 - top) + 'q17-22 34 0V236z" fill="' + blue + '"/><path d="M' + cx + ' ' + (top + 102) + 'V236" stroke="#0b2545"/>' + stu + '<circle cx="' + (cx + 4) + '" cy="' + (top + 143) + '" r="2" fill="#f6dc97"/>'
+        + '<rect class="cad" x="' + (cx - 32) + '" y="' + (top + 14) + '" width="64" height="60" rx="10" fill="#0b1433" stroke="#26335f" stroke-width="1.5"/><g class="ens"><g transform="translate(' + (cx - 24) + ' ' + (top + 20) + ') scale(2)"><path class="neon" d="' + p + '" stroke="' + s.col + '" style="stroke-width:4" opacity=".28"/><path class="neon" d="' + p + '" stroke="' + s.col + '"/><path class="neon" d="' + p + '" stroke="#fff" style="stroke-width:.6" opacity=".85"/></g></g>'
+        + '<text x="' + cx + '" y="' + (d ? 252 : 259) + '" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">' + esc(s.n) + '</text>' + (d ? '<text x="' + cx + '" y="269" text-anchor="middle" fill="#f6dc97" font-size="13.500" font-weight="700"' + (L === 'ar' ? ' direction="rtl"' : '') + '>' + esc(d) + '</text>' : '') + '</g>';
+    });
+    var gr = C.map(function (s) { return '<radialGradient id="sv_' + s.k + '" cx=".5" cy=".36" r=".62"><stop offset="0" stop-color="' + s.col + '" stop-opacity=".75"/><stop offset="1" stop-color="' + s.col + '" stop-opacity="0"/></radialGradient>'; }).join('');
+    rue.innerHTML = '<svg viewBox="0 0 ' + w * 3 + ' ' + H + '" font-family="system-ui,sans-serif"><defs><linearGradient id="svCiel" x2="0" y2="1"><stop stop-color="#08123a"/><stop offset=".55" stop-color="#27357f"/><stop offset=".85" stop-color="#c0668a"/></linearGradient><linearGradient id="svNuit" x2="0" y2="1"><stop stop-color="#1a2566" stop-opacity=".62"/><stop offset="1" stop-color="#2a1d4a" stop-opacity=".42"/></linearGradient>' + gr + '</defs><g id="svTour" transform="translate(' + w + ' 0)"><rect width="' + w + '" height="' + H + '" fill="url(#svCiel)"/>' + sky + '<path d="M66 16a15 15 0 1012 24a12.500 12.500 0 01-12-24z" fill="#fff3cf"/><path d="' + far + '" fill="#1b2560"/><rect y="234" width="' + w + '" height="42" fill="#141b40"/>' + b + '</g></svg>';
+    var g0 = document.getElementById('svTour'); [-1, 1].forEach(function (d) { var c = g0.cloneNode(true); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('transform', 'translate(' + (w + d * w) + ' 0)');
+      c.querySelectorAll('.b').forEach(function (e) { e.removeAttribute('tabindex'); e.removeAttribute('role'); }); g0.parentNode.appendChild(c); });
+  }
+  function show() {
+    var s = C.filter(function (c) { return c.k === sel; })[0]; if (!s) { info.hidden = true; return; }
+    var eat = s.k === 'resto' || s.k === 'cafe', f = found[s.k]; info.hidden = false;
+    if (!f) { info.innerHTML = '<div><b>' + esc(s.n) + '</b><small>' + esc(done ? t.none : msg.textContent) + '</small></div>'; return; }
+    var w = t.dir[Math.round(brg(pos, f) / 45) % 8], tel = String(f.tel || '').split(/[;,]/)[0].replace(/[^\d+]/g, ''), menu = eat && /^[\w-]+@[a-z-]+$/.test(f.m || '') ? f.m : '';
+    info.innerHTML = '<div><b><bdi>' + esc(f.n || s.n) + '</bdi></b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
+      + '<span>' + (menu ? '<button type="button" class="menu">📖 ' + esc(t.menu) + '</button>' : '')
+      + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>';
+    if (menu) info.querySelector('.menu').onclick = function () { carte(f.n || s.n, menu); };
+  }
+
+  /* le menu avec les plats et les prix : même source et même fenêtre que la rubrique 🍽️ Restaurants d'Alami */
+  var MENUS = 'https://glovo.lordsidhom78.workers.dev', read = {};
+  async function carte(name, ref) {
+    var d = document.getElementById('faimDlg'), a = ref.split('@');
+    if (!d) { d = document.createElement('dialog'); d.id = 'faimDlg'; d.setAttribute('data-notr', ''); document.body.append(d); d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); }
+    var head = '<div class="fmd-h"><b>📖 ' + esc(name) + '</b><button type="button" data-x aria-label="' + esc(t.cl) + '">✕</button></div>', me = d._r = {};
+    d.dir = L === 'ar' ? 'rtl' : 'ltr'; d.innerHTML = head + '<div class="fmd-b"><p>⏳</p></div>'; if (!d.open) d.showModal();
+    var pl = read[ref] || []; if (!pl.length) try { var r = await fetch(MENUS + '/menu?slug=' + encodeURIComponent(a[0]) + '&ville=' + encodeURIComponent(a[1]), { signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }); if (r.ok) pl = (await r.json()).plats || []; } catch (e) {}
+    if (d._r !== me || !d.open) return; if (pl.length) read[ref] = pl;
+    var cats = [], by = {}; pl.forEach(function (p) { var c = p.categorie || t.oth; if (!by[c]) { by[c] = []; cats.push(c); } by[c].push(p); });
+    d.innerHTML = head + '<div class="fmd-b">' + (pl.length ? cats.map(function (c) { return '<h4>' + esc(c) + '</h4><ul class="fm-d">' + by[c].map(function (p) { return '<li><span>' + esc(p.nom) + '</span>' + (p.prix != null && isFinite(+p.prix) ? '<b>' + String(Math.round(p.prix * 1000) / 1000).replace('.', L === 'fr' ? ',' : '.') + ' DT</b>' : '') + '</li>'; }).join('') + '</ul>'; }).join('') : '<p>' + esc(t.no) + '</p>') + '</div>';
+  }
+
+  /* ----- recherche ----- */
+  var rad = Math.PI / 180;
+  function dist(a, b) { var x = Math.pow(Math.sin((b.lat - a.lat) * rad / 2), 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin((b.lon - a.lon) * rad / 2), 2); return 12742000 * Math.asin(Math.sqrt(x)); }
+  function brg(a, b) { var y = Math.sin((b.lon - a.lon) * rad) * Math.cos(b.lat * rad), x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lon - a.lon) * rad); return (Math.atan2(y, x) / rad + 360) % 360; }
+  var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'], KC = 'alami-services4';
+  async function osm(q) {   // méthode de Farhoum (svcOverpass) : les 3 serveurs ensemble, le premier qui répond gagne, 2 essais
+    for (var round = 0; round < 2; round++) {
+      var ctls = [], pend = EP.map(function (ep) { var c = new AbortController(); ctls.push(c); var tm = setTimeout(function () { c.abort(); }, 30000);
+        return fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: c.signal }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) { clearTimeout(tm); if (!j || !Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('bad'); return j.elements; }, function (e) { clearTimeout(tm); throw e; }); });
+      try { var els = await new Promise(function (ok, ko) { var n = 0; pend.forEach(function (p) { p.then(ok, function () { if (++n === pend.length) ko(new Error('osm')); }); }); });
+        ctls.forEach(function (c) { try { c.abort(); } catch (e) {} }); return els; } catch (e) { if (!round) await new Promise(function (r) { setTimeout(r, 5000); }); }
+    }
+    throw new Error('osm');
+  }
+  function add(k, p) { if (!isFinite(p.lat) || !isFinite(p.lon)) return; (cand[k] = cand[k] || []).push({ lat: +p.lat, lon: +p.lon, n: String(p.n || '').slice(0, 80), tel: p.tel || '', x: p.x || 0, m: p.m || '', f: p.f || '' }); }
+  function near() { found = {}; Object.keys(cand).forEach(function (k) { cand[k].forEach(function (p) { var d = dist(pos, p); var c = d + (p.x ? 300 : 0); if (!found[k] || c < found[k].c) found[k] = { lat: p.lat, lon: p.lon, n: p.n, tel: p.tel, d: d, c: c, x: p.x, m: p.m, f: p.f }; }); }); }   // x : position moins sûre, on préfère un lieu bien placé tout proche
+  function app(name) {   // pont « ?bridge=1 » des applications de Kieda, comme dans Farhoum
+    return new Promise(function (ok) { var o = 'https://' + name + '.kieda.online', f = document.createElement('iframe'), tm, sent = false;
+      function end(v) { clearTimeout(tm); window.removeEventListener('message', h); f.remove(); ok(v); }
+      function h(e) { if (e.origin !== o || e.source !== f.contentWindow || !e.data) return;
+        if (e.data.type === 'app-ready' && !sent) { sent = true; f.contentWindow.postMessage({ type: 'app-find', id: 1, lat: pos.lat, lng: pos.lon }, o); }
+        else if (e.data.type === 'app-res') end(e.data.poi || null); }
+      window.addEventListener('message', h); tm = setTimeout(function () { end(null); }, 25000); setTimeout(function () { if (!sent) end(null); }, 8000);
+      f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = o + '/?bridge=1'; document.body.appendChild(f); });
+  }
+  function sort() { order = C.slice().sort(function (a, b) { var x = found[a.k], y = found[b.k]; return x && y ? x.d - y.d : x ? -1 : y ? 1 : 0; }); }
+  /* rue sans fin : trois fois la même rue côte à côte ; on revient en douce sur celle du milieu, l'œil ne voit rien */
+  function tour() { return rue.scrollWidth / 3; }
+  function loop(force) { var T = tour(), x = rue.scrollLeft; if (!T || !rue.clientWidth) return; if (force ? (x < T * .5 || x >= T * 1.5) : (x < 4 || x > T * 3 - rue.clientWidth - 4)) rue.scrollLeft = x + (x < T * .5 ? T : x >= T * 1.5 ? -T : 0); }
+  function center(k, smooth) { var T = tour(), o = T / order.length, i = order.findIndex(function (s) { return s.k === k; }); if (i < 0 || !T) return; clearTimeout(idle); loop(true);
+    var x = T + i * o - (rue.clientWidth - o) / 2, now = rue.scrollLeft; while (x - now > T / 2) x -= T; while (now - x > T / 2) x += T; if (x < 0) x += T;
+    if (smooth && !matchMedia('(prefers-reduced-motion:reduce)').matches) rue.scrollTo({ left: x, behavior: 'smooth' }); else { rue.scrollLeft = x; loop(true); } }
+  var idle = 0; rue.addEventListener('scroll', function () { loop(false); clearTimeout(idle); idle = setTimeout(function () { if (!hold) loop(true); }, 160); }, { passive: true });
+  /* la rue avance toute seule dès qu'on pose le doigt ou le curseur ; toucher un service l'arrête dessus */
+  var hold = false, go = false, fx = 0, last = 0, raf = 0, rest = 0, SPEED = 55;
+  var calm = matchMedia('(prefers-reduced-motion:reduce)');
+  function step(ts) { raf = 0; if (!go || !open) return; var dt = Math.min(60, ts - (last || ts)), T = tour(); last = ts;
+    if (T && !document.hidden && ts >= rest) { if (Math.abs(fx - rue.scrollLeft) > 3) fx = rue.scrollLeft; fx += SPEED * dt / 1000; if (fx >= T * 1.5) fx -= T; rue.scrollLeft = fx; }
+    raf = requestAnimationFrame(step); }
+  function run() { if (calm.matches || !open) return; go = true; last = 0; fx = rue.scrollLeft; if (!raf) raf = requestAnimationFrame(step); }
+  function halt() { go = false; }
+  // doigt : posé, la rue avance ; glissé, elle suit le doigt puis repart doucement
+  rue.addEventListener('touchstart', function () { hold = true; rest = 0; run(); }, { passive: true });
+  rue.addEventListener('touchmove', function () { rest = performance.now() + 700; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (n) { rue.addEventListener(n, function () { hold = false; if (rest > performance.now()) rest = performance.now() + 900; clearTimeout(idle); idle = setTimeout(function () { loop(true); }, 300); }, { passive: true }); });
+  // curseur : dessus, elle avance ; on peut aussi la tirer avec la souris
+  var drag = null, dragged = false;
+  rue.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { rest = 0; run(); } });
+  rue.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) halt(); });
+  rue.addEventListener('pointerdown', function (e) { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, l: rue.scrollLeft }; });
+  window.addEventListener('pointermove', function (e) { if (!drag) return; var d = e.clientX - drag.x; if (!dragged && Math.abs(d) < 6) return; dragged = true; rest = performance.now() + 500; var T = tour(), x = drag.l - d; if (x < 4) { x += T; drag.l += T; } else if (x > T * 2) { x -= T; drag.l -= T; } rue.scrollLeft = x; });
+  window.addEventListener('pointerup', function (e) { if (!drag) return; drag = null; if (!rue.contains(e.target)) halt(); });
+  rue.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  function paint(home) { var l = rue.scrollLeft; sort(); rue.classList.remove('neuf'); draw(); show(); if (home && sel) center(sel); else rue.scrollLeft = home || !l ? tour() : l; }
+  var busy = false, at = 0, mid = null, watch = null, open = false, drawn = null, gen = 0;
+  function mem() { try { var l = JSON.parse(localStorage.getItem(KC)); return Array.isArray(l) ? l.filter(function (c) { return c && c.p && c.f && Date.now() - c.t < 6048e5; }) : []; } catch (e) { return []; } }
+  function keep(p, f) { try { var o = {}; Object.keys(f).forEach(function (k) { o[k] = f[k].slice().sort(function (a, b) { return dist(p, a) - dist(p, b); }).slice(0, 25); });
+    localStorage.setItem(KC, JSON.stringify([{ t: Date.now(), p: p, f: o }].concat(mem().filter(function (c) { return dist(c.p, p) > 100; })).slice(0, 10))); } catch (e) {} }
+  async function search() {   // cherche autour de « pos » ; la rue affichée reste en place pendant ce temps
+    if (busy || !pos) return; busy = true; at = Date.now(); var here = { lat: pos.lat, lon: pos.lon }, g = ++gen, old = cand, first = !mid;
+    var c = mem().filter(function (c) { return dist(c.p, here) < 200; })[0];
+    if (c) { cand = c.f; mid = c.p; done = true; busy = false; msg.textContent = ''; near(); paint(first); return; }
+    if (first) { msg.textContent = t.wait; rue.classList.add('cherche'); show(); }
+    var miss = C.slice(), fail = false, n = {}; cand = n;
+    var upd = function () { if (g !== gen) return; near(); if (Object.keys(n).length) { msg.textContent = ''; rue.classList.remove('cherche'); } if (open) paint(first); };
+    if (!first) Object.keys(old).forEach(function (k) { n[k] = old[k].slice(); });
+    // la liste embarquée remplit la rue tout de suite ; la recherche de Farhoum complète ensuite
+    var spare = function () { return list().then(function (o) { if (g !== gen) return; Object.keys(o).forEach(function (k) { if (I[k]) o[k].forEach(function (p) { if (Math.abs(p.lat - here.lat) < .9 && dist(here, p) < 100000) add(k, p); }); }); upd(); }); };
+    spare();
+    // 1) les applications de Kieda  2) OpenStreetMap, à 1,5 puis 5 puis 18 km : comme dans Farhoum, mais en même temps
+    var apps = Promise.all(C.filter(function (s) { return s.app; }).map(function (s) { return app(s.app).then(function (r) { if (!r || g !== gen) return;
+      (Array.isArray(r.pois) && r.pois.length ? r.pois : [r]).forEach(function (q) { add(s.k, { lat: +q.lat, lon: +q.lng, n: q.name }); }); upd(); }, function () {}); }));
+    for (var R of [1500, 5000, 18000]) { if (!miss.length) break;
+      try { var els = await osm('[out:json][timeout:25];(' + miss.map(function (s) { return 'node["' + s.tag[0] + '"="' + s.tag[1] + '"]' + (s.k === 'mosquee' ? '["religion"="muslim"]' : '') + '(around:' + R + ',' + here.lat + ',' + here.lon + ');'; }).join('') + ');out body;'); } catch (e) { fail = true; break; }
+      var got = {}; els.forEach(function (e) { var t = e.tags || {}; miss.forEach(function (s) { if (t[s.tag[0]] === s.tag[1]) { got[s.k] = 1; add(s.k, { lat: e.lat, lon: e.lon, n: (L === 'ar' ? t['name:ar'] : t['name:fr']) || t.name, tel: t.phone || t['contact:phone'] || t['contact:mobile'] }); } }); });
+      miss = miss.filter(function (s) { return !got[s.k]; }); upd(); if (miss.length && R < 18000) await new Promise(function (r) { setTimeout(r, 1500); }); }
+    await spare();
+    busy = false; rue.classList.remove('cherche'); mid = here; done = true;
+    var any = Object.keys(n).length; msg.textContent = any ? '' : t.net; again.hidden = !!any; if (any && !fail) keep(here, n); if (!any) mid = null; near(); if (open) paint(first);
+    apps.then(function () { if (any && !fail && g === gen) keep(here, n); });
+  }
+  var lst = null;
+  function list() { return lst || (lst = fetch('lieux-tunisie.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+    var o = {}; Object.keys(j.f).forEach(function (k) { var a = 0, b = 0; o[k] = j.f[k].map(function (r) { a += r[0]; b += r[1]; return { lat: a / 1e5, lon: b / 1e5, n: (L === 'ar' && r[3]) || r[2] || r[3] || '', tel: r[4] || '', x: r[5] || 0, m: r[6] || '', f: r[7] || '' }; }); }); return o; }).catch(function () { lst = null; return {}; })); }
+  function moved(p) { if (!open) return; pos = { lat: p.coords.latitude, lon: p.coords.longitude }; check(); }
+  function check() {
+    if (!open || !pos) return;
+    if (!mid || dist(mid, pos) > 400) { if (!busy && (!at || Date.now() - at > (mid ? 45000 : 8000))) search(); }
+    if (Object.keys(cand).length && (!drawn || dist(drawn, pos) > 15)) { drawn = pos; near(); paint(false); }
+  }
+  function start() { if (watch !== null) return; if (!navigator.geolocation) { msg.textContent = t.gps; return; }
+    if (!mid) msg.textContent = t.wait;
+    watch = navigator.geolocation.watchPosition(moved, function (e) { if (!pos) { msg.textContent = t.gps; if (e.code === 1) stop(); } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 25000 }); }
+  function stop() { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; }
+  function pick(k) { sel = k; rue.classList.remove('neuf'); rue.querySelectorAll('.b').forEach(function (g) { g.classList.toggle('on', g.dataset.k === k); }); show(); if (watch === null) start(); else if (!mid && pos && !busy) search(); }
+  rue.addEventListener('click', function (e) { if (dragged) { dragged = false; return; } halt(); var g = e.target.closest('.b'), k = g && g.dataset.k;
+    if (!k) { var T = tour(), x = (rue.scrollLeft + e.clientX - rue.getBoundingClientRect().left) % T; k = (order[Math.floor(x / T * order.length)] || {}).k; }   // touché sur une des rues voisines
+    if (k) { pick(k); center(k, true); } });
+  rue.addEventListener('keydown', function (e) { var g = e.target.closest('.b'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.k); center(g.dataset.k, true); } });
+  again.onclick = function () { again.hidden = true; if (pos) search(); else start(); };
+  setInterval(check, 5000);
+  // crédit des données, demandé par leur licence : rangé derrière le petit ⓘ
+  box.querySelector('.sv-i').onclick = function () { sel = ''; rue.querySelectorAll('.on').forEach(function (g) { g.classList.remove('on'); }); info.hidden = false; info.innerHTML = '<small>© OpenStreetMap (ODbL) · Overture Maps (CDLA-Permissive-2.0)</small>'; };
+  function view(v) { if (v === open) return; open = v; if (!v) { stop(); halt(); return; } if (!rue.firstChild) draw(); if (!rue.scrollLeft) rue.scrollLeft = tour(); at = 0; pos = null; start(); }
+  document.addEventListener('visibilitychange', function () { if (!open) return; if (document.hidden) stop(); else start(); });
+  // le bouton amène directement à la rue ; les horaires de prière restent au-dessus
+  var cats = document.getElementById('cats'); if (cats) cats.addEventListener('click', function (e) { if (e.target.closest('[data-c="serv"]')) setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); });
+  window.AlamiServices = { show: view }; view(!box.hidden);
+})();

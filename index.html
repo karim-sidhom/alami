@@ -2,6 +2,24 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* SITE DE TEST : tout ce qui est écrit dans la base est rangé à part (« t_… »). Les vrais utilisateurs ne voient rien, et rien de vrai n'est modifié. */
+(function(){
+  var M='/rest/v1/ala_store', f=window.fetch;
+  function u(x){ return String(x).replace(/([?&]kind=)(eq|like)\.(?!t_)/g,'$1$2.t_').replace(/([?&]kind=in\.\()([^)]*)/g,function(a,b,c){ return b+c.split(',').map(function(k){ return 't_'+k; }).join(','); }); }
+  function b(x){ if(typeof x!=='string') return x; try{ var j=JSON.parse(x); (Array.isArray(j)?j:[j]).forEach(function(r){ if(r&&typeof r.kind==='string'&&r.kind.indexOf('t_')!==0) r.kind='t_'+r.kind; }); return JSON.stringify(j); }catch(e){ return x; } }
+  window.fetch=function(q,o){ var s=typeof q==='string'?q:(q&&q.url)||String(q); if(s.indexOf(M)<0) return f.apply(this,arguments);
+    if(o&&o.body) o=Object.assign({},o,{body:b(o.body)});
+    var p=f.call(this,u(s),o); if(!/select=[^&]*kind/.test(s)) return p;
+    return p.then(function(r){ if(!r.ok) return r; return r.text().then(function(t){ return new Response(t.replace(/"kind":\s*"t_/g,'"kind":"'),{status:r.status,headers:r.headers}); }); }); };
+  var X=XMLHttpRequest.prototype, op=X.open, se=X.send;
+  X.open=function(m,x){ var a=[].slice.call(arguments); this.__t=String(x).indexOf(M)>=0; if(this.__t) a[1]=u(x); return op.apply(this,a); };
+  X.send=function(d){ return se.call(this,this.__t?b(d):d); };
+  if(window.self===window.top) addEventListener('DOMContentLoaded',function(){ var d=document.createElement('div'); d.textContent='SITE DE TEST'; d.style.cssText='position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:2147483600;background:#7a1fa2;color:#fff;font:800 11px system-ui,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none'; document.body.appendChild(d); });
+})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="aalami-lang.js?v=9"></script>
 <title>Alami · عالمي</title>
@@ -649,6 +667,14 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .ww-src{display:block;margin:14px 0 10px;font-size:11.5px;color:#6d6857}.ww-src a{color:inherit}
 .ww-art .qb{color:#132f7a;border-color:#b8860b;background:#fff;min-height:44px}
 @media(max-width:600px){.ww-art{margin-inline:-6px;padding:12px}}
+/* ===== photo demandée avec l'identifiant ===== */
+#phDlg{text-align:center}#phDlg p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.ph-v{width:132px;height:132px;margin:0 auto 10px;border-radius:50%;border:3px solid #d9b45a;background:#e7e9ee;display:grid;place-items:center;font-size:64px;overflow:hidden}.ph-v img{width:100%;height:100%;object-fit:cover}
+#phDlg .ph-b{display:grid;place-items:center;min-height:48px;margin:8px 0 0;border-radius:10px;border:1.5px solid #b8860b;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;position:relative}
+#phDlg .ph-b.gold{background:linear-gradient(90deg,#b8860b,#d9b45a);color:#1b1404}#phDlg .ph-b input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
+#phDlg .ph-b:focus-within{outline:3px solid #1c7ed6;outline-offset:2px}
+#phDlg .ph-ok{margin-top:10px;background:#2b8a3e;min-height:48px;font-size:16px}#phDlg .ph-no{margin-top:6px;background:none;color:var(--mute)}
+#phDlg [hidden]{display:none}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
 .app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
@@ -741,6 +767,8 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
       <div class="mosque" id="mosque"></div>
       <div class="mosque iq" id="iqama"></div>
     </section>
+    <!-- services proches : ouverts par leur bouton, toujours SOUS les horaires de prière -->
+    <section id="servProches" hidden aria-label="Services proches" data-notr></section>
     <!-- météo 7 jours avec Farhoum (reprise de Qitari), au même endroit que les horaires de prière -->
     <section class="card wx7" id="wx7" aria-label="Météo" data-notr></section>
     <section class="card join invc" id="inviteCard" hidden>
@@ -748,6 +776,8 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
       <p>t'invite à devenir ami : vous pourrez vous écrire et vous appeler dans la messagerie.</p>
       <div class="row3"><a class="pub" id="invAccept" href="messagerie.html">Accepter l'invitation</a><button type="button" class="later" id="invLater">Plus tard</button></div>
     </section>
+    <!-- alarme de train (Quitari), éteinte au départ -->
+    <section class="card" id="trainCard" aria-label="Quitari" data-notr></section>
     <section class="card friends" id="friends">
       <div class="fr-lys" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="lys" viewBox="0 0 100 100"><path d="M50 4C60 18 64 34 56.5 54H43.5C36 34 40 18 50 4ZM42 54C30 53 16 45 13 31C11 21 20 15 27 20C21 23 21 31 27 35C33 39 38 40 41 43ZM58 54C70 53 84 45 87 31C89 21 80 15 73 20C79 23 79 31 73 35C67 39 62 40 59 43ZM29 55H71A3 3 0 0 1 71 63H29A3 3 0 0 1 29 55ZM44 64H56L57.5 78C61 86 69 87 74 81C73 93 59 96 50 87C41 96 27 93 26 81C31 87 39 86 42.5 78Z"/></symbol></svg><svg class="ly" style="left:6%;top:10%;width:30px;height:30px;animation-duration:11s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:30%;top:4%;width:22px;height:22px;animation-duration:14s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:55%;top:12%;width:34px;height:34px;animation-duration:12s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:82%;top:6%;width:26px;height:26px;animation-duration:10s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:94%;top:40%;width:30px;height:30px;animation-duration:13s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:70%;top:46%;width:22px;height:22px;animation-duration:9s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:18%;top:48%;width:26px;height:26px;animation-duration:15s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:42%;top:58%;width:30px;height:30px;animation-duration:12s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:4%;top:80%;width:24px;height:24px;animation-duration:10s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:28%;top:88%;width:34px;height:34px;animation-duration:13s;animation-direction:reverse"><use href="#lys"/></svg><svg class="ly" style="left:58%;top:90%;width:26px;height:26px;animation-duration:11s;animation-direction:normal"><use href="#lys"/></svg><svg class="ly" style="left:86%;top:84%;width:32px;height:32px;animation-duration:14s;animation-direction:reverse"><use href="#lys"/></svg></div>
       <div class="fr-head"><b>Mes amis</b><span class="when" id="frCount" data-notr></span>
@@ -824,6 +854,8 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 <script src="alami-media.js?v=15"></script>
 <script src="alami-mosque.js?v=9"></script>
 <script src="kieda-compte.js?v=1"></script>
+<script src="alami-train.js?v=7"></script>
+<script src="alami-services.js?v=7"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -844,7 +876,7 @@ const A=window.AalamiStore||{uid:()=>{try{return localStorage.getItem('aalami-ui
    Si un autre compte s'ouvre sur ce téléphone, on range les données du précédent et on sort celles du nouveau :
    personne ne voit plus les amis d'un autre. Fait tout de suite, avant que les amis et les messages ne se chargent. */
 {
-  const KEYS=['shk_dev','ct_list','ct_reqseen','ct_pending','pair_name','pair_avatar','pair_code','gr_list','gr_migrated','qm_seen_ids','qm_seen_annex','e2e_pins','alami-notified'];
+  const KEYS=['shk_dev','ct_list','ct_reqseen','ct_pending','pair_name','pair_avatar','pair_code','gr_list','gr_migrated','qm_seen_ids','qm_seen_annex','e2e_pins','alami-notified','alami-photo','alami-photo-todo','alami-visible','alami-posok','alami-pospins','alami-possent','alami-poswipe','alami-poskey'];
   try{
     const ls=localStorage,uid=String((A&&A.uid&&A.uid())||''),who=uid||'_anon',cur=ls.getItem('alami-owner');
     if(cur===null){if(uid)ls.setItem('alami-owner',uid)}   // première fois : les données déjà là sont celles de ce compte
@@ -927,6 +959,7 @@ T.addDict({
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
+ "📍 Services proches":{ar:"📍 خدمات قريبة",en:"📍 Nearby services",zh:"📍 附近服务"},
  "🤯 Incroyable mais vrai":{ar:"🤯 لا يُصدَّق لكنه حقيقي",en:"🤯 Unbelievable but true",zh:"🤯 难以置信却是真的"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
@@ -1443,6 +1476,7 @@ const CATS=[
   {id:'music',name:'🎵 Légendes de l’art',view:'music',feeds:[]},
   {id:'tv',name:'Télé',view:'tv',feeds:[]},
   {id:'faim',name:'🍽️ Restaurants',view:'faim',feeds:[]},
+  {id:'serv',name:'📍 Services proches',view:'serv',feeds:[]},
   {id:'apps',name:'Mes applications',view:'apps',mine:true,feeds:[]},
   {id:'acts',name:'Mes activités',view:'acts',mine:true,feeds:[]},
 ];
@@ -1518,17 +1552,70 @@ let me=null,users=[],sources=ALL.map(f=>({id:f.id,name:f.name,color:f.color})),f
 const open=new Set(),cmOpen=new Set();
 const U=id=>users.find(u=>u.id===id);
 // Compte Kieda (empreinte ou schéma) : bouton 👤 dans l'en-tête, avant la messagerie
-try{if(window.KiedaCompte){KiedaCompte.mount(document.querySelector('header'),document.getElementById('msgBtn'));
+let kbtn=[];try{if(window.KiedaCompte){const H=document.querySelector('header'),was=new Set(H.children);KiedaCompte.mount(H,document.getElementById('msgBtn'));kbtn=[...H.children].filter(x=>!was.has(x));
   KiedaCompte.suggestName=()=>{const u=U(A.uid());return u?[u.first,u.last].filter(Boolean).join('.'):''}}}catch(e){}
 const uav=id=>{const u=U(id);return av(fullName(u),null,u?.photo)};
 
 const square=(file,Z)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=Z;const m=Math.min(im.width,im.height);
   c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,Z,Z);res(c.toDataURL('image/jpeg',.8))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)});
+/* ---------- photo obligatoire avec l'identifiant ----------
+   Une seule photo, choisie une fois : elle part toute seule dans la messagerie (pair_avatar), chez les amis (fiche « avatar ») et sur la carte. */
+const PHOTO=(()=>{
+  const REST='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',KEY='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+  const L=T.info?.c||'fr';
+  const S={fr:{h:'Ajoute ta photo',p:'Pour entrer, il faut une photo de toi. Tes amis la verront dans la messagerie et sur la carte.',cam:'🤳 Prendre un selfie',gal:'🖼️ Choisir une photo',ok:'✓ C’est bien moi, continuer',re:'Changer',no:'Plus tard',bad:'Cette image ne s’ouvre pas. Essaie une autre photo.',done:'✅ Photo enregistrée',off:'Photo gardée sur ce téléphone. Elle partira chez tes amis quand le réseau reviendra.',chg:'📷 Changer ma photo'},
+    ar:{h:'أضف صورتك',p:'للدخول يجب إضافة صورة لك. سيراها أصدقاؤك في الرسائل وعلى الخريطة.',cam:'🤳 التقط صورة لي',gal:'🖼️ اختر صورة',ok:'✓ هذا أنا، متابعة',re:'تغيير',no:'لاحقًا',bad:'تعذّر فتح هذه الصورة. جرّب صورة أخرى.',done:'✅ تم حفظ الصورة',off:'حُفظت الصورة في هذا الهاتف وستصل إلى أصدقائك عند عودة الشبكة.',chg:'📷 تغيير صورتي'},
+    en:{h:'Add your photo',p:'You need a photo of yourself to get in. Your friends will see it in messages and on the map.',cam:'🤳 Take a selfie',gal:'🖼️ Choose a photo',ok:'✓ That’s me, continue',re:'Change',no:'Later',bad:'This image can’t be opened. Try another photo.',done:'✅ Photo saved',off:'Photo saved on this phone. It will reach your friends when you’re back online.',chg:'📷 Change my photo'},
+    zh:{h:'添加你的照片',p:'进入前需要一张你的照片。朋友会在消息和地图上看到它。',cam:'🤳 自拍',gal:'🖼️ 选择照片',ok:'✓ 是我，继续',re:'更换',no:'稍后',bad:'无法打开这张图片，请换一张。',done:'✅ 照片已保存',off:'照片已保存在本机，恢复网络后会发给朋友。',chg:'📷 更换我的照片'}}[L];
+  const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const sig=p=>p?p.length+'.'+String(p).slice(-24):'';
+  // photo choisie ici ; si la photo du parcours change ensuite, c'est la plus récente (celle du parcours) qui gagne
+  function own(u){let o=null;try{o=JSON.parse(get('alami-photo')||'null')}catch(e){}
+    if(!o||!isImg(o.a))return'';if(u&&o.was!==undefined&&o.was!==sig(u.photo0??u.photo))return'';return o.a}
+  const mine=()=>own(me)||(me&&(me.photo0??me.photo))||(isImg(get('pair_avatar'))?get('pair_avatar'):'');
+  const has=()=>!!mine();
+  async function publish(){
+    const dev=get('shk_dev'),a=get('pair_avatar');if(!/^[A-Za-z0-9_-]{3,40}$/.test(dev)||!isImg(a))return false;
+    try{const r=await fetch(REST+'?on_conflict=kind,key',{method:'POST',cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify([{kind:'avatar',key:dev,data:{a,t:Date.now()},updated_at:new Date().toISOString()}])});
+      if(r.ok){try{localStorage.removeItem('alami-photo-todo')}catch(e){}return true}}catch(e){}
+    set('alami-photo-todo','1');return false}
+  async function save(a){
+    if(!get('shk_dev'))set('shk_dev','s'+Math.random().toString(36).slice(2,10));
+    set('alami-photo',JSON.stringify({a,was:me?sig(me.photo0??me.photo):undefined}));set('pair_avatar',a);
+    if(me)setMe(me);
+    toast(await publish()?S.done:S.off);window.dispatchEvent(new Event('alami-photo'))}
+  let dlg=null,then=null,cur='';
+  function ask(next){then=next||null;cur='';
+    if(!dlg){dlg=document.createElement('dialog');dlg.id='phDlg';dlg.setAttribute('data-notr','');dlg.setAttribute('aria-labelledby','phH');dlg.dir=L==='ar'?'rtl':'ltr';document.body.append(dlg);
+      dlg.innerHTML=`<h2 id="phH">${esc(S.h)}</h2><p>${esc(S.p)}</p><div class="ph-v" aria-hidden="true">👤</div><div class="err" role="alert"></div>
+        <label class="ph-b gold">${esc(S.cam)}<input type="file" accept="image/*" capture="user"></label><label class="ph-b">${esc(S.gal)}<input type="file" accept="image/*"></label>
+        <button type="button" class="ph-ok" hidden>${esc(S.ok)}</button><button type="button" class="ph-no">${esc(S.no)}</button>`;
+      dlg.addEventListener('change',async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;const er=dlg.querySelector('.err');er.textContent='';
+        try{cur=await square(f,160);dlg.querySelector('.ph-v').innerHTML=`<img src="${cur}" alt="">`;const ok=dlg.querySelector('.ph-ok');ok.hidden=false;ok.focus()}catch(x){er.textContent=S.bad}});
+      dlg.querySelector('.ph-ok').onclick=async()=>{const n=then;then=null;const a=cur;dlg.close();await save(a);n?.()};
+      dlg.querySelector('.ph-no').onclick=()=>{then=null;dlg.close()};}
+    dlg.querySelector('.ph-v').innerHTML=has()?`<img src="${mine()}" alt="">`:'👤';dlg.querySelector('.ph-ok').hidden=true;dlg.querySelector('.err').textContent='';
+    if(!dlg.open)dlg.showModal()}
+  const need=next=>{if(has()){next();return true}ask(next);return false};
+  // porte d'entrée : sans photo, l'identifiant et la messagerie demandent d'abord la photo, puis s'ouvrent
+  let gates=[],pass=false;
+  addEventListener('click',e=>{if(pass||has()||e.button||!e.target.closest)return;
+    const t=gates.find(g=>g.contains(e.target))?e.target:e.target.closest('a[href^="messagerie.html"]');if(!t)return;
+    e.preventDefault();e.stopImmediatePropagation();ask(()=>{pass=true;try{t.click()}finally{pass=false}})},true);
+  addEventListener('online',()=>{if(get('alami-photo-todo'))publish()});
+  if(get('alami-photo-todo'))setTimeout(publish,3000);
+  return{S,own,mine,has,need,ask,gate(els){gates=els},
+    // membre déjà inscrit mais sans photo : on la demande une fois par ouverture d'Alami
+    welcome(){try{if(has()||!(me||get('pair_name'))||sessionStorage.getItem('alami-ph-ask'))return;sessionStorage.setItem('alami-ph-ask','1')}catch(e){return}
+      const go=()=>{if(document.getElementById('intro')?.isConnected||document.querySelector('dialog[open]'))return setTimeout(go,1500);if(!has())ask()};go()}};
+})();
 /* passe l'identité Alami à la messagerie (même nom, même photo, même canal) */
+PHOTO.gate(kbtn);   // le bouton de l'identifiant demande la photo
 const CANAL='alami';
 async function syncMessagerie(){
   if(!me)return;
-  let small='';if(me.photo){try{const r=await fetch(me.photo);small=await square(await r.blob(),128)}catch(e){}}
+  let small='';const own=PHOTO.own(me);if(own)small=own;else if(me.photo){try{const r=await fetch(me.photo);small=await square(await r.blob(),128)}catch(e){}}
   try{localStorage.setItem('pair_name',fullName(me).slice(0,20));
     if(small)localStorage.setItem('pair_avatar',small);
     // plus de groupe commun « alami » : il mettait tous les membres ensemble (chacun voyait tout le monde).
@@ -1541,7 +1628,7 @@ async function syncMessagerie(){
   $('msgBtn').href=`messagerie.html?name=${encodeURIComponent(fullName(me).slice(0,20))}`;
   friends.refresh();
 }
-function setMe(u){me=u;const n=fullName(u);
+function setMe(u){me=u;if(!('photo0' in u))u.photo0=u.photo||'';u.photo=PHOTO.own(u)||u.photo0;const n=fullName(u);
   $('me').hidden=false;$('me').href='memoire.html?u='+encodeURIComponent(u.id);$('me').innerHTML=av(n,null,u.photo);$('me').title='Mon parcours : '+n;
   $('meav').innerHTML=av(n,null,u.photo);$('join').hidden=true;$('comp').hidden=false;
   $('txt').placeholder=`Quoi de neuf, ${u.first||n} ?`;syncMessagerie();compose()}
@@ -2733,7 +2820,7 @@ const WOW=(()=>{
 })();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
   if(v==='wow')WOW.show();
   if(v==='coran')CORAN.show();
   if(v==='faim')FAIM.show();
@@ -3012,6 +3099,14 @@ const friends=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
   return{refresh,invite,render};
 })();
+/* ---------- nettoyage : une version précédente d'Alami avait sa propre carte ; si ce téléphone y avait partagé sa position, on l'efface ---------- */
+async function oldMapWipe(){
+  try{const ls=localStorage,k=[...new Set([...JSON.parse(ls.getItem('alami-possent')||'[]'),...JSON.parse(ls.getItem('alami-poswipe')||'[]')])];
+    ls.removeItem('alami-visible');if(!k.length)return;const KEY='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+    const r=await fetch('https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store?on_conflict=kind,key',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(k.map(key=>({kind:'alamipos',key,data:{x:1,t:Date.now()},updated_at:new Date().toISOString()})))});
+    if(r.ok){ls.removeItem('alami-possent');ls.removeItem('alami-poswipe')}}catch(e){}}
+setTimeout(oldMapWipe,2000);addEventListener('online',oldMapWipe);
 /* ---------- messages non lus : pastille, notification, nombre sur l'icône (comme Messenger) ----------
    Alami ne fait que compter : les messages restent sur le serveur jusqu'à ce que la messagerie les reçoive.
    Non lus = en attente sur le serveur (pas encore reçus) + reçus dans la messagerie mais pas encore lus. */
@@ -3101,6 +3196,7 @@ renderCats();renderSources();
   // chaque étape est isolée : si l'une échoue, les autres s'affichent quand même (plus jamais bloqué sur « Chargement du fil… »)
   try{await loadUsers()}catch(e){}
   try{const id=A.uid(),u=id&&U(id);if(u)setMe(u);else $('join').hidden=false}catch(e){}
+  PHOTO.welcome();
   try{await load()}catch(e){}
   try{await loadNews()}catch(e){}
   compose();
