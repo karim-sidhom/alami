@@ -617,6 +617,30 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .mu-info i{font-style:normal;font-size:.8rem;line-height:1.45;color:#dcc893;margin-bottom:8px}
 .mu-a .mu-info small{display:grid;place-items:center;width:100%;min-height:36px;margin-top:auto;border-radius:10px;font-weight:700;font-size:.86rem;color:#1b1404;background:linear-gradient(90deg,#b98f3f,#f7dc8a 50%,#b98f3f)}
 .mu-a.on .mu-info small{color:#1b1404;background:linear-gradient(90deg,#e9c46a,#fff0b8 50%,#e9c46a)}
+/* ===== 🤯 Incroyable mais vrai ===== */
+.ww-head h2{margin:0 0 4px;color:#132f7a}.ww-head p{margin:0 0 12px;color:var(--mute)}
+#wowView{scroll-margin-top:calc(var(--hh,58px) + 12px)}
+.ww-hero{border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);box-shadow:0 6px 22px rgba(9,24,45,.22)}
+.ww-pic{position:relative;height:clamp(190px,46vw,300px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,hsl(var(--h) 55% 46%),hsl(calc(var(--h) + 40) 60% 16%) 75%)}
+.ww-pic span{font-size:96px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.ww-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a1330;animation:wwIn .4s ease-out}
+@keyframes wwIn{from{opacity:0}}
+.ww-b{padding:14px 16px 16px}
+.ww-day{color:#f3d68c;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.ww-b h3{margin:0;font:800 1.4rem/1.3 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#f3d68c;outline:0}
+.ww-y{color:#cdd6f5;font-size:13.5px;margin-top:3px}
+.ww-b p{margin:10px 0 14px;font-size:1.04rem;line-height:1.65}
+[dir=rtl] .ww-b p{line-height:1.9}
+.ww-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ww-acts .qb{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.ww-acts svg{width:18px;height:18px}
+.ww-all{margin:20px 2px 10px;font-size:1rem;color:#8a5a12}
+.ww-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ww-i{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:start}
+.ww-i span{font-size:24px;flex:none}.ww-i b{font-size:.92rem;line-height:1.3;font-weight:600}
+.ww-i:hover{background:var(--hover)}.ww-i.on{border-color:#b8860b;box-shadow:0 0 0 2px rgba(217,180,90,.4)}
+@media(max-width:900px){#wowView{scroll-margin-top:calc(var(--hh,58px) + 70px)}}
+@media(max-width:600px){.ww-list{grid-template-columns:1fr}.ww-acts .gold{flex:1 0 100%;justify-content:center}.ww-acts .qb:not(.gold){flex:1;justify-content:center}}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
 .app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
@@ -743,6 +767,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <div id="feed"><div class="card empty">Chargement du fil…</div></div>
     <section id="radioView" hidden></section>
     <section id="musicView" hidden></section>
+    <section id="wowView" hidden></section>
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
     <section id="faimView" hidden></section>
@@ -894,6 +919,7 @@ T.addDict({
  "Santé":{ar:"صحة",en:"Health",zh:"健康"},
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
+ "🤯 Incroyable mais vrai":{ar:"🤯 لا يُصدَّق لكنه حقيقي",en:"🤯 Unbelievable but true",zh:"🤯 难以置信却是真的"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
@@ -1399,6 +1425,7 @@ const CATS=[
     {grp:'',id:'cctvdoc',lang:'zh',name:'CCTV纪录',color:'#d6336c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAYkj2Fz9EvAe2fGJEGMXnQ'},
     {grp:'',id:'dwzh',lang:'zh',name:'DW 中文',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF99XkAM3Y82ONvdpwUYmOZg'},
   ]},
+  {id:'wow',name:'🤯 Incroyable mais vrai',view:'wow',feeds:[]},
   {id:'health',name:'Santé',feeds:[
     {grp:'',id:'bbchealth',lang:'en',name:'BBC Health',color:'#b80000',url:'https://feeds.bbci.co.uk/news/health/rss.xml'},
     {grp:'',id:'nythealth',lang:'en',name:'NYT Health',color:'#343a40',url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml'},
@@ -2425,9 +2452,255 @@ const FAIM=(()=>{
   }
   return{show(){if(!built)build()}};
 })();
+/* ---------- 🤯 Incroyable mais vrai : histoires vraies, textes écrits pour Alami en 4 langues. Pour en ajouter une, ajoute un bloc dans LIST :
+   [ nom (sert à trouver la photo et pour « En savoir plus »), emoji, date, {fr:[titre,texte], ar:…, en:…, zh:…} ]
+   Les photos : seulement celles du domaine public (aucun crédit exigé) ; sinon le dessin (emoji) reste affiché ---------- */
+const WOW=(()=>{
+  const L=T.info?.c||'fr';
+  const S={fr:{t:'🤯 Incroyable mais vrai',s:'Des histoires vraies qu’on a du mal à croire.',day:'⭐ L’histoire du jour',next:'🎲 Une autre histoire',share:'Partager',more:'🔎 En savoir plus',all:'Toutes les histoires'},
+    ar:{t:'🤯 لا يُصدَّق لكنه حقيقي',s:'قصص حقيقية يصعب تصديقها.',day:'⭐ قصة اليوم',next:'🎲 قصة أخرى',share:'مشاركة',more:'🔎 اعرف المزيد',all:'كل القصص'},
+    en:{t:'🤯 Unbelievable but true',s:'True stories that are hard to believe.',day:'⭐ Story of the day',next:'🎲 Another story',share:'Share',more:'🔎 Find out more',all:'All the stories'},
+    zh:{t:'🤯 难以置信却是真的',s:'让人不敢相信的真实故事。',day:'⭐ 今日故事',next:'🎲 换一个故事',share:'分享',more:'🔎 了解更多',all:'全部故事'}}[L];
+  const LIST=[
+["Violet Jessop","🚢","1911 – 1916",{
+ fr:["L’infirmière qui ne coulait jamais","Violet Jessop est à bord de l’Olympic quand il percute un navire de guerre, du Titanic quand il coule, puis du Britannic, devenu navire-hôpital, quand une mine l’envoie par le fond. Trois paquebots jumeaux, trois catastrophes : elle survit à toutes et reprend la mer."],
+ ar:["الممرضة التي لا تغرق","كانت فيوليت جيسوب على متن «أولمبيك» حين اصطدمت بسفينة حربية، وعلى «تيتانيك» حين غرقت، ثم على «بريتانيك» المستشفى العائم حين أغرقها لغم. ثلاث سفن شقيقة وثلاث كوارث: نجت منها جميعًا وعادت إلى البحر."],
+ en:["The nurse who wouldn’t sink","Violet Jessop was aboard the Olympic when it hit a warship, the Titanic when it sank, and the hospital ship Britannic when a mine took it down. Three sister ships, three disasters: she survived them all and went back to sea."],
+ zh:["永不沉没的护士","奥林匹克号撞上军舰时，维奥莱特·杰索普在船上；泰坦尼克号沉没时，她也在；医院船不列颠尼克号触雷沉没时，她还在。三艘姊妹船，三场灾难，她全部生还，之后又重返大海。"]}],
+["Tsutomu Yamaguchi","☢️","1945",{
+ fr:["L’homme aux deux bombes atomiques","Le 6 août 1945, Tsutomu Yamaguchi est en déplacement à Hiroshima quand la bombe explose. Blessé, il rentre chez lui… à Nagasaki. Trois jours plus tard, il raconte l’explosion à son patron quand la seconde bombe tombe. Il survit encore et vivra jusqu’à 93 ans."],
+ ar:["رجل القنبلتين الذريتين","في 6 أغسطس 1945 كان تسوتومو ياماغوتشي في مهمة عمل بهيروشيما حين انفجرت القنبلة. عاد جريحًا إلى بيته… في ناغازاكي. بعد ثلاثة أيام كان يروي لمديره ما حدث حين سقطت القنبلة الثانية. نجا مرة أخرى وعاش حتى 93 عامًا."],
+ en:["The man who lived through two atomic bombs","On 6 August 1945, Tsutomu Yamaguchi was in Hiroshima on business when the bomb went off. Wounded, he went home… to Nagasaki. Three days later he was telling his boss about the blast when the second bomb fell. He survived again and lived to 93."],
+ zh:["经历两次原子弹的人","1945年8月6日，山口彊在广岛出差时遭遇原子弹爆炸。他带伤回到家乡——长崎。三天后，他正向上司讲述那场爆炸，第二颗原子弹落下了。他再次生还，活到93岁。"]}],
+["Juliane Koepcke","🌴","1971",{
+ fr:["Tombée du ciel dans la jungle","La veille de Noël 1971, la foudre frappe son avion au-dessus du Pérou. À 17 ans, Juliane Koepcke tombe d’environ 3 000 mètres, attachée à son siège, et la forêt amortit sa chute. Elle suit les cours d’eau pendant 11 jours, seule et blessée, jusqu’à une cabane de bûcherons."],
+ ar:["سقطت من السماء إلى الأدغال","عشية عيد الميلاد 1971 ضربت صاعقة طائرتها فوق البيرو. سقطت يوليانه كوبكه، وعمرها 17 عامًا، من نحو 3000 متر مربوطة إلى مقعدها، فخففت الأشجار سقوطها. سارت وحدها جريحة 11 يومًا مع مجاري المياه حتى وجدت كوخ حطّابين."],
+ en:["She fell from the sky into the jungle","On Christmas Eve 1971, lightning struck her plane over Peru. Juliane Koepcke, 17, fell about 3,000 metres strapped to her seat, and the forest broke her fall. Alone and injured, she followed streams for 11 days until she found a loggers’ hut."],
+ zh:["从天而降，坠入丛林","1971年圣诞前夜，她乘坐的飞机在秘鲁上空遭雷击。17岁的朱莉安娜·科普克绑在座椅上，从约3000米高空坠落，茂密的树冠减缓了冲击。她带着伤独自沿溪流走了11天，终于找到伐木工的小屋。"]}],
+["Vesna Vulović","✈️","1972",{
+ fr:["10 160 mètres de chute sans parachute","En janvier 1972, un avion explose au-dessus de la Tchécoslovaquie. L’hôtesse de l’air Vesna Vulović, coincée dans un morceau de la carlingue, s’écrase sur une pente enneigée. Elle est la seule survivante. Après des mois d’hôpital, elle remarche."],
+ ar:["سقوط من 10160 مترًا بلا مظلة","في يناير 1972 انفجرت طائرة فوق تشيكوسلوفاكيا. علقت المضيفة فيسنا فولوفيتش داخل جزء من الهيكل وسقطت على منحدر مغطى بالثلج. كانت الناجية الوحيدة، وبعد أشهر في المستشفى عادت تمشي."],
+ en:["A 10,160-metre fall with no parachute","In January 1972 a plane blew apart over Czechoslovakia. Flight attendant Vesna Vulović, trapped in a piece of the fuselage, came down on a snowy slope. She was the only survivor. After months in hospital, she walked again."],
+ zh:["无降落伞，从10160米坠落","1972年1月，一架飞机在捷克斯洛伐克上空爆炸。空乘韦斯娜·武洛维奇被困在一截机身里，坠落在积雪的山坡上。她是唯一的幸存者，住院数月后重新学会走路。"]}],
+["Poon Lim","🛟","1942 – 1943",{
+ fr:["133 jours seul sur un radeau","Son navire est torpillé en novembre 1942 dans l’Atlantique. Le marin chinois Poon Lim grimpe sur un petit radeau et tient 133 jours : il boit l’eau de pluie, fabrique des hameçons, attrape des oiseaux et même un requin. Des pêcheurs le recueillent près du Brésil."],
+ ar:["133 يومًا وحيدًا على طوف","في نوفمبر 1942 أُغرقت سفينته بطوربيد في الأطلسي. صعد البحّار الصيني بون ليم إلى طوف صغير وصمد 133 يومًا: شرب ماء المطر، وصنع صنانير، واصطاد طيورًا بل وسمكة قرش. أنقذه صيادون قرب البرازيل."],
+ en:["133 days alone on a raft","His ship was torpedoed in the Atlantic in November 1942. Chinese sailor Poon Lim climbed onto a small raft and held out for 133 days, drinking rainwater, making fish hooks, catching birds and even a shark. Fishermen picked him up near Brazil."],
+ zh:["独自漂流133天","1942年11月，他的船在大西洋被鱼雷击沉。中国海员潘濂爬上一只小木筏，坚持了133天：喝雨水，自制鱼钩，捕海鸟，甚至抓到一条鲨鱼。最后渔民在巴西附近救起了他。"]}],
+["Harrison Okene","🫧","2013",{
+ fr:["Soixante heures vivant au fond de la mer","Un remorqueur chavire au large du Nigeria et coule à 30 mètres. Le cuisinier Harrison Okene trouve une poche d’air et attend 60 heures dans le noir. Les plongeurs venus chercher des corps sentent soudain une main vivante. Depuis, il est devenu plongeur professionnel."],
+ ar:["ستون ساعة حيًّا في قاع البحر","انقلبت قاطرة بحرية قبالة نيجيريا وغرقت على عمق 30 مترًا. وجد الطباخ هاريسون أوكيني جيب هواء وانتظر 60 ساعة في الظلام. جاء الغواصون لانتشال الجثث فأمسكت بهم يد حيّة. وقد أصبح بعدها غواصًا محترفًا."],
+ en:["Sixty hours alive on the seabed","A tugboat capsized off Nigeria and sank to 30 metres. Its cook, Harrison Okene, found an air pocket and waited 60 hours in the dark. Divers sent to recover bodies suddenly felt a living hand. He has since become a professional diver."],
+ zh:["在海底活了六十小时","一艘拖船在尼日利亚近海倾覆，沉到30米深处。厨师哈里森·奥肯找到一个气穴，在黑暗中等了60个小时。前来打捞遗体的潜水员突然碰到一只活人的手。后来，他自己也成了职业潜水员。"]}],
+["2010 Copiapó mining accident","⛏️","2010",{
+ fr:["33 mineurs, 69 jours sous terre","Au Chili, une mine s’effondre sur 33 hommes, à environ 700 mètres de profondeur. Pendant 17 jours, personne ne sait s’ils vivent. Puis une sonde remonte avec un mot : « Nous allons bien, les 33. » Ils sortiront tous vivants, un par un, dans une capsule."],
+ ar:["33 عامل منجم و69 يومًا تحت الأرض","في تشيلي انهار منجم على 33 رجلًا على عمق نحو 700 متر. ظلّ مصيرهم مجهولًا 17 يومًا، ثم صعد المسبار ومعه ورقة: «نحن بخير، الـ33». خرجوا جميعًا أحياء، واحدًا تلو الآخر، داخل كبسولة."],
+ en:["33 miners, 69 days underground","In Chile, a mine collapsed on 33 men about 700 metres down. For 17 days nobody knew if they were alive. Then a probe came back up with a note: all 33 were fine. Every one of them came out alive, one at a time, in a capsule."],
+ zh:["33名矿工，地下69天","智利一座矿井坍塌，33人被困在约700米深处。整整17天，没人知道他们是否活着。后来探头带回一张纸条：33人都平安。最终他们乘坐救生舱，一个接一个全部生还。"]}],
+["Shavarsh Karapetyan","🏊","1976",{
+ fr:["Le champion qui plongea pour des inconnus","À Erevan, un trolleybus plein tombe dans un lac. Le champion de nage avec palmes Shavarsh Karapetyan, qui s’entraînait à côté, brise une vitre du pied à 10 mètres de fond et plonge encore et encore. Vingt personnes lui doivent la vie. L’effort mettra fin à sa carrière."],
+ ar:["البطل الذي غاص من أجل غرباء","في يريفان سقطت حافلة كهربائية مليئة بالركاب في بحيرة. كان بطل السباحة بالزعانف شافارش كارابيتيان يتدرب قربها، فكسر نافذة بقدمه على عمق 10 أمتار وغاص مرارًا. يدين له عشرون شخصًا بحياتهم، وأنهى ذلك مسيرته الرياضية."],
+ en:["The champion who dived for strangers","In Yerevan, a packed trolleybus plunged into a lake. Finswimming champion Shavarsh Karapetyan, training nearby, kicked in a window 10 metres down and dived again and again. Twenty people owe him their lives. The effort ended his career."],
+ zh:["为陌生人潜水的冠军","在埃里温，一辆满载乘客的无轨电车坠入湖中。正在附近训练的蹼泳冠军沙瓦尔什·卡拉佩强在10米深处踢碎车窗，一次又一次下潜。二十人因他而活，而他的运动生涯也就此结束。"]}],
+["Ada Blackjack","❄️","1921 – 1923",{
+ fr:["La couturière seule dans l’Arctique","Pour payer les soins de son fils, Ada Blackjack part coudre des fourrures pour une expédition sur l’île Wrangel. Trois hommes partent chercher de l’aide et disparaissent, le quatrième meurt. Elle apprend seule à chasser et à surveiller les ours. Un bateau la retrouve vivante, avec la chatte Vic."],
+ ar:["خيّاطة وحيدة في القطب الشمالي","لتدفع علاج ابنها، التحقت آدا بلاك جاك ببعثة إلى جزيرة رانغل لتخيط الفراء. ذهب ثلاثة رجال لطلب النجدة فاختفوا، ومات الرابع. تعلّمت وحدها الصيد والحذر من الدببة، حتى وجدتها سفينة حيّة مع القطة فيك."],
+ en:["The seamstress alone in the Arctic","To pay for her son’s care, Ada Blackjack joined an expedition to Wrangel Island to sew furs. Three men left to get help and vanished; the fourth died. She taught herself to hunt and watch for bears. A ship found her alive, along with Vic the cat."],
+ zh:["独守北极的女裁缝","为了给儿子治病，艾达·布莱克杰克随探险队前往弗兰格尔岛缝制皮衣。三名男子外出求援后失踪，第四人病逝。她独自学会打猎、提防北极熊。船只到来时，她和猫咪维克都还活着。"]}],
+["Endurance (1912 ship)","🧊","1915 – 1916",{
+ fr:["28 hommes sur la glace, 28 rentrés","En 1915, la banquise broie l’Endurance, le navire d’Ernest Shackleton. Avec cinq hommes, il traverse environ 1 300 km d’océan déchaîné dans un canot pour chercher du secours. Les 28 hommes du navire seront tous sauvés. L’épave a été retrouvée en 2022, presque intacte."],
+ ar:["28 رجلًا على الجليد، وعاد الـ28","عام 1915 سحق الجليد سفينة «إنديورانس» بقيادة إرنست شاكلتون. عبر مع خمسة رجال نحو 1300 كم من المحيط الهائج في قارب صغير طلبًا للنجدة. أُنقذ رجال السفينة الـ28 جميعًا، وعُثر على حطامها عام 2022 شبه سليم."],
+ en:["28 men on the ice, 28 brought home","In 1915 pack ice crushed the Endurance, Ernest Shackleton’s ship. With five men he crossed some 1,300 km of raging ocean in a small boat to get help. All 28 of the ship’s men were saved. The wreck was found in 2022, almost intact."],
+ zh:["冰上28人，全部归来","1915年，浮冰压碎了沙克尔顿的坚忍号。他带着五个人，驾小艇穿越约1300公里的狂暴海洋去求救。船上28人全部获救。2022年，沉船被找到，几乎完好无损。"]}],
+["British Airways Flight 5390","🧑‍✈️","1990",{
+ fr:["Le pilote à moitié dehors","À 5 300 mètres, le pare-brise s’arrache : des vis trop petites. Le commandant Tim Lancaster est aspiré, le torse dehors. L’équipage le tient par les jambes pendant une vingtaine de minutes, le croyant mort, jusqu’à l’atterrissage. Il survit et revole moins de cinq mois après."],
+ ar:["الطيار الذي خرج نصفه من الطائرة","على ارتفاع 5300 متر انخلع الزجاج الأمامي بسبب براغٍ صغيرة جدًا. سُحب القائد تيم لانكستر إلى الخارج حتى خصره. أمسك الطاقم بساقيه نحو عشرين دقيقة وهم يظنونه ميتًا حتى الهبوط. نجا وعاد إلى الطيران بعد أقل من خمسة أشهر."],
+ en:["The pilot who was half outside","At 5,300 metres the windscreen blew out: the screws were too small. Captain Tim Lancaster was sucked out to the waist. The crew held his legs for about twenty minutes, believing he was dead, until landing. He survived and was flying again within five months."],
+ zh:["半个身子在机外的机长","在5300米高空，风挡玻璃突然脱落，原因是螺丝太小。机长蒂姆·兰开斯特上半身被吸出机外。机组人员以为他已遇难，仍抓住他的腿约二十分钟，直到降落。他活了下来，不到五个月便重返蓝天。"]}],
+["Gimli Glider","🛬","1983",{
+ fr:["L’avion de ligne devenu planeur","À 12 500 mètres au-dessus du Canada, un Boeing 767 tombe en panne sèche : on avait confondu livres et kilos en faisant le plein. Le commandant, qui pilotait aussi des planeurs, le pose sans moteur sur une ancienne base transformée en circuit automobile. Les 69 occupants survivent."],
+ ar:["طائرة ركاب تحولت إلى شراعية","على ارتفاع 12500 متر فوق كندا نفد وقود طائرة بوينغ 767، لأنهم خلطوا بين الرطل والكيلوغرام عند التزويد. كان القائد يقود الطائرات الشراعية أيضًا، فهبط بلا محركات في قاعدة قديمة صارت حلبة سباق. نجا الـ69 جميعًا."],
+ en:["The airliner that became a glider","At 12,500 metres over Canada, a Boeing 767 ran out of fuel: pounds and kilos had been mixed up when filling it. The captain, also a glider pilot, landed it without engines on an old air base turned racetrack. All 69 people survived."],
+ zh:["变成滑翔机的客机","在加拿大上空12500米处，一架波音767燃油耗尽——加油时把磅和公斤弄混了。机长恰好也会驾驶滑翔机，他在没有动力的情况下，把飞机降落在已改成赛车场的旧空军基地。69人全部生还。"]}],
+["Roy Sullivan","⚡","1942 – 1977",{
+ fr:["Foudroyé sept fois","Garde dans un parc national américain, Roy Sullivan a été frappé par la foudre sept fois en 35 ans, et il a survécu à chaque fois. Cheveux en feu, sourcils brûlés, ongle perdu… Il avait fini par garder un bidon d’eau dans sa voiture."],
+ ar:["ضربته الصاعقة سبع مرات","كان روي سوليفان حارسًا في متنزه وطني أمريكي، وضربته الصاعقة سبع مرات خلال 35 عامًا ونجا في كل مرة. احترق شعره وحاجباه وفقد ظفرًا… حتى صار يحتفظ بوعاء ماء في سيارته."],
+ en:["Struck by lightning seven times","A ranger in an American national park, Roy Sullivan was hit by lightning seven times in 35 years and survived every time. Hair on fire, eyebrows burnt, a lost toenail… He ended up keeping a can of water in his car."],
+ zh:["被闪电击中七次","美国国家公园护林员罗伊·沙利文在35年间被闪电击中七次，每次都活了下来。头发着火、眉毛烧焦、脚趾甲脱落……后来他干脆在车里常备一桶水。"]}],
+["Sylacauga (meteorite)","☄️","1954",{
+ fr:["Réveillée par une météorite","En Alabama, Ann Hodges fait la sieste sur son canapé quand une pierre de près de 4 kilos traverse le toit, rebondit sur la radio et la frappe à la hanche. Elle s’en tire avec un énorme bleu. C’est le premier cas bien documenté d’une personne blessée par une météorite."],
+ ar:["أيقظها نيزك","في ألاباما كانت آن هودجز نائمة على الأريكة حين اخترق حجر يزن قرابة 4 كغ السقف، وارتد عن المذياع وأصابها في خاصرتها. خرجت بكدمة هائلة. إنها أول حالة موثّقة جيدًا لإنسان أصابه نيزك."],
+ en:["Woken up by a meteorite","In Alabama, Ann Hodges was napping on her couch when a rock of nearly 4 kilos came through the roof, bounced off the radio and hit her on the hip. She got away with a huge bruise: the first well-documented case of a person injured by a meteorite."],
+ zh:["被陨石砸醒","在美国亚拉巴马州，安·霍奇斯正在沙发上午睡，一块近4公斤的石头穿过屋顶，从收音机上弹起，砸中她的胯部。她只留下一大块淤青。这是首个有充分记录的陨石伤人事件。"]}],
+["Phineas Gage","🔩","1848",{
+ fr:["Une barre de fer à travers la tête","Sur un chantier de chemin de fer, une explosion projette une barre d’un mètre à travers le crâne de Phineas Gage. Quelques minutes plus tard, il parle. Il vivra encore plus de onze ans. Son cas a aidé les médecins à comprendre le rôle de l’avant du cerveau."],
+ ar:["قضيب حديدي اخترق رأسه","في ورشة سكة حديد دفع انفجار قضيبًا طوله متر عبر جمجمة فينياس غيج. بعد دقائق كان يتكلم، وعاش أكثر من أحد عشر عامًا. ساعدت حالته الأطباء على فهم دور الجزء الأمامي من الدماغ."],
+ en:["An iron bar through the head","On a railway site, an explosion drove a metre-long bar through Phineas Gage’s skull. Minutes later he was talking. He lived for more than eleven years. His case helped doctors understand what the front of the brain does."],
+ zh:["铁棍穿头而过","在铁路工地上，一次爆炸把一根一米长的铁棍射穿了菲尼亚斯·盖奇的头颅。几分钟后他竟能说话，此后又活了十一年多。他的病例帮助医生认识了大脑前部的作用。"]}],
+["Mary Celeste","👻","1872",{
+ fr:["Le navire sans personne à bord","En décembre 1872, la Mary Celeste dérive dans l’Atlantique, voiles en partie hissées. À bord : de la nourriture pour des mois et une cargaison presque intacte. Mais le canot a disparu, et les dix personnes du voyage aussi. On ne les a jamais retrouvées."],
+ ar:["السفينة الخالية من البشر","في ديسمبر 1872 كانت «ماري سيليست» تنجرف في الأطلسي وبعض أشرعتها مرفوعة. على متنها طعام لأشهر وحمولة شبه سليمة، لكن قارب النجاة اختفى ومعه ركابها العشرة. لم يُعثر عليهم أبدًا."],
+ en:["The ship with nobody aboard","In December 1872 the Mary Celeste was found drifting in the Atlantic with some sails still set. On board: months of food and a cargo almost untouched. But the lifeboat was gone, and so were all ten people. They were never found."],
+ zh:["空无一人的船","1872年12月，玛丽·赛勒斯特号在大西洋上漂流，部分船帆仍张着。船上有够吃几个月的食物，货物几乎完好。但救生艇不见了，船上十个人也不见了，从此再无音讯。"]}],
+["Emu War","🐦","1932",{
+ fr:["L’armée battue par des oiseaux","En 1932, l’Australie envoie des soldats avec des mitrailleuses contre des émeus qui ravagent les champs de blé. Les oiseaux se dispersent, courent vite et encaissent. Après plusieurs semaines, l’armée se retire. Les émeus, eux, sont toujours là."],
+ ar:["جيش هزمته الطيور","عام 1932 أرسلت أستراليا جنودًا برشاشات ضد طيور الإيمو التي كانت تتلف حقول القمح. تفرقت الطيور وركضت بسرعة وصمدت أمام الرصاص. بعد أسابيع انسحب الجيش، أما طيور الإيمو فما زالت هناك."],
+ en:["The army beaten by birds","In 1932 Australia sent soldiers with machine guns against emus that were wrecking wheat fields. The birds scattered, ran fast and were hard to bring down. After several weeks the army pulled out. The emus are still there."],
+ zh:["败给鸟的军队","1932年，澳大利亚派士兵带着机枪去对付毁坏麦田的鸸鹋。这些大鸟四散奔跑，速度快又顽强。几周后军队撤退了，而鸸鹋至今仍在那里。"]}],
+["Anglo-Zanzibar War","⏱️","1896",{
+ fr:["Une guerre de 38 minutes","Le 27 août 1896, un nouveau sultan refuse de quitter le palais de Zanzibar comme l’exigent les Britanniques. À 9 heures, leurs navires ouvrent le feu. Moins de trois quarts d’heure plus tard, tout est fini. C’est la guerre la plus courte de l’histoire."],
+ ar:["حرب دامت 38 دقيقة","في 27 أغسطس 1896 رفض سلطان جديد مغادرة قصر زنجبار كما طالبه البريطانيون. في التاسعة صباحًا فتحت سفنهم النار، وبعد أقل من ثلاثة أرباع الساعة انتهى كل شيء. إنها أقصر حرب في التاريخ."],
+ en:["A war that lasted 38 minutes","On 27 August 1896 a new sultan refused to leave the palace in Zanzibar as the British demanded. At 9 o’clock their ships opened fire. Less than three quarters of an hour later it was all over: the shortest war in history."],
+ zh:["只打了38分钟的战争","1896年8月27日，桑给巴尔的新苏丹拒绝按英国要求离开王宫。上午9点，英国军舰开火，不到四十五分钟一切就结束了。这是历史上最短的战争。"]}],
+["Dancing plague of 1518","💃","1518",{
+ fr:["La ville qui ne pouvait plus s’arrêter de danser","Juillet 1518, Strasbourg : une femme se met à danser dans la rue, sans musique ni raison. En quelques semaines, des dizaines, peut-être des centaines de personnes l’imitent, jusqu’à l’épuisement. On ignore encore pourquoi : panique collective, stress, famine ?"],
+ ar:["المدينة التي لم تستطع التوقف عن الرقص","يوليو 1518 في ستراسبورغ: بدأت امرأة ترقص في الشارع بلا موسيقى ولا سبب. خلال أسابيع انضم إليها عشرات وربما مئات حتى الإنهاك. ما زال السبب مجهولًا: هستيريا جماعية أم ضغوط أم مجاعة؟"],
+ en:["The town that couldn’t stop dancing","July 1518, Strasbourg: a woman began dancing in the street, with no music and no reason. Within weeks dozens, perhaps hundreds, had joined her, to the point of exhaustion. Nobody knows for sure why: mass panic, stress, hunger?"],
+ zh:["停不下舞步的城市","1518年7月，斯特拉斯堡，一名女子在街上无缘无故地跳起舞来，没有音乐。几周内，几十人甚至数百人加入，直到精疲力竭。原因至今不明：集体恐慌、压力，还是饥荒？"]}],
+["Hachikō","🐕","1925 – 1935",{
+ fr:["Le chien qui attendit presque dix ans","Chaque soir, Hachikō attendait son maître à la gare de Shibuya, à Tokyo. En 1925, le professeur meurt à son travail. Le chien continue de venir, jour après jour, pendant plus de neuf ans. Sa statue est aujourd’hui le lieu de rendez-vous le plus connu du quartier."],
+ ar:["الكلب الذي انتظر قرابة عشر سنوات","كان هاتشيكو ينتظر صاحبه كل مساء في محطة شيبويا بطوكيو. عام 1925 توفي الأستاذ في عمله، لكن الكلب ظل يأتي كل يوم لأكثر من تسع سنوات. تمثاله اليوم أشهر مكان للمواعيد في الحي."],
+ en:["The dog who waited almost ten years","Every evening Hachikō met his master at Shibuya station in Tokyo. In 1925 the professor died at work. The dog kept coming, day after day, for more than nine years. His statue is now the area’s best-known meeting spot."],
+ zh:["等了将近十年的狗","每天傍晚，八公都在东京涩谷站等主人。1925年，教授在工作时去世，八公却依然天天前来，坚持了九年多。如今，它的雕像是当地最有名的见面地点。"]}],
+["1925 serum run to Nome","🛷","1925",{
+ fr:["Les chiens qui sauvèrent une ville","En plein hiver, la diphtérie menace Nome, en Alaska, coupée du monde. Vingt conducteurs et environ 150 chiens de traîneau se relaient sur près de 1 100 km, dans le blizzard, pour apporter le sérum. Ils y arrivent en cinq jours et demi. Balto et Togo en sont les héros."],
+ ar:["الكلاب التي أنقذت مدينة","في عز الشتاء هدد الخناق بلدة نوم المعزولة في ألاسكا. تناوب عشرون سائقًا ونحو 150 كلب زلاجات على قرابة 1100 كم وسط العاصفة لنقل المصل، ووصلوا في خمسة أيام ونصف. بطلاها الكلبان بالتو وتوغو."],
+ en:["The dogs that saved a town","In midwinter, diphtheria threatened Nome, Alaska, cut off from the world. Twenty mushers and about 150 sled dogs relayed the serum nearly 1,100 km through blizzards. They made it in five and a half days. Balto and Togo became its heroes."],
+ zh:["拯救小镇的雪橇犬","隆冬时节，与世隔绝的阿拉斯加诺姆镇爆发白喉。二十名驾橇人和约150只雪橇犬冒着暴风雪接力近1100公里运送血清，只用了五天半。巴尔托和多哥成了英雄。"]}],
+["Wojtek (bear)","🐻","1942 – 1963",{
+ fr:["L’ours soldat","Des soldats polonais adoptent un ourson en Iran en 1942. Pour qu’il puisse embarquer avec eux, ils l’enrôlent officiellement, avec un grade. À Monte Cassino, on raconte qu’il portait des caisses d’obus. Caporal après la guerre, il a fini ses jours au zoo d’Édimbourg."],
+ ar:["الدب الجندي","تبنى جنود بولنديون دبًا صغيرًا في إيران عام 1942. ولكي يسافر معهم سجّلوه رسميًا في الجيش برتبة. ويُروى أنه حمل صناديق القذائف في معركة مونتي كاسينو. رُقّي إلى عريف بعد الحرب وعاش بقية عمره في حديقة حيوان إدنبرة."],
+ en:["The soldier bear","Polish soldiers adopted a bear cub in Iran in 1942. So he could sail with them, they officially enlisted him, rank included. At Monte Cassino he is said to have carried crates of shells. Promoted to corporal, he ended his days at Edinburgh Zoo."],
+ zh:["当兵的熊","1942年，波兰士兵在伊朗收养了一只小熊。为了带它上船，他们正式将它征召入伍，还授予军衔。据说在卡西诺山战役中，它帮忙搬运炮弹箱。战后它升为下士，在爱丁堡动物园度过余生。"]}],
+["Félicette","🐈","1963",{
+ fr:["La chatte de l’espace","Le 18 octobre 1963, une fusée française décolle du Sahara algérien avec une petite chatte de gouttière, Félicette. Elle monte à environ 150 km et revient vivante après 13 minutes. Les chercheurs l’ont hélas euthanasiée deux mois plus tard. Depuis 2019, une statue lui rend hommage."],
+ ar:["قطة الفضاء","في 18 أكتوبر 1963 انطلق صاروخ فرنسي من الصحراء الجزائرية وعلى متنه قطة شارع صغيرة اسمها فيليسيت. بلغت نحو 150 كم وعادت حية بعد 13 دقيقة. للأسف أنهى الباحثون حياتها بعد شهرين. ومنذ 2019 لها تمثال تكريمًا لها."],
+ en:["The cat who went to space","On 18 October 1963 a French rocket left the Algerian Sahara carrying a small stray cat, Félicette. She climbed to about 150 km and came back alive after 13 minutes. Sadly, researchers put her down two months later. A statue has honoured her since 2019."],
+ zh:["太空猫","1963年10月18日，一枚法国火箭从阿尔及利亚撒哈拉升空，乘客是一只流浪猫费利塞特。它飞到约150公里高，13分钟后活着返回。遗憾的是，两个月后研究人员将它安乐死。2019年起，有一座雕像纪念它。"]}],
+["Mike the Headless Chicken","🐔","1945 – 1947",{
+ fr:["Dix-huit mois sans tête","Au Colorado, un fermier coupe la tête d’un coq pour le dîner. La hache manque la base du cerveau et le coq… repart se promener. Nourri au compte-gouttes, Mike vit encore 18 mois et devient une vedette de foire. Les scientifiques ont confirmé son cas."],
+ ar:["ثمانية عشر شهرًا بلا رأس","في كولورادو قطع مزارع رأس ديك للعشاء. أخطأت الفأس قاعدة الدماغ، فنهض الديك… وتابع سيره. كان مايك يُطعم بالقطارة، وعاش 18 شهرًا أخرى وصار نجم المعارض. وقد أكد العلماء حالته."],
+ en:["Eighteen months without a head","In Colorado, a farmer cut off a rooster’s head for dinner. The axe missed the base of the brain and the rooster… walked off. Fed with an eyedropper, Mike lived another 18 months and became a fairground star. Scientists confirmed his case."],
+ zh:["无头活了十八个月","美国科罗拉多州一位农夫砍下公鸡的头准备做晚餐，斧头却没伤到脑干，公鸡竟然走开了。麦克靠滴管喂食又活了18个月，成了展会明星。科学家也证实了这件事。"]}],
+["Nils Olav","🐧","1972 – ",{
+ fr:["Le manchot général","Au zoo d’Édimbourg vit un manchot royal qui a un grade dans la Garde du roi de Norvège. Nils Olav a été adopté en 1972, anobli en 2008, puis promu major-général en 2023. Trois manchots se sont succédé sous ce nom, et les soldats viennent les passer en revue… ou l’inverse."],
+ ar:["البطريق الجنرال","في حديقة حيوان إدنبرة بطريق ملكي يحمل رتبة في حرس ملك النرويج. تبنّاه الحرس عام 1972، ونال لقب فارس عام 2008، ثم رُقّي إلى لواء عام 2023. حمل الاسم ثلاثة بطاريق، ويستعرض الجنود أمامه… أو العكس."],
+ en:["The penguin general","Edinburgh Zoo is home to a king penguin who holds a rank in the Norwegian King’s Guard. Nils Olav was adopted in 1972, knighted in 2008 and made a major general in 2023. Three penguins have carried the name, and they inspect the troops… or is it the other way round?"],
+ zh:["企鹅将军","爱丁堡动物园里有一只王企鹅，在挪威国王卫队中拥有军衔。尼尔斯·奥拉夫1972年被卫队收养，2008年受封骑士，2023年晋升为少将。先后有三只企鹅使用这个名字，还会检阅士兵。"]}],
+["Tama (cat)","🚉","2007 – 2015",{
+ fr:["La chatte chef de gare","Au Japon, la petite gare de Kishi allait mal et n’avait plus de personnel. En 2007, la compagnie nomme la chatte Tama chef de gare, casquette comprise. Les touristes affluent et la ligne reprend vie. À sa mort, en 2015, des milliers de personnes viennent à ses funérailles."],
+ ar:["القطة مديرة المحطة","في اليابان كانت محطة كيشي الصغيرة تعاني وبلا موظفين. عام 2007 عيّنت الشركة القطة تاما مديرة للمحطة مع قبعة رسمية. تدفق السياح وعادت الحياة إلى الخط. وعند وفاتها عام 2015 حضر الآلاف جنازتها."],
+ en:["The cat who ran a station","In Japan, little Kishi station was struggling and had no staff left. In 2007 the company appointed Tama the cat stationmaster, cap included. Tourists poured in and the line revived. When she died in 2015, thousands came to her funeral."],
+ zh:["猫站长","日本的贵志站一度冷清，连工作人员都没有。2007年，铁路公司任命猫咪小玉为站长，还给它配了制服帽。游客纷纷前来，线路重获生机。2015年它去世时，数千人前来送别。"]}],
+["Turritopsis dohrnii","🪼","∞",{
+ fr:["La méduse qui rajeunit","Blessée, affamée ou vieille, la petite méduse Turritopsis dohrnii peut revenir à l’état de polype, son stade de jeunesse, puis recommencer sa vie. En théorie, le cycle peut se répéter sans fin. En pratique, elle finit souvent mangée."],
+ ar:["قنديل البحر الذي يستعيد شبابه","حين يُجرح قنديل البحر الصغير «توريتوبسيس دورني» أو يجوع أو يهرم، يستطيع أن يعود إلى مرحلة البوليب، أي طفولته، ثم يبدأ حياته من جديد. نظريًا يمكن أن تتكرر الدورة بلا نهاية، لكنه عمليًا كثيرًا ما يؤكل."],
+ en:["The jellyfish that grows young","When hurt, starving or old, the tiny jellyfish Turritopsis dohrnii can turn back into a polyp, its youthful stage, and start life over. In theory the cycle can repeat forever. In practice, it often gets eaten."],
+ zh:["会返老还童的水母","灯塔水母在受伤、饥饿或衰老时，能变回幼年的水螅体，然后重新开始一生。理论上这个循环可以无限重复，但实际上，它常常被吃掉。"]}],
+["Tardigrade","🔬","2007",{
+ fr:["L’animal qui a survécu au vide spatial","Le tardigrade mesure moins d’un millimètre et vit dans la mousse. En séchant, il met sa vie en pause. En 2007, des tardigrades ont passé dix jours en orbite, exposés au vide de l’espace. De retour sur Terre, beaucoup se sont réveillés comme si de rien n’était."],
+ ar:["حيوان نجا من فراغ الفضاء","طول بطيء المشية أقل من مليمتر غالبًا ويعيش في الطحالب. حين يجف يوقف حياته مؤقتًا. عام 2007 قضى بعضها عشرة أيام في المدار معرّضة لفراغ الفضاء، وعند عودتها إلى الأرض استيقظ كثير منها كأن شيئًا لم يكن."],
+ en:["The animal that survived open space","Tardigrades are usually under a millimetre long and live in moss. When they dry out, they put life on pause. In 2007 some spent ten days in orbit exposed to the vacuum of space. Back on Earth, many woke up as if nothing had happened."],
+ zh:["在太空真空中活下来的动物","缓步动物（水熊虫）通常不到一毫米长，生活在苔藓里。脱水后，它能让生命暂停。2007年，一些水熊虫在轨道上暴露于太空真空十天，回到地球后，许多又苏醒过来。"]}],
+["Sailing stones","🪨","2014",{
+ fr:["Les pierres qui marchent","Dans la Vallée de la Mort, en Californie, des pierres laissent de longues traces dans la boue sèche, sans que personne ne les pousse. Le mystère a été résolu en 2014 : certains matins d’hiver, de fines plaques de glace les font glisser sous un vent léger."],
+ ar:["الحجارة التي تمشي","في وادي الموت بكاليفورنيا تترك حجارة آثارًا طويلة في الطين الجاف دون أن يدفعها أحد. حُلّ اللغز عام 2014: في بعض صباحات الشتاء تدفعها صفائح رقيقة من الجليد مع ريح خفيفة."],
+ en:["The stones that walk","In Death Valley, California, stones leave long trails across dried mud with nobody pushing them. The mystery was solved in 2014: on some winter mornings, thin sheets of ice slide them along in a light wind."],
+ zh:["会走路的石头","在加州死亡谷，石头会在干裂的泥地上留下长长的痕迹，却没人推动它们。2014年谜底揭开：在某些冬日早晨，薄薄的冰层在微风推动下，带着石头滑行。"]}],
+["Blood Falls","🩸","1911",{
+ fr:["Le glacier qui saigne","En Antarctique, une cascade rouge sang coule du glacier Taylor. Ce n’est pas du sang : une eau très salée et riche en fer, enfermée sous la glace depuis très longtemps, rouille au contact de l’air. Des microbes y vivent sans lumière et presque sans oxygène."],
+ ar:["النهر الجليدي النازف","في أنتاركتيكا يتدفق شلال أحمر كالدم من نهر تايلور الجليدي. ليس دمًا: إنه ماء شديد الملوحة غني بالحديد، محبوس تحت الجليد منذ زمن بعيد، يصدأ عند ملامسة الهواء. وتعيش فيه ميكروبات بلا ضوء وبأكسجين يكاد ينعدم."],
+ en:["The glacier that bleeds","In Antarctica a blood-red waterfall pours from Taylor Glacier. It isn’t blood: very salty, iron-rich water, trapped under the ice for ages, rusts when it meets the air. Microbes live in it with no light and almost no oxygen."],
+ zh:["流血的冰川","在南极，泰勒冰川流出血红色的瀑布。那不是血，而是长期封存在冰下、富含铁的高盐水，一接触空气便生锈变红。里面的微生物在没有光、几乎没有氧气的环境中生存。"]}],
+["Centralia mine fire","🔥","1962 – ",{
+ fr:["La ville qui brûle par en dessous","À Centralia, en Pennsylvanie, une veine de charbon brûle sous la ville depuis 1962. Le sol fume, les routes se fissurent. Plus de mille habitants sont partis, il n’en reste qu’une poignée. Le feu pourrait durer encore plus de deux siècles."],
+ ar:["المدينة التي تحترق من تحتها","في سنتراليا بولاية بنسلفانيا يحترق عرق فحم تحت البلدة منذ 1962. الأرض تدخن والطرق تتشقق. رحل أكثر من ألف ساكن ولم يبقَ إلا قلة قليلة. وقد تستمر النار أكثر من قرنين آخرين."],
+ en:["The town burning from below","In Centralia, Pennsylvania, a coal seam has been burning under the town since 1962. The ground smokes and roads crack. Over a thousand residents have left and only a handful remain. The fire could go on for more than two centuries."],
+ zh:["地下燃烧的小镇","在美国宾夕法尼亚州的森特勒利亚，镇子下面的煤层从1962年一直烧到今天。地面冒烟，道路开裂。一千多名居民搬走，只剩寥寥数人。这场火可能还要烧两百多年。"]}],
+["Baarle-Hertog","🏠","",{
+ fr:["La maison coupée entre deux pays","À Baarle, des morceaux de Belgique sont éparpillés au milieu des Pays-Bas. La frontière traverse des rues, des cafés et même des maisons : on peut dormir dans un pays et cuisiner dans l’autre. Par tradition, c’est la porte d’entrée qui décide du pays de la maison."],
+ ar:["بيت مقسوم بين بلدين","في بارله تتناثر قطع من بلجيكا وسط هولندا. تمر الحدود عبر الشوارع والمقاهي بل والبيوت: قد تنام في بلد وتطبخ في آخر. وجرى العرف أن باب المدخل هو الذي يحدد بلد البيت."],
+ en:["The house split between two countries","In Baarle, pieces of Belgium are scattered inside the Netherlands. The border runs through streets, cafés and even houses: you can sleep in one country and cook in the other. By tradition, the front door decides which country a house belongs to."],
+ zh:["横跨两国的房子","在巴勒镇，比利时的小块领土散落在荷兰境内。国界穿过街道、咖啡馆甚至民居：你可以在一个国家睡觉，在另一个国家做饭。按照传统，前门在哪边，房子就属于哪个国家。"]}],
+["Victor Lustig","🗼","1925",{
+ fr:["L’homme qui vendit la tour Eiffel","En 1925, l’escroc Victor Lustig se fait passer pour un fonctionnaire et réunit des ferrailleurs dans un palace parisien : la tour Eiffel est à vendre, en secret. L’un d’eux paie. Trop honteux, il ne porte même pas plainte, et Lustig revient tenter le coup une seconde fois."],
+ ar:["الرجل الذي باع برج إيفل","عام 1925 انتحل المحتال فيكتور لوستيغ صفة موظف حكومي وجمع تجار الخردة في فندق باريسي فاخر: برج إيفل معروض للبيع سرًا. دفع أحدهم، ومن شدة خجله لم يشتكِ، فعاد لوستيغ ليحاول الحيلة مرة ثانية."],
+ en:["The man who sold the Eiffel Tower","In 1925 con man Victor Lustig posed as an official and gathered scrap dealers in a grand Paris hotel: the Eiffel Tower was for sale, in secret. One of them paid. He was too ashamed to go to the police, and Lustig came back to try it again."],
+ zh:["卖掉埃菲尔铁塔的人","1925年，骗子维克多·卢斯蒂格冒充官员，把废铁商召集到巴黎一家豪华酒店，说埃菲尔铁塔要秘密出售。其中一人真的付了钱，事后羞于报警。卢斯蒂格后来竟又回来故技重施。"]}],
+["Wilmer McLean","🏡","1861 – 1865",{
+ fr:["La guerre a commencé chez lui… et fini chez lui","En 1861, la première grande bataille de la guerre de Sécession éclate sur les terres de Wilmer McLean. Il déménage loin, à Appomattox, pour avoir la paix. En 1865, on cherche une maison pour signer la reddition du général Lee. Ce sera son salon."],
+ ar:["بدأت الحرب عنده… وانتهت عنده","عام 1861 اندلعت أول معركة كبرى في الحرب الأهلية الأمريكية على أرض ويلمر ماكلين. انتقل بعيدًا إلى أبوماتوكس طلبًا للهدوء. وعام 1865 بحثوا عن بيت لتوقيع استسلام الجنرال لي، فكان صالون بيته."],
+ en:["The war began at his place… and ended there","In 1861 the first major battle of the American Civil War broke out on Wilmer McLean’s land. He moved far away, to Appomattox, for some peace. In 1865 a house was needed for General Lee’s surrender. They chose his parlour."],
+ zh:["战争始于他家，也终于他家","1861年，美国内战的第一场大战在威尔默·麦克莱恩的土地上爆发。为求清静，他远远搬到阿波马托克斯。1865年，需要找一所房子签署李将军的投降书，结果选中了他家的客厅。"]}],
+["Antikythera mechanism","⚙️","~ 100 av. J.-C.",{
+ fr:["Un calculateur vieux de 2 000 ans","En 1901, on remonte d’une épave grecque un bloc de bronze corrodé. À l’intérieur : des dizaines d’engrenages. En tournant une manivelle, on suivait le Soleil et la Lune et on prévoyait les éclipses. Rien d’aussi complexe n’est connu pendant plus de mille ans après."],
+ ar:["آلة حاسبة عمرها 2000 عام","عام 1901 انتُشلت من حطام سفينة يونانية كتلة برونز متآكلة، بداخلها عشرات التروس. بتدوير مقبض كان يمكن تتبع الشمس والقمر والتنبؤ بالكسوف. ولا يُعرف شيء بهذا التعقيد لأكثر من ألف عام بعدها."],
+ en:["A 2,000-year-old calculator","In 1901 a corroded lump of bronze was raised from a Greek shipwreck. Inside were dozens of gears. Turning a handle tracked the Sun and Moon and predicted eclipses. Nothing as complex is known for more than a thousand years afterwards."],
+ zh:["两千年前的计算器","1901年，人们从希腊沉船中捞出一块锈蚀的青铜，里面竟有几十个齿轮。转动手柄，就能推算太阳和月亮的位置，还能预测日月食。此后一千多年，再没有发现如此复杂的装置。"]}],
+["Voynich manuscript","📜","XV",{
+ fr:["Le livre que personne ne sait lire","Plus de 200 pages d’une écriture inconnue, des plantes qui n’existent pas, d’étranges dessins d’étoiles : le manuscrit de Voynich date du XVᵉ siècle. Des briseurs de codes des deux guerres mondiales s’y sont cassé les dents. Langue, code ou canular ? On ne sait toujours pas."],
+ ar:["الكتاب الذي لا يقرؤه أحد","أكثر من 200 صفحة بخط مجهول، ونباتات لا وجود لها، ورسوم غريبة للنجوم: يعود مخطوط فوينيتش إلى القرن الخامس عشر. عجز عنه حتى خبراء فك الشفرات في الحربين العالميتين. لغة أم شفرة أم خدعة؟ ما زلنا لا نعرف."],
+ en:["The book nobody can read","More than 200 pages in an unknown script, plants that don’t exist, strange drawings of stars: the Voynich manuscript dates from the 15th century. Codebreakers from both world wars failed to crack it. A language, a code or a hoax? We still don’t know."],
+ zh:["没人能读懂的书","两百多页未知文字，不存在的植物，奇怪的星象图——伏尼契手稿来自15世纪。两次世界大战的密码专家都没能破解。是语言、密码，还是恶作剧？至今没有答案。"]}],
+["Abbas ibn Firnas","🪽","IX",{
+ fr:["Il voulut voler mille ans avant les avions","À Cordoue, au IXᵉ siècle, le savant Abbas Ibn Firnas se serait couvert de plumes et fabriqué des ailes avant de s’élancer. Selon les chroniqueurs, il plana un bon moment, puis se fit mal en se posant : il avait oublié la queue. Un cratère de la Lune porte son nom."],
+ ar:["أراد الطيران قبل الطائرات بألف عام","في قرطبة بالقرن التاسع، يُروى أن العالم عباس بن فرناس كسا نفسه بالريش وصنع جناحين ثم قفز. ويقول المؤرخون إنه حلّق مدة ثم تأذى عند الهبوط لأنه نسي الذيل. وتحمل فوهة على القمر اسمه."],
+ en:["He tried to fly a thousand years before planes","In 9th-century Córdoba, the scholar Abbas ibn Firnas is said to have covered himself in feathers, built wings and taken off. Chroniclers say he glided for some time, then hurt himself landing: he had forgotten a tail. A crater on the Moon bears his name."],
+ zh:["比飞机早一千年的飞行梦","据记载，9世纪的科尔多瓦，学者阿拔斯·伊本·弗纳斯身披羽毛，装上翅膀，纵身一跃。史书说他滑翔了好一阵，落地时却受了伤，因为忘了做尾翼。月球上有一座环形山以他命名。"]}],
+["Ismail al-Jazari","🐘","1206",{
+ fr:["Des robots au Moyen Âge","En 1206, l’ingénieur Al-Jazari termine un livre de machines étonnantes : une horloge en forme d’éléphant, des fontaines automatiques, une servante mécanique qui sert à boire, et même un orchestre flottant d’automates. Ses plans sont si précis qu’on a pu en reconstruire."],
+ ar:["روبوتات في العصور الوسطى","عام 1206 أتمّ المهندس الجزري كتابًا عن آلات مدهشة: ساعة على شكل فيل، ونوافير آلية، وخادمة ميكانيكية تقدم الشراب، بل وفرقة موسيقية آلية عائمة. كانت رسومه دقيقة حتى أمكن إعادة بناء بعضها."],
+ en:["Robots in the Middle Ages","In 1206 the engineer al-Jazari finished a book of astonishing machines: an elephant-shaped clock, automatic fountains, a mechanical servant who poured drinks, even a floating band of automata. His plans were so precise that some have been rebuilt."],
+ zh:["中世纪的机器人","1206年，工程师加扎里完成了一部奇妙的机械著作：大象形状的时钟、自动喷泉、会倒饮料的机械侍女，甚至还有漂浮的自动乐队。他的图纸非常精确，后人据此复原了其中一些。"]}],
+["Hannibal's crossing of the Alps","🏔️","218 av. J.-C.",{
+ fr:["Des éléphants par-dessus les Alpes","En 218 avant J.-C., Hannibal, général de Carthage, veut surprendre Rome. Il fait donc l’impensable : traverser les Alpes enneigées avec des dizaines de milliers d’hommes et 37 éléphants. Il y perd une grande partie de son armée, puis bat les Romains chez eux, encore et encore."],
+ ar:["فيلة فوق جبال الألب","عام 218 قبل الميلاد أراد حنبعل، قائد قرطاج، مباغتة روما ففعل ما لا يُتصور: عبر جبال الألب المغطاة بالثلج بعشرات آلاف الرجال و37 فيلًا. خسر جزءًا كبيرًا من جيشه، ثم هزم الرومان في عقر دارهم مرة بعد مرة."],
+ en:["Elephants over the Alps","In 218 BC Hannibal, general of Carthage, wanted to surprise Rome. So he did the unthinkable and crossed the snowy Alps with tens of thousands of men and 37 elephants. He lost much of his army, then beat the Romans at home again and again."],
+ zh:["大象翻越阿尔卑斯山","公元前218年，迦太基将军汉尼拔想出其不意攻打罗马，于是做了不可思议的事：率数万人和37头大象翻越积雪的阿尔卑斯山。他损失了大量兵力，却随后在罗马本土接连取胜。"]}],
+["Ibn Battuta","🐪","1325 – 1354",{
+ fr:["Parti pour La Mecque, rentré 24 ans plus tard","En 1325, Ibn Battûta, 21 ans, quitte Tanger pour le pèlerinage. Il passe par Tunis… et continue : Perse, Afrique de l’Est, Inde, Maldives, peut-être la Chine, puis le Mali. Son récit décrit environ 117 000 km, bien plus que Marco Polo."],
+ ar:["خرج إلى مكة وعاد بعد 24 عامًا","عام 1325 غادر ابن بطوطة طنجة للحج وعمره 21 عامًا. مرّ بتونس… وواصل: فارس وشرق إفريقيا والهند والمالديف وربما الصين، ثم مالي. تصف رحلته نحو 117 ألف كم، أكثر بكثير من ماركو بولو."],
+ en:["Off to Mecca, home 24 years later","In 1325 Ibn Battuta, aged 21, left Tangier on pilgrimage. He passed through Tunis… and kept going: Persia, East Africa, India, the Maldives, perhaps China, then Mali. His account covers about 117,000 km, far more than Marco Polo."],
+ zh:["去麦加，24年后才回家","1325年，21岁的伊本·白图泰离开丹吉尔去朝觐。他经过突尼斯，然后继续前行：波斯、东非、印度、马尔代夫，或许还有中国，后来又到马里。他的游记约涵盖11.7万公里，远超马可·波罗。"]}],
+  ];
+  const tx=x=>x[3][L]||x[3].fr;
+  const when=x=>L==='fr'?x[2]:x[2].replace('av. J.-C.',{ar:'ق.م',en:'BC',zh:'（公元前）'}[L]||'BC');
+  const N=LIST.length,d0=new Date(),day=Math.floor((Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5)*7%N;
+  let built=false,cur=day,bag=[];
+  /* photo : on cherche l'image, puis on lit sa licence ; affichée seulement si elle est dans le domaine public (ou CC0) */
+  const J=async(h,p)=>{const r=await fetch('https://'+h+'/w/api.php?format=json&origin=*&action=query&'+new URLSearchParams(p),{signal:AbortSignal.timeout?.(9000)});if(!r.ok)throw 0;return Object.values((await r.json()).query?.pages||{})[0]||{}};
+  async function photo(n){
+    const k='alami-wow-'+n;try{const c=localStorage.getItem(k);if(c!==null)return c}catch(e){}
+    let u='';
+    const a=await J('en.wikipedia.org',{redirects:1,prop:'pageimages',piprop:'name',titles:n});
+    if(a.pageimage){const f=await J('commons.wikimedia.org',{prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:900,iiextmetadatafilter:'License|LicenseShortName',titles:'File:'+a.pageimage}),i=f.imageinfo?.[0],m=i?.extmetadata||{};
+      if(/^(pd|cc0|cc-zero)/i.test(m.License?.value||'')||/^(public domain|cc0)/i.test(m.LicenseShortName?.value||''))u=i.thumburl||i.url||''}
+    if(u&&!/^https:\/\/upload\.wikimedia\.org\//.test(u))u='';
+    try{localStorage.setItem(k,u)}catch(e){}
+    return u;
+  }
+  function draw(){const x=LIST[cur],[t,s]=tx(x),i=cur,h=$('wowHero');
+    h.innerHTML=`<div class="ww-pic" style="--h:${i*47%360}"><span aria-hidden="true">${x[1]}</span></div><div class="ww-b">${cur===day?`<div class="ww-day">${esc(S.day)}</div>`:''}<h3 tabindex="-1">${esc(t)}</h3>${x[2]?`<div class="ww-y"><bdi>${esc(when(x))}</bdi></div>`:''}<p>${esc(s)}</p>
+      <div class="ww-acts"><button type="button" class="qb gold" data-w="next">${esc(S.next)}</button><button type="button" class="qb" data-w="share">${shareI}${esc(S.share)}</button><a class="qb" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(x[0].replace(/\s*\(.*\)/,'')+' '+t)}">${esc(S.more)}</a></div></div>`;
+    $('wowAll').querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+    photo(x[0]).then(u=>{if(!u||cur!==i)return;const im=new Image();im.alt='';im.referrerPolicy='no-referrer';
+      im.onload=()=>{if(cur===i)h.querySelector('.ww-pic').append(im)};im.src=u}).catch(()=>{});
+  }
+  function go(i,scroll){cur=i;draw();if(scroll){$('wowView').scrollIntoView({block:'start'});$('wowHero').querySelector('h3').focus({preventScroll:true})}}
+  function next(){if(!bag.length){bag=LIST.map((_,i)=>i).filter(i=>i!==cur);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}
+    go(bag.pop())}
+  function build(){built=true;const v=$('wowView');
+    v.innerHTML=`<div class="wow" data-notr dir="${L==='ar'?'rtl':'ltr'}"><div class="ww-head"><h2>${esc(S.t)}</h2><p>${esc(S.s)}</p></div><article class="ww-hero" id="wowHero" aria-live="polite"></article>
+      <h3 class="ww-all">${esc(S.all)} (${N})</h3><div class="ww-list" id="wowAll">${LIST.map((x,i)=>`<button type="button" class="ww-i" data-i="${i}"><span aria-hidden="true">${x[1]}</span><b>${esc(tx(x)[0])}</b></button>`).join('')}</div></div>`;
+    v.addEventListener('click',e=>{const w=e.target.closest('[data-w]')?.dataset.w,i=e.target.closest('[data-i]');
+      if(w==='next')next();else if(w==='share'){const [t,s]=tx(LIST[cur]);shareBox({title:t,what:t,text:'🤯 '+t+'\n'+s,url:ALAMI_URL})}else if(i)go(+i.dataset.i,true)});
+    draw()}
+  return{show(){if(!built)build()}};
+})();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';
+  if(v==='wow')WOW.show();
   if(v==='coran')CORAN.show();
   if(v==='faim')FAIM.show();
   if(v==='apps')APPS.show();
