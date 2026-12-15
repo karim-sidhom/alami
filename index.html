@@ -575,6 +575,48 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .mu-eq.on i{animation:muEq .9s ease-in-out infinite}.mu-eq.on i:nth-child(2){animation-delay:.2s}.mu-eq.on i:nth-child(3){animation-delay:.4s}
 @keyframes muEq{50%{height:100%}}
 @media(max-width:600px){.mu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* les 4 rubriques : une grande carte-scène chacune ; on la touche pour voir ses artistes */
+.mu-rubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.mu-sec{position:relative;display:block;width:100%;padding:0;border-radius:20px;overflow:hidden;border:1.5px solid var(--tr);background:var(--fl);color:#f7dc94;text-align:center;cursor:pointer;box-shadow:0 8px 22px rgba(9,24,45,.28);transition:box-shadow .3s,transform .15s}
+.mu-sec:hover{box-shadow:0 0 0 2px var(--tr),0 10px 26px rgba(9,24,45,.35)}
+.mu-sec:active{transform:scale(.98)}
+.mu-sec.tarab{--fl:#1c0a08;--tr:#c8922f}
+.mu-sec.world{--fl:#05040d;--tr:#8a5be0}
+.mu-sec.paris{--fl:#2c150d;--tr:#c98a4a}
+.mu-sec.classic{--fl:#2a1109;--tr:#e0b04a}
+.mu-stage{position:relative;display:block;aspect-ratio:2/1}
+.mu-stage svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.mu-stage::after{content:"";position:absolute;inset:auto 0 0;height:12%;background:linear-gradient(transparent,var(--fl))}
+.mu-rt{display:block;padding:6px 12px 12px;font:800 1.25rem/1.35 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif}
+.mu-rt small{display:block;min-height:1.4em;font:600 .82rem/1.4 Inter,'Noto Kufi Arabic',sans-serif;color:#eadfd6}
+.mu-sec.live{box-shadow:0 0 0 2px var(--tr),0 0 30px -4px var(--tr)}
+#musicView{scroll-margin-top:calc(var(--hh,58px) + 12px)}
+.mu-back{min-height:44px;padding:6px 16px}
+@media(max-width:900px){#musicView{scroll-margin-top:calc(var(--hh,58px) + 70px)}}
+@media(max-width:600px){.mu-rubs{grid-template-columns:1fr}}
+.sc-glow{animation:scGlow 4s ease-in-out infinite}
+.sc-sway{animation:scSway 6s ease-in-out infinite}
+.sc-beam{animation:scBeam 7s ease-in-out infinite;mix-blend-mode:screen;transform:rotate(var(--a))}
+.sc-eq{animation:scEq 1.6s ease-in-out infinite}
+.sc-steam{animation:scSteam 4s ease-in-out infinite}
+.mu-sec.live .sc-beam{animation-duration:3.4s}
+.mu-sec.live .sc-eq{animation-duration:.7s}
+.mu-sec.live .sc-thump{animation:scThump .55s ease-out infinite}
+@keyframes scGlow{50%{opacity:.62}}
+@keyframes scSway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+@keyframes scBeam{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a)*-1))}}
+@keyframes scEq{50%{transform:scaleY(.4)}}
+@keyframes scSteam{50%{transform:translateY(-4px);opacity:.25}}
+@keyframes scThump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* chanteurs : grande image (photo ou dessin), bandeau vitré avec le nom, bouton doré « Écouter » */
+.mu-a{position:relative;gap:0;padding:0;overflow:hidden;background:#100d0e;justify-content:flex-start}
+.mu-pic{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden}
+.mu-pic svg,.mu-pic img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
+.mu-info{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;flex:1;width:calc(100% - 16px);margin:-34px 8px 8px;padding:9px 8px 8px;border-radius:14px;border:1px solid rgba(233,196,106,.6);background:rgba(24,19,20,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mu-info b{color:#fff;font:800 1.02rem/1.3 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif}
+.mu-info i{font-style:normal;font-size:.8rem;line-height:1.45;color:#dcc893;margin-bottom:8px}
+.mu-a .mu-info small{display:grid;place-items:center;width:100%;min-height:36px;margin-top:auto;border-radius:10px;font-weight:700;font-size:.86rem;color:#1b1404;background:linear-gradient(90deg,#b98f3f,#f7dc8a 50%,#b98f3f)}
+.mu-a.on .mu-info small{color:#1b1404;background:linear-gradient(90deg,#e9c46a,#fff0b8 50%,#e9c46a)}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
 .app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
@@ -879,6 +921,7 @@ T.addDict({
  "Fort":{ar:"قوي",en:"Strong",zh:"强"},"Moyen":{ar:"متوسط",en:"Medium",zh:"中"},"Faible":{ar:"ضعيف",en:"Weak",zh:"弱"},"Hors ligne":{ar:"غير متصل",en:"Offline",zh:"离线"},
  "🎵 Légendes de l’art":{ar:"🎵 أساطير الفن",en:"🎵 Art Legends",zh:"🎵 艺术传奇"},
  "Touche un artiste pour l’écouter, en direct, 24h/24.":{ar:"المس فنانًا لتستمع إليه، مباشرة على مدار الساعة.",en:"Tap an artist to listen, live, 24/7.",zh:"点击艺人即可收听，全天候直播。"},"En direct":{ar:"مباشر",en:"Live",zh:"直播中"},"Connexion…":{ar:"جارٍ الاتصال…",en:"Connecting…",zh:"连接中…"},"Écouter":{ar:"استمع",en:"Listen",zh:"收听"},"Indisponible pour le moment, réessaie dans un instant.":{ar:"غير متاح حاليًا، أعد المحاولة بعد قليل.",en:"Unavailable right now, try again in a moment.",zh:"暂时无法播放，请稍后再试。"},
+ "Choisis une rubrique pour voir ses artistes.":{ar:"اختر فئة لعرض فنانيها.",en:"Pick a category to see its artists.",zh:"选择一个分类查看艺人。"},"Rubriques":{ar:"الفئات",en:"Categories",zh:"分类"},
  "Monde arabe":{ar:"العالم العربي",en:"Arab world",zh:"阿拉伯世界"},"International":{ar:"عالمي",en:"International",zh:"国际"},"Chanson française":{ar:"الأغنية الفرنسية",en:"French song",zh:"法国香颂"},"Classique":{ar:"كلاسيكي",en:"Classical",zh:"古典"},
  "radios":{ar:"إذاعات",en:"radios",zh:"个电台"},"radio":{ar:"إذاعة",en:"radio",zh:"个电台"},"Pas de radio":{ar:"لا توجد إذاعة",en:"No radio",zh:"暂无电台"},
  "Artistes":{ar:"الفنانون",en:"Artists",zh:"艺人"},"Recherche de ses radios…":{ar:"جارٍ البحث عن إذاعاته…",en:"Looking for their radios…",zh:"正在查找电台…"},
@@ -1847,6 +1890,212 @@ const MUSIC=(()=>{
       {"n":"Beethoven","ar":"بيتهوفن","s":[["a3923012-3b2c-4930-87b2-00058121709c","Beethoven Piano Sonatas","https://mpc1.mediacp.eu/stream/globaltopcharts","JP",128,"https://cdn.radoxo.com/images/japan/beethoven-piano-sonatas.webp?v=1791194402"],["c52e6b55-85d2-4fe8-bcbf-68ed86a56138","0R - BEETHOVEN - CLASSICAL || Classical, Orchestra, Symphony","https://0nlineradio.radioho.st/0r-beethoven?ref=radio-browser26","DE",192,"https://i.ibb.co/6JrNQTzQ/BEETHOVEN-KL.png"],["2c3589b8-bed1-4d10-8031-8675a8efc930","Beethoven - Santiago FM","https://unlimited4-us.dps.live/beethovenfm/aac/icecast.audio","CL",0,"https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Logo_Radio_Beethoven_FM.png/800px-Logo_Radio_Beethoven_FM.png"],["a3a70ee8-6dd5-4d23-aa22-29a671dfc239","Classical Radio - Beethoven","https://drive.uber.radio/uber/crbeethoven/icecast.audio","AE",128,"https://cdn.audioaddict.com/classicalradio.com/assets/apple-touch-icon-120x120-7922555f3bb73e6e492c46abda410434ea8ca2dd3349ce116a1511dde6f4f584.png"],["3f1f769c-b986-4fe4-abb9-fdafd1927b70","Clasic Radio_Beethoven -București","https://live.radioclasic.com/listen/radio_clasic_beethoven/live.mp3","RO",128,"https://www.clasicradio.ro/logo/beethoven.jpg"],["51247a1f-6e65-4663-bfc6-af0efbdea129","UC Radio Beethoven","https://unlimited5-us.dps.live/beethovenfm/aac/icecast.audio","CL",0,"https://i.postimg.cc/1tDdNTFb/Radio-Beethoven.png"],["85d2d485-6f31-44da-97f5-251006c75142","0nlineradio Beethoven","https://stream.0nlineradio.com/beethoven?ref=radiobrowser","DE",192,""]]},
       {"n":"Bach","ar":"باخ","s":[["dd514cb7-fca6-427a-add8-bcf5892b6c3d","0R - BACH - CLASSICAL || Classical, Baroque, Orchestra, Pian","https://0nlineradio.radioho.st/0r-bach?ref=radio-browser26","DE",192,"https://i.ibb.co/FbmVd1LG/Bach-KL.png"],["74b4fdcd-4da1-4ed2-bdc7-368dc9dc9a12","Bach - Radio Clasic","https://live.radioclasic.com/listen/radio_clasic_bach/live.mp3","RO",128,"https://www.clasicradio.ro/wp-content/uploads/2026/02/Logo-site-Radio-Clasic-FM-2.avif"],["31eff943-7604-46e1-858b-02f2a31027be","0nlineradio BACH","https://stream.0nlineradio.com/bach?ref=radiobrowser","DE",192,"https://i.ibb.co/n1CQpDf/BACH-NEW.jpg"],["136d2ab8-ffe2-4d17-ba04-c5ac65bc368c","JS Bach - Classical Radio","https://drive.uber.radio/uber/crjsbach/icecast.audio","AE",128,"https://cdn.onlineradiobox.com/img/apple-touch-icon-120x120.png"],["33090635-ce86-4a64-b7f2-412530dde927","WGBH-WCRB Bach Channel","https://audio.wgbh.org/Bach-8108","US",192,"https://www.classicalwcrb.org/apple-touch-icon.png"],["86dbe614-19c3-44c7-8b36-b9acb94e3dde","CRB - Bach Channel","https://wgbh-live.streamguys1.com/Bach-8108-aac","US",128,"https://www.classicalwcrb.org/apple-touch-icon.png"]]},
       {"n":"Chopin","ar":"شوبان","s":[["ae29bf78-4b5f-41bf-ac3a-3ac3743d0885","Classical Radio - Chopin","https://drive.uber.radio/uber/crchopin/icecast.audio","AE",128,"https://cdn.audioaddict.com/classicalradio.com/assets/apple-touch-icon-120x120-7922555f3bb73e6e492c46abda410434ea8ca2dd3349ce116a1511dde6f4f584.png"],["b5857153-18f6-4df8-8c8b-df0dd1a680b5","Clasic Radio_Chopin -București","https://live.radioclasic.com/listen/radio_clasic_chopin/live.mp3","RO",128,"https://www.clasicradio.ro/logo/chopin.jpg"],["6816e8cd-8b06-4d68-b61f-4d9f54015f95","CHOPIN by Epic Piano","https://stream.epic-piano.com/chopin?ref=radiobrowser","DE",192,""],["3189f01c-7b84-48a9-8c35-c2a31a53d04f","Allzic Radio Chopin","https://allzicradiochopin.ice.infomaniak.ch/allzicradiochopin-128.mp3","FR",128,"https://covers.eg-ad.fr/195x195_chopin-portrait.png"]]}]}];
+  /* ----- un décor de scène par rubrique, dessiné en SVG (aucune image à télécharger) ----- */
+  const SCENES=(()=>{
+    const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+    const lg=(id,stops,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('')}</linearGradient>`;
+    const rg=(id,stops,c)=>`<radialGradient id="${id}" ${c||''}>${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('')}</radialGradient>`;
+    const at=(x,y,r,s,h)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
+    const shade=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#000" opacity=".42"/>`;
+    const svg=(defs,body)=>`<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+    // rideau : de vrais plis, clairs et sombres
+    const curtain=(x,w,n,id,flip)=>`<g${flip?` transform="translate(${2*x+w} 0) scale(-1 1)"`:''}>${rep(n,i=>{const a=x+i*w/n,b=w/n+1,k=14*Math.sin((i+1)/n*1.5);return`<path d="M${a} 0H${a+b}C${a+b} 120 ${a+b-k*1.6} 190 ${a+b-k*2.2} 262H${a-k*2}C${a-k*1.4} 190 ${a} 120 ${a} 0Z" fill="url(#${id})"/>`})}</g>`;
+
+    /* instruments, dessinés debout autour de (0,0), manche vers le haut */
+    const FID='M0-74C14-78 30-70 30-54C30-44 25-39 28-28L31-25C20-20 19 4 33 14L30 18C36 26 39 36 39 46C39 68 20 77 0 74C-20 77-39 68-39 46C-39 36-36 26-30 18L-33 14C-19 4-20-20-31-25L-28-28C-25-39-30-44-30-54C-30-70-14-78 0-74Z';
+    const fiddle=(id,cello)=>`${cello?'<path d="M0 74V104" stroke="#cfd3da" stroke-width="2.4"/>':''}
+      <path d="${FID}" fill="#3a1206" transform="translate(3 3)"/><path d="${FID}" fill="url(#${id})" stroke="#3d1505" stroke-width="2"/>
+      <path d="${FID}" fill="none" stroke="#2a0d03" stroke-width=".8" opacity=".7" transform="scale(.91 .94)"/>
+      <path d="M-22-58C-25-46-20-40-20-30" stroke="#ffe2ad" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/><path d="M-30 40C-31 54-24 62-16 66" stroke="#ffe2ad" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>
+      ${[-1,1].map(s=>`<g transform="scale(${s} 1)" stroke="#1b0802" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M14-12C10-10 12-2 14 4S19 16 14 20"/><circle cx="15" cy="-11" r="1.3"/><circle cx="13" cy="19" r="1.3"/></g>`).join('')}
+      <path d="M-4.5-74L-3.4-126H3.4L4.5-74Z" fill="#7a3a12"/><path d="M-3.6-124H3.6L6.5-16H-6.5Z" fill="#14100e"/>
+      <path d="M-4-125L-5-146C-5-156 6-157 6-149C6-143-1-143-1-148" fill="#7a3a12" stroke="#4a1d08" stroke-width="2"/><circle cx="1" cy="-149" r="5.5" fill="#8f4717" stroke="#4a1d08"/><circle cx="1" cy="-149" r="2" fill="#4a1d08"/>
+      ${[-132,-139].map(y=>`<path d="M-12 ${y}H12" stroke="#14100e" stroke-width="3" stroke-linecap="round"/>`).join('')}
+      <path d="M-8 26H8L5 66H-5Z" fill="#14100e"/><path d="M-10 10Q0 3 10 10L9 13H-9Z" fill="#f0cf92"/>
+      ${[-4.2,-1.4,1.4,4.2].map(x=>`<path d="M${x*.6}-125L${x} 27" stroke="#f5f1e6" stroke-width=".7"/>`).join('')}
+      ${cello?'':'<path d="M-30 58C-32 72-14 78-6 70L-6 64C-14 66-22 56-30 58Z" fill="#14100e"/>'}`;
+    const bow=`<path d="M0-95Q5 0 0 92" stroke="#6b2d0d" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-5-92L-6 84" stroke="#f7f2e2" stroke-width="2"/><path d="M0-96L-7-91" stroke="#6b2d0d" stroke-width="3"/><rect x="-8" y="74" width="9" height="14" rx="2" fill="#14100e"/>`;
+    const oud=`<path d="M0-82C34-70 68-22 68 26C68 70 38 92 0 92C-38 92-68 70-68 26C-68-22-34-70 0-82Z" fill="#3c1a08" transform="translate(5 5)"/>
+      <path d="M0-82C34-70 68-22 68 26C68 70 38 92 0 92C-38 92-68 70-68 26C-68-22-34-70 0-82Z" fill="url(#tOud)" stroke="#4a210a" stroke-width="4"/>
+      <path d="M0-73C30-62 61-20 61 26C61 64 34 85 0 85C-34 85-61 64-61 26C-61-20-30-62 0-73Z" fill="none" stroke="#5a2a0c" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+      ${[-48,-36,-24,24,36,48].map(x=>`<path d="M${x} ${-30+Math.abs(x)*.5}V${72-Math.abs(x)*.5}" stroke="#a9692a" stroke-width=".7" opacity=".5"/>`).join('')}
+      <circle cy="-8" r="21" fill="#4a210a"/><circle cy="-8" r="17.5" fill="#1a0903"/><g stroke="#d9a458" stroke-width="1.5" fill="none">${rep(8,i=>`<path d="M0-8L0-25" transform="rotate(${i*45} 0 -8)"/><circle cx="0" cy="-17" r="4.6" transform="rotate(${i*45+22} 0 -8)"/>`)}<circle cy="-8" r="5"/></g>
+      ${[-34,34].map(x=>`<circle cx="${x}" cy="27" r="9.5" fill="#4a210a"/><circle cx="${x}" cy="27" r="7" fill="#1a0903"/><path d="M${x-7} 27H${x+7}M${x} 20V34M${x-5} 22L${x+5} 32M${x+5} 22L${x-5} 32" stroke="#d9a458" stroke-width="1.1"/>`).join('')}
+      <path d="M0 18C13 26 13 42 0 50C-13 42-13 26 0 18Z" fill="#6b2d0d"/>
+      <path d="M-9-76L-7-142H7L9-76L11-48H-11Z" fill="#26110a"/><path d="M-9-142H9V-137H-9Z" fill="#f5ead0"/>
+      <path d="M-8-142H8L-16-196L-27-190Z" fill="#6b2d0d" stroke="#33140a" stroke-width="1.5"/>
+      ${rep(5,i=>{const x=-2-i*4.4,y=-149-i*9;return`<path d="M${x-15} ${y+6}L${x+14} ${y-7}" stroke="#1a0d08" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x-16}" cy="${y+6.5}" r="3" fill="#f0dcae"/>`})}
+      <rect x="-25" y="60" width="50" height="7" rx="2" fill="#26110a"/>
+      ${[-17,-14,-9,-6,-1,2,7,10,15,18].map(x=>`<path d="M${x*.36}-140L${x} 62" stroke="#fff3d0" stroke-width=".8" opacity=".9"/>`).join('')}`;
+    const daf=`<circle r="66" fill="#2b1005" cx="4" cy="5"/><circle r="66" fill="url(#tRim)" stroke="#2b1005" stroke-width="2"/><circle r="54" fill="url(#tSkin)" stroke="#5c2c0e" stroke-width="2"/>
+      ${rep(8,i=>`<g transform="rotate(${i*45+12}) translate(0 -60)"><rect x="-11" y="-5" width="22" height="10" rx="2" fill="#1c0a03"/><ellipse cx="-3" rx="6.5" ry="7.5" fill="#ffe08a" stroke="#8a5a12"/><ellipse cx="4" rx="6.5" ry="7.5" fill="#e0ac3c" stroke="#8a5a12"/></g>`)}
+      <g fill="none" stroke="#9b3a1c" stroke-width="1.8" opacity=".8"><rect x="-21" y="-21" width="42" height="42"/><rect x="-21" y="-21" width="42" height="42" transform="rotate(45)"/><circle r="11"/><circle r="36" stroke-dasharray="2 4"/></g>
+      <path d="M-40-22C-32-38-14-46 2-46" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`;
+    const GBODY='M0-62C22-66 44-56 44-34C44-18 34-10 36 2C38 14 58 22 58 48C58 76 32 88 0 88C-32 88-58 76-58 48C-58 22-38 14-36 2C-34-10-44-18-44-34C-44-56-22-66 0-62Z';
+    const folk=`<path d="${GBODY}" fill="#3a1a08" transform="translate(5 4)"/><path d="${GBODY}" fill="url(#pGtr)" stroke="#4a210a" stroke-width="4"/><path d="${GBODY}" fill="none" stroke="#fff0cf" stroke-width="1.2" opacity=".8" transform="scale(.93 .95)"/>
+      <circle r="21" fill="#7a3f14"/><circle r="19" fill="none" stroke="#f5ddb0" stroke-width="1.4" stroke-dasharray="3 2"/><circle r="16" fill="#1a0a04"/><path d="M14 12C30 14 36 34 24 46C18 36 14 26 8 18Z" fill="#4a1c0b"/>
+      <path d="M-8-178H8L9-20H-9Z" fill="#2a130a"/>${rep(13,i=>`<path d="M-8 ${-170+i*11}H8" stroke="#d8c9a4" stroke-width="1"/>`)}${[-148,-126,-104,-71].map(y=>`<circle cy="${y+1}" r="2" fill="#fff6de"/>`).join('')}
+      <path d="M-9-178L-13-214Q0-222 13-214L9-178Z" fill="#6b2d0d" stroke="#33140a"/>${[-186,-196,-206].map(y=>`<path d="M-18 ${y}H-11M11 ${y}H18" stroke="#e8e2d0" stroke-width="4.5" stroke-linecap="round"/>`).join('')}
+      <rect x="-22" y="52" width="44" height="8" rx="3" fill="#2a130a"/>${[-6,-3.6,-1.2,1.2,3.6,6].map(x=>`<path d="M${x*.9}-180L${x*1.3} 55" stroke="#fff6de" stroke-width=".7"/>`).join('')}`;
+    const egBody='M-10-40C-26-64-50-66-50-46C-50-28-38-20-42 0C-46 22-58 34-50 58C-42 80-18 82 4 78C34 84 54 68 50 44C47 26 34 16 34-2C34-18 46-28 40-42C32-54 18-44 10-32Z';
+    const egtr=`<path d="${egBody}" fill="#12020a" transform="translate(5 4)"/><path d="${egBody}" fill="url(#wGtr)" stroke="#2a0410" stroke-width="2.5"/><path d="M-30-44C-36-30-30-18-33 0C-36 22-44 34-40 52" stroke="#fff" stroke-width="4" opacity=".4" fill="none" stroke-linecap="round"/>
+      <path d="M-14-30C-24 0-26 30-12 52C6 58 24 60 30 44C26 26 16 10 14-30Z" fill="#f7f4ec"/><path d="M-8-176H8L9-12H-9Z" fill="#3a1a0c"/>${rep(15,i=>`<path d="M-8 ${-168+i*10.3}H8" stroke="#e6e6ea" stroke-width="1"/>`)}
+      <path d="M-9-176L-16-206C-12-218 8-222 14-210L9-176Z" fill="#e7b76a" stroke="#6b3a10"/>${rep(6,i=>`<circle cx="${-18+i*.7}" cy="${-182-i*5}" r="2.6" fill="#e6e6ea"/>`)}
+      ${[-2,18,36].map(y=>`<rect x="-14" y="${y}" width="28" height="8" rx="4" fill="#17171c"/><path d="M-9 ${y+4}H9" stroke="#e6e6ea" stroke-width="2" stroke-dasharray="1.5 2.3"/>`).join('')}<rect x="-15" y="52" width="30" height="9" rx="2" fill="#dfe3ea"/><circle cx="28" cy="50" r="4" fill="#17171c"/><circle cx="33" cy="62" r="4" fill="#17171c"/>
+      ${[-5.5,-3.3,-1.1,1.1,3.3,5.5].map(x=>`<path d="M${x*.9}-178L${x*1.2} 56" stroke="#fff" stroke-width=".7"/>`).join('')}`;
+    const sax=`<path d="M-34-98C-22-112-6-108-4-92L4 46C6 84 52 86 56 48L62 6" fill="none" stroke="#5e3a06" stroke-width="21" stroke-linecap="round"/>
+      <path d="M-34-98C-22-112-6-108-4-92" fill="none" stroke="#e7b33c" stroke-width="8" stroke-linecap="round"/><path d="M-48-92L-33-99" stroke="#14100e" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-9-92H1L14 48C16 70 42 72 45 46L48 4L82-14C76 8 70 24 67 48C62 96-2 98-7 48Z" fill="url(#wSax)" stroke="#6b430c" stroke-width="1.5"/>
+      <ellipse cx="65" cy="-5" rx="20" ry="8" transform="rotate(-28 65 -5)" fill="#5e3a06" stroke="#ffe9a8" stroke-width="3"/>
+      ${[-70,-54,-38,-20,-4,12,28].map((y,i)=>`<circle cx="${-1+i*1.3}" cy="${y}" r="${4.6+i*.35}" fill="#fff1bd" stroke="#8a5a12" stroke-width="1.5"/>`).join('')}<path d="M10-72L20 34M14-40H20M16-10H23" stroke="#ffe9a8" stroke-width="2.6" stroke-linecap="round"/><circle cx="30" cy="62" r="7" fill="#fff1bd" stroke="#8a5a12" stroke-width="1.5"/><circle cx="55" cy="36" r="6" fill="#fff1bd" stroke="#8a5a12" stroke-width="1.5"/>`;
+    const stand=(h,arm)=>`<path d="M0 0V${h}" stroke="#b9bec8" stroke-width="4"/><path d="M-26 ${h+5}Q0 ${h-9} 26 ${h+5}Z" fill="#30343d" stroke="#8b909b"/>`;
+    // micro classique des années 50 (grille chromée)
+    const mic=`${stand(176)}<rect x="-6" y="-6" width="12" height="18" rx="3" fill="#8b909b"/><rect x="-23" y="-68" width="46" height="66" rx="21" fill="url(#pMic)" stroke="#4b4f58" stroke-width="2"/>${[-13,-4.5,4.5,13].map(x=>`<path d="M${x} ${-62+Math.abs(x)*.35}V${-9-Math.abs(x)*.35}" stroke="#3b3f48" stroke-width="3.4" stroke-linecap="round"/>`).join('')}<rect x="-25" y="-40" width="50" height="9" rx="3" fill="#f2f4f8" stroke="#6b707b"/><path d="M-15-56Q-8-65 2-65" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    const accordion=`<g><path d="M-52-50Q0-70 52-50L58 46Q0 22-58 46Z" fill="#2a0508"/>${rep(11,i=>{const t=(i-5)/5,x=t*50,d=(1-t*t)*16;return`<path d="M${x-5} ${-50-d+2}L${x} ${-56-d}L${x+5} ${-50-d+2}L${x*1.12+5} ${46-d*1.2}L${x*1.12} ${52-d*1.2}L${x*1.12-5} ${46-d*1.2}Z" fill="${i%2?'#b3202c':'#7d0f1a'}" stroke="#e9c46a" stroke-width=".9"/>`})}
+      <g transform="translate(-76 0) rotate(-6)"><rect x="-27" y="-60" width="52" height="116" rx="9" fill="url(#pAcc)" stroke="#e9c46a" stroke-width="2.5"/>${rep(24,i=>`<circle cx="${-16+(i%3)*11+(i/3|0)%2*4}" cy="${-46+(i/3|0)*12.6}" r="3.6" fill="#fffaf0" stroke="#8a6a3a" stroke-width=".8"/>`)}</g>
+      <g transform="translate(78 0) rotate(6)"><rect x="-28" y="-62" width="38" height="122" rx="9" fill="url(#pAcc)" stroke="#e9c46a" stroke-width="2.5"/><path d="M-20-44Q-8-52 2-44V-18Q-8-26-20-18Z" fill="#e9c46a"/><path d="M-20 0Q-8-8 2 0V26Q-8 18-20 26Z" fill="#e9c46a"/><rect x="10" y="-60" width="27" height="118" rx="3" fill="#fffdf5" stroke="#6b5a3a"/>${rep(12,i=>`<path d="M10 ${-50+i*9.6}H37" stroke="#8a8272" stroke-width=".9"/>${[2,6,9].includes(i)?'':`<rect x="10" y="${-53+i*9.6}" width="16" height="5.6" rx="1" fill="#17130f"/>`}`)}</g></g>`;
+
+    /* 1. Tarab : arcades, lanternes, oud, daf et violon sur un tapis d'Orient */
+    const arch=(x,w,y)=>`M${x-w/2} 262V${y+w*.42}C${x-w*.56} ${y+w*.1} ${x-w*.2} ${y} ${x} ${y-w*.2}C${x+w*.2} ${y} ${x+w*.56} ${y+w*.1} ${x+w/2} ${y+w*.42}V262Z`;
+    const lamp=(x,y,s,d)=>`<g class="sc-sway" style="transform-origin:${x}px 0;animation-delay:${d}s"><path d="M${x} 0V${y}" stroke="#a8792a" stroke-width="1.6"/><circle class="sc-glow" cx="${x}" cy="${y+24*s}" r="${62*s}" fill="url(#tGlow)"/>
+      <g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0H5L13 12H-13Z" fill="#c8922f"/><path d="M-13 12H13L17 28L8 44H-8L-17 28Z" fill="#ffcf6b" stroke="#8a5a12" stroke-width="2"/><path d="M-13 12L8 44M13 12L-8 44M-17 28H17M0 12V44" stroke="#8a5a12" stroke-width="1.6"/><path d="M-8 44H8L0 56Z" fill="#c8922f"/><circle cy="59" r="2.6" fill="#ffe08a"/></g></g>`;
+    const rug=`<path d="M128 262H672L768 346H32Z" fill="#7c1420"/><path d="M144 267H656L738 340H62Z" fill="#12274d"/><path d="M162 272H638L706 334H94Z" fill="#e0b04a"/><path d="M166 274H634L699 332H101Z" fill="#8f1a26"/>
+      ${rep(24,i=>{const t=i/23,a=152+t*496,b=50+t*700;return`<circle cx="${a}" cy="269.6" r="1.9" fill="#f0c860"/><path d="M${b} 333l5 3.6l-5 3.6l-5-3.6z" fill="#f0c860"/>`})}
+      ${rep(5,i=>{const t=(i+.5)/5,y=270+t*66,l=152-t*80;return`<path d="M${l} ${y}l7-3l7 3l-7 3zM${800-l} ${y}l-7-3l-7 3l7 3z" fill="#f0c860"/>`})}
+      <ellipse cx="400" cy="303" rx="170" ry="25" fill="#12274d" stroke="#e0b04a" stroke-width="2.5"/><ellipse cx="400" cy="303" rx="130" ry="18" fill="#7c1420" stroke="#f0c860" stroke-width="1.5"/>${rep(16,i=>{const a=i/16*6.283;return`<circle cx="${400+149*Math.cos(a)}" cy="${303+21.5*Math.sin(a)}" r="2.8" fill="#f0c860"/>`})}
+      ${[[190,290],[610,290],[150,318],[650,318]].map(p=>`<path d="M${p[0]-24} ${p[1]}Q${p[0]} ${p[1]-11} ${p[0]+24} ${p[1]}Q${p[0]} ${p[1]+11} ${p[0]-24} ${p[1]}Z" fill="#1d5a54" stroke="#e0b04a" stroke-width="1.5"/>`).join('')}
+      ${rep(62,i=>`<path d="M${36+i*11.9} 346v7" stroke="#ecd9a8" stroke-width="2"/>`)}`;
+    const cushion=(x,y,w,c)=>`<path d="M${x-w} ${y}Q${x-w-9} ${y-19} ${x-w+8} ${y-25}Q${x} ${y-33} ${x+w-8} ${y-25}Q${x+w+9} ${y-19} ${x+w} ${y}Q${x} ${y+9} ${x-w} ${y}Z" fill="${c}" stroke="#e0b04a" stroke-width="2"/><path d="M${x-w+14} ${y-12}H${x+w-14}" stroke="#e0b04a" stroke-width="2" stroke-dasharray="2 5"/>`;
+    const tarab=()=>svg(lg('tWall',[[0,'#1d0709'],[1,'#5a1a18']],1)+lg('tCur',[[0,'#3d060c'],[.45,'#a51c28'],[1,'#4a0810']])+rg('tGlow',[[0,'#ffd27a',.75],[.4,'#ff9d3c',.25],[1,'#ff9d3c',0]])+rg('tSpot',[[0,'#ffdf9e',.6],[1,'#ffb25a',0]])+lg('tFloor',[[0,'#4a2210'],[1,'#1c0a08']],1)
+      +lg('tOud',[[0,'#f0c27a'],[.5,'#dd9d4c'],[1,'#a9652a']])+lg('tRim',[[0,'#b86a2c'],[1,'#6b2f0e']])+rg('tSkin',[[0,'#fff3d8'],[1,'#e3bd88']],'cx=".4" cy=".35" r=".8"')+lg('tVio',[[0,'#d9772b'],[.5,'#b04f16'],[1,'#7a2c0a']])
+      +`<pattern id="tMash" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 0L22 11L11 22L0 11ZM0 0L22 22M22 0L0 22" fill="none" stroke="#d9a040" stroke-width="1.3" opacity=".55"/><circle cx="11" cy="11" r="3" fill="#d9a040" opacity=".6"/></pattern>`,
+      `<rect width="800" height="262" fill="url(#tWall)"/><rect width="800" height="262" fill="url(#tMash)" opacity=".35"/>
+      ${[[400,250,62],[190,150,92],[610,150,92]].map(a=>`<path d="${arch(...a)}" fill="#0e1b38" stroke="#e0b04a" stroke-width="5"/><path d="${arch(a[0],a[1]-20,a[2]+10)}" fill="url(#tMash)" stroke="#8a5a12" stroke-width="2"/>`).join('')}
+      <ellipse class="sc-glow" cx="400" cy="175" rx="260" ry="130" fill="url(#tSpot)"/><rect y="250" width="800" height="110" fill="url(#tFloor)"/><path d="M0 250H800" stroke="#e0b04a" stroke-width="2" opacity=".7"/>
+      ${curtain(0,104,6,'tCur')}${curtain(696,104,6,'tCur',1)}<path d="M0 0H800V14Q750 42 700 20Q650 46 600 20Q550 46 500 20Q450 46 400 20Q350 46 300 20Q250 46 200 20Q150 46 100 20Q50 42 0 14Z" fill="#7d101c" stroke="#e0b04a" stroke-width="3"/>
+      ${lamp(285,62,1,0)}${lamp(515,62,1,-1.4)}${lamp(150,44,.8,-.7)}${lamp(650,44,.8,-2.1)}
+      ${rug}${shade(400,311,110,10)}${shade(205,306,78,8)}${shade(612,308,62,8)}
+      ${cushion(405,312,86,'#1d5a54')}${cushion(205,306,62,'#5c1650')}${at(203,232,-12,1,daf)}${at(392,218,24,1.02,oud)}${at(596,226,-14,1.12,fiddle('tVio'))}${at(664,222,17,.95,bow)}`);
+
+    /* 2. International : très grande scène de concert, projecteurs, rock, pop, reggae, saxophone */
+    const beam=(x,c,a,d)=>`<g class="sc-beam" style="--a:${a}deg;transform-origin:${x}px 34px;animation-delay:${d}s"><path d="M${x-5} 34L${x-58} 330H${x+58}L${x+5} 34Z" fill="url(#w${c})"/></g><path d="M${x-9} 22H${x+9}L${x+7} 40H${x-7}Z" fill="#0b0b14" stroke="#5b6280"/><circle cx="${x}" cy="40" r="5" fill="#fff"/>`;
+    const cym=(x,y,r)=>`<path d="M${x} ${y}V268" stroke="#b9bec8" stroke-width="2.5"/><ellipse cx="${x}" cy="${y}" rx="34" ry="5.5" transform="rotate(${r} ${x} ${y})" fill="#f2c94c" stroke="#8a5a12"/>`;
+    const drum=(x,y,w,h)=>`<path d="M${x-w} ${y}V${y+h}Q${x} ${y+h+10} ${x+w} ${y+h}V${y}Z" fill="url(#wDrum)" stroke="#d7dbe4" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.24}" fill="#f7f7fb" stroke="#c0c5d0" stroke-width="2.5"/>`;
+    const spk=(x,f)=>`<g transform="translate(${x} 0)">${[112,164,216].map(y=>`<rect x="-30" y="${y}" width="60" height="50" rx="4" fill="#0c0d16" stroke="#3a4060" stroke-width="2"/><circle cy="${y+25}" r="19" fill="#1b1e2e" stroke="#555d80" stroke-width="2"/><circle class="sc-thump" style="transform-origin:0 ${y+25}px" cy="${y+25}" r="8" fill="#39405e"/>`).join('')}</g>`;
+    const fan=(x,y,s,up)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-20" r="11"/><path d="M-19 40V4Q-19-8 0-8T19 4V40Z"/>${up?`<path d="M-14 4L-26-34M14 4L${up>1?'27-32':'20 10'}" stroke="#05040d" stroke-width="8" stroke-linecap="round"/>`:''}</g>`;
+    const world=()=>svg(lg('wSky',[[0,'#080618'],[.6,'#2a0e52'],[1,'#4b1464']],1)+lg('wC',[[0,'#5ff0ff',.85],[1,'#5ff0ff',0]],1)+lg('wM',[[0,'#ff4fb4',.85],[1,'#ff4fb4',0]],1)+lg('wY',[[0,'#ffd94a',.8],[1,'#ffd94a',0]],1)+lg('wG',[[0,'#4dff8c',.75],[1,'#4dff8c',0]],1)+lg('wR',[[0,'#ff5a45',.8],[1,'#ff5a45',0]],1)
+      +lg('wFloor',[[0,'#3a1a66'],[1,'#0a0718']],1)+lg('wGtr',[[0,'#ff5a5a'],[.5,'#d3122e'],[1,'#7d0518']])+lg('wSax',[[0,'#ffe694'],[.45,'#f0b93a'],[1,'#a86d10']])+lg('wDrum',[[0,'#1d7bff'],[.4,'#7cc4ff'],[1,'#0d3fa6']])+lg('wEq',[[0,'#ff4fb4'],[.5,'#ffd94a'],[1,'#35e08a']],1)+rg('wHaze',[[0,'#ff7ad0',.5],[1,'#ff7ad0',0]]),
+      `<rect width="800" height="360" fill="url(#wSky)"/><rect x="190" y="62" width="420" height="150" rx="6" fill="#0a0a1c" stroke="#5b6280" stroke-width="3"/>
+      <g fill="url(#wEq)">${rep(26,i=>{const h=34+70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6));return`<rect class="sc-eq" style="transform-origin:0 206px;animation-delay:${-(i*37%100)/60}s" x="${200+i*15.6}" y="${206-h}" width="10" height="${h}" rx="2"/>`})}</g>
+      <ellipse class="sc-glow" cx="400" cy="205" rx="330" ry="100" fill="url(#wHaze)"/><path d="M0 262L80 238H720L800 262V360H0Z" fill="url(#wFloor)"/><path d="M0 262L80 238H720L800 262" stroke="#ff7ad0" stroke-width="2" fill="none"/>
+      <path d="M0 10H800M0 26H800" stroke="#6b7296" stroke-width="4"/><path d="M${rep(41,i=>`${i?'L':''}${i*20} ${i%2?26:10}`)}" stroke="#4b5070" stroke-width="2.5" fill="none"/>
+      ${beam(90,'C',-16,0)}${beam(195,'G',-9,-1.6)}${beam(300,'Y',8,-.8)}${beam(400,'R',12,-2.4)}${beam(500,'M',-8,-1.2)}${beam(605,'C',10,-3)}${beam(710,'M',16,-2)}
+      ${spk(62)}${spk(738)}
+      ${cym(318,160,-10)}${cym(486,160,10)}${drum(368,186,26,24)}${drum(436,186,26,24)}<path d="M296 244L288 272M340 244L348 272M462 250L456 276M514 250L520 276" stroke="#b9bec8" stroke-width="3"/>${drum(318,222,28,26)}${drum(488,216,32,36)}<circle cx="402" cy="240" r="42" fill="url(#wDrum)" stroke="#d7dbe4" stroke-width="4"/><circle cx="402" cy="240" r="34" fill="#f7f7fb"/><path d="M402 218l6.5 14.6l15.5 1.6l-11.6 10.4l3.3 15.4l-13.7-8l-13.7 8l3.3-15.4l-11.6-10.4l15.5-1.6z" fill="#d3122e"/>
+      ${[0,44].map(x=>`<g transform="translate(${570+x} ${x?208:202})"><path d="M-19 0L-13 66H13L19 0Z" fill="#17171c"/><path d="M-18 8H18L16.6 24H-16.6Z" fill="#e0342b"/><path d="M-16.6 24H16.6L15 40H-15Z" fill="#ffd23f"/><path d="M-15 40H15L13.4 58H-13.4Z" fill="#1fa855"/><ellipse rx="20" ry="5.5" fill="#f5e6c8" stroke="#b9bec8" stroke-width="2"/></g>`).join('')}
+      <g transform="translate(256 226)"><path d="M-44 10L34 54M34 10L-44 54" stroke="#b9bec8" stroke-width="3.5"/><path d="M-62-4H52L58 12H-68Z" fill="#17171c" stroke="#5b6280"/><path d="M-57 1H47L51 10H-61Z" fill="#fff"/>${rep(17,i=>`<path d="M${-54+i*6.2} 1V10" stroke="#777" stroke-width=".7"/>${i%7===2||i%7===6?'':`<rect x="${-52.5+i*6.2}" y="1" width="3" height="5" fill="#111"/>`}`)}</g>
+      ${at(150,206,-17,.95,egtr)}${at(666,204,8,1.02,sax)}
+      <g fill="#05040d">${rep(17,i=>fan(i*51-6,344+(i*29%11),.9+(i*13%5)/14,[0,2,0,1,0,2][i*5%6]))}<rect y="348" width="800" height="12"/></g>`);
+
+    /* 3. Chanson française : petit café-théâtre parisien */
+    const bulb=(x,y,d)=>`<circle class="sc-glow" style="animation-delay:${d}s" cx="${x}" cy="${y+8}" r="19" fill="url(#pGlow)"/><rect x="${x-2.5}" y="${y}" width="5" height="5" fill="#2a1a10"/><circle cx="${x}" cy="${y+9}" r="5" fill="#fff0b8"/>`;
+    const paris=()=>svg(lg('pWall',[[0,'#3a1d16'],[1,'#7a4026']],1)+lg('pSky',[[0,'#131b45'],[.65,'#5a3f7a'],[1,'#f09a5e']],1)+lg('pCur',[[0,'#4a0710'],[.45,'#b3202c'],[1,'#55090f']])+lg('pFl',[[0,'#8a5028'],[1,'#2c150d']],1)+rg('pGlow',[[0,'#ffdb8a',.8],[1,'#ffb45a',0]])+rg('pSpot',[[0,'#ffe3a6',.62],[1,'#ffb45a',0]])
+      +lg('pGtr',[[0,'#f4c67c'],[.5,'#e0973f'],[1,'#a8591c']])+lg('pMic',[[0,'#6f7480'],[.35,'#f5f7fb'],[.65,'#b2b7c2'],[1,'#5a5e69']])+lg('pAcc',[[0,'#e03a48'],[.5,'#a3121f'],[1,'#5e0711']]),
+      `<rect width="800" height="262" fill="url(#pWall)"/><g fill="none" stroke="#2c130c" stroke-width="2" opacity=".35">${rep(9,i=>`<path d="M0 ${20+i*20}H800"/>${rep(17,j=>`<path d="M${j*50+(i%2)*25} ${i*20}v20"/>`)}`)}</g>
+      <path d="M0 196H800V262H0Z" fill="#3b1a10"/>${rep(10,i=>`<rect x="${i*82+6}" y="206" width="66" height="46" fill="none" stroke="#8a5028" stroke-width="2.5"/>`)}<path d="M0 196H800" stroke="#c98a4a" stroke-width="4"/>
+      <path d="M262 196V106Q262 44 400 44T538 106V196Z" fill="url(#pSky)"/><circle cx="504" cy="92" r="12" fill="#fff3cf"/><g fill="#fff">${[[300,100],[330,76],[440,66],[300,132],[290,128],[460,112]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.4"/>`).join('')}</g>
+      <g transform="translate(-17 0)" stroke="#1b1230" fill="none" stroke-width="2.6"><path d="M368 190C388 160 396 110 400 58C404 110 412 160 432 190" stroke-width="5"/><path d="M384 190Q400 164 416 190M378 168H422M389 130H411M394 100H406M381 168L411 130M419 168L389 130M390 130L405 100M410 130L395 100"/></g><circle class="sc-glow" cx="383" cy="56" r="13" fill="url(#pGlow)"/>
+      <path d="M262 196V176L282 166L300 176V160L322 150L342 162V196ZM538 196V170L520 158L498 170V180L478 168L458 180V196Z" fill="#1b1230"/><g fill="#ffcf6b"><rect x="274" y="180" width="5" height="7"/><rect x="312" y="172" width="5" height="7"/><rect x="326" y="182" width="5" height="7"/><rect x="512" y="176" width="5" height="7"/><rect x="474" y="184" width="5" height="7"/></g>
+      <path d="M262 196V106Q262 44 400 44T538 106V196M331 196V54M469 196V54M262 118H538" fill="none" stroke="#c98a4a" stroke-width="6"/>
+      <path d="M244 38Q400-4 556 38L566 62Q400 14 234 62Z" fill="#b3202c"/>${rep(6,i=>{const a=270+i*52,b=265+i*54,q=t=>38-42*4*t*(1-t)/2,f=x=>q((x-244)/312);return`<path d="M${a-12} ${f(a-12)}L${a+12} ${f(a+12)}L${b+12} ${f(a+12)+23}L${b-14} ${f(a-12)+23}Z" fill="#fff3dc"/>`})}
+      <ellipse class="sc-glow" cx="400" cy="200" rx="280" ry="110" fill="url(#pSpot)"/><path d="M0 250H800V360H0Z" fill="url(#pFl)"/>${rep(17,i=>`<path d="M${400+(i-8)*54} 250L${400+(i-8)*92} 360" stroke="#2c150d" stroke-width="2" opacity=".6"/>`)}<path d="M0 250H800" stroke="#e9b36a" stroke-width="2.5"/>
+      ${curtain(0,94,6,'pCur')}${curtain(706,94,6,'pCur',1)}
+      <path d="M0 40Q120 110 246 62M554 62Q680 110 800 40" fill="none" stroke="#1c0e08" stroke-width="2.5"/>${[[30,55],[75,71],[122,79],[170,78],[214,70],[586,70],[630,78],[678,79],[725,71],[770,55]].map((p,i)=>bulb(p[0],p[1],-i*.5)).join('')}
+      ${shade(232,324,96,9)}${shade(590,322,70,9)}${shade(452,330,40,6)}
+      <g stroke="#3b1a0c" stroke-linecap="round" fill="none"><path d="M176 268L166 324M288 268L298 324" stroke-width="7"/><path d="M190 268L196 314M274 268L268 314" stroke-width="5"/><path d="M176 262V176Q176 128 232 128T288 176V262" stroke-width="7" stroke="#5c2c14"/></g><ellipse cx="232" cy="268" rx="66" ry="12" fill="#8a4a20" stroke="#3b1a0c" stroke-width="3"/>
+      ${at(232,210,-3,.98,accordion)}
+      ${at(452,148,0,1,mic)}
+      ${at(560,238,13,.93,folk)}
+      <g transform="translate(676 238)"><path d="M0 6V78M-24 84Q0 66 24 84" stroke="#1a1512" stroke-width="5" fill="none"/><ellipse rx="46" ry="10" fill="#efe6d8" stroke="#8a7a66" stroke-width="3"/><path d="M-24-18H-2Q-2-2-9-1H-17Q-24-2-24-18Z" fill="#fff" stroke="#a89a86"/><path d="M-2-15Q7-14 1-6" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="-13" cy="-18" rx="11" ry="2.6" fill="#4a210a"/><path class="sc-steam" d="M-16-24Q-21-32-15-38T-15-50M-9-24Q-4-32-9-38T-8-48" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
+      <path d="M22 0V-16M22-16Q30-26 22-38Q14-26 22-16" stroke="#2f7a3e" stroke-width="2" fill="none"/><path d="M15 0H29L27-16H17Z" fill="#9cc7d6" opacity=".85"/><circle cx="22" cy="-40" r="8" fill="#d3122e"/><path d="M18-42Q22-47 26-42Q23-36 18-42" fill="#7d0518"/></g>`);
+
+    /* 4. Classique : salle d'opéra, piano à queue, violon, violoncelle, pupitre du chef */
+    const box=(x,y,w,h)=>`<path d="M${x} ${y+h}V${y+w/3}Q${x+w/2} ${y-w/6} ${x+w} ${y+w/3}V${y+h}Z" fill="#2a060b" stroke="#e0b04a" stroke-width="2"/><path d="M${x+2} ${y+w/3}Q${x+w*.45} ${y+h*.5} ${x+3} ${y+h-4}ZM${x+w-2} ${y+w/3}Q${x+w*.55} ${y+h*.5} ${x+w-3} ${y+h-4}Z" fill="#a51c28"/><circle class="sc-glow" cx="${x+w/2}" cy="${y+h*.55}" r="${w*.45}" fill="url(#cGlow)"/><circle cx="${x+w/2}" cy="${y+h*.5}" r="2.6" fill="#fff0b8"/>`;
+    const tier=(y,h)=>`<path d="M0 ${y}H132Q146 ${y} 146 ${y+h/2}T132 ${y+h}H0Z" fill="url(#cGold)" stroke="#7a4e10" stroke-width="1.5"/>${rep(6,i=>`<path d="M${8+i*23} ${y+h*.5}q8-9 16 0q-8 9-16 0z" fill="#fff3c4" stroke="#8a5a12"/>`)}`;
+    const side=`<rect width="146" height="262" fill="#5a0f16"/>${[14,92,170].map(y=>[4,52,100].map(x=>box(x,y,40,54)).join('')+tier(y+53,20)).join('')}<rect x="140" width="17" height="262" fill="url(#cGold)"/><path d="M145 0V262M152 0V262" stroke="#8a5a12" stroke-width="1.5"/>`;
+    const chand=`<g class="sc-sway" style="transform-origin:400px 0"><path d="M400 0V30" stroke="#e0b04a" stroke-width="4"/><circle class="sc-glow" cx="400" cy="62" r="105" fill="url(#cGlow)"/>${[[74,52],[50,74],[26,90]].map(([w,y],k)=>`<path d="M${400-w} ${y}Q400 ${y+18} ${400+w} ${y}" stroke="#e0b04a" stroke-width="4" fill="none"/>${rep(9-k*2,i=>{const n=8-k*2,t=i/n*2-1,x=400+t*w,yy=y+9*(1-t*t);return`<path d="M${x} ${yy-11}V${yy}" stroke="#fffaf0" stroke-width="3.4"/><circle cx="${x}" cy="${yy-14}" r="3.2" fill="#fff0b8"/><path d="M${x} ${yy+3}l2.6 6l-2.6 6l-2.6-6z" fill="#e8f6ff" opacity=".9"/>`})}`).join('')}<path d="M400 30L326 52M400 30L474 52M326 52L374 92M474 52L426 92" stroke="#f3d68c" stroke-width="1.6"/></g>`;
+    const piano=`<path d="M-118-2L-96-104C-52-124 14-112 54-78C86-50 124-52 132-4Z" fill="url(#cLid)" stroke="#000" stroke-width="2"/><path d="M-108-8L-89-95C-50-112 10-101 47-70C78-44 114-44 123-8Z" fill="none" stroke="#e0b04a" stroke-width="1.6" opacity=".7"/><path d="M-84-84C-50-100 4-92 40-64" stroke="#fff" stroke-width="5" opacity=".2" fill="none" stroke-linecap="round"/>
+      <path d="M70-4L46-66" stroke="#2c2c33" stroke-width="4"/><path d="M-116-9H130V2H-116Z" fill="#d9a040"/>${rep(40,i=>`<path d="M${-72+i*4.8}-9L${-76+i*5.1} 0" stroke="#7a4e10" stroke-width=".8"/>`)}
+      <path d="M-58-10L-52-42H-8L-12-10Z" fill="#1c1c22" stroke="#4b4b55"/><path d="M-50-14L-46-38L-31-41L-32-16ZM-30-16L-29-41L-14-38L-18-14Z" fill="#fffaf0"/>${rep(4,i=>`<path d="M${-46+i*.6} ${-34+i*5}h12M${-28} ${-34+i*5}h11" stroke="#333" stroke-width=".8"/>`)}
+      <path d="M-152 0H126C142 0 142 12 134 34H-118L-122 22H-152Z" fill="url(#cBlk)" stroke="#000"/><path d="M-116 9H128" stroke="#fff" stroke-width="2.4" opacity=".28"/><path d="M-152 1H-104V10H-156Z" fill="#fffdf5" stroke="#555"/>${rep(8,i=>`<rect x="${-149+i*5.6}" y="1" width="3.2" height="5" fill="#111"/>`)}
+      ${[-104,14,112].map(x=>`<path d="M${x-7} 34H${x+7}L${x+4} 92H${x-4}Z" fill="#0c0c10" stroke="#3a3a44"/><circle cx="${x}" cy="95" r="4.5" fill="#e0b04a"/>`).join('')}<path d="M-64 34L-58 84M-42 34L-48 84M-66 88H-40" stroke="#26262d" stroke-width="4"/><path d="M-62 92h6M-54 92h6M-46 92h6" stroke="#e0b04a" stroke-width="3"/>`;
+    const classic=()=>svg(lg('cGold',[[0,'#fbe7a6'],[.5,'#d9a040'],[1,'#8a5a12']],1)+lg('cCur',[[0,'#4a0710'],[.45,'#c02230'],[1,'#5a0a12']])+rg('cGlow',[[0,'#ffe9a8',.75],[1,'#ffc65a',0]])+rg('cSpot',[[0,'#fff1c9',.6],[1,'#ffd27a',0]])+lg('cFl',[[0,'#a8692e'],[1,'#2a1109']],1)+lg('cLid',[[0,'#0b0b10'],[.5,'#3a3a46'],[1,'#0b0b10']])+lg('cBlk',[[0,'#3c3c47'],[.4,'#101014'],[1,'#000']],1)+lg('cVio',[[0,'#e08332'],[.5,'#b4521a'],[1,'#74290a']])+lg('cCel',[[0,'#c9682a'],[.5,'#973d12'],[1,'#5a1d07']]),
+      `<rect width="800" height="262" fill="#3d0a10"/>${curtain(156,244,12,'cCur')}${curtain(400,244,12,'cCur',1)}<rect x="156" y="226" width="488" height="36" fill="#1c0508" opacity=".4"/>
+      <path d="M150 0H650V16Q610 50 566 24Q526 56 484 26Q442 56 400 26Q358 56 316 26Q274 56 234 24Q190 50 150 16Z" fill="#8f1420" stroke="#e0b04a" stroke-width="4"/>${side}<g transform="translate(800 0) scale(-1 1)">${side}</g>
+      <ellipse class="sc-glow" cx="400" cy="205" rx="290" ry="125" fill="url(#cSpot)"/><path d="M0 250H800V360H0Z" fill="url(#cFl)"/>${rep(19,i=>`<path d="M${400+(i-9)*48} 250L${400+(i-9)*86} 360" stroke="#4a210e" stroke-width="1.6" opacity=".6"/>`)}<path d="M0 250H800" stroke="#f3d68c" stroke-width="3"/>${chand}
+      ${shade(290,314,165,10)}${shade(610,326,60,8)}${shade(468,336,64,8)}
+      ${at(296,218,0,.98,piano)}
+      <g transform="translate(118 262)"><path d="M-26 8L-30 52M26 8L30 52" stroke="#101014" stroke-width="5"/><path d="M-32-4H32L34 10H-34Z" fill="#7d101c" stroke="#e0b04a"/></g>
+      ${at(620,222,10,1,fiddle('cCel',1))}${at(690,236,-17,.72,fiddle('cVio'))}${at(728,240,16,.72,bow)}
+      <path d="M404 334H532L546 352H390Z" fill="#5a1d10" stroke="#e0b04a" stroke-width="2"/><path d="M412 322H524L532 334H404Z" fill="#a51c28" stroke="#e0b04a" stroke-width="2"/>
+      <path d="M468 252V322M468 306L444 324M468 306L492 324" stroke="#1a1a20" stroke-width="5"/><path d="M414 258L424 208H512L522 258Z" fill="#17171c" stroke="#e0b04a" stroke-width="2"/><path d="M421 252L430 203Q450 197 468 205V255Q446 246 421 252ZM515 252L506 203Q486 197 468 205V255Q490 246 515 252Z" fill="#fffaf0" stroke="#b5a583"/>
+      ${[213,226,239].map(y=>rep(4,k=>`<path d="M${434-(y-213)*.12} ${y+k*2.1}Q450 ${y-4+k*2.1} 464 ${y+1+k*2.1}M472 ${y+1+k*2.1}Q486 ${y-4+k*2.1} ${502+(y-213)*.12} ${y+k*2.1}" stroke="#777" stroke-width=".6" fill="none"/>`)+[440,449,458,478,487,496].map((x,i)=>`<ellipse cx="${x}" cy="${y+(i*3+y)%6}" rx="2.1" ry="1.6"/><path d="M${x+1.9} ${y+(i*3+y)%6}v-8" stroke="#111" stroke-width=".9"/>`).join('')).join('')}
+      <path d="M498 262L548 240" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round"/><circle cx="498" cy="262" r="4" fill="#d9a040"/>`);
+    /* pochettes : un dessin par artiste (instrument + ambiance, pas de portrait) ; une photo photos/<nom>.jpg le remplace */
+    const star=(x,y,r,c)=>`<path d="M${x} ${y-r}L${x+r*.26} ${y-r*.26}L${x+r} ${y}L${x+r*.26} ${y+r*.26}L${x} ${y+r}L${x-r*.26} ${y+r*.26}L${x-r} ${y}L${x-r*.26} ${y-r*.26}Z" fill="${c||'#ffe9a8'}"/>`;
+    const stars=(n,c,k)=>rep(n,i=>star(12+(i*67+k*13)%178,10+(i*41+k*29)%110,2+(i*7%4),c));
+    const rays=(x,y,c,o)=>rep(12,i=>`<path d="M${x} ${y}L${x-18} -260H${x+18}Z" fill="${c}" opacity="${o||.16}" transform="rotate(${i*30} ${x} ${y})"/>`);
+    const spots=(...c)=>c.map((k,i)=>{const x=200*(i+.5)/c.length;return`<path d="M${x-3} 0L${x-34+(100-x)*.4} 200H${x+34+(100-x)*.4}L${x+3} 0Z" fill="${k}" opacity=".35"/>`}).join('');
+    const mic2=c=>`<path d="M-11 22H11L7 118H-7Z" fill="#17171c" stroke="${c}" stroke-width="2"/><rect x="-14" y="12" width="28" height="13" rx="4" fill="${c}"/><circle cy="-10" r="27" fill="url(#pMic)" stroke="#4b4f58" stroke-width="2"/><g stroke="#4b4f58" stroke-width="1.6" opacity=".7" fill="none">${[-16,-8,0,8,16].map(x=>`<path d="M${x} ${-34+Math.abs(x)*.35}V${14-Math.abs(x)*.35}M${-24+Math.abs(x)*.35} ${x-10}H${24-Math.abs(x)*.35}"/>`).join('')}</g><path d="M-16-24Q-9-33 2-33" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-4" y="44" width="8" height="14" rx="3" fill="${c}"/>`;
+    const ball=`<path d="M0-60V-160" stroke="#dfe3ea" stroke-width="2.5"/><circle r="56" fill="#8f9ad0"/>${rep(8,r=>{const y=-49+r*14,w=Math.sqrt(56*56-y*y);return rep(8,i=>{const a=-w+i*w/4;return`<rect x="${a+1}" y="${y-6}" width="${w/4-2}" height="12" fill="${['#fff','#ffc4ec','#9fe8ff','#c9b6ff','#ffe9a8','#7f8bd6'][(i*5+r*3)%6]}"/>`})})}<circle r="57" fill="none" stroke="#39407a" stroke-width="3"/>${star(-26,-28,17,'#fff')}${star(34,12,11,'#fff')}`;
+    const tiles=cs=>`<g>${rep(4,r=>rep(8,i=>{const f=k=>100+(i+k-4)*(22+r*9),g=k=>100+(i+k-4)*(31+r*9),y=140+r*15;return`<path d="M${f(0)} ${y}H${f(1)}L${g(1)} ${y+15}H${g(0)}Z" fill="${cs[(i*2+r*3)%cs.length]}" stroke="#12041f" stroke-width="1.4"/>`}))}</g>`;
+    const trumpet=`<g fill="none" stroke-linecap="round"><path d="M-82 0H50" stroke="#7a4e10" stroke-width="13"/><path d="M-82 0H50" stroke="#f0b93a" stroke-width="9"/><rect x="-46" y="0" width="82" height="36" rx="17" stroke="#7a4e10" stroke-width="12"/><rect x="-46" y="0" width="82" height="36" rx="17" stroke="#f0b93a" stroke-width="8"/></g><path d="M38-5C62-6 72-16 84-34V34C72 16 62 6 38 5Z" fill="url(#wSax)" stroke="#7a4e10" stroke-width="2"/><ellipse cx="84" rx="8" ry="34" fill="#8a5a12" stroke="#ffe9a8" stroke-width="3"/><path d="M-94-8L-82-3V3L-94 8Z" fill="#ffe9a8" stroke="#7a4e10"/>${[-20,-2,16].map(x=>`<rect x="${x-6.5}" y="-16" width="13" height="58" rx="4" fill="url(#wSax)" stroke="#7a4e10" stroke-width="1.6"/><path d="M${x}-16V-27" stroke="#ffe9a8" stroke-width="4"/><ellipse cx="${x}" cy="-28" rx="7" ry="3.4" fill="#fffaf0" stroke="#7a4e10"/>`).join('')}`;
+    const tape=`<rect x="-72" y="-46" width="144" height="92" rx="9" fill="#26212e" stroke="#fff" stroke-width="2.5"/><rect x="-60" y="-36" width="120" height="56" rx="5" fill="#ffd9ec"/><path d="M-60-20H60" stroke="#ff4fb4" stroke-width="6"/><path d="M-60-11H60" stroke="#ffb020" stroke-width="5"/><rect x="-40" y="-6" width="80" height="22" rx="11" fill="#26212e"/>${[-27,27].map(x=>`<circle cx="${x}" cy="5" r="9" fill="#fff"/><circle cx="${x}" cy="5" r="4" fill="#26212e"/>`).join('')}<path d="M-38 46L-32 26H32L38 46Z" fill="#453c52"/>`;
+    const deck=`<rect x="-78" y="-56" width="156" height="112" rx="10" fill="#2b2f3a" stroke="#8b909b" stroke-width="3"/><circle cx="-16" r="48" fill="#0b0b0b"/>${[42,36,30,24].map(r=>`<circle cx="-16" r="${r}" fill="none" stroke="#333" stroke-width="1.4"/>`).join('')}<circle cx="-16" r="17" fill="#e0342b"/><circle cx="-16" r="3" fill="#fff"/><circle cx="54" cy="-38" r="9" fill="#8b909b"/><path d="M54-38V14L24 26" stroke="#dfe3ea" stroke-width="5" fill="none" stroke-linejoin="round"/><rect x="50" y="26" width="10" height="22" rx="3" fill="#e0342b"/>`;
+    const organ=`${rep(11,i=>{const h=128-Math.abs(5-i)*15,x=-70+i*14;return`<path d="M${x-6} 50V${50-h}Q${x} ${44-h} ${x+6} ${50-h}V50Z" fill="url(#cOrg)" stroke="#6b430c"/><path d="M${x-4} 30Q${x} 20 ${x+4} 30Z" fill="#2a1109"/>`})}<rect x="-84" y="48" width="168" height="16" fill="#5a2a12" stroke="#e0b04a" stroke-width="2"/><path d="M-60 64H60V78H-60Z" fill="#fffdf5"/>${rep(16,i=>`<path d="M${-60+i*7.5} 64V78" stroke="#888" stroke-width=".8"/>`)}<rect x="-70" y="78" width="140" height="40" fill="#3b1a0c"/>`;
+    const keys=`<g transform="rotate(-9)"><rect x="-130" y="-8" width="260" height="112" fill="#fffdf5"/>${rep(13,i=>`<path d="M${-130+i*20} -8V104" stroke="#9a927e" stroke-width="1.4"/>${[2,6,9].includes(i)?'':`<rect x="${-117+i*20}" y="-8" width="13" height="64" rx="2" fill="#111"/>`}`)}<rect x="-130" y="-20" width="260" height="13" fill="#7d101c"/></g>`;
+    const score=`<path d="M0 0V116M0 0Q-34-18-74-6V108Q-34 96 0 116Q34 96 74 108V-6Q34-18 0 0Z" fill="#fffaf0" stroke="#b5a583" stroke-width="2"/>${rep(4,r=>rep(5,k=>`<path d="M-66 ${10+r*23+k*3}Q-34 ${1+r*23+k*3}-7 ${12+r*23+k*3}M7 ${12+r*23+k*3}Q34 ${1+r*23+k*3} 66 ${10+r*23+k*3}" stroke="#999" stroke-width=".7" fill="none"/>`)+rep(8,i=>{const x=[-58,-46,-34,-20,16,30,44,57][i],y=12+r*23+(i*5+r*3)%9;return`<ellipse cx="${x}" cy="${y}" rx="3" ry="2.2"/><path d="M${x+2.7} ${y}v-11" stroke="#111"/>`}))}`;
+    const conga=x=>`<g transform="translate(${x} 0)"><path d="M-32-40Q-40 10-22 74H22Q40 10 32-40Z" fill="url(#tOud)" stroke="#5a2a0c" stroke-width="3"/><path d="M-36-12H36M-35 12H35" stroke="#d7dbe4" stroke-width="4"/><ellipse cy="-40" rx="33" ry="10" fill="#fff3d8" stroke="#d7dbe4" stroke-width="4"/></g>`;
+    const waves=(c,y)=>rep(5,i=>`<path d="M-10 ${y+i*13}Q20 ${y-12+i*13} 50 ${y+i*13}T110 ${y+i*13}T170 ${y+i*13}T230 ${y+i*13}" stroke="${c}" stroke-width="3" fill="none" opacity="${1-i*.17}"/>`);
+    const hills=(c,d)=>`<path d="M0 142L44 104L78 136L122 92L164 130L200 108V200H0Z" fill="${c}"/><path d="M0 170Q60 138 110 166T200 158V200H0Z" fill="${d}"/>`;
+    const cedar=(x,y,s)=>at(x,y,0,s,`<path d="M-4 0H4V34H-4Z" fill="#3b1a0c"/>${[[0,44],[-17,36],[-33,27],[-47,16]].map(p=>`<path d="M${-p[1]} ${p[0]}Q0 ${p[0]-22} ${p[1]} ${p[0]}Q0 ${p[0]+9} ${-p[1]} ${p[0]}Z" fill="#1f6b45" stroke="#0d3a25"/>`).join('')}`);
+    const city=c=>`<path d="M0 200V118H18V96H40V130H54V74H66L72 58L78 74H88V120H104V88H128V136H142V66H162V108H178V92H200V200Z" fill="${c}"/>${rep(26,i=>`<rect x="${6+(i*37)%188}" y="${140+(i*23)%54}" width="4" height="6" fill="#ffd27a" opacity=".85"/>`)}`;
+    const moon=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.5}" fill="#fff3cf" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3cf"/>`;
+    const kit=`<ellipse cx="-58" cy="-62" rx="36" ry="6" transform="rotate(-9 -58 -62)" fill="#f2c94c" stroke="#8a5a12"/><ellipse cx="58" cy="-62" rx="36" ry="6" transform="rotate(9 58 -62)" fill="#f2c94c" stroke="#8a5a12"/><path d="M-58-62V70M58-62V70" stroke="#b9bec8" stroke-width="3"/>${drum(-26,-36,24,26)}${drum(26,-36,24,26)}${drum(-64,8,26,30)}${drum(64,4,28,38)}<circle cy="30" r="42" fill="url(#wDrum)" stroke="#d7dbe4" stroke-width="4"/><circle cy="30" r="34" fill="#f7f7fb"/><circle cy="30" r="24" fill="none" stroke="#1d7bff" stroke-width="3"/>`;
+    const C={ // [ciel haut, ciel bas, dessin]
+      "Oum Kalthoum":['#7d101c','#2a0509',()=>rays(100,70,'#ffcf6b')+at(100,102,0,1.15,mic)],
+      "Fairuz":['#16264f','#e58a5c',()=>stars(9,0,1)+moon(148,44,20)+hills('#4a4a7c','#23305a')+cedar(62,142,1.15)+cedar(140,158,.8)],
+      "Amr Diab":['#ff9d4a','#ffd98a',()=>`<circle cx="100" cy="112" r="46" fill="#fff0b8"/><rect y="122" width="200" height="78" fill="#1583a8"/>`+waves('#bfefff',138)+at(104,130,24,.72,folk)],
+      "Elissa":['#b0447c','#3b1042',()=>stars(12,'#ffd1e8',3)+at(112,66,24,.98,mic2('#ffb3d4'))],
+      "Tarab":['#12274d','#0a1228',()=>rays(100,110,'#e0b04a',.13)+at(90,122,22,.78,oud)],
+      "Bob Marley":['#1fa855','#0d5a2c',()=>`<rect y="0" width="200" height="67" fill="#1a8f48"/><rect y="67" width="200" height="66" fill="#ffd23f"/><rect y="133" width="200" height="67" fill="#d3302b"/>`+at(96,124,28,.76,folk)],
+      "Michael Jackson":['#0b0f2c','#050510',()=>`<path d="M92 0L26 176H174L108 0Z" fill="#cfe3ff" opacity=".28"/><ellipse cx="100" cy="176" rx="76" ry="14" fill="#e8f2ff" opacity=".55"/>`+stars(10,'#cfe3ff',2)+at(100,64,0,.94,mic2('#dfe3ea'))],
+      "Elvis Presley":['#ff7ab0','#b3205f',()=>rays(100,80,'#fff',.2)+at(100,100,-8,1.15,mic)],
+      "The Beatles":['#3f9fd0','#154a7c',()=>rays(100,110,'#fff',.1)+at(100,112,0,.92,kit)],
+      "ABBA":['#4b1c8c','#170638',()=>spots('#ff7ad0','#7ce8ff','#ffd94a')+stars(12,'#fff',5)+at(100,94,0,1.05,ball)],
+      "Queen":['#5a0f3c','#16040f',()=>spots('#ffd94a','#ff5a45','#ffd94a')+at(98,136,26,.74,egtr)],
+      "Pink Floyd":['#0c1440','#05050f',()=>stars(18,'#cfd8ff',4)+`<circle cx="100" cy="82" r="42" fill="#5c74c8"/><path d="M64 60Q100 78 138 62M59 82Q100 102 141 82M66 106Q100 120 134 106" stroke="#9fb4ff" stroke-width="5" fill="none" opacity=".6"/>`+waves('#ff8ad0',138)],
+      "Elton John":['#f29a2e','#a8324a',()=>stars(14,'#fff6c8',1)+at(104,112,0,.64,piano)],
+      "Madonna":['#ff5fa8','#5a1fa0',()=>rep(7,i=>`<path d="M${i*40-40} 200L${i*40+60} 0h14L${i*40-26} 200Z" fill="#fff" opacity=".13"/>`)+at(100,100,-12,1.08,tape)],
+      "Whitney Houston":['#f0c25a','#8a4a12',()=>rays(100,64,'#fff',.22)+at(100,66,0,.98,mic2('#f7dc94'))],
+      "Frank Sinatra":['#1b2a5c','#0a0f28',()=>stars(9,0,6)+moon(40,38,15)+city('#070b1e')+at(112,92,0,1.05,mic)],
+      "Shakira":['#ff6b3d','#7a1c4c',()=>`<circle cx="100" cy="70" r="44" fill="#ffd23f"/>`+waves('#ffb37a',128)+at(0,116,0,1,conga(66)+conga(136))],
+      "Adele":['#5b6f86','#1a2432',()=>rep(26,i=>`<path d="M${(i*53)%200} ${(i*31)%170}l-5 17" stroke="#c9dcf0" stroke-width="2" opacity=".5"/>`)+at(100,118,0,1,keys)],
+      "Bee Gees":['#2a0e52','#12041f',()=>spots('#ffb020','#ff4fb4','#35c8ff')+tiles(['#ff4fb4','#ffd23f','#35c8ff','#8a5be0','#ff7a2e'])+at(100,66,0,.72,ball)],
+      "Eminem":['#59616f','#15181f',()=>rep(5,i=>`<path d="M0 ${i*44}H200M${(i%2)*30+i*38} ${i*44}v44" stroke="#000" stroke-width="2.5" opacity=".25"/>`)+at(100,104,-6,1.02,deck)],
+      "Louis Armstrong":['#8a3a14','#260d07',()=>rays(150,80,'#ffcf6b')+at(96,100,-16,.98,trumpet)],
+      "Johnny Hallyday":['#e0541e','#2a0707',()=>`<path d="M0 200V140Q20 160 24 104Q50 130 56 84Q84 124 92 70Q112 118 130 86Q140 130 168 98Q170 150 200 124V200Z" fill="#ffb020" opacity=".85"/><path d="M0 200V168Q28 180 36 136Q62 166 78 126Q104 168 122 130Q146 172 166 138Q176 174 200 156V200Z" fill="#fff0a0" opacity=".8"/>`+at(100,136,-24,.74,egtr)],
+      "Céline Dion":['#2f5fa8','#0c1c44',()=>stars(16,'#fff',2)+waves('#9fd3ff',136)+at(100,58,-14,.92,mic2('#cfe3ff'))],
+      "Georges Brassens":['#6b4a2c','#2a180c',()=>rep(6,i=>`<path d="M0 ${i*34}H200" stroke="#2a180c" stroke-width="2.5" opacity=".45"/>`)+`<path d="M0 166H200V200H0Z" fill="#3b1a0c"/>`+at(98,122,-18,.74,folk)],
+      "Chansons françaises":['#2a2f6e','#f09a5e',()=>stars(8,0,3)+`<g transform="translate(-300 -44) scale(1 1)" stroke="#1b1230" fill="none" stroke-width="3"><path d="M368 190C388 160 396 110 400 58C404 110 412 160 432 190" stroke-width="6"/><path d="M378 168H422M389 130H411M394 100H406"/></g><path d="M0 146H200V200H0Z" fill="#1b1230"/>`+at(102,138,-4,.8,accordion)],
+      "Mozart":['#a51c28','#4a0710',()=>at(84,50,-8,1,score)+at(140,116,20,.72,fiddle('tVio'))],
+      "Beethoven":['#33405c','#0c101c',()=>moon(150,40,20)+`<path d="M34 0L22 34H36L24 66L56 26H42L52 0Z" fill="#ffe9a8" opacity=".85"/>`+at(104,118,0,.64,piano)],
+      "Bach":['#5a2a5c','#1c0b22',()=>rays(100,60,'#ffe9a8',.13)+at(100,98,0,1,organ)],
+      "Chopin":['#3f7a68','#12332c',()=>at(104,16,6,.84,score)+at(100,134,0,1,keys)]};
+    const defs=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${lg('tOud',[[0,'#f0c27a'],[.5,'#dd9d4c'],[1,'#a9652a']])+lg('tVio',[[0,'#d9772b'],[.5,'#b04f16'],[1,'#7a2c0a']])+lg('wGtr',[[0,'#ff5a5a'],[.5,'#d3122e'],[1,'#7d0518']])+lg('wSax',[[0,'#ffe694'],[.45,'#f0b93a'],[1,'#a86d10']])+lg('wDrum',[[0,'#1d7bff'],[.4,'#7cc4ff'],[1,'#0d3fa6']])+lg('pGtr',[[0,'#f4c67c'],[.5,'#e0973f'],[1,'#a8591c']])+lg('pMic',[[0,'#6f7480'],[.35,'#f5f7fb'],[.65,'#b2b7c2'],[1,'#5a5e69']])+lg('pAcc',[[0,'#e03a48'],[.5,'#a3121f'],[1,'#5e0711']])+lg('cLid',[[0,'#0b0b10'],[.5,'#3a3a46'],[1,'#0b0b10']])+lg('cBlk',[[0,'#3c3c47'],[.4,'#101014'],[1,'#000']],1)+lg('cOrg',[[0,'#8b909b'],[.4,'#fff'],[1,'#8b909b']])}</defs></svg>`;
+    const cover=n=>{const c=C[n];if(!c)return'';const id='cv'+Object.keys(C).indexOf(n);return`<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${lg(id,[[0,c[0]],[1,c[1]]],1)}</defs><rect width="200" height="200" fill="url(#${id})"/>${c[2]()}</svg>`};
+    const M={"Monde arabe":['tarab',tarab],"International":['world',world],"Chanson française":['paris',paris],"Classique":['classic',classic]};
+    return{cover,defs,cls:g=>M[g]?M[g][0]:'',art:g=>M[g]?`<span class="mu-stage">${M[g][1]()}</span>`:''}})();
   const tr=x=>T.t?.(x)??x,isAr=()=>(document.documentElement.lang||'').startsWith('ar');
   let built=false,audio=null,playing=null;
   const nm=a=>{const c=(document.documentElement.lang||'fr').slice(0,2);return c==='ar'?a.ar:(c==='en'||c==='zh')?(a[c]||a.en||a.n):a.n};
@@ -1854,15 +2103,27 @@ const MUSIC=(()=>{
   // si la première ne répond pas, on passe toute seule à la suivante, sans rien montrer.
   const ini=a=>a.n.split(' ').map(w=>w[0]).filter(c=>/\p{L}/u.test(c)).slice(0,2).join('');
   const on=a=>playing&&playing.n===a.n;
-  // photo facultative sur l'étiquette du disque : photos/oum-kalthoum.jpg, photos/bob-marley.jpg… (sinon les initiales)
+  // photo facultative sur la pochette (sinon le dessin) : photos/oum-kalthoum.jpg, photos/bob-marley.jpg… (sinon les initiales)
   const slug=a=>a.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   function cardH(a){const live=on(a)&&audio&&!audio.paused,wait=on(a)&&!live;
-    return `<button type="button" class="mu-a${on(a)?' on':''}" data-a="${esc(a.n)}"><span class="mu-disc${live?' spin':''}" aria-hidden="true"><span class="mu-lab">${esc(ini(a))}<img src="photos/${slug(a)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></span><b data-notr>${esc(nm(a))}</b><small>${live?'⏸ '+esc(tr('En direct')):wait?esc(tr('Connexion…')):'▶ '+esc(tr('Écouter'))}</small></button>`}
-  function home(){const V=$('musicView');
-    V.innerHTML=`<div class="mu-head"><h2>${esc(tr('🎵 Légendes de l’art'))}</h2><p>${esc(tr('Touche un artiste pour l’écouter, en direct, 24h/24.'))}</p></div>`+
-      ART.map(g=>`<h3 class="mu-g">${esc(tr(g.g))}</h3><div class="mu-grid">${g.a.map(cardH).join('')}</div>`).join('')+`<div class="mu-play" id="muPlay" hidden></div>`;
+    return `<button type="button" class="mu-a${on(a)?' on':''}" data-a="${esc(a.n)}"><span class="mu-pic" aria-hidden="true">${SCENES.cover(a.n)}<img src="photos/${slug(a)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="mu-info"><b data-notr>${esc(nm(a))}</b><i data-notr>${esc(isAr()?a.n:a.ar)}</i><small>${live?'⏸ '+esc(tr('En direct')):wait?esc(tr('Connexion…')):'▶ '+esc(tr('Écouter'))}</small></span></button>`}
+  // accueil : les 4 rubriques, chacune avec sa scène ; rub = la rubrique ouverte (ses artistes), ou null
+  let rub=null;
+  const liveIn=g=>!!(audio&&!audio.paused&&g.a.some(on));
+  const rubSub=g=>on0(g)?(liveIn(g)?'● ':'')+nm(playing):tr('Artistes')+' : '+g.a.length;
+  const on0=g=>!!playing&&g.a.some(on);
+  function home(){const V=$('musicView'),g=ART.find(x=>x.g===rub);
+    V.innerHTML=(g
+      ?`<div class="mu-lh"><button type="button" class="mu-back"><span aria-hidden="true">${isAr()?'→':'←'}</span> ${esc(tr('Rubriques'))}</button><h2>${esc(tr(g.g))}</h2></div><p class="mu-wait">${esc(tr('Touche un artiste pour l’écouter, en direct, 24h/24.'))}</p>${SCENES.defs()}<div class="mu-grid">${g.a.map(cardH).join('')}</div>`
+      :`<div class="mu-head"><h2>${esc(tr('🎵 Légendes de l’art'))}</h2><p>${esc(tr('Choisis une rubrique pour voir ses artistes.'))}</p></div><div class="mu-rubs">`+
+        ART.map(g=>`<button type="button" class="mu-sec ${SCENES.cls(g.g)}" data-g="${esc(g.g)}">${SCENES.art(g.g)}<span class="mu-rt">${esc(tr(g.g))}<small></small></span></button>`).join('')+'</div>')+
+      `<div class="mu-play" id="muPlay" hidden></div>`;
     bar();}
-  function cards(){const V=$('musicView');if(!V)return;V.querySelectorAll('.mu-a').forEach(e=>{const a=ART.flatMap(g=>g.a).find(x=>x.n===e.dataset.a);if(a)e.outerHTML=cardH(a)})}
+  function openRub(x){const from=rub;rub=x;home();const V=$('musicView');V.scrollIntoView({block:'start'});
+    (x?V.querySelector('.mu-back'):[...V.querySelectorAll('.mu-sec')].find(e=>e.dataset.g===from))?.focus({preventScroll:!!x})}
+  function cards(){const V=$('musicView');if(!V)return;V.querySelectorAll('.mu-a').forEach(e=>{const a=ART.flatMap(g=>g.a).find(x=>x.n===e.dataset.a);if(a)e.outerHTML=cardH(a)});
+    // la scène de la rubrique qu'on écoute s'anime
+    V.querySelectorAll('.mu-sec').forEach(x=>{const g=ART.find(g=>g.g===x.dataset.g);x.classList.toggle('live',liveIn(g));x.querySelector('small').textContent=rubSub(g)})}
   function bar(){const b=$('muPlay');if(b){if(!playing)b.hidden=true;else{b.hidden=false;const live=audio&&!audio.paused;
     b.innerHTML=`<span class="mu-eq${live?' on':''}" aria-hidden="true"><i></i><i></i><i></i></span><span class="mu-pn"><b data-notr>${esc(nm(playing))}</b><small>${esc(tr(live?'En direct':'Connexion…'))}</small></span><button type="button" class="mu-pp" aria-label="${esc(tr(live?'Pause':'Écouter'))}">${live?'⏸':'▶'}</button><button type="button" class="mu-x" aria-label="${esc(tr('Arrêter'))}">✕</button>`}}
     cards()}
@@ -1880,7 +2141,8 @@ const MUSIC=(()=>{
     playing={n:a.n,ar:a.ar,en:a.en,zh:a.zh,s:a.s,k:0};tryUrl()}
   function stop(){clearTimeout(guard);if(audio){audio.pause();audio.removeAttribute('src');audio.load()}playing=null;bar()}
   function build(){built=true;home();const V=$('musicView');
-    V.addEventListener('click',e=>{const c=e.target.closest('.mu-a');if(c){const a=ART.flatMap(g=>g.a).find(x=>x.n===c.dataset.a);if(a)play(a);return}
+    V.addEventListener('click',e=>{const r=e.target.closest('.mu-sec');if(r){openRub(r.dataset.g);return}if(e.target.closest('.mu-back')){openRub(null);return}
+      const c=e.target.closest('.mu-a');if(c){const a=ART.flatMap(g=>g.a).find(x=>x.n===c.dataset.a);if(a)play(a);return}
       if(e.target.closest('.mu-pp')){if(playing){if(audio.paused)audio.play().catch(()=>{});else audio.pause()}return}
       if(e.target.closest('.mu-x'))stop()});
   }
