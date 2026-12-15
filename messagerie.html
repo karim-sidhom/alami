@@ -2,6 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* SITE DE TEST : tout ce qui est écrit dans la base est rangé à part (« t_… »). Les vrais utilisateurs ne voient rien, et rien de vrai n'est modifié. */
+(function(){
+  var M='/rest/v1/ala_store', f=window.fetch;
+  function u(x){ return String(x).replace(/([?&]kind=)(eq|like)\.(?!t_)/g,'$1$2.t_').replace(/([?&]kind=in\.\()([^)]*)/g,function(a,b,c){ return b+c.split(',').map(function(k){ return 't_'+k; }).join(','); }); }
+  function b(x){ if(typeof x!=='string') return x; try{ var j=JSON.parse(x); (Array.isArray(j)?j:[j]).forEach(function(r){ if(r&&typeof r.kind==='string'&&r.kind.indexOf('t_')!==0) r.kind='t_'+r.kind; }); return JSON.stringify(j); }catch(e){ return x; } }
+  window.fetch=function(q,o){ var s=typeof q==='string'?q:(q&&q.url)||String(q); if(s.indexOf(M)<0) return f.apply(this,arguments);
+    if(o&&o.body) o=Object.assign({},o,{body:b(o.body)});
+    var p=f.call(this,u(s),o); if(!/select=[^&]*kind/.test(s)) return p;
+    return p.then(function(r){ if(!r.ok) return r; return r.text().then(function(t){ return new Response(t.replace(/"kind":\s*"t_/g,'"kind":"'),{status:r.status,headers:r.headers}); }); }); };
+  var X=XMLHttpRequest.prototype, op=X.open, se=X.send;
+  X.open=function(m,x){ var a=[].slice.call(arguments); this.__t=String(x).indexOf(M)>=0; if(this.__t) a[1]=u(x); return op.apply(this,a); };
+  X.send=function(d){ return se.call(this,this.__t?b(d):d); };
+})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1a6e">
 <title>Messagerie</title>
@@ -397,7 +414,7 @@ button{font-family:inherit}
 <div id="vcCard" role="dialog" aria-live="assertive"><div id="vcWho"></div><div id="vcSec"></div><div id="vcSub"></div><div id="vcRec"></div><div id="vcBtns"></div><button id="vcTap">🔊 المس لتفعيل الصوت / Touchez pour activer le son</button></div>
 <audio id="vcAudio" autoplay playsinline></audio>
 <a id="backAlami" href="./" aria-label="Retour à Alami"><svg class="ic"><use href="#i-back"/></svg>Alami<small>عالمي</small></a>
-<a id="mapFab" href="https://farhoum2.kieda.online" aria-label="Carte"><svg class="ic"><use href="#i-map"/></svg>Carte<small>الخريطة</small></a>
+<a id="mapFab" href="carte/" aria-label="Carte"><svg class="ic"><use href="#i-map"/></svg>Carte<small>الخريطة</small></a>
 <div id="grpCard"><div id="grpTtl"></div><div id="grpList"></div><div id="grpBtns"></div></div>
 <div id="grpAudio" style="display:none"></div>
 
@@ -698,7 +715,15 @@ var E2E=(function(){
     okB.onclick=function(){ var st=pinState(dev,pk); pin(dev,pk,st!=='verified'); paint(); listKey=''; renderList(); };
     paint();
   }
-  return {ready:ready,ok:function(){ return enabled; },pk:function(){ return enabled?me.pk:''; },validPk:validPk,hint:hint,peerKey:peerKey,
+  /* ---- carte : clé secrète propre à chaque ami (calculée à l'identique des deux côtés, rien n'est envoyé) ---- */
+  async function mapKey(dev,pk){
+    if(!enabled) await ready; pk=validPk(pk)?pk:await peerKey(dev); if(!pk) return '';
+    var st=pinState(dev,pk); if(st==='changed') return ''; if(st==='new') pin(dev,pk,false);   /* clé changée : pas de position tant que l'ami n'est pas revérifié */
+    var k=await C.importKey('raw',await dh(me.priv,await impPub(pk)),'HKDF',false,['deriveBits']);
+    var b=new Uint8Array(await C.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:te.encode('alami-carte-v1|'+[DEV,dev].sort().join('|'))},k,256));
+    return b64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  return {mapKey:mapKey,ready:ready,ok:function(){ return enabled; },pk:function(){ return enabled?me.pk:''; },validPk:validPk,hint:hint,peerKey:peerKey,
     pinState:pinState,pin:pin,encMsg:encMsg,decMsg:decMsg,sealSig:sealSig,openSig:openSig,emoFor:emoFor,label:label,showKey:showKey};
 })();
 $('e2eNo').onclick=function(){ $('e2eBox').style.display='none'; };
@@ -748,7 +773,7 @@ function resendReqs(){ var ch=false; Object.keys(contacts).forEach(function(k){ 
 async function addContact(dev,name,fp,how){ /* how : scan | link | req | group */
   dev=String(dev||''); if(!okDev(dev)) return false;
   if(dev===DEV){ if(how!=='req') toast('🙂 C’est votre propre lien · هذا رابطك'); return false; }
-  var isNew=!contacts[dev], c=contacts[dev]||{dev:dev,added:Date.now()};
+  var isNew=!contacts[dev], c=contacts[dev]||{dev:dev,added:Date.now()}; if(isNew&&how==='req') c.req=1; else if(how!=='req') delete c.req;
   if(name&&!c.name) c.name=String(name).trim().slice(0,20); else if(name&&how==='req') c.name=String(name).trim().slice(0,20);
   if(how==='req') c.sent=1; else if(sendReq(dev)) c.sent=1;
   contacts[dev]=c; saveContacts();
@@ -995,7 +1020,7 @@ $('tab_groups').onclick=function(){ setView(view==='group'?'group':'groups'); };
 async function pairPush(){
   presPush();
   if(!pairName||!groups.length) return;
-  var base={t:Date.now(),dev:DEV,name:pairName,sos:false,annex:1}; if(myAvatar) base.av=avHash(myAvatar); if(E2E.ok()) base.pk=E2E.pk(); if(myPos){ base.lat=myPos.lat; base.lon=myPos.lon; }
+  var base={t:Date.now(),dev:DEV,name:pairName,sos:false,annex:1}; if(myAvatar) base.av=avHash(myAvatar); if(E2E.ok()) base.pk=E2E.pk();   /* jamais de position ici : elle ne passe que par la carte, chiffrée, pour les amis choisis */
   var iso=new Date().toISOString();
   var rows=groups.slice(0,30).map(function(g){ var d=Object.assign({},base); if(window.__roomOn&&g.code===pairCode) d.room=1; return {kind:'pair',key:g.code+'-'+PID,data:d,updated_at:iso}; });
   try{ await upsert(rows); }catch(e){}
@@ -1018,11 +1043,18 @@ async function pairPoll(){
     if(view==='group'){ renderList(); showStatus(); } if(window.roomUpdate) window.roomUpdate(members);
   }catch(e){ if(view==='group') showStatus('réseau'); }
 }
+/* efface une seule fois les anciennes positions de cet appareil restées lisibles dans les groupes */
+async function wipeOldPos(){
+  try{ if(localStorage.getItem('pos_clean')==='1') return; }catch(e){ return; }
+  try{ var r=await fetch(REST+'?kind=eq.pair&data->>dev=eq.'+encodeURIComponent(DEV)+'&select=key,data&limit=1000',{headers:{apikey:KEY},cache:'no-store'}); if(!r.ok) return;
+    var l=(await r.json()).filter(function(x){ return x.data&&x.data.dev===DEV&&(x.data.lat!=null||x.data.lon!=null); }).map(function(x){ var d=Object.assign({},x.data); delete d.lat; delete d.lon; return {kind:'pair',key:x.key,data:d,updated_at:new Date().toISOString()}; });
+    if(l.length){ var w=await upsert(l); if(!w.ok) return; }
+    localStorage.setItem('pos_clean','1'); }catch(e){}
+}
 function startPairing(){
   pushAvatar(); pairPush(); pairPoll(); presPoll(); E2E.ready.then(pairPush,function(){});
   setInterval(pairPush,15000); setInterval(pairPoll,5000); setInterval(presPoll,6000);
-  /* position facultative : sans elle, la page carte ne vous affiche pas dans sa liste */
-  try{ if(navigator.geolocation) navigator.geolocation.watchPosition(function(p){ myPos={lat:p.coords.latitude,lon:p.coords.longitude}; },function(){},{enableHighAccuracy:false,maximumAge:30000,timeout:20000}); }catch(e){}
+  wipeOldPos();
 }
 /* Carte : transmet le nom + le groupe ouvert à la page carte */
 function mapLink(){
@@ -1032,7 +1064,16 @@ function mapLink(){
   var q=[]; if(pairName) q.push('name='+encodeURIComponent(pairName)); if(pairCode) q.push('code='+encodeURIComponent(pairCode));
   a.href=base+(q.length?'?'+q.join('&'):'');
 }
-(function(){ var a=$('mapFab'); if(a) a.addEventListener('click',mapLink); })();
+/* … et mes amis (nom + clé secrète), après le « # » : cette partie de l'adresse n'est jamais envoyée à un serveur */
+async function mapFriends(){
+  var l=await Promise.all(Object.keys(contacts).filter(okDev).slice(0,300).map(async function(k){ var c=contacts[k], s=''; try{ s=await E2E.mapKey(k,c.pk); }catch(e){} return [k,ctName(c),s,c.req?1:0]; }));
+  var u=new TextEncoder().encode(JSON.stringify({v:1,me:DEV,n:pairName,f:l})), b=''; for(var i=0;i<u.length;i++) b+=String.fromCharCode(u[i]);
+  return '#amis='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+(function(){ var a=$('mapFab'), busy=false; if(!a) return; a.referrerPolicy='origin';
+  a.addEventListener('click',function(e){ mapLink(); if(!pairName||!E2E.ok()) return; e.preventDefault(); if(busy) return; busy=true;
+    var base=a.href, go=function(h){ if(!busy) return; busy=false; a.href=base+(h||''); var t=document.createElement('a'); t.href=a.href; t.referrerPolicy='origin'; document.body.appendChild(t); t.click(); t.remove(); a.href=base; };
+    mapFriends().then(go,function(){ go(''); }); setTimeout(function(){ go(''); },6000); }); })();
 (function(){
   /* ancien canal → devient un groupe (une seule fois) */
   try{ if(!localStorage.getItem('gr_migrated')){ var oc=localStorage.getItem('pair_code'); if(oc&&clean(oc)) joinGroup(clean(oc),oc.trim(),true); localStorage.setItem('gr_migrated','1'); } }catch(e){}
@@ -2173,5 +2214,6 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   };
 })();
 </script>
+<script src="alami-train.js?v=1"></script>
 </body>
 </html>

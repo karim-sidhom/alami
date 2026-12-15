@@ -16,7 +16,6 @@
   var X=XMLHttpRequest.prototype, op=X.open, se=X.send;
   X.open=function(m,x){ var a=[].slice.call(arguments); this.__t=String(x).indexOf(M)>=0; if(this.__t) a[1]=u(x); return op.apply(this,a); };
   X.send=function(d){ return se.call(this,this.__t?b(d):d); };
-  if(window.self===window.top) addEventListener('DOMContentLoaded',function(){ var d=document.createElement('div'); d.textContent='SITE DE TEST'; d.style.cssText='position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:2147483600;background:#7a1fa2;color:#fff;font:800 11px system-ui,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none'; document.body.appendChild(d); });
 })();
 </script>
 

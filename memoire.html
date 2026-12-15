@@ -2,6 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* SITE DE TEST : tout ce qui est écrit dans la base est rangé à part (« t_… »). Les vrais utilisateurs ne voient rien, et rien de vrai n'est modifié. */
+(function(){
+  var M='/rest/v1/ala_store', f=window.fetch;
+  function u(x){ return String(x).replace(/([?&]kind=)(eq|like)\.(?!t_)/g,'$1$2.t_').replace(/([?&]kind=in\.\()([^)]*)/g,function(a,b,c){ return b+c.split(',').map(function(k){ return 't_'+k; }).join(','); }); }
+  function b(x){ if(typeof x!=='string') return x; try{ var j=JSON.parse(x); (Array.isArray(j)?j:[j]).forEach(function(r){ if(r&&typeof r.kind==='string'&&r.kind.indexOf('t_')!==0) r.kind='t_'+r.kind; }); return JSON.stringify(j); }catch(e){ return x; } }
+  window.fetch=function(q,o){ var s=typeof q==='string'?q:(q&&q.url)||String(q); if(s.indexOf(M)<0) return f.apply(this,arguments);
+    if(o&&o.body) o=Object.assign({},o,{body:b(o.body)});
+    var p=f.call(this,u(s),o); if(!/select=[^&]*kind/.test(s)) return p;
+    return p.then(function(r){ if(!r.ok) return r; return r.text().then(function(t){ return new Response(t.replace(/"kind":\s*"t_/g,'"kind":"'),{status:r.status,headers:r.headers}); }); }); };
+  var X=XMLHttpRequest.prototype, op=X.open, se=X.send;
+  X.open=function(m,x){ var a=[].slice.call(arguments); this.__t=String(x).indexOf(M)>=0; if(this.__t) a[1]=u(x); return op.apply(this,a); };
+  X.send=function(d){ return se.call(this,this.__t?b(d):d); };
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="aalami-lang.js?v=7"></script>
 <link rel="manifest" href="manifest.webmanifest">
