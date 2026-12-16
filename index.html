@@ -1706,10 +1706,11 @@ function loadYT(){
     window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
     const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=rej;document.head.appendChild(sc)});
 }
+let vidLive=null;   // lecteur ouvert dans le fil : gardé en place quand le fil se met à jour
 async function playVideo(btn,it){
   window.AlamiMedia?.pauseAll();
   const v=btn.dataset.v,l=T.info?T.info.c:'fr';
-  const box=document.createElement('div');box.className='vid';const slot=document.createElement('div');box.appendChild(slot);btn.replaceWith(box);
+  const box=document.createElement('div');box.className='vid';const slot=document.createElement('div');box.appendChild(slot);btn.replaceWith(box);vidLive=box;
   const fail=()=>{ytFail[v]=it.source;try{localStorage.setItem('aalami-ytfail',JSON.stringify(ytFail))}catch(e){}
     box.innerHTML=`<div class="vidmsg"><span>Cette vidéo n'est pas disponible dans ton pays.</span><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Regarder sur YouTube ↗</a></div>`;
     if(blockedSrc(it.source)){toast('Chaîne bloquée dans ton pays : elle est masquée');setTimeout(()=>{renderSources();compose()},2500)}};
@@ -1760,8 +1761,18 @@ function card(it){
 }
 function render(){
   if(me)$('comp').hidden=cat!=='une';
-  $('feed').innerHTML=items.length?items.map(card).join('')
+  const html=items.length?items.map(card).join('')
     :`<div class="card empty">${query?`Rien ne correspond à « ${esc(query)} ».`:filter==='posts'?'Aucun post pour l’instant. Publie le premier !':'Aucun article reçu pour l’instant.'}</div>`;
+  // une vidéo est ouverte : on refait tout autour d'elle sans la toucher (la déplacer ou la recréer l'arrêterait)
+  const feed=$('feed'),old=vidLive?.isConnected?vidLive.closest('#feed>.post'):null;
+  if(old){const t=document.createElement('template');t.innerHTML=html;
+    const neu=[...t.content.children].find(x=>x.dataset.id===old.dataset.id),i=neu?[...t.content.children].indexOf(neu):-1;
+    if(neu){const all=[...t.content.children];
+      [...feed.childNodes].forEach(n=>{if(n!==old)n.remove()});
+      old.before(...all.slice(0,i));old.after(...all.slice(i+1));
+      old.className=neu.className;old.querySelectorAll(':scope>.stats,:scope>.acts,:scope>.cmts').forEach(n=>n.remove());
+      old.append(...neu.querySelectorAll(':scope>.stats,:scope>.acts,:scope>.cmts'));return}}
+  vidLive=null;feed.innerHTML=html;
 }
 let posts=[],likes=[],cmts=[];
 async function loadSocial(){
@@ -3927,6 +3938,60 @@ function start(){
   setInterval(function(){if(on)loadAll()},5*6e4);
 }
 start();
+})();
+</script>
+<script>
+/* ===== Comptage des visites d'Alami (les chiffres se lisent sur le site séparé « Alami statistiques ») =====
+   Pour ne pas compter son propre appareil : ouvrir une fois l'adresse d'Alami suivie de #moi (une deuxième fois : il compte à nouveau)
+   Une connexion = une ouverture d'Alami, ou un retour après 30 minutes sans activité.
+   Une partie compte au plus une fois par connexion (touchée, ou affichée au moins 10 secondes).
+   Base : une ligne par appareil et par jour (kind « stv »), avec un numéro tiré au hasard : ni nom, ni compte, ni position. */
+(function(){
+"use strict";
+var REST='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',KEY='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U',KIND='stv';
+var PAUSE=30*60000,PAS=5,MIN=10,mem={};
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return k in mem?mem[k]:d}}
+function set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function jour(t){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis',year:'numeric',month:'2-digit',day:'2-digit'}).format(t||Date.now())}
+function actif(){return !get('alami-stv-off',false)}
+function bascule(){if(location.hash!=='#moi')return;var off=actif();set('alami-stv-off',off);history.replaceState(null,'',location.pathname+location.search);
+  alert(off?'Les visites de cet appareil ne sont plus comptées.':'Les visites de cet appareil sont à nouveau comptées.')}
+bascule();addEventListener('hashchange',bascule);
+
+/* ---------- comptage ---------- */
+function moi(){var i=get('alami-stv-id','');if(!/^[a-z0-9]{8,24}$/.test(i)){i=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+'00000000').slice(0,16);set('alami-stv-id',i)}return i}
+function note(f){var D=get('alami-stv-j',{}),j=jour(),r=D[j]||(D[j]={n:0,p:{},s:{}});f(r);r.todo=1;set('alami-stv-j',D)}
+function visite(){var v=get('alami-stv-v',null),now=Date.now();
+  if(!v||now-v.t>PAUSE||now<v.t){v={t:now,vu:{}};note(function(r){r.n++});bientot()}
+  v.t=now;set('alami-stv-v',v);return v}
+function partie(id){if(!id||!actif())return;var v=visite();if(v.vu[id])return;v.vu[id]=1;set('alami-stv-v',v);note(function(r){r.p[id]=(r.p[id]||0)+1});bientot()}
+var tm=0,envoi=false;
+function bientot(){clearTimeout(tm);tm=setTimeout(envoyer,1500)}
+function envoyer(){clearTimeout(tm);if(envoi||!actif())return;
+  var D=get('alami-stv-j',{}),js=Object.keys(D).filter(function(j){return D[j].todo});if(!js.length)return;
+  var copie={};js.forEach(function(j){copie[j]=JSON.stringify(D[j])});envoi=true;
+  fetch(REST+'?on_conflict=kind,key',{method:'POST',keepalive:true,cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify(js.map(function(j){return{kind:KIND,key:j+'.'+moi(),data:{n:D[j].n,p:D[j].p,s:D[j].s},updated_at:new Date().toISOString()}}))})
+  .then(function(r){set('alami-stv-err',r.ok?0:r.status);if(!r.ok)return;
+    var E=get('alami-stv-j',{}),auj=jour();js.forEach(function(j){if(E[j]&&JSON.stringify(E[j])===copie[j]){if(j===auj)delete E[j].todo;else delete E[j]}});set('alami-stv-j',E)})
+  .catch(function(){}).then(function(){envoi=false})}
+function affichee(){var b=document.querySelector('#cats .cat.on');return b&&b.dataset.c}
+var der='',dep=0;
+function battre(){if(document.hidden||!actif()||document.getElementById('intro'))return;
+  var c=affichee();visite();if(!c)return;
+  if(c!==der){der=c;dep=0}dep+=PAS;if(dep>=MIN)partie(c);
+  note(function(r){r.s[c]=(r.s[c]||0)+PAS})}
+addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+  var c=t.closest('#cats [data-c]');if(c){partie(c.dataset.c);return}
+  var a=t.closest('a[href]'),h=a?a.getAttribute('href'):'';
+  if(h.indexOf('messagerie.html')===0){partie('x-msg');envoyer();return}
+  if(h.indexOf('memoire.html')===0||t.closest('#members [data-u]')){partie('x-mem');envoyer();return}
+  if(t.closest('#salat'))partie('x-salat');else if(t.closest('#wx7'))partie('x-meteo');
+  else if(t.closest('#trainCard'))partie('x-train');else if(t.closest('#friends'))partie('x-amis')},true);
+if(actif())visite();
+setInterval(battre,PAS*1000);setInterval(function(){if(!document.hidden)envoyer()},60000);
+document.addEventListener('visibilitychange',function(){if(!actif())return;if(document.hidden)envoyer();else visite()});
+addEventListener('pagehide',envoyer);addEventListener('online',envoyer);
 })();
 </script>
 </body>
