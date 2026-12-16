@@ -674,6 +674,10 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 #phDlg .ph-b:focus-within{outline:3px solid #1c7ed6;outline-offset:2px}
 #phDlg .ph-ok{margin-top:10px;background:#2b8a3e;min-height:48px;font-size:16px}#phDlg .ph-no{margin-top:6px;background:none;color:var(--mute)}
 #phDlg [hidden]{display:none}
+/* ===== 🌍 Première mondiale ===== */
+.pm{overflow:hidden;border-radius:18px;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid #d9b45a;box-shadow:0 0 0 4px rgba(217,180,90,.15),0 6px 22px rgba(9,24,45,.22)}
+.pm h2{margin:0;padding:14px 16px;text-align:center;font:800 1.5rem/1.3 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#f3d68c}
+.pm .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
 .app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
@@ -810,6 +814,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <section id="faimView" hidden></section>
     <section id="appsView" hidden></section>
     <section id="actsView" hidden></section>
+    <section id="premView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
   </main>
 </div>
@@ -960,6 +965,9 @@ T.addDict({
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
  "📍 Services proches":{ar:"📍 خدمات قريبة",en:"📍 Nearby services",zh:"📍 附近服务"},
  "🤯 Incroyable mais vrai":{ar:"🤯 لا يُصدَّق لكنه حقيقي",en:"🤯 Unbelievable but true",zh:"🤯 难以置信却是真的"},
+ "🌍 Première mondiale":{ar:"🌍 الأول عالميًا",en:"🌍 World first",zh:"🌍 全球首创"},
+ "Vidéo indisponible pour le moment. Vérifie ta connexion et réessaie.":{ar:"الفيديو غير متاح حاليًا. تحقّق من اتصالك وأعد المحاولة.",en:"Video unavailable right now. Check your connection and try again.",zh:"视频暂时无法播放，请检查网络后重试。"},
+ "Réessayer":{ar:"إعادة المحاولة",en:"Try again",zh:"重试"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
@@ -1341,6 +1349,7 @@ const FEEDS=[
 const CATS=[
   {id:'coran',name:'Coran',view:'coran',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
+  {id:'prem',name:'🌍 Première mondiale',view:'prem',gold:true,feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
     {grp:'',id:'marketwatch',lang:'en',name:'MarketWatch',color:'#2b8a3e',url:'https://feeds.content.dowjones.io/public/rss/mw_topstories'},
     {grp:'',id:'bbcbiz',lang:'en',name:'BBC Business',color:'#b80000',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
@@ -1663,7 +1672,7 @@ function renderSources(){
 $('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();compose()});
 
 /* rubriques */
-function renderCats(){const b=c=>`<button class="cat${c.mine?' mine':''}${c.id===cat?' on':''}" data-c="${c.id}">${esc(c.name)}</button>`;
+function renderCats(){const b=c=>`<button class="cat${c.mine||c.gold?' mine':''}${c.id===cat?' on':''}" data-c="${c.id}">${esc(c.name)}</button>`;
   // « Mes applications » et « Mes activités » : à part, sous un trait doré
   $('cats').innerHTML=CATS.filter(c=>!c.mine).map(b).join('')+'<span class="cat-sep" aria-hidden="true"></span>'+CATS.filter(c=>c.mine).map(b).join('')}
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===cat)return;
@@ -2326,6 +2335,26 @@ const ACTS=(()=>{
     v.addEventListener('click',e=>{const b=e.target.closest('button.vid[data-i]');if(b)play(b)});
   }};
 })();
+/* ---------- 🌍 Première mondiale : une seule vidéo, hébergée avec le site.
+   Pour la remplacer : même nom de fichier dans media/, et augmente le ?v= ---------- */
+const PREM=(()=>{
+  const SRC='media/premiere-mondiale.mp4?v=1',IMG='media/premiere-mondiale.jpg?v=1';
+  let built=false;
+  const others=v=>document.querySelectorAll('audio,video').forEach(m=>{if(m!==v&&!m.muted&&!m.paused)m.pause()});
+  const poster=()=>`<button type="button" class="vid" data-p="play" aria-label="Lire la vidéo"><img src="${IMG}" alt="" onerror="this.remove()"><span class="playb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>`;
+  function play(btn){
+    window.AlamiMedia?.pauseAll?.();MUSIC.stop?.();
+    const box=document.createElement('div'),v=document.createElement('video');box.className='vid';
+    v.controls=true;v.playsInline=true;v.preload='auto';v.poster=IMG;v.src=SRC;
+    v.addEventListener('play',()=>others(v));
+    v.addEventListener('error',()=>{box.innerHTML='<div class="vidmsg"><span>Vidéo indisponible pour le moment. Vérifie ta connexion et réessaie.</span><button type="button" class="qb gold" data-p="play">Réessayer</button></div>'});
+    box.append(v);btn.replaceWith(box);v.play().catch(()=>{});v.focus({preventScroll:true});
+  }
+  return{show(){if(built)return;built=true;const s=$('premView');
+      s.innerHTML=`<article class="pm"><h2>🌍 Première mondiale</h2>${poster()}</article>`;
+      s.addEventListener('click',e=>{const b=e.target.closest('[data-p=play]');if(b)play(b.closest('.vid'))})},
+    leave(){$('premView').querySelector('video')?.pause()}};   // on quitte la rubrique : la vidéo se met en pause
+})();
 /* ---------- Restaurants : la rubrique fast food de Farhoum ----------
    Mêmes données que Farhoum : base Supabase resto_menus (restaurants + GPS + menus et prix), sinon le worker Glovo.
    Restaurants autour de toi, menus complets, et recherche d'un plat (pizza, sandwich…) du moins cher au plus cher. */
@@ -2826,13 +2855,14 @@ const WOW=(()=>{
 })();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('premView').hidden=v!=='prem';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
   if(v==='wow')WOW.show();
   if(v==='coran')CORAN.show();
   if(v==='faim')FAIM.show();
   if(v==='apps')APPS.show();
   if(v==='music')MUSIC.show();else MUSIC.leave?.();
   if(v==='acts')ACTS.show();
+  if(v==='prem')PREM.show();else PREM.leave();
   window.AlamiMedia?.show(v);
   if(v){if(me)$('comp').hidden=true;return}
   let all=[];
