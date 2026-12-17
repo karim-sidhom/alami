@@ -38,7 +38,8 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   st.textContent = '#servProches{border-radius:14px;overflow:hidden;background:#0a1740;color:#fff;border:1.5px solid #d9b45a;margin:0 0 14px;scroll-margin-top:calc(var(--hh,58px) + 12px)}#servProches[hidden]{display:none}@media(max-width:900px){#servProches{scroll-margin-top:calc(var(--hh,58px) + 70px)}}#servProches .sv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 6px;min-height:44px}#servProches h2{margin:0;font-size:18px;color:#f6dc97}#servProches .sv-h button{min-height:36px;background:none;border:1px solid #d9b45a88;border-radius:9px;color:#f6dc97;font:700 13.5px system-ui,sans-serif;padding:4px 11px;cursor:pointer}#servProches .sv-h small{color:#cdd6f5;font-size:14px}'
     + '#svRue{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}#svRue::-webkit-scrollbar{display:none}#svRue svg{display:block;height:220px;width:auto;max-width:none}#svRue{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#svRue .b{cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent}#svRue .neon{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#svRue .b:focus-visible .cad,#svRue .b.on .cad{stroke:#ffe9b0;stroke-width:2.5}#svRue .b.no{opacity:.45}'
     + '#svRue.neuf .ens{animation:svAl 2.1s var(--d) 1 both}@keyframes svAl{0%,18%,26%,48%,56%{opacity:.12}20%,24%,50%,54%,62%,100%{opacity:1}}#svRue .b.on .ens{animation:svBat 1.1s 3}@keyframes svBat{50%{opacity:.35}}#svRue.cherche .ens{animation:svBat 1.4s infinite}'
-    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel,#svInfo a.vue{background:none;border:1.5px solid #f6dc97;color:#f6dc97}'
+    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel,#svInfo .vue{background:none;border:1.5px solid #f6dc97;color:#f6dc97}#svInfo .vue{min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font:800 15.5px system-ui,sans-serif;cursor:pointer}'
+    + '#svRueDlg{width:min(900px,96vw);max-width:none;height:min(700px,86vh);max-height:none;padding:0;overflow:hidden;border:1.5px solid #d9b45a;border-radius:14px;background:#0a1740;color:#fff}#svRueDlg[open]{display:flex;flex-direction:column}#svRueDlg::backdrop{background:#000b}#svRueDlg .rv-h{display:flex;align-items:center;gap:10px;padding:8px 14px}#svRueDlg b{flex:1;min-width:0;font:800 17px system-ui,sans-serif;color:#f6dc97;overflow-wrap:anywhere}#svRueDlg button{width:44px;min-height:44px;border:0;border-radius:10px;background:#d9b45a;color:#1b1404;font-size:18px;cursor:pointer}#svRueDlg iframe{flex:1;width:100%;min-height:0;border:0;background:#000}'
     + '@media(prefers-reduced-motion:reduce){#svRue .ens{animation:none!important}}';
   document.head.appendChild(st);
   box.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -73,7 +74,15 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   /* 👀 la rue, sans clé : même couche de couverture (lignes bleues) que Farhoum. On y prend le point le plus proche du service,
      et la vue s'ouvre là, tournée vers le service. Jusqu'à 100 m : « Voir la rue » ; de 100 à 500 m : « Voir le quartier » ; plus loin : pas de bouton. */
   var vues = {}, tuiles = {};
-  function rueUrl(f, v) { v = v || f; return 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + (+v.lat).toFixed(6) + ',' + (+v.lon).toFixed(6) + (v.h == null ? '' : '&heading=' + v.h); }
+/* la vue s'ouvre dans Alami même, comme dans Farhoum : un lien ouvrirait l'application Maps, sur la carte */
+  function rueVoir(nom, v) {
+    var d = document.getElementById('svRueDlg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'svRueDlg'; d.setAttribute('data-notr', ''); document.body.append(d);
+      d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); d.addEventListener('close', function () { d.innerHTML = ''; }); }
+    d.dir = L === 'ar' ? 'rtl' : 'ltr';
+    d.innerHTML = '<div class="rv-h"><b><bdi>' + esc(nom) + '</bdi></b><button type="button" data-x aria-label="' + esc(t.cl) + '">✕</button></div><iframe title="' + esc(t.see) + '" allowfullscreen src="https://www.google.com/maps?layer=c&amp;cbll=' + v.lat.toFixed(6) + ',' + v.lon.toFixed(6) + '&amp;cbp=12,' + v.h + ',0,0,0&amp;output=svembed"></iframe>';
+    if (!d.open) d.showModal();
+  }
   function tuile(x, y, z) {   // → pixels de la tuile, ou null si elle est vide
     var k = z + '/' + x + '/' + y; return tuiles[k] || (tuiles[k] = new Promise(function (ok, ko) { var im = new Image(), tm = setTimeout(ko, 9000); im.crossOrigin = 'anonymous';
       im.onerror = function () { clearTimeout(tm); ko(); };
@@ -86,7 +95,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
       for (var y = 0; y < 256; y++) for (var x = 0; x < 256; x++) if (d[(y * 256 + x) * 4 + 3] > 120) { var e = Math.pow(x0 + x - F[0], 2) + Math.pow(y0 + y - F[1], 2); if (e < bd) { bd = e; best = [x0 + x, y0 + y]; } } });
     return best && { lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * best[1] / n))) / rad, lon: best[0] / n * 360 - 180 };
   }
-  function vue(f) {   // → point de vue ; null : rien de couvert ; undefined : pas de réseau, on garde le lien simple
+  function vue(f) {   // → point de vue ; null : rien de couvert ; undefined : pas de réseau, pas de bouton non plus
     var k = f.lat + ',' + f.lon; return vues[k] || (vues[k] = (async function () { var v = await bleu(f, 17, f);
       if (!v || dist(v, f) > 190) { v = await bleu(f, 15, f); if (v) v = (await bleu(f, 17, v)) || v; }
       if (v) v.d = dist(v, f); if (!v || v.d > 500) return null; v.h = Math.round(brg(v, f)) % 360; return v; })().catch(function () { delete vues[k]; })); }
@@ -98,9 +107,9 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     info.innerHTML = '<div><b><bdi>' + esc(f.n || s.n) + '</bdi></b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
       + '<span>' + (menu ? '<button type="button" class="menu">📖 ' + esc(t.menu) + '</button>' : '')
       + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') // vue de la rue devant le lieu, ou la plus proche, tournée vers lui
-      + '<a class="vue" target="_blank" rel="noopener" style="display:none" href="' + esc(rueUrl(f)) + '">👀 ' + esc(t.see) + '</a>'
+      + '<button type="button" class="vue" style="display:none"></button>'
       + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>';
-    var a = info.querySelector('.vue'); vue(f).then(function (v) { if (v === null) { a.remove(); return; } if (v) { a.href = rueUrl(f, v); if (v.d > 100) a.textContent = '👀 ' + t.zone; } a.style.display = ''; });
+    var a = info.querySelector('.vue'); vue(f).then(function (v) { if (!v) { a.remove(); return; } a.textContent = '👀 ' + (v.d > 100 ? t.zone : t.see); a.style.display = ''; a.onclick = function () { rueVoir(f.n || s.n, v); }; });
     if (menu) info.querySelector('.menu').onclick = function () { carte(f.n || s.n, menu); };
   }
 
