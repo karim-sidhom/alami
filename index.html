@@ -634,7 +634,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .mu-info i{font-style:normal;font-size:.8rem;line-height:1.45;color:#dcc893;margin-bottom:8px}
 .mu-a .mu-info small{display:grid;place-items:center;width:100%;min-height:36px;margin-top:auto;border-radius:10px;font-weight:700;font-size:.86rem;color:#1b1404;background:linear-gradient(90deg,#b98f3f,#f7dc8a 50%,#b98f3f)}
 .mu-a.on .mu-info small{color:#1b1404;background:linear-gradient(90deg,#e9c46a,#fff0b8 50%,#e9c46a)}
-/* ===== 🤯 Incroyable mais vrai ===== */
+/* ===== Incroyable mais vrai ===== */
 .ww-head h2{margin:0 0 4px;color:#132f7a}.ww-head p{margin:0 0 12px;color:var(--mute)}
 #wowView{scroll-margin-top:calc(var(--hh,58px) + 12px)}
 .ww-hero{border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);box-shadow:0 6px 22px rgba(9,24,45,.22)}
@@ -1005,7 +1005,7 @@ T.addDict({
  "Sources":{ar:"المصادر",en:"Sources",zh:"来源"},
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
  "📍 Services proches":{ar:"📍 خدمات قريبة",en:"📍 Nearby services",zh:"📍 附近服务"},
- "🤯 Incroyable mais vrai":{ar:"🤯 لا يُصدَّق لكنه حقيقي",en:"🤯 Unbelievable but true",zh:"🤯 难以置信却是真的"},
+ "Incroyable mais vrai":{ar:"لا يُصدَّق لكنه حقيقي",en:"Unbelievable but true",zh:"难以置信却是真的"},
  "🎙️ Le conteur":{ar:"🎙️ الحكواتي",en:"🎙️ The Storyteller",zh:"🎙️ 说书人"},
  "🌍 Première mondiale":{ar:"🌍 الأول عالميًا",en:"🌍 World first",zh:"🌍 全球首创"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
@@ -1514,7 +1514,7 @@ const CATS=[
     {grp:'',id:'cctvdoc',lang:'zh',name:'CCTV纪录',color:'#d6336c',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAYkj2Fz9EvAe2fGJEGMXnQ'},
     {grp:'',id:'dwzh',lang:'zh',name:'DW 中文',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF99XkAM3Y82ONvdpwUYmOZg'},
   ]},
-  {id:'wow',name:'🤯 Incroyable mais vrai',view:'wow',feeds:[]},
+  {id:'wow',name:'Incroyable mais vrai',view:'wow',feeds:[]},
   {id:'contes',name:'🎙️ Le conteur',view:'contes',feeds:[]},
   {id:'health',name:'Santé',feeds:[
     {grp:'',id:'bbchealth',lang:'en',name:'BBC Health',color:'#b80000',url:'https://feeds.bbci.co.uk/news/health/rss.xml'},
@@ -2875,15 +2875,15 @@ const CONTES=(()=>{
     <path d="M10 220V92C10 44 46 10 100 4c54 6 90 40 90 88v128" fill="none" stroke="#d9b45a" stroke-width="4"/></svg>`}
   return{show(){if(!built)build()},stop};
 })();
-/* ---------- 🤯 Incroyable mais vrai : histoires vraies, textes écrits pour Alami en 4 langues. Pour en ajouter une, ajoute un bloc dans LIST :
+/* ---------- Incroyable mais vrai : histoires vraies, textes écrits pour Alami en 4 langues. Pour en ajouter une, ajoute un bloc dans LIST :
    [ nom (sert à trouver la photo et l'article complet), emoji, date, {fr:[titre,texte], ar:…, en:…, zh:…} ]
    Les photos : seulement celles du domaine public (aucun crédit exigé) ; sinon le dessin (emoji) reste affiché ---------- */
 const WOW=(()=>{
   const L=T.info?.c||'fr';
-  const S={fr:{t:'🤯 Incroyable mais vrai',s:'Des histoires vraies qu’on a du mal à croire.',day:'⭐ L’histoire du jour',next:'🎲 Une autre histoire',share:'Partager',more:'📖 Lire l’article complet',shut:'✕ Fermer l’article',load:'Chargement de l’article…',err:'Article indisponible pour le moment. Vérifie ta connexion et réessaie.',only:'Cet article n’existe pas encore en français : le voici en anglais.',src:'Texte : {w}, licence {l}, abrégé.',all:'Toutes les histoires'},
-    ar:{t:'🤯 لا يُصدَّق لكنه حقيقي',s:'قصص حقيقية يصعب تصديقها.',day:'⭐ قصة اليوم',next:'🎲 قصة أخرى',share:'مشاركة',more:'📖 اقرأ المقال كاملًا',shut:'✕ إغلاق المقال',load:'جارٍ تحميل المقال…',err:'المقال غير متاح حاليًا. تحقّق من الاتصال وأعد المحاولة.',only:'هذا المقال غير متوفر بالعربية بعد: إليك النسخة الإنجليزية.',src:'النص: {w}، رخصة {l}، مختصر.',all:'كل القصص'},
-    en:{t:'🤯 Unbelievable but true',s:'True stories that are hard to believe.',day:'⭐ Story of the day',next:'🎲 Another story',share:'Share',more:'📖 Read the full article',shut:'✕ Close the article',load:'Loading the article…',err:'Article unavailable right now. Check your connection and try again.',only:'',src:'Text: {w}, {l} licence, abridged.',all:'All the stories'},
-    zh:{t:'🤯 难以置信却是真的',s:'让人不敢相信的真实故事。',day:'⭐ 今日故事',next:'🎲 换一个故事',share:'分享',more:'📖 阅读全文',shut:'✕ 收起文章',load:'正在加载文章…',err:'暂时无法加载文章，请检查网络后重试。',only:'这篇文章暂无中文版，以下为英文版。',src:'文字来源：{w}，{l} 许可，有删节。',all:'全部故事'}}[L];
+  const S={fr:{t:'Incroyable mais vrai',s:'Des histoires vraies qu’on a du mal à croire.',day:'⭐ L’histoire du jour',next:'🎲 Une autre histoire',share:'Partager',more:'📖 Lire l’article complet',shut:'✕ Fermer l’article',load:'Chargement de l’article…',err:'Article indisponible pour le moment. Vérifie ta connexion et réessaie.',only:'Cet article n’existe pas encore en français : le voici en anglais.',src:'Texte : {w}, licence {l}, abrégé.',all:'Toutes les histoires'},
+    ar:{t:'لا يُصدَّق لكنه حقيقي',s:'قصص حقيقية يصعب تصديقها.',day:'⭐ قصة اليوم',next:'🎲 قصة أخرى',share:'مشاركة',more:'📖 اقرأ المقال كاملًا',shut:'✕ إغلاق المقال',load:'جارٍ تحميل المقال…',err:'المقال غير متاح حاليًا. تحقّق من الاتصال وأعد المحاولة.',only:'هذا المقال غير متوفر بالعربية بعد: إليك النسخة الإنجليزية.',src:'النص: {w}، رخصة {l}، مختصر.',all:'كل القصص'},
+    en:{t:'Unbelievable but true',s:'True stories that are hard to believe.',day:'⭐ Story of the day',next:'🎲 Another story',share:'Share',more:'📖 Read the full article',shut:'✕ Close the article',load:'Loading the article…',err:'Article unavailable right now. Check your connection and try again.',only:'',src:'Text: {w}, {l} licence, abridged.',all:'All the stories'},
+    zh:{t:'难以置信却是真的',s:'让人不敢相信的真实故事。',day:'⭐ 今日故事',next:'🎲 换一个故事',share:'分享',more:'📖 阅读全文',shut:'✕ 收起文章',load:'正在加载文章…',err:'暂时无法加载文章，请检查网络后重试。',only:'这篇文章暂无中文版，以下为英文版。',src:'文字来源：{w}，{l} 许可，有删节。',all:'全部故事'}}[L];
   const LIST=[
 ["Violet Jessop","🚢","1911 – 1916",{
  fr:["L’infirmière qui ne coulait jamais","Violet Jessop est à bord de l’Olympic quand il percute un navire de guerre, du Titanic quand il coule, puis du Britannic, devenu navire-hôpital, quand une mine l’envoie par le fond. Trois paquebots jumeaux, trois catastrophes : elle survit à toutes et reprend la mer."],
@@ -3148,7 +3148,7 @@ const WOW=(()=>{
     v.innerHTML=`<div class="wow" data-notr dir="${L==='ar'?'rtl':'ltr'}"><div class="ww-head"><h2>${esc(S.t)}</h2><p>${esc(S.s)}</p></div><article class="ww-hero" id="wowHero" aria-live="polite"></article>
       <h3 class="ww-all">${esc(S.all)} (${N})</h3><div class="ww-list" id="wowAll">${LIST.map((x,i)=>`<button type="button" class="ww-i" data-i="${i}"><span aria-hidden="true">${x[1]}</span><b>${esc(tx(x)[0])}</b></button>`).join('')}</div></div>`;
     v.addEventListener('click',e=>{const w=e.target.closest('[data-w]')?.dataset.w,i=e.target.closest('[data-i]');
-      if(w==='next')next();else if(w==='read')read(e.target.closest('[data-w]'));else if(w==='shut'){const b=v.querySelector('[data-w=read]');read(b);b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}else if(w==='share'){const [t,s]=tx(LIST[cur]);shareBox({title:t,what:t,text:'🤯 '+t+'\n'+s,url:ALAMI_URL})}else if(i)go(+i.dataset.i,true)});
+      if(w==='next')next();else if(w==='read')read(e.target.closest('[data-w]'));else if(w==='shut'){const b=v.querySelector('[data-w=read]');read(b);b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}else if(w==='share'){const [t,s]=tx(LIST[cur]);shareBox({title:t,what:t,text:''+t+'\n'+s,url:ALAMI_URL})}else if(i)go(+i.dataset.i,true)});
     draw()}
   return{show(){if(!built)build()}};
 })();
