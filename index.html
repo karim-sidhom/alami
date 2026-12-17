@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 Alami. Tous droits réservés · جميع الحقوق محفوظة · All rights reserved · 版权所有 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -770,6 +771,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 #faimDlg .fmd-b{padding:6px 16px 16px;overflow-y:auto;max-height:calc(84vh - 70px)}
 #faimDlg h4{margin:14px 0 4px;color:#f3d68c;font-size:14.5px}
 #faimDlg .fm-d li{font-size:14.5px}
+.droits{text-align:center;color:var(--mute);font-size:13px;padding:22px 10px 6px}
 </style>
 </head>
 <body>
@@ -857,6 +859,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <section id="actsView" hidden></section>
     <section id="premView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
+    <footer class="droits" id="droits" data-notr>© 2026 Alami, tous droits réservés</footer>
   </main>
 </div>
 
@@ -942,6 +945,8 @@ const T=window.AalamiLang||(()=>{
     const x=document.createElement('script');x.src='aalami-lang.js?v=9&r='+Date.now();x.onload=()=>{if(window.AalamiLang)location.reload()};document.head.appendChild(x)}}catch(e){}
   return {info:{c:'fr',n:'Français',g:'fr'},t:s=>s,addDict(){},picker(){try{toast('🌐 Langues indisponibles pour le moment')}catch(e){}}};
 })();
+// mention de droits en bas de page, dans la langue choisie
+{const c=T.info?.c||'fr',d=$('droits');if(d){d.textContent={fr:'© 2026 Alami, tous droits réservés',ar:'© 2026 عالمي، جميع الحقوق محفوظة',en:'© 2026 Alami, all rights reserved',zh:'© 2026 Alami，版权所有'}[c]||'© 2026 Alami, tous droits réservés';d.lang=c;d.dir=c==='ar'?'rtl':'ltr'}}
 T.addDict({
  "Rechercher dans le fil":{ar:"ابحث في الأخبار",en:"Search the feed",zh:"搜索动态"},
  "Rechercher":{ar:"بحث",en:"Search",zh:"搜索"},
