@@ -8,10 +8,10 @@
   var box = document.getElementById('servProches'); if (!box) return;
   var lang = String((window.AalamiLang && AalamiLang.info && AalamiLang.info.c) || document.documentElement.lang || 'fr').slice(0, 2);
   var S = {
-    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 100 km', go: 'Y aller', see: 'Voir la rue', zone: 'Voir le quartier', call: 'Appeler', menu: 'Menu', no: 'Menu indisponible pour le moment.', oth: 'Autres', cl: 'Fermer', x: 'Position à confirmer : appelle avant d’y aller', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
-    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 100 كم', go: 'اذهب', see: 'شاهد الشارع', zone: 'شاهد الحي', call: 'اتصل', menu: 'القائمة', no: 'القائمة غير متوفرة حاليًا.', oth: 'أخرى', cl: 'إغلاق', x: 'الموقع غير مؤكد: اتصل قبل الذهاب', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
-    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 100 km', go: 'Directions', see: 'See the street', zone: 'See the area', call: 'Call', menu: 'Menu', no: 'Menu unavailable right now.', oth: 'Other', cl: 'Close', x: 'Location to confirm: call before going', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
-    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '100 公里内没有找到', go: '前往', see: '看看街道', zone: '看看周边', call: '拨打', menu: '菜单', no: '暂无菜单。', oth: '其他', cl: '关闭', x: '位置待确认：请先致电', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
+    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 100 km', go: 'Y aller', see: 'Voir la rue', zone: 'Voir le quartier', plan: 'Carte : toi, le service et le chemin', min: ' min', call: 'Appeler', menu: 'Menu', no: 'Menu indisponible pour le moment.', oth: 'Autres', cl: 'Fermer', x: 'Position à confirmer : appelle avant d’y aller', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
+    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 100 كم', go: 'اذهب', see: 'شاهد الشارع', zone: 'شاهد الحي', plan: 'خريطة: موقعك والخدمة والطريق', min: ' د', call: 'اتصل', menu: 'القائمة', no: 'القائمة غير متوفرة حاليًا.', oth: 'أخرى', cl: 'إغلاق', x: 'الموقع غير مؤكد: اتصل قبل الذهاب', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
+    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 100 km', go: 'Directions', see: 'See the street', zone: 'See the area', plan: 'Map: you, the service and the way', min: ' min', call: 'Call', menu: 'Menu', no: 'Menu unavailable right now.', oth: 'Other', cl: 'Close', x: 'Location to confirm: call before going', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
+    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '100 公里内没有找到', go: '前往', see: '看看街道', zone: '看看周边', plan: '地图：你、服务和路线', min: ' 分钟', call: '拨打', menu: '菜单', no: '暂无菜单。', oth: '其他', cl: '关闭', x: '位置待确认：请先致电', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
   }, L = S[lang] ? lang : 'fr', t = S[L];
   var I = {
 pharmacie:'M16.5 4.300A8.800 8.800 0 1 0 16.500 19.700A8.600 8.600 0 0 1 16.500 4.300z',hopital:'M4 3h16v18H4zM9 8v8M15 8v8M9 12h6',dentiste:'M7 3c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 7-1 3-1.500 4-2 7-.4 3-1 4-2 4-1.500 0-1.500-6-4-6s-2.500 6-4 6c-1 0-1.600-1-2-4-.5-3-1-4-2-7C3 6 4 3 7 3z',
@@ -39,7 +39,9 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     + '#svRue{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}#svRue::-webkit-scrollbar{display:none}#svRue svg{display:block;height:220px;width:auto;max-width:none}#svRue{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#svRue .b{cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent}#svRue .neon{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#svRue .b:focus-visible .cad,#svRue .b.on .cad{stroke:#ffe9b0;stroke-width:2.5}#svRue .b.no{opacity:.45}'
     + '#svRue.neuf .ens{animation:svAl 2.1s var(--d) 1 both}@keyframes svAl{0%,18%,26%,48%,56%{opacity:.12}20%,24%,50%,54%,62%,100%{opacity:1}}#svRue .b.on .ens{animation:svBat 1.1s 3}@keyframes svBat{50%{opacity:.35}}#svRue.cherche .ens{animation:svBat 1.4s infinite}'
     + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel,#svInfo .vue{background:none;border:1.5px solid #f6dc97;color:#f6dc97}#svInfo .vue{min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font:800 15.5px system-ui,sans-serif;cursor:pointer}'
-    + '#svRueDlg{width:min(900px,96vw);max-width:none;height:min(700px,86vh);max-height:none;padding:0;overflow:hidden;border:1.5px solid #d9b45a;border-radius:14px;background:#0a1740;color:#fff}#svRueDlg[open]{display:flex;flex-direction:column}#svRueDlg::backdrop{background:#000b}#svRueDlg .rv-h{display:flex;align-items:center;gap:10px;padding:8px 14px}#svRueDlg b{flex:1;min-width:0;font:800 17px system-ui,sans-serif;color:#f6dc97;overflow-wrap:anywhere}#svRueDlg button{width:44px;min-height:44px;border:0;border-radius:10px;background:#d9b45a;color:#1b1404;font-size:18px;cursor:pointer}#svRueDlg iframe{flex:1;width:100%;min-height:0;border:0;background:#000}'
+    + '#svRueDlg{width:min(900px,96vw);max-width:none;height:min(700px,86vh);max-height:none;padding:0;overflow:hidden;border:1.5px solid #d9b45a;border-radius:14px;background:#0a1740;color:#fff}#svRueDlg[open]{display:flex;flex-direction:column}#svRueDlg::backdrop{background:#000b}#svRueDlg .rv-h{display:flex;align-items:center;gap:10px;padding:5px 12px;min-height:66px}#svRueDlg b{flex:1;min-width:0;font:800 17px system-ui,sans-serif;color:#f6dc97;overflow-wrap:anywhere}#svRueDlg button{width:44px;min-height:44px;border:0;border-radius:10px;background:#d9b45a;color:#1b1404;font-size:18px;cursor:pointer}#svRueDlg iframe{flex:1;width:100%;min-height:0;border:0;background:#000}'
+    + '#svRueDlg .rv-c{flex:none;width:auto;min-height:0;padding:0;border:0;background:none;color:#fff;display:flex;flex-direction:row-reverse;align-items:center;direction:ltr;-webkit-tap-highlight-color:transparent}#svRueDlg .rv-m{position:relative;display:block;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid #d9b45a;box-sizing:border-box;background:#dfe3ea;box-shadow:0 3px 12px #0009}#svRueDlg .rv-m img,#svRueDlg .rv-m svg{position:absolute;max-width:none}#svRueDlg .rv-m svg{left:0;top:0}#svRueDlg .rv-m i{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:400 5px system-ui,sans-serif;color:#222}'
+    + '#svRueDlg .rv-p{display:flex;align-items:center;gap:4px;margin-right:-8px;position:relative;padding:2px 13px 2px 8px;border-radius:99px;background:#0a1740;border:1.5px solid #d9b45a;font:800 13px system-ui,sans-serif;white-space:nowrap}#svRueDlg .rv-p svg{width:17px;height:17px;fill:none;stroke:#f6dc97;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#svRueDlg .rv-c.gd{position:absolute;z-index:2;flex-direction:column;left:8px;right:8px;width:auto;top:74px;height:min(62%,460px)}#svRueDlg .gd .rv-m{flex:1;width:100%;height:auto;border-radius:14px}#svRueDlg .gd .rv-m i{font-size:10px;left:auto;right:6px;bottom:auto;top:5px;background:#fffc;padding:1px 4px;border-radius:4px}#svRueDlg .gd .rv-p{font-size:16px;gap:9px;margin:-18px 0 0;padding:6px 15px}'
     + '@media(prefers-reduced-motion:reduce){#svRue .ens{animation:none!important}}';
   document.head.appendChild(st);
   box.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -75,14 +77,59 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
      et la vue s'ouvre là, tournée vers le service. Jusqu'à 100 m : « Voir la rue » ; de 100 à 500 m : « Voir le quartier » ; plus loin : pas de bouton. */
   var vues = {}, tuiles = {};
 /* la vue s'ouvre dans Alami même, comme dans Farhoum : un lien ouvrirait l'application Maps, sur la carte */
-  function rueVoir(nom, v) {
+  function rueVoir(nom, v, f, s) {
     var d = document.getElementById('svRueDlg');
     if (!d) { d = document.createElement('dialog'); d.id = 'svRueDlg'; d.setAttribute('data-notr', ''); document.body.append(d);
-      d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); d.addEventListener('close', function () { d.innerHTML = ''; }); }
+      d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); d.addEventListener('close', function () { plan = null; d.innerHTML = ''; }); }
     d.dir = L === 'ar' ? 'rtl' : 'ltr';
-    d.innerHTML = '<div class="rv-h"><b><bdi>' + esc(nom) + '</bdi></b><button type="button" data-x aria-label="' + esc(t.cl) + '">✕</button></div><iframe title="' + esc(t.see) + '" allowfullscreen src="https://www.google.com/maps?layer=c&amp;cbll=' + v.lat.toFixed(6) + ',' + v.lon.toFixed(6) + '&amp;cbp=12,' + v.h + ',0,0,0&amp;output=svembed"></iframe>';
+    d.innerHTML = '<div class="rv-h"><b><bdi>' + esc(nom) + '</bdi></b><button type="button" class="rv-c" aria-label="' + esc(t.plan) + '"><span class="rv-m"></span><span class="rv-p"></span></button><button type="button" data-x aria-label="' + esc(t.cl) + '">✕</button></div><iframe title="' + esc(t.see) + '" allowfullscreen src="https://www.google.com/maps?layer=c&amp;cbll=' + v.lat.toFixed(6) + ',' + v.lon.toFixed(6) + '&amp;cbp=12,' + v.h + ',0,0,0&amp;output=svembed"></iframe>';
     if (!d.open) d.showModal();
+    cadran(d.querySelector('.rv-c'), f, s);
   }
+
+  /* ----- le petit cadran, dans la barre au-dessus de la photo (il ne la couvre pas) : toi, le service, et le chemin en flèches. Un toucher l'agrandit, un autre le réduit.
+     Même carte et même itinéraire que Farhoum : OpenStreetMap ; à pied, ou en voiture au-delà de 3 km. ----- */
+  var plan = null;
+  function cadran(el, f, s) {
+    var P = plan = { el: el, m: el.querySelector('.rv-m'), p: el.querySelector('.rv-p'), f: f, s: s, line: null, rt: null, from: null, at: 0 };
+    el.onclick = function () { el.classList.toggle('gd'); trace(P); };
+    if (window.ResizeObserver) new ResizeObserver(function () { if (plan === P) trace(P); }).observe(P.m);
+    trace(P); chemin(P);
+  }
+  function planMaj() { var P = plan; if (!P || !pos) return; trace(P); if (!P.from || (dist(P.from, pos) > 25 && Date.now() - P.at > 10000)) chemin(P); }   // la personne bouge : le point suit, le chemin est refait
+  async function chemin(P) {
+    if (!pos) return; var a = P.from = { lat: pos.lat, lon: pos.lon }; P.at = Date.now(); P.car = dist(a, P.f) > 3000;
+    try { var res = await fetch('https://routing.openstreetmap.de/' + (P.car ? 'routed-car/route/v1/driving/' : 'routed-foot/route/v1/foot/') + a.lon.toFixed(6) + ',' + a.lat.toFixed(6) + ';' + P.f.lon.toFixed(6) + ',' + P.f.lat.toFixed(6) + '?overview=full&geometries=geojson&steps=true', { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined });
+      var rt = (await res.json()).routes[0]; if (P.from !== a) return; P.rt = rt; P.line = rt.geometry.coordinates.map(function (c) { return { lon: c[0], lat: c[1] }; }); } catch (e) { if (P.from === a && !P.line) P.from = null; }
+    if (plan === P) trace(P);
+  }
+  var TOUR = { 'uturn': 180, 'sharp right': 135, 'right': 90, 'slight right': 45, 'straight': 0, 'slight left': -45, 'left': -90, 'sharp left': -135 };
+  function trace(P) {
+    var w = P.m.clientWidth, h = P.m.clientHeight, me = pos || P.from; if (!w || !h || !me) return;
+    var big = P.el.classList.contains('gd'), l = P.line ? [me].concat(P.line.slice(proche(P.line, me)), [P.f]) : [me, P.f];
+    var u = l.map(function (q) { var a = q.lat * rad; return [(q.lon + 180) / 360, (1 - Math.log(Math.tan(a) + 1 / Math.cos(a)) / Math.PI) / 2]; });
+    var xs = u.map(function (q) { return q[0]; }), ys = u.map(function (q) { return q[1]; }), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+    var k = big ? Math.min((w - 70) / Math.max(x1 - x0, 1e-9), (h - 110) / Math.max(y1 - y0, 1e-9)) : w * .62 / Math.max(Math.hypot(x1 - x0, y1 - y0), 1e-9); k = Math.min(k, 256 * Math.pow(2, 18.5));
+    var z = Math.max(2, Math.min(19, Math.round(Math.log2(k / 256) + (big ? .3 : 0)))), T = k / Math.pow(2, z), ox = (x0 + x1) / 2 * k - w / 2, oy = (y0 + y1) / 2 * k - h / 2 + (big ? 10 : 0), o = '', i, j, n = Math.pow(2, z);
+    for (i = Math.floor(ox / T); i * T < ox + w; i++) for (j = Math.floor(oy / T); j * T < oy + h; j++) if (j >= 0 && j < n) o += '<img alt="" draggable="false" src="https://tile.openstreetmap.org/' + z + '/' + ((i % n + n) % n) + '/' + j + '.png" onerror="this.style.display=\'none\'" style="left:' + (i * T - ox).toFixed(1) + 'px;top:' + (j * T - oy).toFixed(1) + 'px;width:' + (T + .6).toFixed(1) + 'px;height:' + (T + .6).toFixed(1) + 'px">';
+    var q = u.map(function (c) { return [c[0] * k - ox, c[1] * k - oy]; }), tot = 0, fl = '', e = q[q.length - 1];
+    for (i = 1; i < q.length; i++) tot += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
+    var pas = Math.max(big ? 30 : 13, tot / 40), but = Math.min(pas * .9, tot / 2), fait = 0;   // flèches le long du chemin, dans le sens de la marche
+    for (i = 1; i < q.length; i++) { var dx = q[i][0] - q[i - 1][0], dy = q[i][1] - q[i - 1][1], c = Math.hypot(dx, dy); if (!c) continue;
+      while (but <= fait + c && but < tot - (big ? 16 : 8)) { var g = (but - fait) / c; fl += '<path d="M-3.5-4.500L3 0L-3.500 4.500" transform="translate(' + (q[i - 1][0] + dx * g).toFixed(1) + ' ' + (q[i - 1][1] + dy * g).toFixed(1) + ') rotate(' + (Math.atan2(dy, dx) / rad).toFixed(0) + ') scale(' + (big ? 1.15 : .5) + ')"/>'; but += pas; } fait += c; }
+    var d = 'M' + q.map(function (c) { return c[0].toFixed(1) + ' ' + c[1].toFixed(1); }).join('L'), R = big ? 15 : 7.5, L0 = big ? 9 : 3.5;
+    P.m.innerHTML = o + '<svg width="' + w + '" height="' + h + '"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '" stroke="#fff" stroke-width="' + (L0 + (big ? 3 : 2)) + '"/><path d="' + d + '" stroke="#1a5fe0" stroke-width="' + L0 + '"' + (P.line ? '' : ' stroke-dasharray="1 ' + (L0 + 4) + '"') + '/><g stroke="#fff" stroke-width="2.200">' + (P.line || !big ? fl : '') + '</g></g>'
+      + '<circle cx="' + e[0].toFixed(1) + '" cy="' + e[1].toFixed(1) + '" r="' + R + '" fill="#0b1433" stroke="' + P.s.col + '" stroke-width="2"/><path d="' + I[P.s.k] + '" fill="none" stroke="' + P.s.col + '" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" transform="translate(' + (e[0] - R * .62).toFixed(1) + ' ' + (e[1] - R * .62).toFixed(1) + ') scale(' + (R * 1.24 / 24).toFixed(3) + ')"/>'
+      + '<circle cx="' + q[0][0].toFixed(1) + '" cy="' + q[0][1].toFixed(1) + '" r="' + (big ? 9 : 4.5) + '" fill="#e02424" stroke="#fff" stroke-width="2.500"/></svg><i>© OpenStreetMap</i>';
+    // dessous : la prochaine flèche à suivre ; en grand, aussi la distance et la durée
+    var st = P.rt && P.rt.legs[0].steps, nx = st && st[1], txt = '';
+    if (st) { var fin = !nx || nx.maneuver.type === 'arrive', reste = dist(me, nx ? { lon: nx.maneuver.location[0], lat: nx.maneuver.location[1] } : P.f), a = fin ? 0 : TOUR[nx.maneuver.modifier] || 0;
+      if (Math.abs(st[0].distance - reste) < 25 || reste > st[0].distance) reste = st[0].distance;
+      txt = '<svg viewBox="-12 -12 24 24"><path d="' + (a === 0 ? 'M0 9V-8M-6-2L0-8L6-2' : a === 180 ? 'M-5 9V-3a5 5 0 0110 0V6M1 2L5 6L9 2' : 'M0 10V2') + '"/>' + (a && a !== 180 ? '<path transform="translate(0 2) rotate(' + a + ')" d="M0 0V-10M-5-5L0-10L5-5"/>' : '') + '</svg><bdi>' + esc(fmt(reste)) + '</bdi>' + (big ? '<bdi>' + (P.car ? '🚗 ' : '🚶 ') + esc(fmt(P.rt.distance) + ' · ' + Math.max(1, Math.round(P.rt.duration / 60)) + t.min) + '</bdi>' : ''); }
+    else txt = '<bdi>' + esc(fmt(dist(me, P.f))) + '</bdi>';
+    P.p.innerHTML = txt;
+  }
+  function proche(l, a) { var b = 0, m = 1 / 0; for (var i = 0; i < l.length; i++) { var d = dist(l[i], a); if (d < m) { m = d; b = i; } } return b; }
   function tuile(x, y, z) {   // → pixels de la tuile, ou null si elle est vide
     var k = z + '/' + x + '/' + y; return tuiles[k] || (tuiles[k] = new Promise(function (ok, ko) { var im = new Image(), tm = setTimeout(ko, 9000); im.crossOrigin = 'anonymous';
       im.onerror = function () { clearTimeout(tm); ko(); };
@@ -109,7 +156,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
       + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') // vue de la rue devant le lieu, ou la plus proche, tournée vers lui
       + '<button type="button" class="vue" style="display:none"></button>'
       + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>';
-    var a = info.querySelector('.vue'); vue(f).then(function (v) { if (!v) { a.remove(); return; } a.textContent = '👀 ' + (v.d > 100 ? t.zone : t.see); a.style.display = ''; a.onclick = function () { rueVoir(f.n || s.n, v); }; });
+    var a = info.querySelector('.vue'); vue(f).then(function (v) { if (!v) { a.remove(); return; } a.textContent = '👀 ' + (v.d > 100 ? t.zone : t.see); a.style.display = ''; a.onclick = function () { rueVoir(f.n || s.n, v, f, s); }; });
     if (menu) info.querySelector('.menu').onclick = function () { carte(f.n || s.n, menu); };
   }
 
@@ -211,7 +258,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   var lst = null;
   function list() { return lst || (lst = fetch('lieux-tunisie.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
     var o = {}; Object.keys(j.f).forEach(function (k) { var a = 0, b = 0; o[k] = j.f[k].map(function (r) { a += r[0]; b += r[1]; return { lat: a / 1e5, lon: b / 1e5, n: (L === 'ar' && r[3]) || r[2] || r[3] || '', tel: r[4] || '', x: r[5] || 0, m: r[6] || '', f: r[7] || '' }; }); }); return o; }).catch(function () { lst = null; return {}; })); }
-  function moved(p) { if (!open) return; pos = { lat: p.coords.latitude, lon: p.coords.longitude }; check(); }
+  function moved(p) { if (!open) return; pos = { lat: p.coords.latitude, lon: p.coords.longitude }; check(); planMaj(); }
   function check() {
     if (!open || !pos) return;
     if (!mid || dist(mid, pos) > 400) { if (!busy && (!at || Date.now() - at > (mid ? 45000 : 8000))) search(); }
