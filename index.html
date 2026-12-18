@@ -705,6 +705,27 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .at-th{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;background:#0a1330;cursor:pointer}
 .at-th img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}.at-th:hover img{filter:none;transform:scale(1.04);transition:.25s}
 @media(max-width:900px){#antanView{scroll-margin-top:calc(var(--hh,58px) + 70px)}}
+/* diaporama + plein écran */
+.at-prog{position:absolute;top:0;inset-inline-start:0;height:3px;width:0;background:#f3d68c;z-index:3;pointer-events:none}
+.at-prog.run{animation:atProg var(--atd,7s) linear forwards}@keyframes atProg{to{width:100%}}
+.at-fsb,.at-x{display:none}
+#antanHero.fs{background:#000;display:flex;flex-direction:column;border:0;border-radius:0;width:100%;height:100%}
+#antanHero.fs-css{position:fixed;inset:0;z-index:9999;margin:0;height:100dvh}
+#antanHero.fs .at-pic{flex:1;min-height:0;aspect-ratio:auto;max-height:none;background:#000}
+#antanHero.fs .at-pic~.ww-b{display:none}
+#antanHero.fs .at-fsb{display:flex;flex-direction:column;position:absolute;inset:auto 0 0 0;gap:10px;padding:28px 14px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;z-index:2;transition:opacity .35s}
+#antanHero.fs .at-x{display:grid;position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-end:10px;z-index:3;transition:opacity .35s}
+.at-btns{display:flex;gap:8px;align-items:center;transition:opacity .35s}
+.at-cap{max-width:900px;max-height:34vh;overflow-y:auto;font-size:.95rem;line-height:1.45;text-shadow:0 1px 3px #000}
+.at-cap small{display:block;color:#f3d68c;font-size:.85rem}.at-cap b{display:block;font-size:1.08rem;color:#f3d68c}
+.at-cd{display:block;margin-top:3px}.at-cd:empty,.at-cp:empty{display:none}.at-cp{display:block;margin-top:4px;font-style:normal;font-size:.85rem;color:#cdd6f5}
+.at-ib{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.at-ib:hover{background:rgba(255,255,255,.18)}.at-ib.on{background:#f3d68c;color:#132f7a;border-color:#f3d68c}
+.at-ib:disabled{opacity:.35;cursor:default}
+#antanHero.fs.idle .at-btns,#antanHero.fs.idle .at-x{opacity:0;pointer-events:none}#antanHero.fs.idle{cursor:none}
+.qb.at-on{background:#f3d68c;color:#132f7a;border-color:#f3d68c}
+body.at-lock{overflow:hidden}
+@media(max-width:600px){.antan .ww-acts .qb:not(.gold){flex:1 1 40%;white-space:nowrap}}
 .ww-art{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fbf8f0;color:#1d1a12}
 .ww-art p{margin:0 0 12px;font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
 .ww-art h4{margin:20px 0 8px;font:800 1.15rem/1.35 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#132f7a}
@@ -3249,16 +3270,16 @@ const WOW=(()=>{
 const ANTAN=(()=>{
   const L=T.info?.c||'fr',rtl=L==='ar';
   const S=(D=>D[L]||D.fr)({
-    fr:{t:'📷 Photos d’antan',s:'De vraies photos anciennes du monde entier, avec leur légende d’époque.',next:'🎲 Une autre photo',share:'Partager',big:'🔍 Voir la fiche',load:'Recherche de photos…',err:'Photos indisponibles pour le moment. Vérifie ta connexion et réessaie.',retry:'Réessayer',src:'Photo : {s}',auto:'Légende traduite automatiquement de l’anglais.',orig:'Voir l’original',tra:'Voir la traduction',more:'À suivre',
+    fr:{t:'📷 Photos d’antan',s:'De vraies photos anciennes du monde entier, avec leur légende d’époque.',next:'🎲 Une autre photo',share:'Partager',big:'🔍 Voir la fiche',load:'Recherche de photos…',err:'Photos indisponibles pour le moment. Vérifie ta connexion et réessaie.',retry:'Réessayer',src:'Photo : {s}',auto:'Légende traduite automatiquement de l’anglais.',orig:'Voir l’original',tra:'Voir la traduction',more:'À suivre',trno:'Traduction indisponible pour le moment : légende en anglais.',play:'▶ Diaporama',pause:'⏸ Pause',fs:'⛶ Plein écran',exit:'Quitter le plein écran',prev:'Photo précédente',nxt:'Photo suivante',
       th:['🎲 Au hasard','🇹🇳 Tunisie','🕌 Maghreb & Orient','🏙️ Villes & rues','👷 Métiers','🚂 Transports','👗 Portraits & costumes','🎪 Loisirs & fêtes','🌾 Campagne','🏛️ Monuments'],
       er:['Toutes les époques','Avant 1900','1900 – 1929','1930 – 1950']},
-    ar:{t:'📷 صور من الزمن الجميل',s:'صور قديمة حقيقية من كل أنحاء العالم، مع تعليقها الأصلي.',next:'🎲 صورة أخرى',share:'مشاركة',big:'🔍 عرض البطاقة',load:'جارٍ البحث عن الصور…',err:'الصور غير متاحة حاليًا. تحقّق من الاتصال وأعد المحاولة.',retry:'أعد المحاولة',src:'الصورة: {s}',auto:'التعليق مترجم آليًا من الإنجليزية.',orig:'عرض الأصل',tra:'عرض الترجمة',more:'التالي',
+    ar:{t:'📷 صور من الزمن الجميل',s:'صور قديمة حقيقية من كل أنحاء العالم، مع تعليقها الأصلي.',next:'🎲 صورة أخرى',share:'مشاركة',big:'🔍 عرض البطاقة',load:'جارٍ البحث عن الصور…',err:'الصور غير متاحة حاليًا. تحقّق من الاتصال وأعد المحاولة.',retry:'أعد المحاولة',src:'الصورة: {s}',auto:'التعليق مترجم آليًا من الإنجليزية.',orig:'عرض الأصل',tra:'عرض الترجمة',more:'التالي',trno:'الترجمة غير متاحة حاليًا: التعليق بالإنجليزية.',play:'▶ عرض متتالٍ',pause:'⏸ إيقاف مؤقت',fs:'⛶ ملء الشاشة',exit:'الخروج من ملء الشاشة',prev:'الصورة السابقة',nxt:'الصورة التالية',
       th:['🎲 عشوائي','🇹🇳 تونس','🕌 المغرب العربي والمشرق','🏙️ مدن وشوارع','👷 مهن','🚂 وسائل النقل','👗 وجوه وأزياء','🎪 تسلية وأعياد','🌾 الريف','🏛️ معالم'],
       er:['كل العصور','قبل 1900','1900 – 1929','1930 – 1950']},
-    en:{t:'📷 Photos of yesteryear',s:'Real old photos from all over the world, with their original captions.',next:'🎲 Another photo',share:'Share',big:'🔍 See the record',load:'Looking for photos…',err:'Photos unavailable right now. Check your connection and try again.',retry:'Try again',src:'Photo: {s}',auto:'',orig:'',tra:'',more:'Coming up',
+    en:{t:'📷 Photos of yesteryear',s:'Real old photos from all over the world, with their original captions.',next:'🎲 Another photo',share:'Share',big:'🔍 See the record',load:'Looking for photos…',err:'Photos unavailable right now. Check your connection and try again.',retry:'Try again',src:'Photo: {s}',auto:'',orig:'',tra:'',more:'Coming up',trno:'',play:'▶ Slideshow',pause:'⏸ Pause',fs:'⛶ Full screen',exit:'Exit full screen',prev:'Previous photo',nxt:'Next photo',
       th:['🎲 Surprise me','🇹🇳 Tunisia','🕌 Maghreb & Middle East','🏙️ Cities & streets','👷 Trades','🚂 Transport','👗 Portraits & dress','🎪 Leisure & festivities','🌾 Countryside','🏛️ Monuments'],
       er:['All eras','Before 1900','1900 – 1929','1930 – 1950']},
-    zh:{t:'📷 老照片',s:'来自世界各地的真实老照片，附当年的原始说明。',next:'🎲 换一张',share:'分享',big:'🔍 查看档案',load:'正在寻找照片…',err:'暂时无法加载照片，请检查网络后重试。',retry:'重试',src:'照片：{s}',auto:'说明由英文自动翻译。',orig:'查看原文',tra:'查看译文',more:'接下来',
+    zh:{t:'📷 老照片',s:'来自世界各地的真实老照片，附当年的原始说明。',next:'🎲 换一张',share:'分享',big:'🔍 查看档案',load:'正在寻找照片…',err:'暂时无法加载照片，请检查网络后重试。',retry:'重试',src:'照片：{s}',auto:'说明由英文自动翻译。',orig:'查看原文',tra:'查看译文',more:'接下来',trno:'暂时无法翻译：说明为英文。',play:'▶ 幻灯片',pause:'⏸ 暂停',fs:'⛶ 全屏',exit:'退出全屏',prev:'上一张',nxt:'下一张',
       th:['🎲 随机','🇹🇳 突尼斯','🕌 马格里布与中东','🏙️ 城市街道','👷 行业','🚂 交通','👗 人像与服饰','🎪 娱乐与节庆','🌾 乡村','🏛️ 名胜古迹'],
       er:['所有年代','1900年以前','1900 – 1929','1930 – 1950']}});
   const X=S;
@@ -3277,6 +3298,7 @@ const ANTAN=(()=>{
   const LOC=L==='ar'?'ar-TN':L==='zh'?'zh-CN':L==='en'?'en-GB':'fr-FR';
   const tot={},seen=new Set();
   let bad=0,theme=0,era=0,pool=[],cur=null,built=false,orig=false,gen=0,loading=null;
+  const hist=[];let play=false,tm=0,fs=false,idleT=0,wl=null;const DUR=7000;
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const cap=s=>String(s||'').replace(/(^|[\s(.-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
   const PHOTO=/photo|negative|albumen|stereograph|transparenc|lantern|glass|gelatin|platinum|cyanotype|daguerreotype|ambrotype|tintype|collodion/i;
@@ -3378,15 +3400,33 @@ const ANTAN=(()=>{
   }
   /* traduction des légendes (gardée en mémoire sur l'appareil pour ne pas redemander) */
   const TK='alami-antan-tr-'+L;let TR={};try{TR=JSON.parse(localStorage.getItem(TK)||'{}')||{}}catch(e){}
-  async function tr1(s){
-    if(!s||L==='en')return s;if(TR[s])return TR[s];
+  /* MyMemory a un quota gratuit par jour (≈5000 caractères) : le diaporama l'épuise vite.
+     Quand il est épuisé, on le note pour la journée et Google Traduction (accès public non officiel) prend le relais. */
+  const DAY=new Date().toISOString().slice(0,10),MK='alami-antan-mmoff';
+  let mmOff=false;try{mmOff=localStorage.getItem(MK)===DAY}catch(e){}
+  async function mm(s){
     const r=await fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:s.slice(0,480),langpair:'en|'+(L==='zh'?'zh-CN':L)}),{signal:AbortSignal.timeout?.(9000)});
     const j=await r.json(),t=+j?.responseStatus===200&&j.responseData?.translatedText;
-    if(!t||/MYMEMORY WARNING|QUERY LENGTH|INVALID/i.test(t))throw 0;
+    if(j?.quotaFinished||+j?.responseStatus===429||/MYMEMORY WARNING|USED ALL AVAILABLE/i.test(t||j?.responseDetails||'')){mmOff=true;try{localStorage.setItem(MK,DAY)}catch(e){}throw 0}
+    if(!t||/QUERY LENGTH|INVALID/i.test(t))throw 0;
+    return t;
+  }
+  async function gg(s){
+    const r=await fetch('https://translate.googleapis.com/translate_a/single?'+new URLSearchParams({client:'gtx',sl:'en',tl:L==='zh'?'zh-CN':L,dt:'t',q:s.slice(0,1500)}),{signal:AbortSignal.timeout?.(9000)});
+    if(!r.ok)throw 0;
+    const j=await r.json(),t=Array.isArray(j?.[0])?j[0].map(x=>x?.[0]||'').join(''):'';
+    if(!t)throw 0;return t;
+  }
+  async function tr1(s){
+    if(!s||L==='en')return s;if(TR[s])return TR[s];
+    let t='';
+    if(!mmOff){try{t=await mm(s)}catch(e){}}
+    if(!t)t=await gg(s);
     const o=strip(t);
     try{if(Object.keys(TR).length>500)TR={};TR[s]=o;localStorage.setItem(TK,JSON.stringify(TR))}catch(e){}
     return o;
   }
+  const trAll=x=>Promise.all([tr1(x.title),tr1(x.txt),tr1(x.place)]);
   function fill(force){
     if(loading)return loading;
     if(pool.length>=12&&!force)return Promise.resolve();
@@ -3395,41 +3435,86 @@ const ANTAN=(()=>{
     return loading;
   }
   const H=()=>$('antanHero');
-  function wait(){H().innerHTML=`<div class="at-pic at-wait"><span>${esc(X.load)}</span></div>`}
-  function fail(){H().innerHTML=`<div class="ww-b"><p>${esc(X.err)}</p>${why?`<small class="at-src" dir="ltr">${esc(why)}</small>`:''}<div class="ww-acts"><button type="button" class="qb gold" data-a="retry">${esc(X.retry)}</button></div></div>`}
+  function wait(){H().innerHTML=`<div class="at-pic at-wait"><span>${esc(X.load)}</span>${xBtn()}</div>`}
+  function fail(){H().innerHTML=`<div class="ww-b"><p>${esc(X.err)}</p>${why?`<small class="at-src" dir="ltr">${esc(why)}</small>`:''}<div class="ww-acts"><button type="button" class="qb gold" data-a="retry">${esc(X.retry)}</button>${fs?`<button type="button" class="qb" data-a="fs">${esc(X.exit)}</button>`:''}</div></div>`;stop()}
   async function next(){
     const g=gen;
     if(!pool.length){wait();try{await fill(true)}catch(e){if(g===gen)fail();return}if(g!==gen)return;if(!pool.length){fail();return}}
+    if(cur)hist.push(cur);if(hist.length>40)hist.shift();
     show(pool.shift());fill().catch(()=>{});
   }
+  function prev(){if(!hist.length)return;if(cur)pool.unshift(cur);show(hist.pop())}
   function show(x){
     cur=x;seen.add(x.id);orig=false;const h=H();
-    h.innerHTML=`<div class="at-pic"><img alt="" referrerpolicy="no-referrer"></div><div class="ww-b">${x.date?`<div class="ww-day"><bdi>${esc(x.date)}</bdi></div>`:''}
+    h.innerHTML=`<div class="at-pic"><img alt="" referrerpolicy="no-referrer"><div class="at-prog"></div>${xBtn()}
+      <div class="at-fsb"><div class="at-cap">${x.date?`<small><bdi>${esc(x.date)}</bdi></small>`:''}<b class="at-ct"></b><span class="at-cd"></span><em class="at-cp"></em></div>
+      <div class="at-btns"><button type="button" class="at-ib" data-a="prev" aria-label="${esc(X.prev)}"${hist.length?'':' disabled'}>${rtl?'›':'‹'}</button>
+      <button type="button" class="at-ib${play?' on':''}" data-a="play" aria-label="${esc(play?X.pause:X.play)}" aria-pressed="${play}">${play?'⏸':'▶'}</button>
+      <button type="button" class="at-ib" data-a="next" aria-label="${esc(X.nxt)}">${rtl?'‹':'›'}</button>
+</div></div></div><div class="ww-b">${x.date?`<div class="ww-day"><bdi>${esc(x.date)}</bdi></div>`:''}
       <h3 tabindex="-1" lang="en" dir="ltr"></h3><p class="at-txt" lang="en" dir="ltr"></p>${x.place?`<div class="ww-y">📍 <bdi class="at-pl" lang="en"></bdi></div>`:''}
       <div class="at-tr" hidden><span>${esc(X.auto)}</span> <button type="button" class="at-lnk" data-a="orig">${esc(X.orig)}</button></div>
       <small class="at-src">${esc(X.src).replace('{s}',`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`)}${x.by?` · <bdi>${esc(x.by)}</bdi>`:''}</small>
-      <div class="ww-acts"><button type="button" class="qb gold" data-a="next">${esc(X.next)}</button><button type="button" class="qb" data-a="share">${shareI}${esc(X.share)}</button><a class="qb" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(X.big)}</a></div></div>`;
+      <div class="ww-acts"><button type="button" class="qb gold" data-a="next">${esc(X.next)}</button><button type="button" class="qb${play?' at-on':''}" data-a="play" aria-pressed="${play}">${esc(play?X.pause:X.play)}</button><button type="button" class="qb" data-a="fs">${esc(X.fs)}</button><button type="button" class="qb" data-a="share">${shareI}${esc(X.share)}</button><a class="qb" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(X.big)}</a></div></div>`;
     text(false);
     const im=h.querySelector('img');im.alt=x.title||x.txt;
-    im.onload=()=>{bad=0};
+    im.onload=()=>{bad=0;if(cur===x)arm()};
     im.onerror=()=>{if(cur!==x)return;if(++bad>=5){bad=0;why=(x.src||'')+' : images bloquées (réseau ou bloqueur)';fail();return}next()};im.src=x.big;
     strip2();
-    if(L!=='en')Promise.all([tr1(x.title),tr1(x.txt),tr1(x.place)]).then(([a,b,c])=>{if(cur!==x)return;x.tt=a;x.tx=b;x.tp=c;text(true);h.querySelector('.at-tr').hidden=false}).catch(()=>{});
+    if(L!=='en')trAll(x).then(([a,b,c])=>{if(cur!==x)return;x.tt=a;x.tx=b;x.tp=c;text(true);h.querySelector('.at-tr').hidden=false})
+      .catch(()=>{if(cur!==x)return;const n=h.querySelector('.at-tr');n.querySelector('span').textContent=X.trno;n.querySelector('button').hidden=true;n.hidden=false;const c=h.querySelector('.at-cap');if(c&&!c.querySelector('.at-cn'))c.insertAdjacentHTML('beforeend',`<em class="at-cp at-cn">${esc(X.trno)}</em>`)});
   }
   function text(t){const h=H(),x=cur,a=h.querySelector('h3'),p=h.querySelector('.at-txt');if(!a)return;
     const lg=t?L:'en',dr=t&&rtl?'rtl':'ltr';
     a.textContent=(t?x.tt:x.title)||(t?x.tx:x.txt)||'';p.textContent=(t?x.tt:x.title)?(t?x.tx:x.txt)||'':'';p.hidden=!p.textContent;
     const pl=h.querySelector('.at-pl');if(pl)pl.textContent=(t?x.tp:x.place)||x.place;
     [a,p,pl].forEach(e=>{if(e){e.lang=lg;e.dir=dr}});
-    const b=h.querySelector('[data-a=orig]');if(b)b.textContent=t?X.orig:X.tra;orig=!t}
+    const b=h.querySelector('[data-a=orig]');if(b)b.textContent=t?X.orig:X.tra;orig=!t;
+    const c=h.querySelector('.at-ct'),cd=h.querySelector('.at-cd'),cp=h.querySelector('.at-cp');
+    if(c){c.textContent=a.textContent;cd.textContent=p.hidden?'':p.textContent;cp.textContent=pl?'📍 '+pl.textContent:'';
+      [c,cd,cp].forEach(e=>{e.lang=lg;e.dir=dr})}}
   function strip2(){const s=$('antanNext');if(!s)return;
     const a=pool.slice(0,12);s.hidden=!a.length;
     s.innerHTML=a.length?`<h3 class="ww-all">${esc(X.more)}</h3><div class="at-grid">${a.map(x=>`<button type="button" class="at-th" data-id="${esc(x.id)}"><img src="${esc(x.th)}" alt="${esc(x.title||x.txt)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:''}
+  /* ---- diaporama ---- */
+  function xBtn(){return `<button type="button" class="at-ib at-x" data-a="fs" aria-label="${esc(X.exit)}">✕</button>`}
+  function arm(){clearTimeout(tm);const pr=H()?.querySelector('.at-prog');if(pr){pr.classList.remove('run');void pr.offsetWidth}
+    if(!play)return;
+    if($('antanView').hidden||document.hidden)return;
+    if(pr){pr.style.setProperty('--atd',DUR+'ms');pr.classList.add('run')}
+    if(pool[0]){const i=new Image();i.referrerPolicy='no-referrer';i.src=pool[0].big;if(L!=='en')trAll(pool[0]).catch(()=>{})}
+    tm=setTimeout(()=>{if(!play)return;if($('antanView').hidden){stop();return}next()},DUR)}
+  async function lock(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener?.('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+  function syncPlay(){const h=H();if(!h)return;
+    h.querySelectorAll('[data-a=play]').forEach(b=>{b.setAttribute('aria-pressed',play);
+      if(b.classList.contains('at-ib')){b.textContent=play?'⏸':'▶';b.classList.toggle('on',play);b.setAttribute('aria-label',play?X.pause:X.play)}
+      else{b.textContent=play?X.pause:X.play;b.classList.toggle('at-on',play)}})}
+  function start(){play=true;syncPlay();lock(true);const im=H()?.querySelector('.at-pic img');if(im?.complete&&im.naturalWidth)arm()}
+  function stop(){play=false;clearTimeout(tm);syncPlay();lock(false);H()?.querySelector('.at-prog')?.classList.remove('run')}
+  /* ---- plein écran : API native si possible, sinon (iPhone) plein écran simulé en CSS ---- */
+  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  function poke(){const h=H();if(!h||!fs)return;h.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(fs)h.classList.add('idle')},3000)}
+  function setFs(on){const h=H();fs=on;h.classList.toggle('fs',on);
+    if(on){document.body.classList.toggle('at-lock',h.classList.contains('fs-css'));poke()}
+    else{h.classList.remove('idle','fs-css');clearTimeout(idleT);document.body.classList.remove('at-lock')}}
+  async function enterFs(){const h=H();
+    const rq=h.requestFullscreen||h.webkitRequestFullscreen;
+    if(rq&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{await rq.call(h);setFs(true);return}catch(e){}}
+    h.classList.add('fs-css');setFs(true)}
+  async function exitFs(){if(fsEl()){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}setFs(false);$('antanView').scrollIntoView({block:'start'})}
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(fs&&!fsEl()&&!H()?.classList.contains('fs-css'))setFs(false)}));
+  document.addEventListener('visibilitychange',()=>{if(play){if(document.hidden)clearTimeout(tm);else arm()}});
+  document.addEventListener('keydown',e=>{if(!fs||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+    const fw=rtl?'ArrowLeft':'ArrowRight',bw=rtl?'ArrowRight':'ArrowLeft';
+    if(k===fw){e.preventDefault();next()}else if(k===bw){e.preventDefault();prev()}
+    else if(k===' '||k==='k'){e.preventDefault();play?stop():start()}
+    else if(k==='Escape'){e.preventDefault();exitFs()}
+    poke()});
   function chips(){
     $('antanTh').innerHTML=X.th.map((t,i)=>`<button type="button" class="at-c${i===theme?' on':''}" data-th="${i}" aria-pressed="${i===theme}">${esc(t)}</button>`).join('');
     $('antanEr').innerHTML=X.er.map((t,i)=>`<button type="button" class="at-c${i===era?' on':''}" data-er="${i}" aria-pressed="${i===era}">${esc(t)}</button>`).join('');
   }
-  function reset(){gen++;pool=[];loading=null;chips();next()}
+  function reset(){gen++;pool=[];hist.length=0;cur=null;loading=null;chips();next()}
   function build(){built=true;const v=$('antanView');
     v.innerHTML=`<div class="antan" data-notr dir="${rtl?'rtl':'ltr'}"><div class="ww-head"><h2>${esc(X.t)}</h2><p>${esc(X.s)}</p></div>
       <div class="at-chips" id="antanTh" role="group"></div><div class="at-chips sm" id="antanEr" role="group"></div>
@@ -3440,11 +3525,21 @@ const ANTAN=(()=>{
       else if(t.dataset.er!=null){if(+t.dataset.er!==era){era=+t.dataset.er;reset()}}
       else if(t.dataset.id){const i=pool.findIndex(x=>x.id===t.dataset.id);if(i>=0){show(pool.splice(i,1)[0]);fill().catch(()=>{});$('antanView').scrollIntoView({block:'start'});H().querySelector('h3')?.focus({preventScroll:true})}}
       else{const a=t.dataset.a;
-        if(a==='next'){next().then(()=>H().querySelector('[data-a=next]')?.focus({preventScroll:true}))}
+        const inFs=!!t.closest('.at-fsb,.at-x');
+        if(a==='next'){next().then(()=>{if(!fs)H().querySelector('.ww-acts [data-a=next]')?.focus({preventScroll:true})})}
+        else if(a==='prev')prev();
+        else if(a==='play'){play?stop():start();if(!inFs&&play&&!fs)enterFs()}
+        else if(a==='fs'){fs?exitFs():enterFs()}
         else if(a==='retry')next();
         else if(a==='orig'&&cur?.tt!=null)text(orig);
         else if(a==='share'&&cur){const x=cur,tt=(orig?x.title:x.tt)||x.title||x.txt,tx=(orig?x.txt:x.tx)||x.txt;
           shareBox({title:tt,what:tt,text:'📷 '+tt+(x.date?' ('+x.date+')':'')+(tx&&tx!==tt?'\n'+tx:'')+'\n'+x.url,url:ALAMI_URL})}}});
+    const h=H();let sx=null,sy=0;
+    h.addEventListener('pointermove',poke);
+    h.addEventListener('touchstart',e=>{if(!fs)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;poke()},{passive:true});
+    h.addEventListener('touchend',e=>{if(!fs||sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){((dx<0)!==rtl)?next():prev()}},{passive:true});
+    h.addEventListener('click',e=>{if(fs&&e.target.tagName==='IMG')h.classList.toggle('idle')});
     next()}
   return{show(){if(!built)build()}};
 })();
