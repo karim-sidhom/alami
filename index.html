@@ -37,6 +37,30 @@
 :root{color-scheme:light;--bg:#eef1f0;--card:#fff;--ink:#14201d;--mute:#5d6b67;--line:#dfe5e3;--brand:#0b6e69;--brand2:#d7efec;--acc:#ff6b3d;--hover:#f1f4f3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.ciel{background:linear-gradient(160deg,#0b1440,#13307a);color:#eef2ff;border-radius:18px;padding:16px;border:1px solid #d9b45a66;display:grid;gap:12px}
+.ciel .ci-head h2{margin:0;font:800 21px/1.2 'Schibsted Grotesk',Inter,sans-serif;color:#f3dc9a}.ciel[dir=rtl] .ci-head h2{font-family:'Noto Kufi Arabic',sans-serif}
+.ciel .ci-head p{margin:4px 0 0;color:#c8d2f0;font-size:14px}
+.ci-sp{display:flex;flex-wrap:wrap;gap:6px}.ci-sp button{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13.5px;cursor:pointer}
+.ci-sp button.on{background:#d9b45a;color:#13307a;border-color:#d9b45a}
+.ci-here{text-align:center;color:#f3dc9a;font-weight:700;font-size:14px;margin-top:-4px}.ci-here span{color:#d9b45a;font-size:17px}
+.ci-zoom{justify-self:center;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;background:linear-gradient(90deg,#d9b45a,#f3dc9a);color:#13307a;cursor:pointer;box-shadow:0 4px 14px #0006}
+.ci-zn{margin:-4px 0 0;text-align:center;color:#c8d2f0;font-size:13.5px}
+.ci-date{font-weight:600;color:#f3dc9a;font-size:14px}
+.ci-cv{display:flex;justify-content:center}.ci-cv canvas{border-radius:14px;max-width:100%;box-shadow:0 0 0 1px #ffffff1a}
+.ci-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.ci-info>div{background:#ffffff12;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.ci-info span{font-size:12.5px;color:#aebbe6}.ci-info b{font-size:15px}
+.ci-list h3{margin:4px 0 6px;font-size:15px;color:#f3dc9a}.ci-list>div{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;padding:6px 2px;border-top:1px solid #ffffff14;font-size:14px}
+.ci-list i{width:11px;height:11px;border-radius:50%}.ci-list small{color:#aebbe6;min-width:84px;text-align:end}
+.adage{position:fixed;z-index:6;top:50%;left:50%;width:min(560px,calc(100% - 20px));transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .5s;padding:12px 16px 12px 14px;border-radius:14px;background:linear-gradient(100deg,#fffaf0,#fff 70%);border:1px solid #ecdcb0;border-inline-start:4px solid #d9b45a;box-shadow:0 10px 30px #13307a33;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.adage.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.adage .ic{flex:none;font-size:22px;line-height:1}
+.adage .bd{flex:1;display:flex;flex-direction:column;gap:2px}
+.adage small{font:700 11px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a8862f}
+.adage[dir=rtl] small{font:700 13px/1.3 'Noto Kufi Arabic',sans-serif;letter-spacing:0}
+.adage q{quotes:none;font:italic 600 16.5px/1.45 Georgia,'Times New Roman',serif;color:#163683}
+.adage[dir=rtl] q{font:700 19px/1.6 Amiri,'Noto Kufi Arabic',serif}
+.adage[lang=zh] q{font:600 17px/1.6 'Noto Serif SC','Songti SC',serif;letter-spacing:.04em}
+@media(max-width:600px){.adage{padding:10px 12px;gap:10px}.adage q{font-size:15px}.adage[dir=rtl] q{font-size:17.5px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
 button,label{cursor:pointer}
@@ -804,6 +828,41 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 <div class="wrap">
   <aside><div class="brand" data-notr aria-hidden="true"><span class="sigil"><img src="icons/sigle.png" alt=""></span></div><h3>Fil</h3><div class="srcs" id="srcs"></div><div id="members"></div></aside>
   <main>
+    <!-- adage du jour : apparaît au milieu de l'écran après l'intro, jamais sur la prière ni sur le Coran, puis disparaît (toucher pour le fermer) -->
+    <div class="adage" id="adage" data-notr role="note" aria-live="polite"><span class="ic" aria-hidden="true">🌿</span><span class="bd"><small id="adageH">Adage du jour</small><q id="adageTx"></q></span></div>
+<script>
+/* adages pour remonter le moral : propres à chaque langue et à sa culture, jamais traduits */
+(function(){
+var A={
+ fr:["Petit à petit, l'oiseau fait son nid.","Après la pluie, le beau temps.","Paris ne s'est pas fait en un jour.","À cœur vaillant rien d'impossible.","Qui ne tente rien n'a rien.","Tout vient à point à qui sait attendre.","Aide-toi, le ciel t'aidera.","Vouloir, c'est pouvoir.","La nuit porte conseil.","Il n'y a pas de rose sans épines.","Qui veut aller loin ménage sa monture.","Chaque chose en son temps."],
+ ar:["الصبر مفتاح الفرج","من جدّ وجد، ومن زرع حصد","ما ضاقت إلا فُرجت","رُبَّ ضارّةٍ نافعة","دوام الحال من المحال","من سار على الدرب وصل","لكلّ مجتهدٍ نصيب","تفاءلوا بالخير تجدوه","على قدر أهل العزم تأتي العزائم","إذا هبّت رياحك فاغتنمها","اصبر تنل","اللي صبر نال"],
+ en:["Every cloud has a silver lining.","Rome wasn't built in a day.","Where there's a will, there's a way.","Tomorrow is another day.","Fortune favours the brave.","Slow and steady wins the race.","The darkest hour is just before the dawn.","Keep calm and carry on.","Little strokes fell great oaks.","It's a long lane that has no turning.","Practice makes perfect.","Every dog has its day."],
+ zh:["千里之行，始于足下。","失败是成功之母。","天无绝人之路。","塞翁失马，焉知非福。","只要功夫深，铁杵磨成针。","有志者，事竟成。","车到山前必有路。","宝剑锋从磨砺出，梅花香自苦寒来。","山重水复疑无路，柳暗花明又一村。","长风破浪会有时。","苦尽甘来。","水滴石穿。"]};
+var IC={fr:"🌿",ar:"🌙",en:"☀️",zh:"🏮"};
+var box=document.getElementById('adage'),tx=document.getElementById('adageTx');if(!box||!tx)return;
+var c=(window.AalamiLang&&AalamiLang.info&&AalamiLang.info.c)||'fr';if(!A[c])c='fr';
+var L=A[c],K='alami-adage-'+c,i;
+function pick(){var last=-1;try{last=+localStorage.getItem(K)}catch(e){}
+  do{i=Math.floor(Math.random()*L.length)}while(L.length>1&&i===last);
+  try{localStorage.setItem(K,i)}catch(e){}return L[i]}
+var H={fr:"Adage du jour",ar:"حكمة اليوم",en:"Saying of the day",zh:"今日格言"};
+box.lang=c;box.dir=c==='ar'?'rtl':'ltr';box.querySelector('.ic').textContent=IC[c];
+document.getElementById('adageH').textContent=H[c];tx.textContent=pick();
+var hideT,shown=false;function hide(){clearTimeout(hideT);box.classList.remove('show')}
+/* zone libre : sous l'en-tête, les rubriques et les horaires de prière visibles ; rien si le Coran est ouvert */
+function place(){var cv=document.getElementById('coranView');if(cv&&!cv.hidden&&cv.offsetParent)return false;
+  var top=0;['header','#cats','#salat'].forEach(function(q){var e=document.querySelector(q);if(!e||e.hidden||!e.offsetParent)return;var r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)top=Math.max(top,r.bottom)});
+  var free=innerHeight-top,h=box.offsetHeight||90;if(free<h+24)return false;
+  box.style.top=Math.max(innerHeight/2,top+h/2+12)+'px';return true}
+function show(){if(shown)return;if(!place()){addEventListener('scroll',retry,{passive:true});return}
+  shown=true;removeEventListener('scroll',retry);box.classList.add('show');hideT=setTimeout(hide,9000)}
+var rt;function retry(){clearTimeout(rt);rt=setTimeout(show,250)}
+box.addEventListener('click',hide);
+/* si le Coran s'ouvre pendant que l'adage est affiché, il s'efface */
+function watchCoran(){try{var cv0=document.getElementById('coranView');if(cv0)new MutationObserver(function(){if(!cv0.hidden)hide()}).observe(cv0,{attributes:true,attributeFilter:['hidden']})}catch(e){}}
+(function wait(){if(!wait.w){wait.w=1;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchCoran);else watchCoran()}var it=document.getElementById('intro');if(it&&!it.classList.contains('out')){setTimeout(wait,300);return}setTimeout(show,it?900:700)})();
+})();
+</script>
     <nav class="cats" id="cats" aria-label="Rubriques"></nav>
     <section class="salat" id="salat" aria-label="Horaires de prière">
       <div class="salat-head"><b>🕌 Horaires de prière</b><span id="salatWhere" data-notr></span><span id="salatHijri" class="hijri" data-notr></span>
@@ -858,6 +917,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
     <section id="appsView" hidden></section>
     <section id="actsView" hidden></section>
     <section id="premView" hidden></section>
+    <section id="cielView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
     <footer class="droits" id="droits" data-notr>© 2026 Alami, tous droits réservés</footer>
   </main>
@@ -1016,6 +1076,7 @@ T.addDict({
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
+ "🪐 La Terre dans l'espace":{ar:"🪐 الأرض في الفضاء",en:"🪐 Earth in space",zh:"🪐 太空中的地球"},
  "🍽️ Restaurants":{ar:"🍽️ مطاعم",en:"🍽️ Restaurants",zh:"🍽️ 餐厅"},
  "Mes applications":{ar:"تطبيقاتي",en:"My apps",zh:"我的应用"},
  "Mes activités":{ar:"نشاطاتي",en:"My activities",zh:"我的活动"},
@@ -1420,6 +1481,7 @@ const CATS=[
     {grp:'',id:'lequipegolf',lang:'fr',name:'L’Équipe Golf',color:'#e03131',url:'https://dwh.lequipe.fr/api/edito/rss?path=/Golf/'},
     {grp:'',id:'ar_golf',lang:'ar',name:'الغولف · Google Actualités',color:'#0b7285',url:'https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%BA%D9%88%D9%84%D9%81+when:7d&hl=ar&gl=AE&ceid=AE:ar'},
   ]},
+  {id:'ciel',name:"🪐 La Terre dans l'espace",view:'ciel',feeds:[]},
   {id:'sci',name:'Science',feeds:[
     {grp:'',id:'bbcsci',lang:'en',name:'BBC Science',color:'#b80000',url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'},
     {grp:'',id:'nature',lang:'en',name:'Nature',color:'#343a40',url:'https://www.nature.com/nature.rss'},
@@ -3157,9 +3219,160 @@ const WOW=(()=>{
     draw()}
   return{show(){if(!built)build()}};
 })();
+/* ---------- 🪐 La Terre dans l'espace : vraies positions des planètes autour du Soleil, calculées en direct ---------- */
+/* positions : éléments orbitaux approchés de la NASA/JPL (valables 1800–2050) ; Lune : formule simplifiée (précision ~1°) */
+const CIEL=(()=>{
+  const L=(T.info&&T.info.c)||'fr',rtl=L==='ar';
+  const SS={
+    fr:{t:"🪐 La Terre dans l'espace",s:"Où sont la Terre, la Lune et les planètes autour du Soleil en ce moment, calculé en direct. Vue de dessus, depuis le nord. Les distances sont resserrées pour que tout tienne à l'écran.",
+      sp:["En direct","1 jour / s","1 mois / s","1 an / s"],here:"Nous sommes ici",dS:"Distance Terre – Soleil",vE:"Vitesse de la Terre",sea:"Saison (hémisphère nord)",moon:"Lune",dM:"Distance Terre – Lune",fromE:"Distance depuis la Terre",
+      mkm:"millions de km",kms:"km/s",kmh:"km/h",km:"km",ua:"UA",lmin:"min-lumière",lit:"éclairée",sim:"Temps accéléré",
+      P:["Soleil","Mercure","Vénus","Terre","Mars","Jupiter","Saturne","Uranus","Neptune","Lune"],
+      ph:["Nouvelle lune","Premier croissant","Premier quartier","Lune gibbeuse croissante","Pleine lune","Lune gibbeuse décroissante","Dernier quartier","Dernier croissant"],
+      se:["Printemps","Été","Automne","Hiver"],zb:"🌍🌙 Voir la Terre et la Lune tourner",back:"↩ Retour au système solaire",zsp:["En direct","1 jour en 5 s","1 semaine en 5 s"],zn:"La Terre tourne sur elle-même, la Lune tourne autour d'elle. La moitié éclairée fait face au Soleil. Tailles et distances pas à l'échelle."},
+    ar:{t:"🪐 الأرض في الفضاء",s:"مواقع الأرض والقمر والكواكب حول الشمس في هذه اللحظة، محسوبة مباشرة. منظر من الأعلى، من جهة الشمال. المسافات مُقرَّبة ليظهر كل شيء على الشاشة.",
+      sp:["مباشر","يوم / ث","شهر / ث","سنة / ث"],here:"نحن هنا",dS:"المسافة بين الأرض والشمس",vE:"سرعة الأرض",sea:"الفصل (نصف الكرة الشمالي)",moon:"القمر",dM:"المسافة بين الأرض والقمر",fromE:"البعد عن الأرض",
+      mkm:"مليون كم",kms:"كم/ث",kmh:"كم/س",km:"كم",ua:"و.ف",lmin:"دقيقة ضوئية",lit:"مُضاء",sim:"زمن مُسرَّع",
+      P:["الشمس","عطارد","الزهرة","الأرض","المريخ","المشتري","زحل","أورانوس","نبتون","القمر"],
+      ph:["محاق","هلال متزايد","تربيع أول","أحدب متزايد","بدر","أحدب متناقص","تربيع أخير","هلال متناقص"],
+      se:["الربيع","الصيف","الخريف","الشتاء"],zb:"🌍🌙 شاهد الأرض والقمر يدوران",back:"↩ العودة إلى المجموعة الشمسية",zsp:["مباشر","يوم في 5 ث","أسبوع في 5 ث"],zn:"الأرض تدور حول نفسها، والقمر يدور حولها. النصف المضاء يواجه الشمس. الأحجام والمسافات ليست بمقياسها الحقيقي."},
+    en:{t:"🪐 Earth in space",s:"Where the Earth, the Moon and the planets are around the Sun right now, worked out live. Seen from above, from the north. Distances are squeezed so everything fits on the screen.",
+      sp:["Live","1 day / s","1 month / s","1 year / s"],here:"We are here",dS:"Earth – Sun distance",vE:"Earth's speed",sea:"Season (northern hemisphere)",moon:"Moon",dM:"Earth – Moon distance",fromE:"Distance from Earth",
+      mkm:"million km",kms:"km/s",kmh:"km/h",km:"km",ua:"AU",lmin:"light-min",lit:"lit",sim:"Sped-up time",
+      P:["Sun","Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune","Moon"],
+      ph:["New Moon","Waxing crescent","First quarter","Waxing gibbous","Full Moon","Waning gibbous","Last quarter","Waning crescent"],
+      se:["Spring","Summer","Autumn","Winter"],zb:"🌍🌙 Watch the Earth and Moon turn",back:"↩ Back to the solar system",zsp:["Live","1 day in 5 s","1 week in 5 s"],zn:"The Earth spins on itself and the Moon goes around it. The lit half faces the Sun. Sizes and distances are not to scale."},
+    zh:{t:"🪐 太空中的地球",s:"此刻地球、月球和各大行星在太阳周围的位置，实时计算。从北方俯视。距离经过压缩，以便全部显示在屏幕上。",
+      sp:["实时","1天/秒","1月/秒","1年/秒"],here:"我们在这里",dS:"日地距离",vE:"地球速度",sea:"季节（北半球）",moon:"月球",dM:"地月距离",fromE:"与地球的距离",
+      mkm:"百万公里",kms:"公里/秒",kmh:"公里/时",km:"公里",ua:"天文单位",lmin:"光分",lit:"被照亮",sim:"加速时间",
+      P:["太阳","水星","金星","地球","火星","木星","土星","天王星","海王星","月球"],
+      ph:["新月","蛾眉月","上弦月","盈凸月","满月","亏凸月","下弦月","残月"],
+      se:["春季","夏季","秋季","冬季"],zb:"🌍🌙 观看地球与月球转动",back:"↩ 返回太阳系",zsp:["实时","5秒1天","5秒1周"],zn:"地球自转，月球绕地球公转。被照亮的一半朝向太阳。大小和距离未按比例。"}};
+  const S=SS[L]||SS.fr;
+  const X=S;
+  const LOCc={ar:'ar-TN',fr:'fr-FR',en:'en-GB',zh:'zh-CN'}[L]||'fr-FR';
+  const nf=(n,d=0)=>new Intl.NumberFormat(LOCc,{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
+  // a, e, I, L, ϖ, Ω (+ variation par siècle)
+  const EL=[
+    [[0.38709927,0.00000037],[0.20563593,0.00001906],[7.00497902,-0.00594749],[252.25032350,149472.67411175],[77.45779628,0.16047689],[48.33076593,-0.12534081]],
+    [[0.72333566,0.00000390],[0.00677672,-0.00004107],[3.39467605,-0.00078890],[181.97909950,58517.81538729],[131.60246718,0.00268329],[76.67984255,-0.27769418]],
+    [[1.00000261,0.00000562],[0.01671123,-0.00004392],[-0.00001531,-0.01294668],[100.46457166,35999.37244981],[102.93768193,0.32327364],[0,0]],
+    [[1.52371034,0.00001847],[0.09339410,0.00007882],[1.84969142,-0.00813131],[-4.55343205,19140.30268499],[-23.94362959,0.44441088],[49.55953891,-0.29257343]],
+    [[5.20288700,-0.00011607],[0.04838624,-0.00013253],[1.30439695,-0.00183714],[34.39644051,3034.74612775],[14.72847983,0.21252668],[100.47390909,0.20469106]],
+    [[9.53667594,-0.00125060],[0.05386179,-0.00050991],[2.48599187,0.00193609],[49.95424423,1222.49362201],[92.59887831,-0.41897216],[113.66242448,-0.28867794]],
+    [[19.18916464,-0.00196176],[0.04725744,-0.00004397],[0.77263783,-0.00242939],[313.23810451,428.48202785],[170.95427630,0.40805281],[74.01692503,0.04240589]],
+    [[30.06992276,0.00026291],[0.00859048,0.00005105],[1.77004347,0.00035372],[-55.12002969,218.45945325],[44.96476227,-0.32241464],[131.78422574,-0.00508664]]];
+  const COL=['#b7b2a8','#e8c07a','#3d8bff','#e0663a','#d9a36b','#e6cf8f','#8fe0e6','#5b7cff'],SZ=[2.6,4,4.6,3.4,8,7,5.4,5.4];
+  const rad=Math.PI/180,AU=149597870.7;
+  const jd=t=>t/86400000+2440587.5;
+  function planet(i,t){const T0=(jd(t)-2451545)/36525,g=k=>EL[i][k][0]+EL[i][k][1]*T0;
+    const a=g(0),e=g(1),I=g(2)*rad,Lm=g(3),w=g(4),O=g(5)*rad;let M=((Lm-w)%360+540)%360-180;M*=rad;const om=(w*rad)-O;
+    let E=M+e*Math.sin(M);for(let k=0;k<6;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+    const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E),co=Math.cos(om),so=Math.sin(om),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I);
+    return{x:(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,y:(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp,z:(so*Math.sin(I))*xp+(co*Math.sin(I))*yp,a,e}}
+  function orbitPts(i,t){const T0=(jd(t)-2451545)/36525,g=k=>EL[i][k][0]+EL[i][k][1]*T0;const a=g(0),e=g(1),I=g(2)*rad,w=g(4),O=g(5)*rad,om=w*rad-O,pts=[];
+    const co=Math.cos(om),so=Math.sin(om),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I);
+    for(let k=0;k<=120;k++){const E=k/120*2*Math.PI,xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);pts.push([(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp])}return pts}
+  function moon(t){const d=jd(t)-2451545,Lm=218.316+13.176396*d,M=(134.963+13.064993*d)*rad,F=(93.272+13.229350*d)*rad;
+    return{lon:((Lm+6.289*Math.sin(M))%360+360)%360,lat:5.128*Math.sin(F),dist:385001-20905*Math.cos(M)}}
+  let built=false,raf=0,cv,ctx,W=0,stars=[],speed=0,simT=Date.now(),lastReal=0,lastInfo=0;
+  const SPD=[0,86400,30.44*86400,365.25*86400];
+  const sc=r=>Math.pow(r,.4)/Math.pow(31.5,.4);
+  function size(){const r=cv.parentElement.clientWidth;W=Math.min(r,720);const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=W*dpr;cv.style.width=W+'px';cv.style.height=W+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars=[];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<Math.round(W*W/2200);k++)stars.push([rnd()*W,rnd()*W,rnd()*1.2+.2,rnd()*.6+.25])}
+  function draw(t){const c=W/2,R=c-22,P=(x,y)=>{const r=Math.hypot(x,y),k=r?R*sc(r)/r:0;return[c+x*k,c-y*k]};
+    ctx.fillStyle='#05081a';ctx.fillRect(0,0,W,W);for(const s of stars){ctx.globalAlpha=s[3];ctx.fillStyle='#fff';ctx.fillRect(s[0],s[1],s[2],s[2])}ctx.globalAlpha=1;
+    // orbites
+    ctx.lineWidth=1;for(let i=0;i<8;i++){const pts=orbitPts(i,t);ctx.strokeStyle=i===2?'rgba(90,150,255,.55)':'rgba(255,255,255,.13)';ctx.beginPath();pts.forEach((p,k)=>{const q=P(p[0],p[1]);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.stroke()}
+    // Soleil
+    const g=ctx.createRadialGradient(c,c,0,c,c,19);g.addColorStop(0,'#fff6d0');g.addColorStop(.4,'#ffd34d');g.addColorStop(.6,'rgba(255,150,0,.4)');g.addColorStop(1,'rgba(255,120,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,19,0,7);ctx.fill();
+    ctx.font=`600 ${W<420?10:11.5}px Inter,'Noto Kufi Arabic',sans-serif`;ctx.textAlign='center';
+    const pos=[];for(let i=0;i<8;i++){const p=planet(i,t),q=P(p.x,p.y);pos.push({p,q});
+      if(i===5){ctx.strokeStyle='rgba(230,207,143,.8)';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(q[0],q[1],SZ[i]*2,SZ[i]*.75,-.35,0,7);ctx.stroke()}
+      const gg=ctx.createRadialGradient(q[0]-SZ[i]*.35,q[1]-SZ[i]*.35,0,q[0],q[1],SZ[i]);gg.addColorStop(0,'#fff');gg.addColorStop(.25,COL[i]);gg.addColorStop(1,COL[i]);
+      ctx.fillStyle=gg;ctx.beginPath();ctx.arc(q[0],q[1],SZ[i],0,7);ctx.fill();
+      ctx.fillStyle=i===2?'#f3dc9a':'rgba(255,255,255,.78)';ctx.fillText(X.P[i+1],q[0],i<2?q[1]+SZ[i]+12:q[1]-SZ[i]-(i===2?11:5))}
+    // Terre + Lune (orbite de la Lune agrandie)
+    const e=pos[2].q,m=moon(t),mr=15,mq=[e[0]+mr*Math.cos(m.lon*rad),e[1]-mr*Math.sin(m.lon*rad)];
+    ctx.strokeStyle='rgba(255,255,255,.25)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(e[0],e[1],mr,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(255,214,90,.35)';ctx.beginPath();ctx.moveTo(c,c);ctx.lineTo(e[0],e[1]);ctx.stroke();
+    ctx.fillStyle='#d9d9d9';ctx.beginPath();ctx.arc(mq[0],mq[1],2.4,0,7);ctx.fill();
+    ctx.fillStyle='rgba(61,139,255,.25)';ctx.beginPath();ctx.arc(e[0],e[1],10,0,7);ctx.fill();
+    ctx.fillStyle='#3d8bff';ctx.beginPath();ctx.arc(e[0],e[1],SZ[2],0,7);ctx.fill();ctx.fillStyle='#4caf50';ctx.beginPath();ctx.arc(e[0]+1,e[1]-1,1.8,0,7);ctx.fill();
+    const pu=(Date.now()%1600)/1600;ctx.strokeStyle=`rgba(217,180,90,${1-pu})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(e[0],e[1],7+pu*12,0,7);ctx.stroke();
+    ctx.strokeStyle='#d9b45a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(e[0],e[1],7.5,0,7);ctx.stroke();
+    return{pos,m}}
+  function info(t,d){const E=d.pos[2].p,r=Math.hypot(E.x,E.y,E.z),v=29.7847*Math.sqrt(2/r-1/E.a);
+    const sunLon=((Math.atan2(-E.y,-E.x)/rad)+360)%360,el=((d.m.lon-sunLon)%360+360)%360,ill=(1-Math.cos(el*rad))/2,pi=Math.round(el/45)%8;
+    const PH=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
+    const date=new Intl.DateTimeFormat(LOCc,{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:speed?undefined:'2-digit'}).format(t);
+    $('cielDate').textContent=(speed?'⏩ '+X.sim+' · ':'🔴 ')+date;
+    const rows=[[X.dS,`${nf(r*AU/1e6,2)} ${X.mkm} · ${nf(r,4)} ${X.ua}`],[X.vE,`${nf(v,2)} ${X.kms} · ${nf(v*3600)} ${X.kmh}`],[X.sea,X.se[Math.floor(sunLon/90)%4]],
+      [X.moon,`${PH[pi]} ${X.ph[pi]} · ${nf(ill*100)} % ${X.lit}`],[X.dM,`${nf(d.m.dist)} ${X.km}`]];
+    $('cielInfo').innerHTML=rows.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('');
+    $('cielList').innerHTML=`<h3>${esc(X.fromE)}</h3>`+d.pos.map((o,i)=>{if(i===2)return'';const dx=o.p.x-E.x,dy=o.p.y-E.y,dz=o.p.z-E.z,dd=Math.hypot(dx,dy,dz);
+      return`<div><i style="background:${COL[i]}"></i><span>${esc(X.P[i+1])}</span><b>${nf(dd*AU/1e6,1)} ${esc(X.mkm)}</b><small>${nf(dd*AU/299792.458/60,1)} ${esc(X.lmin)}</small></div>`}).join('')}
+  /* ----- vue rapprochée : la Terre qui tourne (vrais continents, côté jour / nuit) et la Lune autour ----- */
+  const MASK=(()=>{const b=atob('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'),m=new Uint8Array(64800);let i=0,c=0;for(let k=0;k<b.length;k++){const n=b.charCodeAt(k);if(c)m.fill(1,i,i+n);i+=n;c^=1}return m})();
+  const EPS=23.4393*rad,ELV=34*rad;let zoom=false,gC=null,gK='',gLat,gLon,gSh,gD,mC=null,zR=0;
+  const ZSPD=[0,86400/5,7*86400/5];
+  function prepGlobe(Rp,lam){const k=Rp+':'+lam.toFixed(3);if(k===gK)return;gK=k;const n=2*Rp;gC=document.createElement('canvas');gC.width=gC.height=n;
+    gLat=new Int16Array(n*n).fill(-1);gLon=new Float32Array(n*n);gSh=new Float32Array(n*n);gD=new Float32Array(n*n);
+    const cl=Math.cos(lam),sl=Math.sin(lam),se=Math.sin(ELV),ce=Math.cos(ELV),cE=Math.cos(EPS),sE=Math.sin(EPS);
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){const sx=(x+.5-Rp)/Rp,sy=(Rp-y-.5)/Rp,q=1-sx*sx-sy*sy;if(q<0)continue;const d=Math.sqrt(q),i=y*n+x;
+      const pa=-sx,pb=sy*se-d*ce,pk=sy*ce+d*se,X1=pa*cl-pb*sl,Y1=pa*sl+pb*cl,ye=Y1*cE-pk*sE,ze=Y1*sE+pk*cE;
+      const la=Math.asin(Math.max(-1,Math.min(1,ze)))/rad;gLat[i]=Math.min(179,Math.floor(90-la));gLon[i]=Math.atan2(ye,X1)/rad;gSh[i]=pa;gD[i]=d}}
+  function prepMoon(r){mC=document.createElement('canvas');mC.width=mC.height=2*r;const g=mC.getContext('2d'),im=g.createImageData(2*r,2*r),se=Math.sin(ELV),ce=Math.cos(ELV);
+    let s=3;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,cr=[];for(let k=0;k<14;k++)cr.push([rnd()*2-1,rnd()*2-1,rnd()*.25+.05,rnd()*.25+.1]);
+    for(let y=0;y<2*r;y++)for(let x=0;x<2*r;x++){const sx=(x+.5-r)/r,sy=(r-y-.5)/r,q=1-sx*sx-sy*sy;if(q<0)continue;const d=Math.sqrt(q),l=-sx;
+      let v=178;for(const c of cr){if(Math.hypot(sx-c[0],sy-c[1])<c[2])v-=c[3]*90}const b=l>0?(.25+.75*Math.pow(l,.6)):.07,o=(y*2*r+x)*4;
+      im.data[o]=im.data[o+1]=im.data[o+2]=Math.max(0,v*b*(.75+.25*d));im.data[o+3]=255}g.putImageData(im,0,0)}
+  function drawZoom(t){const E=planet(2,t),lam=Math.atan2(-E.y,-E.x),Rp=Math.round(W*.125),cx=W*.57,cy=W*.5,D=W*.37,m=moon(t);
+    ctx.fillStyle='#03050f';ctx.fillRect(0,0,W,W);for(const s of stars){ctx.globalAlpha=s[3]*.8;ctx.fillStyle='#fff';ctx.fillRect(s[0],s[1],s[2],s[2])}ctx.globalAlpha=1;
+    const sg=ctx.createRadialGradient(-W*.12,cy,0,-W*.12,cy,W*.32);sg.addColorStop(0,'#fff6d0');sg.addColorStop(.35,'#ffd34d');sg.addColorStop(.6,'rgba(255,150,0,.3)');sg.addColorStop(1,'rgba(255,120,0,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W*.25,W);ctx.font=`700 ${W<420?12:14}px Inter,'Noto Kufi Arabic',sans-serif`;ctx.textAlign='left';ctx.fillStyle='#ffe9a8';ctx.fillText('☀️ '+X.P[0],8,22);
+    const Ee=m.lon*rad-lam,mx=cx-Math.cos(Ee)*D,my=cy-Math.sin(Ee)*Math.sin(ELV)*D,mdep=-Math.sin(Ee)*Math.cos(ELV);
+    const orbit=front=>{ctx.strokeStyle=front?'rgba(255,255,255,.4)':'rgba(255,255,255,.18)';ctx.setLineDash([3,4]);ctx.lineWidth=1.2;ctx.beginPath();let st=false;
+      for(let k=0;k<=180;k++){const a=k/180*2*Math.PI,dep=-Math.sin(a);if((dep>0)!==front){st=false;continue}const x=cx-Math.cos(a)*D,y=cy-Math.sin(a)*Math.sin(ELV)*D;st?ctx.lineTo(x,y):ctx.moveTo(x,y);st=true}ctx.stroke();ctx.setLineDash([])};
+    const rm=Math.round(Rp*.36);if(!mC||zR!==rm){zR=rm;prepMoon(rm)}
+    const drawMoon=()=>{ctx.drawImage(mC,mx-rm,my-rm);ctx.fillStyle='#e6e6e6';ctx.textAlign='center';ctx.font=`600 ${W<420?11:12.5}px Inter,'Noto Kufi Arabic',sans-serif`;ctx.fillText(X.P[9],mx,my-rm-6)};
+    orbit(false);if(mdep<=0)drawMoon();
+    // axe des pôles (incliné de 23,4°)
+    const nA=Math.sin(EPS)*Math.sin(lam),nB=Math.sin(EPS)*Math.cos(lam),nK=Math.cos(EPS),ax=-nA,ay=nK*Math.cos(ELV)+nB*Math.sin(ELV);
+    ctx.strokeStyle='rgba(243,220,154,.75)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-ax*Rp*1.32,cy+ay*Rp*1.32);ctx.lineTo(cx+ax*Rp*1.32,cy-ay*Rp*1.32);ctx.stroke();
+    // halo + globe
+    const ag=ctx.createRadialGradient(cx,cy,Rp*.9,cx,cy,Rp*1.18);ag.addColorStop(0,'rgba(110,170,255,.45)');ag.addColorStop(1,'rgba(110,170,255,0)');ctx.fillStyle=ag;ctx.beginPath();ctx.arc(cx,cy,Rp*1.18,0,7);ctx.fill();
+    prepGlobe(Rp,lam);const n=2*Rp,gx=gC.getContext('2d'),im=gx.createImageData(n,n),D8=im.data,gm=(280.46061837+360.98564736629*(jd(t)-2451545))%360;
+    for(let i=0;i<n*n;i++){const r=gLat[i];if(r<0)continue;let lo=gLon[i]-gm;lo=((lo+180)%360+360)%360;const land=MASK[r*360+(lo|0)],pol=r<12||r>165;
+      let R0,G0,B0;if(land){if(r<24||r>156){R0=240;G0=244;B0=248}else{R0=r<70||r>110?96:150;G0=r<70||r>110?165:150;B0=r<70||r>110?80:90}}else if(pol){R0=215;G0=228;B0=242}else{R0=28;G0=98;B0=205}
+      const l=gSh[i],day=l>.08?1:l<-.08?0:(l+.08)/.16,br=(.07+1.05*day*Math.pow(Math.max(l,0),.45))*(.72+.28*gD[i]),o=i*4;
+      D8[o]=Math.min(255,R0*br+(1-day)*3);D8[o+1]=Math.min(255,G0*br+(1-day)*6);D8[o+2]=Math.min(255,B0*br+(1-day)*18);D8[o+3]=255}
+    gx.putImageData(im,0,0);ctx.save();ctx.beginPath();ctx.arc(cx,cy,Rp,0,7);ctx.clip();ctx.drawImage(gC,cx-Rp,cy-Rp);ctx.restore();
+    ctx.strokeStyle='rgba(243,220,154,.9)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx+ax*Rp,cy-ay*Rp);ctx.lineTo(cx+ax*Rp*1.32,cy-ay*Rp*1.32);ctx.stroke();
+    ctx.fillStyle='#f3dc9a';ctx.textAlign='center';ctx.font=`700 ${W<420?11:13}px Inter,sans-serif`;ctx.fillText('N',cx+ax*Rp*1.42,cy-ay*Rp*1.42+4);
+    ctx.font=`700 ${W<420?12:14}px Inter,'Noto Kufi Arabic',sans-serif`;ctx.fillText(X.P[3],cx,cy+Rp+22);
+    orbit(true);if(mdep>0)drawMoon();
+    const pos=[];for(let i=0;i<8;i++)pos.push({p:planet(i,t)});return{pos,m}}
+  function setZoom(on){zoom=on;const v=$('cielView');v.querySelector('.ci-zoom').textContent=on?X.back:X.zb;v.querySelector('.ci-here').hidden=on;v.querySelector('.ci-zn').hidden=!on;
+    const bs=[...v.querySelectorAll('.ci-sp button')];speed=on?1:0;simT=Date.now();lastInfo=0;
+    bs.forEach((b,i)=>{b.hidden=on&&i>2;b.textContent=(i===0?'🔴 ':'')+(on?X.zsp:X.sp)[i];b.classList.toggle('on',i===speed)});
+    if(!on)v.querySelector('.ciel').scrollIntoView({block:'start',behavior:'smooth'})}
+  function loop(now){raf=requestAnimationFrame(loop);const dt=lastReal?Math.min(now-lastReal,100):0;lastReal=now;
+    simT=speed?simT+dt*(zoom?ZSPD:SPD)[speed]:Date.now();const d=zoom?drawZoom(simT):draw(simT);if(now-lastInfo>(speed?120:1000)){lastInfo=now;info(simT,d)}}
+  function build(){built=true;const v=$('cielView');
+    v.innerHTML=`<div class="ciel" data-notr dir="${rtl?'rtl':'ltr'}" lang="${L}"><div class="ci-head"><h2>${esc(X.t)}</h2><p>${esc(X.s)}</p></div>
+      <div class="ci-sp" role="group">${X.sp.map((s,i)=>`<button type="button" data-s="${i}"${i===0?' class="on"':''}>${i===0?'🔴 ':''}${esc(s)}</button>`).join('')}</div>
+      <div class="ci-date" id="cielDate"></div><div class="ci-cv"><canvas id="cielCv" role="img" aria-label="${esc(X.t)}"></canvas></div><div class="ci-here"><span aria-hidden="true">◎</span> ${esc(X.P[3])} · ${esc(X.here)}</div><p class="ci-zn" hidden>${esc(X.zn)}</p><button type="button" class="ci-zoom">${esc(X.zb)}</button>
+      <div class="ci-info" id="cielInfo"></div><div class="ci-list" id="cielList"></div></div>`;
+    cv=$('cielCv');ctx=cv.getContext('2d');size();addEventListener('resize',()=>{if(!$('cielView').hidden)size()});
+    v.querySelector('.ci-sp').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;speed=+b.dataset.s;if(!speed)simT=Date.now();
+      v.querySelectorAll('.ci-sp button').forEach(x=>x.classList.toggle('on',x===b));lastInfo=0});
+    v.querySelector('.ci-zoom').addEventListener('click',()=>setZoom(!zoom))}
+  return{show(){if(!built)build();else size();if(!raf){lastReal=0;raf=requestAnimationFrame(loop)}},leave(){if(raf){cancelAnimationFrame(raf);raf=0}}};
+})();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('contesView').hidden=v!=='contes';$('premView').hidden=v!=='prem';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('contesView').hidden=v!=='contes';$('premView').hidden=v!=='prem';$('cielView').hidden=v!=='ciel';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
   if(v==='wow')WOW.show();
   if(v==='contes')CONTES.show();else CONTES.stop();
   if(v==='coran')CORAN.show();
@@ -3168,6 +3381,7 @@ function compose(){
   if(v==='music')MUSIC.show();else MUSIC.leave?.();
   if(v==='acts')ACTS.show();
   if(v==='prem')PREM.show();else PREM.leave();
+  if(v==='ciel')CIEL.show();else CIEL.leave();
   window.AlamiMedia?.show(v);
   if(v){if(me)$('comp').hidden=true;return}
   let all=[];
