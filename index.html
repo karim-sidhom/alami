@@ -684,6 +684,24 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .ww-i:hover{background:var(--hover)}.ww-i.on{border-color:#b8860b;box-shadow:0 0 0 2px rgba(217,180,90,.4)}
 @media(max-width:900px){#wowView{scroll-margin-top:calc(var(--hh,58px) + 70px)}}
 @media(max-width:600px){.ww-list{grid-template-columns:1fr}.ww-acts .gold{flex:1 0 100%;justify-content:center}.ww-acts .qb:not(.gold){flex:1;justify-content:center}}
+/* ===== Photos d'antan ===== */
+#antanView{scroll-margin-top:calc(var(--hh,58px) + 12px)}
+.at-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.at-c{flex:none;min-height:40px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .9rem/1.2 inherit;white-space:nowrap;cursor:pointer}
+.at-c:hover{background:var(--hover)}.at-c.on{background:#132f7a;border-color:#132f7a;color:#f3d68c}
+.at-chips.sm .at-c{min-height:34px;font-size:.84rem;padding:4px 11px}.at-chips.sm{margin-bottom:6px}
+.at-pic{position:relative;aspect-ratio:4/3;max-height:72vh;width:100%;display:grid;place-items:center;background:#0a1330;overflow:hidden}
+.at-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:wwIn .4s ease-out}
+.at-wait span{color:#cdd6f5;font-size:.95rem;animation:atP 1.4s ease-in-out infinite}
+@keyframes atP{50%{opacity:.45}}
+.antan .ww-b h3{font-size:1.25rem}.at-txt{margin:8px 0 6px!important}
+.at-tr{margin:6px 0 2px;font-size:12.5px;color:#cdd6f5}
+.at-lnk{background:none;border:0;padding:0;color:#f3d68c;text-decoration:underline;font:inherit;cursor:pointer}
+.at-src{display:block;margin:8px 0 14px;font-size:12px;color:#cdd6f5}.at-src a{color:#f3d68c}
+.at-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.at-th{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;background:#0a1330;cursor:pointer}
+.at-th img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}.at-th:hover img{filter:none;transform:scale(1.04);transition:.25s}
+@media(max-width:900px){#antanView{scroll-margin-top:calc(var(--hh,58px) + 70px)}}
 .ww-art{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fbf8f0;color:#1d1a12}
 .ww-art p{margin:0 0 12px;font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
 .ww-art h4{margin:20px 0 8px;font:800 1.15rem/1.35 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#132f7a}
@@ -910,6 +928,7 @@ function watchCoran(){try{var cv0=document.getElementById('coranView');if(cv0)ne
     <section id="radioView" hidden></section>
     <section id="musicView" hidden></section>
     <section id="wowView" hidden></section>
+    <section id="antanView" hidden></section>
     <section id="contesView" hidden></section>
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
@@ -1071,6 +1090,7 @@ T.addDict({
  "Documentaires":{ar:"وثائقيات",en:"Documentaries",zh:"纪录片"},
  "📍 Services proches":{ar:"📍 خدمات قريبة",en:"📍 Nearby services",zh:"📍 附近服务"},
  "Incroyable mais vrai":{ar:"لا يُصدَّق لكنه حقيقي",en:"Unbelievable but true",zh:"难以置信却是真的"},
+ "📷 Photos d’antan":{ar:"📷 صور من الزمن الجميل",en:"📷 Photos of yesteryear",zh:"📷 老照片"},
  "🎙️ Le conteur":{ar:"🎙️ الحكواتي",en:"🎙️ The Storyteller",zh:"🎙️ 说书人"},
  "🌍 Première mondiale":{ar:"🌍 الأول عالميًا",en:"🌍 World first",zh:"🌍 全球首创"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
@@ -1582,6 +1602,7 @@ const CATS=[
     {grp:'',id:'dwzh',lang:'zh',name:'DW 中文',color:'#0c8599',url:'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF99XkAM3Y82ONvdpwUYmOZg'},
   ]},
   {id:'wow',name:'Incroyable mais vrai',view:'wow',feeds:[]},
+  {id:'antan',name:'📷 Photos d’antan',view:'antan',feeds:[]},
   {id:'contes',name:'🎙️ Le conteur',view:'contes',feeds:[]},
   {id:'health',name:'Santé',feeds:[
     {grp:'',id:'bbchealth',lang:'en',name:'BBC Health',color:'#b80000',url:'https://feeds.bbci.co.uk/news/health/rss.xml'},
@@ -3219,6 +3240,213 @@ const WOW=(()=>{
     draw()}
   return{show(){if(!built)build()}};
 })();
+
+/* ---------- 📷 Photos d'antan : vraies photos anciennes du monde entier, avec leur légende d'époque ---------- */
+/* source : Bibliothèque du Congrès (loc.gov), API publique gratuite, sans clé. Les légendes d'origine sont en anglais :
+   quand Alami n'est pas en anglais, on les traduit automatiquement (MyMemory, gratuit, sans clé) et l'original reste à un geste.
+   La ligne « Photo : Library of Congress » renvoie à la fiche de la photo : ne pas l'enlever. */
+const ANTAN=(()=>{
+  const L=T.info?.c||'fr',rtl=L==='ar';
+  const S=(D=>D[L]||D.fr)({
+    fr:{t:'📷 Photos d’antan',s:'De vraies photos anciennes du monde entier, avec leur légende d’époque.',next:'🎲 Une autre photo',share:'Partager',big:'🔍 Voir la fiche',load:'Recherche de photos…',err:'Photos indisponibles pour le moment. Vérifie ta connexion et réessaie.',retry:'Réessayer',src:'Photo : {s}',auto:'Légende traduite automatiquement de l’anglais.',orig:'Voir l’original',tra:'Voir la traduction',more:'À suivre',
+      th:['🎲 Au hasard','🇹🇳 Tunisie','🕌 Maghreb & Orient','🏙️ Villes & rues','👷 Métiers','🚂 Transports','👗 Portraits & costumes','🎪 Loisirs & fêtes','🌾 Campagne','🏛️ Monuments'],
+      er:['Toutes les époques','Avant 1900','1900 – 1929','1930 – 1950']},
+    ar:{t:'📷 صور من الزمن الجميل',s:'صور قديمة حقيقية من كل أنحاء العالم، مع تعليقها الأصلي.',next:'🎲 صورة أخرى',share:'مشاركة',big:'🔍 عرض البطاقة',load:'جارٍ البحث عن الصور…',err:'الصور غير متاحة حاليًا. تحقّق من الاتصال وأعد المحاولة.',retry:'أعد المحاولة',src:'الصورة: {s}',auto:'التعليق مترجم آليًا من الإنجليزية.',orig:'عرض الأصل',tra:'عرض الترجمة',more:'التالي',
+      th:['🎲 عشوائي','🇹🇳 تونس','🕌 المغرب العربي والمشرق','🏙️ مدن وشوارع','👷 مهن','🚂 وسائل النقل','👗 وجوه وأزياء','🎪 تسلية وأعياد','🌾 الريف','🏛️ معالم'],
+      er:['كل العصور','قبل 1900','1900 – 1929','1930 – 1950']},
+    en:{t:'📷 Photos of yesteryear',s:'Real old photos from all over the world, with their original captions.',next:'🎲 Another photo',share:'Share',big:'🔍 See the record',load:'Looking for photos…',err:'Photos unavailable right now. Check your connection and try again.',retry:'Try again',src:'Photo: {s}',auto:'',orig:'',tra:'',more:'Coming up',
+      th:['🎲 Surprise me','🇹🇳 Tunisia','🕌 Maghreb & Middle East','🏙️ Cities & streets','👷 Trades','🚂 Transport','👗 Portraits & dress','🎪 Leisure & festivities','🌾 Countryside','🏛️ Monuments'],
+      er:['All eras','Before 1900','1900 – 1929','1930 – 1950']},
+    zh:{t:'📷 老照片',s:'来自世界各地的真实老照片，附当年的原始说明。',next:'🎲 换一张',share:'分享',big:'🔍 查看档案',load:'正在寻找照片…',err:'暂时无法加载照片，请检查网络后重试。',retry:'重试',src:'照片：{s}',auto:'说明由英文自动翻译。',orig:'查看原文',tra:'查看译文',more:'接下来',
+      th:['🎲 随机','🇹🇳 突尼斯','🕌 马格里布与中东','🏙️ 城市街道','👷 行业','🚂 交通','👗 人像与服饰','🎪 娱乐与节庆','🌾 乡村','🏛️ 名胜古迹'],
+      er:['所有年代','1900年以前','1900 – 1929','1930 – 1950']}});
+  const X=S;
+  /* chaque thème : plusieurs recherches loc.gov, on en tire une au hasard à chaque lot */
+  const Q=[null,
+    ['tunis','tunisia','kairouan','carthage','sfax','bizerte','sousse','tunisian'],
+    ['algiers','algeria','morocco','fez','tangier','cairo','damascus','jerusalem','constantinople','baghdad','beirut','oasis'],
+    ['street scene','market','harbor','bridge','public square','shops','boulevard'],
+    ['blacksmith','fisherman','potter','weaver','street vendor','shoemaker','baker','farmer','seamstress','carpenter','water carrier'],
+    ['railroad train','automobile','street car','airplane','steamship','bicycle','camel caravan','carriage','balloon'],
+    ['traditional dress','family portrait','wedding','schoolchildren','old man','village women','men in turbans'],
+    ['circus','parade','folk dance','football','band musicians','fair','carnival','picnic','children playing','boat race'],
+    ['harvest','village','farm','sheep','shepherd','vineyard','olive','windmill'],
+    ['ruins','cathedral','mosque','palace','monument','temple','castle','lighthouse']];
+  const ERA=['1840/1950','1840/1899','1900/1929','1930/1950'];
+  const LOC=L==='ar'?'ar-TN':L==='zh'?'zh-CN':L==='en'?'en-GB':'fr-FR';
+  const tot={},seen=new Set();
+  let bad=0,theme=0,era=0,pool=[],cur=null,built=false,orig=false,gen=0,loading=null;
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const cap=s=>String(s||'').replace(/(^|[\s(.-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+  const PHOTO=/photo|negative|albumen|stereograph|transparenc|lantern|glass|gelatin|platinum|cyanotype|daguerreotype|ambrotype|tintype|collodion/i;
+  const NOT=/drawing|etching|engraving|lithograph|woodcut|poster|cartoon|photomechanical(?!.*photochrom)|^([2-9]|\d{2,})\s/i;
+  /* filtre de décence : on écarte tout ce dont le titre, la légende ou les sujets évoquent la nudité ou la pose suggestive (anglais + français) */
+  const BAD=/\b(nudes?|nudity|naked|undress\w*|unclothed|semi-?nude|topless|bare[- ]?(breast|chest)\w*|breasts?|nipples?|nus?|nues?|nudit\w*|d[ée]shabill\w*|seins?|erotic\w*|[ée]rotique\w*|risqu[ée]|pin-?ups?|burlesque|odalisques?|harem|bath(s|ing|ers?)?|bain\w*|baigneu\w*|swim\w*|maillots?|beauty|venus|v[ée]nus|figure stud\w*|academ\w* stud\w*|art(istic)? stud\w*|life stud\w*|models?|mod[eè]les?|lingerie|corsets?|underwear|bikini|showgirls?|follies|cabaret|dancing girls?|danseuses?|belly danc\w*|ouled[- ]na[iï]l\w*|almehs?|odalisque|chorus girls?)\b/i;
+  /* pas de tableaux ni d'œuvres d'art : seulement des photographies */
+  const ART=/\b(paintings?|painted|oil on|on canvas|canvas|peintures?|tableaux?|huile sur|toile|gouache|watercolou?rs?|aquarelles?|pastel|fresco|fresques?|mus[ée]e|museum|gallery|galerie|salon de|sculptures?|statues?|lithograph\w*|engraving\w*|gravures?|etching\w*|drawings?|dessins?|illustrations?|sketch\w*|croquis|caricatur\w*|cartoons?|posters?|affiches?)\b/i;
+  function img(r){
+    const a=(r.image_url||[]).map(u=>{const m=/#h=(\d+)&w=(\d+)/.exec(u);return{u:String(u).split('#')[0].replace(/^http:/,'https:'),s:m?Math.max(+m[1],+m[2]):0}})
+      .filter(x=>/^https:\/\/(tile|cdn)\.loc\.gov\//.test(x.u)&&!/\.gif$/i.test(x.u));
+    if(!a.length)return null;
+    a.sort((x,y)=>x.s-y.s);
+    const ii=a.find(x=>/\/iiif\/.+\/full\/pct:[\d.]+\//.test(x.u));
+    return{big:ii?ii.u.replace(/\/full\/pct:[\d.]+\//,'/full/!1100,1100/'):(a.find(x=>x.s>=900)||a[a.length-1]).u,
+           th:ii?ii.u.replace(/\/full\/pct:[\d.]+\//,'/full/!240,240/'):(a.find(x=>x.s>=140)||a[0]).u};
+  }
+  function when(d){d=String(d||'');
+    if(/^\d{4}-01-01$/.test(d))return d.slice(0,4);
+    if(/^\d{4}-\d\d-\d\d$/.test(d)){try{return new Date(d+'T12:00:00Z').toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
+    if(/^\d\d\?\?$/.test(d))return d.slice(0,2)+'..';
+    return /^\d{4}/.test(d)?d.slice(0,9):'';
+  }
+  function item(r){
+    if(r.access_restricted||!r.id)return null;
+    const parts=[].concat(r.description||[]).join(' | ').split(/\s*\|\s*/).map(s=>s.trim()).filter(Boolean);
+    const phys=parts.filter(p=>/^\d+\s/.test(p)).join(' ');
+    if(!phys||!PHOTO.test(phys)||NOT.test(phys))return null;
+    if(BAD.test([r.title,parts.join(' '),[].concat(r.subject||[]).join(' ')].join(' '))||ART.test(String(r.title||'')+' '+[].concat(r.subject||[]).join(' ')))return null;
+    const im=img(r);if(!im)return null;
+    let title=String(r.title||'').replace(/^\[|\]$/g,'').replace(/\s*\.\s*\.\s*\.\s*$/,'').replace(/\s*\/\s*$/,'').trim();
+    let txt=parts.find(p=>!/^\d+\s/.test(p)&&!/digital form|spreadsheet|title (from|devised)|^forms part|^gift|^purchase|^copyright/i.test(p))||'';
+    if(txt.length>320)txt=txt.slice(0,317).replace(/\s+\S*$/,'')+'…';
+    if(!title&&!txt)return null;
+    if(txt&&title&&txt.toLowerCase().replace(/\W/g,'').startsWith(title.toLowerCase().replace(/\W/g,'')))title='';
+    const loc=[].concat(r.location||[]).filter(Boolean).slice(0,2).reverse().map(cap).join(', ');
+    return{src:'Library of Congress',id:String(r.id),url:String(r.url||r.id).replace(/^http:/,'https:'),big:im.big,th:im.th,title,txt,date:when(r.date),
+      place:loc&&!(title+' '+txt).toLowerCase().includes(String(r.location?.[0]||'').toLowerCase())?loc:'',
+      by:cap([].concat(r.contributor||[])[0]||'')};
+  }
+  async function one(q,d){
+    const k=q+'|'+d,sp=tot[k]?1+Math.floor(Math.random()*Math.max(1,Math.min(40,Math.floor(tot[k]/24)))):1;
+    const r=await fetch('https://www.loc.gov/photos/?'+new URLSearchParams({q,dates:d,fa:'online-format:image',c:24,sp,fo:'json',at:'results,pagination'}),{signal:AbortSignal.timeout?.(25000)});
+    if(!r.ok)throw new Error('loc '+r.status);
+    const j=await r.json();tot[k]=+(j.pagination?.of||j.pagination?.total||0);
+    return(j.results||[]).map(item).filter(x=>x&&!seen.has(x.id));
+  }
+  /* seconde source (secours et variété) : Wikimedia Commons, photos datées de l'époque choisie et dans le domaine public */
+  const txt0=h=>strip(String(h||'')).replace(/\s+/g,' ').trim();
+  const ctot={};
+  async function commons(q,d,again,plain){
+    const [y0,y1]=d.split('/').map(Number),k=q+'|c'+(plain?'p':'');
+    const off=again?0:50*Math.floor(Math.random()*Math.max(1,Math.min(8,Math.ceil((ctot[k]??50)/50))));
+    const r=await fetch('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',generator:'search',gsrnamespace:6,
+      gsrsearch:q+' '+(plain?'old photograph':pick(['photochrom','albumen print','stereograph','glass negative','photographic print']))+' filetype:bitmap',gsrlimit:50,gsroffset:off,prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:1000,iiextmetadatalanguage:'en',
+      iiextmetadatafilter:'ImageDescription|ObjectName|DateTimeOriginal|Artist|License'}),{signal:AbortSignal.timeout?.(20000)});
+    if(!r.ok)throw new Error('commons '+r.status);
+    const j=await r.json();if(j.error)throw new Error('commons '+j.error.code);
+    const n=Object.keys(j.query?.pages||{}).length;ctot[k]=off+n+(j.continue?50:0);
+    if(!n&&off&&!again)return commons(q,d,true,plain);
+    return Object.values(j.query?.pages||{}).map(p=>{
+      const i=p.imageinfo?.[0],m=i?.extmetadata||{},v=k=>txt0(m[k]?.value);
+      if(!i?.thumburl||!/^https:\/\/upload\.wikimedia\.org\//.test(i.thumburl))return null;
+      if(!/^(pd|cc0|cc-zero)/i.test(m.License?.value||''))return null;
+      const y=+((/\b(1[89]\d\d)\b/.exec(v('DateTimeOriginal'))||[])[1]||0);if(!y||y<y0||y>y1)return null;
+      let title=v('ObjectName').replace(/\s*LCCN\w+$/i,'').replace(/\.(jpe?g|png|tiff?)$/i,'').trim();
+      if(/chart|map\b|carte|plan of|atlas/i.test(title))return null;
+      const all=[p.title,v('ObjectName'),v('ImageDescription')].join(' ');
+      if(BAD.test(all)||ART.test(all)||!/photo|stereo|albumen|negative|photochrom|glass plate|lantern slide/i.test(all))return null;
+      let t=v('ImageDescription').replace(/^title:\s*.*?(abstract\/medium:.*?)?(?=[A-Z][a-z]+ )/i,'').replace(/\s*(abstract\/medium|title):.*$/i,'').trim();
+      if(t.length>320)t=t.slice(0,317).replace(/\s+\S*$/,'')+'…';
+      if(t&&title&&t.toLowerCase().replace(/\W/g,'').startsWith(title.toLowerCase().replace(/\W/g,'')))title='';
+      if(!title&&!t)return null;
+      const id='c'+p.pageid;if(seen.has(id))return null;
+      return{src:'Wikimedia Commons',id,url:i.descriptionurl||('https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title)),big:i.thumburl,
+        th:i.thumburl.replace(/\/\d+px-([^/]+)$/,'/240px-$1'),title,txt:t,date:String(y),place:'',by:v('Artist').replace(/\s*\(.*$/,'').slice(0,60)};
+    }).filter(Boolean);
+  }
+  /* un lot : loc.gov d'abord (2 essais) ; s'il ne répond pas, Wikimedia Commons prend le relais.
+     En cas d'échec total, on garde la raison exacte pour l'afficher en petit sous le message d'erreur */
+  let why='';
+  const nap=ms=>new Promise(r=>setTimeout(r,ms));
+  const why1=(src,e)=>src+' : '+(e?.name==='TimeoutError'||e?.name==='AbortError'?'délai dépassé':e instanceof TypeError?'bloqué (réseau, CORS ou bloqueur)':/^\w+ \S/.test(e?.message||'')?'HTTP '+e.message.replace(/^\w+ /,''):'erreur');
+  let locDead=false;   // loc.gov injoignable depuis cet appareil (réseau, pays ou bloqueur) : on n'insiste plus pendant la visite
+  async function batch(){
+    const errs=[];
+    for(let n=0;n<4;n++){
+      const t=theme||1+Math.floor(Math.random()*9),q=pick(Q[t]),d=era?ERA[era]:t===1?'1840/1939':ERA[0];
+      if(!locDead){
+        try{const a=await one(q,d);if(a.length)return a}
+        catch(e){errs.push(why1('loc.gov',e));if(e instanceof TypeError)locDead=true;else if(n===0)await nap(1500)}
+      }
+      try{let a=await commons(q,d);if(!a.length)a=await commons(q,d,true,true);if(a.length)return a;errs.push('Commons : aucune photo pour « '+q+' »')}
+      catch(e){errs.push(why1('Commons',e));await nap(1200)}
+    }
+    why=[...new Set(errs)].slice(-3).join(' · ');
+    if(errs.length)throw new Error(why);
+    return[];
+  }
+  /* traduction des légendes (gardée en mémoire sur l'appareil pour ne pas redemander) */
+  const TK='alami-antan-tr-'+L;let TR={};try{TR=JSON.parse(localStorage.getItem(TK)||'{}')||{}}catch(e){}
+  async function tr1(s){
+    if(!s||L==='en')return s;if(TR[s])return TR[s];
+    const r=await fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:s.slice(0,480),langpair:'en|'+(L==='zh'?'zh-CN':L)}),{signal:AbortSignal.timeout?.(9000)});
+    const j=await r.json(),t=+j?.responseStatus===200&&j.responseData?.translatedText;
+    if(!t||/MYMEMORY WARNING|QUERY LENGTH|INVALID/i.test(t))throw 0;
+    const o=strip(t);
+    try{if(Object.keys(TR).length>500)TR={};TR[s]=o;localStorage.setItem(TK,JSON.stringify(TR))}catch(e){}
+    return o;
+  }
+  function fill(force){
+    if(loading)return loading;
+    if(pool.length>=12&&!force)return Promise.resolve();
+    const g=gen;
+    loading=batch().then(a=>{if(g!==gen)return;pool.push(...a);if(cur)strip2();if(pool.length<12&&a.length)setTimeout(()=>fill().catch(()=>{}),600)}).finally(()=>{loading=null});
+    return loading;
+  }
+  const H=()=>$('antanHero');
+  function wait(){H().innerHTML=`<div class="at-pic at-wait"><span>${esc(X.load)}</span></div>`}
+  function fail(){H().innerHTML=`<div class="ww-b"><p>${esc(X.err)}</p>${why?`<small class="at-src" dir="ltr">${esc(why)}</small>`:''}<div class="ww-acts"><button type="button" class="qb gold" data-a="retry">${esc(X.retry)}</button></div></div>`}
+  async function next(){
+    const g=gen;
+    if(!pool.length){wait();try{await fill(true)}catch(e){if(g===gen)fail();return}if(g!==gen)return;if(!pool.length){fail();return}}
+    show(pool.shift());fill().catch(()=>{});
+  }
+  function show(x){
+    cur=x;seen.add(x.id);orig=false;const h=H();
+    h.innerHTML=`<div class="at-pic"><img alt="" referrerpolicy="no-referrer"></div><div class="ww-b">${x.date?`<div class="ww-day"><bdi>${esc(x.date)}</bdi></div>`:''}
+      <h3 tabindex="-1" lang="en" dir="ltr"></h3><p class="at-txt" lang="en" dir="ltr"></p>${x.place?`<div class="ww-y">📍 <bdi class="at-pl" lang="en"></bdi></div>`:''}
+      <div class="at-tr" hidden><span>${esc(X.auto)}</span> <button type="button" class="at-lnk" data-a="orig">${esc(X.orig)}</button></div>
+      <small class="at-src">${esc(X.src).replace('{s}',`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`)}${x.by?` · <bdi>${esc(x.by)}</bdi>`:''}</small>
+      <div class="ww-acts"><button type="button" class="qb gold" data-a="next">${esc(X.next)}</button><button type="button" class="qb" data-a="share">${shareI}${esc(X.share)}</button><a class="qb" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(X.big)}</a></div></div>`;
+    text(false);
+    const im=h.querySelector('img');im.alt=x.title||x.txt;
+    im.onload=()=>{bad=0};
+    im.onerror=()=>{if(cur!==x)return;if(++bad>=5){bad=0;why=(x.src||'')+' : images bloquées (réseau ou bloqueur)';fail();return}next()};im.src=x.big;
+    strip2();
+    if(L!=='en')Promise.all([tr1(x.title),tr1(x.txt),tr1(x.place)]).then(([a,b,c])=>{if(cur!==x)return;x.tt=a;x.tx=b;x.tp=c;text(true);h.querySelector('.at-tr').hidden=false}).catch(()=>{});
+  }
+  function text(t){const h=H(),x=cur,a=h.querySelector('h3'),p=h.querySelector('.at-txt');if(!a)return;
+    const lg=t?L:'en',dr=t&&rtl?'rtl':'ltr';
+    a.textContent=(t?x.tt:x.title)||(t?x.tx:x.txt)||'';p.textContent=(t?x.tt:x.title)?(t?x.tx:x.txt)||'':'';p.hidden=!p.textContent;
+    const pl=h.querySelector('.at-pl');if(pl)pl.textContent=(t?x.tp:x.place)||x.place;
+    [a,p,pl].forEach(e=>{if(e){e.lang=lg;e.dir=dr}});
+    const b=h.querySelector('[data-a=orig]');if(b)b.textContent=t?X.orig:X.tra;orig=!t}
+  function strip2(){const s=$('antanNext');if(!s)return;
+    const a=pool.slice(0,12);s.hidden=!a.length;
+    s.innerHTML=a.length?`<h3 class="ww-all">${esc(X.more)}</h3><div class="at-grid">${a.map(x=>`<button type="button" class="at-th" data-id="${esc(x.id)}"><img src="${esc(x.th)}" alt="${esc(x.title||x.txt)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:''}
+  function chips(){
+    $('antanTh').innerHTML=X.th.map((t,i)=>`<button type="button" class="at-c${i===theme?' on':''}" data-th="${i}" aria-pressed="${i===theme}">${esc(t)}</button>`).join('');
+    $('antanEr').innerHTML=X.er.map((t,i)=>`<button type="button" class="at-c${i===era?' on':''}" data-er="${i}" aria-pressed="${i===era}">${esc(t)}</button>`).join('');
+  }
+  function reset(){gen++;pool=[];loading=null;chips();next()}
+  function build(){built=true;const v=$('antanView');
+    v.innerHTML=`<div class="antan" data-notr dir="${rtl?'rtl':'ltr'}"><div class="ww-head"><h2>${esc(X.t)}</h2><p>${esc(X.s)}</p></div>
+      <div class="at-chips" id="antanTh" role="group"></div><div class="at-chips sm" id="antanEr" role="group"></div>
+      <article class="ww-hero" id="antanHero" aria-live="polite"></article><div id="antanNext" hidden></div></div>`;
+    chips();
+    v.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-th],[data-er],[data-id]');if(!t)return;
+      if(t.dataset.th!=null){if(+t.dataset.th!==theme){theme=+t.dataset.th;reset()}}
+      else if(t.dataset.er!=null){if(+t.dataset.er!==era){era=+t.dataset.er;reset()}}
+      else if(t.dataset.id){const i=pool.findIndex(x=>x.id===t.dataset.id);if(i>=0){show(pool.splice(i,1)[0]);fill().catch(()=>{});$('antanView').scrollIntoView({block:'start'});H().querySelector('h3')?.focus({preventScroll:true})}}
+      else{const a=t.dataset.a;
+        if(a==='next'){next().then(()=>H().querySelector('[data-a=next]')?.focus({preventScroll:true}))}
+        else if(a==='retry')next();
+        else if(a==='orig'&&cur?.tt!=null)text(orig);
+        else if(a==='share'&&cur){const x=cur,tt=(orig?x.title:x.tt)||x.title||x.txt,tx=(orig?x.txt:x.tx)||x.txt;
+          shareBox({title:tt,what:tt,text:'📷 '+tt+(x.date?' ('+x.date+')':'')+(tx&&tx!==tt?'\n'+tx:'')+'\n'+x.url,url:ALAMI_URL})}}});
+    next()}
+  return{show(){if(!built)build()}};
+})();
 /* ---------- 🪐 La Terre dans l'espace : vraies positions des planètes autour du Soleil, calculées en direct ---------- */
 /* positions : éléments orbitaux approchés de la NASA/JPL (valables 1800–2050) ; Lune : formule simplifiée (précision ~1°) */
 const CIEL=(()=>{
@@ -3372,8 +3600,9 @@ const CIEL=(()=>{
 })();
 function compose(){
   const v=VIEW();
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('contesView').hidden=v!=='contes';$('premView').hidden=v!=='prem';$('cielView').hidden=v!=='ciel';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('antanView').hidden=v!=='antan';$('contesView').hidden=v!=='contes';$('premView').hidden=v!=='prem';$('cielView').hidden=v!=='ciel';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
   if(v==='wow')WOW.show();
+  if(v==='antan')ANTAN.show();
   if(v==='contes')CONTES.show();else CONTES.stop();
   if(v==='coran')CORAN.show();
   if(v==='faim')FAIM.show();
