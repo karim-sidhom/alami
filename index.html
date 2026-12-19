@@ -3318,8 +3318,8 @@ const FAIM=(()=>{
      3) sinon Glovo (liste des restaurants, puis chaque menu). Les menus lus chez Glovo sont enregistrés dans la base d'Alami :
      la recherche suivante, pour tout le monde, se fait en une seule lecture. On les relit chez Glovo au bout de 24 h. */
   const AL='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',ALK='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U',FRESH=24*36e5;
-  const pack=rs=>({t:Date.now(),v:1,rows:rs.map(r=>({n:r.nom,l:r.lien,s:r.slug,i:r.image||null,a:r.lat,o:r.lon,p:r.plats?r.plats.map(x=>[x.nom,x.prix,x.categorie||'']):null}))});
-  const unpack=d=>(d&&Array.isArray(d.rows)?d.rows:[]).map(r=>({nom:r.n,lien:r.l||'',slug:r.s||slugOf(r.l),image:r.i||null,lat:r.a??null,lon:r.o??null,plats:Array.isArray(r.p)?r.p.map(x=>({nom:x[0],prix:x[1],categorie:x[2]})):null}));
+  const pack=rs=>({t:Date.now(),v:1,rows:rs.map(r=>({n:r.nom,l:r.lien,s:r.slug,i:r.image||null,a:r.lat,o:r.lon,g:r.geo?1:0,p:r.plats?r.plats.map(x=>[x.nom,x.prix,x.categorie||'']):null}))});
+  const unpack=d=>(d&&Array.isArray(d.rows)?d.rows:[]).map(r=>({nom:r.n,lien:r.l||'',slug:r.s||slugOf(r.l),image:r.i||null,lat:r.a??null,lon:r.o??null,geo:!!r.g,plats:Array.isArray(r.p)?r.p.map(x=>({nom:x[0],prix:x[1],categorie:x[2]})):null}));
   const age={},saved={};
   function keep(city){const rs=zones[city.slug];if(!rs)return;const d=pack(rs);age[city.slug]=d.t;
     try{localStorage.setItem('alami-menus-'+city.slug,JSON.stringify(d))}catch(e){}
@@ -3342,7 +3342,7 @@ const FAIM=(()=>{
     if(rows&&rows.length&&Date.now()-t<=FRESH){age[city.slug]=t;return zones[city.slug]=rows}
     /* trop vieux ou absent : nouvelle liste Glovo ; les menus déjà connus servent en attendant */
     let fresh=null;try{fresh=await glovoList(city)}catch(e){if(!rows||!rows.length)throw e}
-    if(fresh&&fresh.length){const old={};(rows||[]).forEach(r=>{if(r.slug)old[r.slug]=r});rows=fresh.map(r=>old[r.slug]&&old[r.slug].plats?{...r,plats:old[r.slug].plats,lat:old[r.slug].lat,lon:old[r.slug].lon}:r);age[city.slug]=0}
+    if(fresh&&fresh.length){const old={};(rows||[]).forEach(r=>{if(r.slug)old[r.slug]=r});rows=fresh.map(r=>{const o=old[r.slug];return o?{...r,plats:o.plats||null,lat:o.lat,lon:o.lon,geo:o.geo}:r});age[city.slug]=0}
     if(!rows||!rows.length)throw new Error('vide');
     zones[city.slug]=rows;try{localStorage.setItem('alami-menus-'+city.slug,JSON.stringify(pack(rows)))}catch(e){}
     return rows;
@@ -3356,11 +3356,28 @@ const FAIM=(()=>{
       .then(j=>((j&&j.plats)||[]).map(x=>({nom:x.nom,prix:x.prix,categorie:x.categorie||''})),()=>[])
       .then(pl=>{r.plats=pl;delete busy[r.slug];clearTimeout(keep.tm);keep.tm=setTimeout(()=>keep(city),1500);return pl});
   }
+  /* position des restaurants : Glovo ne la donne pas, on la cherche sur OpenStreetMap (nom + ville), 1 par seconde.
+     Le résultat est enregistré avec les menus (téléphone + base d'Alami) : chaque restaurant n'est cherché qu'une fois. */
+  let geoQ=Promise.resolve();
+  function geo(r,city){
+    if(r.lat!=null||r.geo)return Promise.resolve();
+    r.geo=true;
+    const nom=String(r.nom||'').replace(/\s*[-–|(].*$/,'').trim();if(!nom)return Promise.resolve();
+    const d=.3,vb=[city.lon-d,city.lat+d,city.lon+d,city.lat-d].join(',');
+    const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&bounded=1&countrycodes=tn&viewbox='+vb+'&q='+encodeURIComponent(nom);
+    return geoQ=geoQ.then(()=>fetch(u,{headers:{'Accept-Language':'fr'}}).then(x=>x.json())
+      .then(j=>{if(j&&j[0]){r.lat=+j[0].lat;r.lon=+j[0].lon}}).catch(()=>{r.geo=false})
+      .then(()=>new Promise(ok=>setTimeout(ok,1100))));
+  }
+  async function locateAll(city){const rs=zones[city.slug];if(!rs||locateAll[city.slug])return;
+    const todo=rs.filter(r=>r.lat==null&&!r.geo);if(!todo.length)return;locateAll[city.slug]=1;
+    for(let k=0;k<todo.length;k++){await geo(todo[k],city);if(k%10==9)keep(city)}
+    locateAll[city.slug]=0;saved[city.slug]=0;keep(city)}
   /* en arrière-plan, dès qu'on ouvre la rubrique : tous les menus de la ville, 4 à la fois */
   async function fill(city){const rs=zones[city.slug];if(!rs||fill[city.slug])return;fill[city.slug]=1;
     const todo=rs.filter(r=>!r.plats);let i=0;
     await Promise.all(Array.from({length:4},async()=>{while(i<todo.length)await plats(todo[i++],city)}));
-    fill[city.slug]=0;keep(city)}
+    fill[city.slug]=0;keep(city);locateAll(city)}
   const inR=(rs,w,m)=>rs.map(r=>({r,d:r.lat!=null&&r.lon!=null?dist(w.lat,w.lon,r.lat,r.lon):null})).filter(x=>x.d==null||x.d<=m);
   const state=h=>{$q('state').innerHTML=h||''};
   const $q=id=>document.getElementById('fm-'+id);
