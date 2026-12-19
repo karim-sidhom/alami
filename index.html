@@ -1117,15 +1117,15 @@ function L3(){if(forceL)return forceL;var l=lg();return l==='zh'?'en':l}
 
 /* ---------- textes ---------- */
 var UI={fr:{sub:'Génie de la lampe · en ligne',ph:'Pose plus de questions…',hello:"Choubik lobbik, eddenya bin idik ! Je suis Farhoum, le génie d'Alami. Je t'explique tout l'appli et je fais les choses pour toi : prières, météo, restaurants, publier, écrire à un ami, inviter, changer la langue… Et je réponds à toutes tes questions, sur Alami comme sur le reste du monde. Demande ce que tu veux !",
-    chips:['❓ C\'est quoi Alami ?','🕌 Prière','🌦️ Météo','🍽️ J\'ai faim','➕ Inviter un ami','✍️ Publier','🌐 Changer la langue','📖 Coran','📻 Radio','🗂️ Les rubriques','🌍 Qui était Ibn Khaldoun ?','😄 Une blague'],
+    chips:['❓ C\'est quoi Alami ?','🕌 Prière','🌦️ Météo','🍽️ J\'ai faim','➕ Inviter un ami','✍️ Publier','🌐 Changer la langue','📖 Coran','📻 Radio','🗂️ Les rubriques','🌍 Qui était Ibn Khaldoun ?'],
     dunno:"Je n'ai pas trouvé de réponse à ça 😅 Reformule ta question autrement, ou essaie « météo », « prière », « Coran », « les rubriques »… ou dis « aide ».",
     think:'Farhoum réfléchit…',aiErr:"Ma lampe a un souci de connexion… réessaie dans un instant."},
   ar:{sub:'جنّي المصباح · متصل',ph:'اسأل أكثر…',hello:'شبّيك لبّيك، الدنيا بين يديك! أنا فرحوم، جنّي عالمي. أشرح لك التطبيق كله وأنجز الأمور نيابةً عنك: الصلاة، الطقس، المطاعم، النشر، مراسلة صديق، دعوة الأصدقاء، تغيير اللغة… وأجيب عن كل أسئلتك، عن عالمي وعن العالم كله. اطلب ما تشاء!',
-    chips:['❓ ما هو عالمي؟','🕌 الصلاة','🌦️ الطقس','🍽️ أنا جائع','➕ ادعُ صديقًا','✍️ انشر','🌐 غيّر اللغة','📖 القرآن','📻 الراديو','🗂️ كل الأقسام','🌍 من هو ابن خلدون؟','😄 نكتة'],
+    chips:['❓ ما هو عالمي؟','🕌 الصلاة','🌦️ الطقس','🍽️ أنا جائع','➕ ادعُ صديقًا','✍️ انشر','🌐 غيّر اللغة','📖 القرآن','📻 الراديو','🗂️ كل الأقسام','🌍 من هو ابن خلدون؟'],
     dunno:'لم أجد جوابًا لهذا… 😅 أعد صياغة سؤالك، أو جرّب «الطقس»، «الصلاة»، «القرآن»، «كل الأقسام»… أو قل «مساعدة».',
     think:'فرحوم يفكّر…',aiErr:'في مصباحي مشكلة في الاتصال… أعد المحاولة بعد قليل.'},
   en:{sub:'Genie of the lamp · online',ph:'Ask more questions…',hello:"Choubik lobbik, the world is in your hands! I'm Farhoum, Alami's genie. I explain the whole app and do things for you: prayers, weather, restaurants, posting, writing to a friend, inviting, changing language… And I answer all your questions, about Alami and about the whole world. Ask for anything!",
-    chips:['❓ What is Alami?','🕌 Prayer','🌦️ Weather','🍽️ I\'m hungry','➕ Invite a friend','✍️ Post','🌐 Change language','📖 Quran','📻 Radio','🗂️ All topics','🌍 Who was Ibn Khaldun?','😄 A joke'],
+    chips:['❓ What is Alami?','🕌 Prayer','🌦️ Weather','🍽️ I\'m hungry','➕ Invite a friend','✍️ Post','🌐 Change language','📖 Quran','📻 Radio','🗂️ All topics','🌍 Who was Ibn Khaldun?'],
     dunno:"I couldn't find an answer to that 😅 Try rephrasing, or try \"weather\", \"prayer\", \"Quran\", \"all topics\"… or say \"help\".",
     think:'Farhoum is thinking…',aiErr:'My lamp has a connection problem… try again in a moment.'}};
 function U(){return UI[L3()]}
@@ -1196,7 +1196,6 @@ var K={
  hair:['coiffeur','coiffure','salon','barbier','hairdresser','حلاق','حجامه','كوافير'],
  train:['train','metro','gare','قطار','ترين','مترو','محطه القطار'],
  msg:['رسائل','اصدقائي','مراسله','messagerie','message','mes amis','ami','chat avec','رسائل','مسنجر','اصحابي','صاحبي'],
- joke:['نكت','اضحكني','blague','drole','fais moi rire','nokta','joke','funny','نكته','ضحكني','نكت'],
  adage:['adage','proverbe','conseil','citation','proverb','advice','حكمه','مثل','نصيحه'],
  love:['je t aime','nhebek','n7ebek','i love you','نحبك','نموت عليك'],
  search:['cherche','recherche','trouve moi','search','find','ابحث','لوج','فركس']};
@@ -1213,10 +1212,6 @@ function weatherDays(){return[].slice.call(document.querySelectorAll('#wx7 .wx7d
   return{n:(d.querySelector('.wx7n')||{}).textContent||'',mx:b?b.textContent:'',mn:s?s.textContent:'',p:(d.querySelector('.wx7x')||{}).textContent||''}})}
 function findDish(t){for(var i=0;i<DISHES.length;i++)if(has(t,[DISHES[i]]))return DISHES[i];return''}
 function searchFood(q){openCat('faim');var n=0;(function w(){var i=$('fm-q'),f=$('fm-form');if(i&&f){i.value=q;try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{cancelable:true}))}return}if(++n<30)setTimeout(w,200)})()}
-var JOKES={fr:["Un génie dit à un homme : « Fais un vœu. » L'homme : « Je veux que ma femme ait toujours raison. » Le génie : « Ça, c'est déjà fait ! » 😄","Pourquoi les génies n'utilisent jamais d'ascenseur ? Parce qu'ils préfèrent sortir par le goulot ! 🧞","J'ai demandé au Wi-Fi de mon voisin de m'aimer… il m'a dit : « mot de passe incorrect ». 😅","Mon médecin m'a dit de faire du sport. Alors j'ai regardé le match, debout ! ⚽"],
-  ar:["قال رجل للجنّي: أريد أن أصبح ذكيًا. فقال الجنّي: حسنًا، من الآن ستطفئ التلفاز وحدك وقت المباراة! 😄","لماذا لا يركب الجنّي المصعد؟ لأنه يفضّل الخروج من فوهة المصباح! 🧞","طلبتُ من شبكة الواي فاي عند جاري أن تحبّني… فقالت: كلمة السر خاطئة 😅","قال لي الطبيب: مارس الرياضة… فشاهدتُ المباراة واقفًا! ⚽"],
-  en:["A man tells the genie: \"I wish my wife were always right.\" The genie: \"Already done!\" 😄","Why don't genies take the lift? They prefer to come out through the spout! 🧞","I asked my neighbour's Wi-Fi to love me… it said: \"wrong password\". 😅","My doctor told me to exercise, so I watched the match standing up! ⚽"]};
-var ji=Math.floor(Math.random()*4);
 function apps(n){var A={pharma:['Saydaliati','https://saydaliati.kieda.online/'],fuel:['Mahattati','https://mahattati.kieda.online/'],hair:['Salouni','https://hallaqui.kieda.online/'],train:['Quitari','https://quitari.kieda.online/']};return A[n]}
 
 var pend=null;
@@ -1403,7 +1398,7 @@ function actions(raw,t,l,R){var m;
   if(has(t,['active les notifications','activer les notifications','turn on notifications','فعل الاشعارات','تفعيل الاشعارات']))return DO.notif(R);
   if(has(t,['mon parcours','mon profil','mes souvenirs','my profile','my journey','مساري','البروفيل متاعي','ذكرياتي','ملفي']))return DO.profile(R);
   if(has(t,['ouvre la messagerie','ouvrir la messagerie','open messages','حل الرسائل','افتح الرسائل']))return DO.msgr(R);
-  if(has(t,['raconte','raconte moi','une histoire','un conte','tell me a story','احكيلي','حكايه','خرافه','احك لي','قصه'])&&!has(t,K.joke))return DO.tale(R);
+  if(has(t,['raconte','raconte moi','une histoire','un conte','tell me a story','احكيلي','حكايه','خرافه','احك لي','قصه']))return DO.tale(R);
   if(has(t,['en haut','remonte','tout en haut','scroll up','back to top','الفوق','اطلع الفوق','الى الاعلى']))return DO.top(R);
   if(has(t,['ma connexion','vitesse internet','my connection','الاتصال متاعي','اتصالي']))return DO.net(R);
   if(has(t,['mes applications','autres applications','vos applications','my apps','تطبيقاتي','التطبيقات']))return DO.apps(R);
@@ -1429,7 +1424,7 @@ function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'
   if(has(t,K.how))return{t:R('Très bien, al hamdoulillah ! Sorti de ma lampe, en pleine forme. Et toi, comment vas-tu ?','بخير والحمد لله! خرجتُ من المصباح وأنا في كامل نشاطي. وأنت، كيف حالك؟','Very well, al hamdoulillah! Out of my lamp and full of energy. And you?')};
   if(has(t,K.thanks))return{t:R('Avec plaisir ! Choubik lobbik, je suis là quand tu veux. 🧞','لا شكر على واجب! شبّيك لبّيك، أنا هنا متى شئت. 🧞','You\'re welcome! Choubik lobbik, I\'m here whenever you want. 🧞')};
   if(has(t,K.bye))return{t:R('Au revoir ! Frotte la lampe quand tu veux, je reviens. 👋','مع السلامة! افرك المصباح متى شئت وسأعود. 👋','Goodbye! Rub the lamp whenever you like, I\'ll be back. 👋'),after:function(){setTimeout(close,1500)}};
-  if(has(t,K.help))return{t:R('Je peux :\n🕌 te donner l\'heure des prières\n🌦️ la météo d\'aujourd\'hui et de la semaine\n🍽️ trouver un plat ou un restaurant (dis « pizza », « sandwich »…)\n📖 ouvrir le Coran, 📻 la radio, 📺 la télé, 🎵 la musique\n💊 pharmacie, ⛽ station, 💈 coiffeur, 🚆 train\n💬 ouvrir la messagerie, écrire à un ami (« écris à Sami »)\n✍️ publier pour toi (« publie : … »), inviter un ami, changer la langue, installer l\'appli\n❓ t\'expliquer tout Alami et chaque rubrique (« c\'est quoi Photos d\'antan ? »)\n🌍 répondre à tes questions sur tout : histoire, science, pays, personnalités (« qui était Ibn Khaldoun ? »)\n🎵 lancer un artiste (« écoute Fairuz »)\n😄 te raconter une blague','أستطيع:\n🕌 إخبارك بأوقات الصلاة\n🌦️ طقس اليوم والأسبوع كله\n🍽️ إيجاد طبق أو مطعم (قل «بيتزا»، «ساندويتش»…)\n📖 فتح القرآن، 📻 الراديو، 📺 التلفاز، 🎵 الموسيقى\n💊 صيدلية، ⛽ محطة وقود، 💈 حلاق، 🚆 القطار\n💬 فتح الرسائل ومراسلة صديق («اكتب إلى سامي»)\n✍️ النشر نيابةً عنك («انشر: …»)، دعوة صديق، تغيير اللغة، تثبيت التطبيق\n❓ شرح عالمي كله وكل قسم فيه («كيف أضيف صديقًا؟»)\n🌍 الإجابة عن أسئلتك في كل شيء: التاريخ، العلوم، البلدان، الشخصيات («من هو ابن خلدون؟»)\n🎵 تشغيل فنان («شغّل فيروز»)\n😄 إخبارك بنكتة','I can:\n🕌 give you prayer times\n🌦️ today\'s and the week\'s weather\n🍽️ find a dish or restaurant (say "pizza", "sandwich"…)\n📖 open the Quran, 📻 radio, 📺 TV, 🎵 music\n💊 pharmacy, ⛽ fuel station, 💈 hairdresser, 🚆 train\n💬 open messages, write to a friend ("write to Sami")\n✍️ post for you ("post: …"), invite a friend, change language, install the app\n❓ explain all of Alami and every topic ("how do I add a friend?")\n🌍 answer your questions on anything: history, science, countries, famous people ("who was Ibn Khaldun?")\n🎵 play an artist ("play Fairuz")\n😄 tell you a joke')};
+  if(has(t,K.help))return{t:R('Je peux :\n🕌 te donner l\'heure des prières\n🌦️ la météo d\'aujourd\'hui et de la semaine\n🍽️ trouver un plat ou un restaurant (dis « pizza », « sandwich »…)\n📖 ouvrir le Coran, 📻 la radio, 📺 la télé, 🎵 la musique\n💊 pharmacie, ⛽ station, 💈 coiffeur, 🚆 train\n💬 ouvrir la messagerie, écrire à un ami (« écris à Sami »)\n✍️ publier pour toi (« publie : … »), inviter un ami, changer la langue, installer l\'appli\n❓ t\'expliquer tout Alami et chaque rubrique (« c\'est quoi Photos d\'antan ? »)\n🌍 répondre à tes questions sur tout : histoire, science, pays, personnalités (« qui était Ibn Khaldoun ? »)\n🎵 lancer un artiste (« écoute Fairuz »)','أستطيع:\n🕌 إخبارك بأوقات الصلاة\n🌦️ طقس اليوم والأسبوع كله\n🍽️ إيجاد طبق أو مطعم (قل «بيتزا»، «ساندويتش»…)\n📖 فتح القرآن، 📻 الراديو، 📺 التلفاز، 🎵 الموسيقى\n💊 صيدلية، ⛽ محطة وقود، 💈 حلاق، 🚆 القطار\n💬 فتح الرسائل ومراسلة صديق («اكتب إلى سامي»)\n✍️ النشر نيابةً عنك («انشر: …»)، دعوة صديق، تغيير اللغة، تثبيت التطبيق\n❓ شرح عالمي كله وكل قسم فيه («كيف أضيف صديقًا؟»)\n🌍 الإجابة عن أسئلتك في كل شيء: التاريخ، العلوم، البلدان، الشخصيات («من هو ابن خلدون؟»)\n🎵 تشغيل فنان («شغّل فيروز»)','I can:\n🕌 give you prayer times\n🌦️ today\'s and the week\'s weather\n🍽️ find a dish or restaurant (say "pizza", "sandwich"…)\n📖 open the Quran, 📻 radio, 📺 TV, 🎵 music\n💊 pharmacy, ⛽ fuel station, 💈 hairdresser, 🚆 train\n💬 open messages, write to a friend ("write to Sami")\n✍️ post for you ("post: …"), invite a friend, change language, install the app\n❓ explain all of Alami and every topic ("how do I add a friend?")\n🌍 answer your questions on anything: history, science, countries, famous people ("who was Ibn Khaldun?")\n🎵 play an artist ("play Fairuz")')};
   if(has(t,K.prayer)){var P=prayers(),AN=['الفجر','الظهر','العصر','المغرب','العشاء'],EN=['Fajr','Dhuhr','Asr','Maghrib','Isha'],mis=L3()!==lg();
     if(mis)P.forEach(function(p,i){p.n=(l==='ar'?AN:EN)[i]||p.n;p.w=''});show('salat');if(!P.length)return{t:R('Les horaires de prière ne sont pas encore prêts, regarde en haut de la page.','أوقات الصلاة ليست جاهزة بعد، انظر أعلى الصفحة.','Prayer times aren\'t ready yet, look at the top of the page.')};
     for(var i=0;i<PR.length;i++)if(has(t,PR[i])&&P[i])return{t:R(P[i].n+' : '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌',P[i].n+': '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌',P[i].n+': '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌')};
@@ -1449,14 +1444,13 @@ function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'
   if(has(t,K.radio)){openCat('radio');return{t:R('La radio arrive ! 📻','ها هو الراديو! 📻','Here comes the radio! 📻')}}
   if(has(t,K.music)){openCat('music');return{t:R('Place à la musique et aux légendes de l\'art ! 🎵','وقت الموسيقى! 🎵','Music time! 🎵')}}
   if(has(t,K.tv)){openCat('tv');return{t:R('Je t\'allume la télé. 📺','شغّلتُ لك التلفاز. 📺','Turning on the TV. 📺')}}
-  if(has(t,K.tale)&&!has(t,K.joke)){openCat('contes');return{t:R('Installe-toi, le conteur va commencer… 🎙️','استرخِ، الحكواتي سيبدأ… 🎙️','Sit back, the storyteller is starting… 🎙️')}}
+  if(has(t,K.tale)){openCat('contes');return{t:R('Installe-toi, le conteur va commencer… 🎙️','استرخِ، الحكواتي سيبدأ… 🎙️','Sit back, the storyteller is starting… 🎙️')}}
   if(has(t,K.sport)){openCat('sport');return{t:R('Les dernières nouvelles du sport ! ⚽','آخر أخبار الرياضة! ⚽','The latest sports news! ⚽')}}
   if(has(t,K.news)){openCat('une');return{t:R('Voici les actualités. 📰','إليك الأخبار. 📰','Here is the news. 📰')}}
   var ap=['pharma','fuel','hair','train'].filter(function(k){return has(t,K[k])})[0];
   if(ap){var A=apps(ap);return{t:R('Ouvre '+A[0]+' : il trouve le plus proche de toi.','افتح '+A[0]+': يجد لك الأقرب إليك.','Open '+A[0]+': it finds the nearest one to you.'),link:{url:A[1],label:'↗ '+A[0]}}}
   if(has(t,K.serv)){openCat('serv');return{t:R('Voici les services près de toi. 📍','هذه الخدمات القريبة منك. 📍','Here are the services near you. 📍')}}
   if(has(t,K.msg))return{t:R('La messagerie pour écrire et appeler tes amis. 💬','الرسائل للكتابة إلى أصدقائك والاتصال بهم. 💬','Messages, to write to and call your friends. 💬'),link:{url:'messagerie.html',label:'💬 '+R('Messagerie','الرسائل','Messages'),self:true}};
-  if(has(t,K.joke)){var J=JOKES[l];ji=(ji+1)%J.length;return{t:J[ji]}}
   if(has(t,K.adage)){var ad=($('adageTx')||{}).textContent;if(ad)return{t:'🌿 '+ad}}
   if(has(t,K.time)){var now=new Date();return{t:R('Il est ','الساعة الآن ','It\'s ')+now.toLocaleTimeString(l==='ar'?'ar-TN':l==='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit'})+' ⏰'}}
   if(has(t,K.date)){var n2=new Date(),loc=l==='ar'?'ar-TN':l==='en'?'en-GB':'fr-FR',hj='';try{hj=new Intl.DateTimeFormat(loc+'-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(n2)}catch(e){}
