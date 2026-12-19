@@ -5090,15 +5090,31 @@ function tnRow(e){var st=TNST[e.strStatus]||(e.intHomeScore!=null&&e.intHomeScor
     a:{id:"tn"+e.idAwayTeam,n:e.strAwayTeam||"?",f:e.strAwayTeam||"",c:e.strAwayTeamBadge||""},
     hg:st==="TIMED"?null:num(e.intHomeScore),ag:st==="TIMED"?null:num(e.intAwayScore)}}
 // une journée entièrement jouée ne change plus : gardée pour toujours
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+// clé gratuite : 30 appels/minute → appels espacés, et un 2e essai si le premier échoue
+// direct d'abord ; si le navigateur bloque, on passe par les mêmes relais que les actualités (allorigins, corsproxy)
+function tmGet(u,ms){var c=new AbortController(),tm=setTimeout(function(){c.abort()},ms||6000);
+  return fetch(u,{signal:c.signal,cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).finally(function(){clearTimeout(tm)})
+    .then(function(t){var j=JSON.parse(t);if(j&&j.contents!==undefined&&j.status)j=JSON.parse(j.contents);return j})}
+var TNR=[function(u){return u},function(u){return"https://api.allorigins.win/raw?url="+encodeURIComponent(u)},
+  function(u){return"https://corsproxy.io/?url="+encodeURIComponent(u)},function(u){return"https://api.allorigins.win/get?url="+encodeURIComponent(u)}],TNOK=+(ls("alami-foot-tn-relay")||0);
+async function tnGet(u){var order=[TNOK].concat([0,1,2,3].filter(function(i){return i!==TNOK})),err;
+  for(var k=0;k<order.length;k++){try{var j=await tmGet(TNR[order[k]](u));if(j&&typeof j==="object"){if(order[k]!==TNOK){TNOK=order[k];ls("alami-foot-tn-relay",TNOK)}return j}}catch(e){err=e}}
+  throw err||new Error("tn")}
+// une journée entièrement jouée ne change plus : gardée pour toujours
 function tnRound(r){var S=tnSeason(),k="alami-foot-tn-"+S+"-"+r,c=ls(k);if(c)return Promise.resolve(c);
-  return get(TSDB+"eventsround.php?id="+TN_ID+"&r="+r+"&s="+S).then(function(j){var rows=((j&&j.events)||[]).map(tnRow);
+  return wait(250).then(function(){return tnGet(TSDB+"eventsround.php?id="+TN_ID+"&r="+r+"&s="+S)}).then(function(j){var rows=((j&&j.events)||[]).map(tnRow);
     if(rows.length&&rows.every(function(m){return m.s==="FINISHED"}))ls(k,rows);return rows})}
 async function loadTN(){
-  var r=await Promise.allSettled([get(TSDB+"eventsnextleague.php?id="+TN_ID),get(TSDB+"eventspastleague.php?id="+TN_ID)]),cur=0;
-  r.forEach(function(x){((x.value&&x.value.events)||[]).forEach(function(e){cur=Math.max(cur,+e.intRound||0)})});
-  if(!cur)throw new Error("tn");
-  var all=[];
-  for(var i=1;i<=cur+1;i++){try{all=all.concat(await tnRound(i))}catch(e){if(i>=cur-1)throw e}}
+  var nx=[],cur=0,all=[];
+  var r=await Promise.allSettled([tnGet(TSDB+"eventsnextleague.php?id="+TN_ID),tnGet(TSDB+"eventspastleague.php?id="+TN_ID)]);
+  r.forEach(function(x){((x.value&&x.value.events)||[]).forEach(function(e){nx.push(e);cur=Math.max(cur,+e.intRound||0)})});
+  if(!cur)cur=+(ls("alami-foot-tn-cur")||0);else ls("alami-foot-tn-cur",cur);
+  for(var i=1;i<=cur+1;i++){try{all=all.concat(await tnRound(i))}catch(e){}}
+  // repli : au moins le dernier et le prochain match
+  var seen={};all.forEach(function(m){seen[m.h.id+"|"+m.a.id+"|"+m.d.slice(0,10)]=1});
+  nx.map(tnRow).forEach(function(m){if(!seen[m.h.id+"|"+m.a.id+"|"+m.d.slice(0,10)])all.push(m)});
+  if(!all.length)throw new Error("tn");
   return compactRows("TN",all)}
 function loadLeague(code){
   var c=ls("alami-foot-"+code);
@@ -5119,7 +5135,9 @@ function loadStandings(code){
 }
 async function loadAll(){
   if(busy)return;busy=true;
-  for(var i=0;i<LG.length;i++){await loadLeague(LG[i].c);if(on)draw()}   // l'un après l'autre, pour ménager le relais
+  // 🇹🇳 à part, en parallèle : elle ne doit jamais retarder ni bloquer les autres championnats
+  loadLeague("TN").catch(function(){}).then(function(){if(on)draw()});
+  for(var i=0;i<LG.length;i++){if(LG[i].c==="TN")continue;try{await loadLeague(LG[i].c)}catch(e){}if(on)draw()}   // l'un après l'autre, pour ménager le relais
   busy=false;
 }
 
@@ -5196,7 +5214,9 @@ function findClub(a,b){var hay=(String(a||"")+" "+String(b||"")).toLowerCase();
   for(var i=0;i<CLUBS.length;i++)for(var j=0;j<CLUBS[i].k.length;j++)if(hay.indexOf(CLUBS[i].k[j])!==-1)return CLUBS[i];return null}
 function tAttr(x){return' data-tid="'+esc(x.id)+'" data-tn="'+esc(x.n)+'" data-tf="'+esc(x.f||"")+'" data-tc="'+esc(x.c||"")+'"'}
 var META={},STORY={};
-function teamMeta(id){if(!id||/^tn/.test(id))return Promise.resolve(null);if(META[id])return META[id];
+function teamMeta(id){if(!id)return Promise.resolve(null);
+  if(/^tn/.test(id)){if(META[id])return META[id];return META[id]=tnGet(TSDB+"lookupteam.php?id="+String(id).slice(2)).then(function(j){var d=j&&j.teams&&j.teams[0];if(!d)return null;
+    return{name:d.strTeam,short:d.strTeamShort,crest:d.strBadge,founded:d.intFormedYear,colors:"",venue:d.strStadium,website:d.strWebsite?(/^https?:/.test(d.strWebsite)?d.strWebsite:"https://"+d.strWebsite):"",squad:[]}}).catch(function(){META[id]=null;return null})}if(META[id])return META[id];
   return META[id]=get(API+"/team/"+id).then(function(d){return{name:d.name,short:d.shortName,crest:d.crest,founded:d.founded,colors:d.clubColors,venue:d.venue,website:d.website,squad:Array.isArray(d.squad)?d.squad:[]}}).catch(function(){META[id]=null;return null})}
 function cleanName(q){return String(q||"").replace(/\b(FC|CF|AFC|SC|AC|CD|RC|CP|BK|SK|VfL|VfB|TSG|SV|BSC|RCD|UD|SD|1\.)\b/gi,"").replace(/\s+/g," ").trim()}
 function isClub(sum){var desc=(sum.description||"").toLowerCase(),ex=sum.extract||"",head=ex.slice(0,130).toLowerCase();
@@ -5267,7 +5287,7 @@ async function openTeam(x){
   var dl=teamDlg();stopSound();dl.dir=lg()==="ar"?"rtl":"ltr";
   dl.innerHTML='<div class="tdb"><button type="button" class="tdx" data-cl aria-label="✖">✕</button><div class="td-load"><div class="td-spin"></div>'+esc(tt("load",{n:x.n}))+'</div></div>';
   if(!dl.open)dl.showModal();
-  var club=findClub(x.f,x.n),ar=lg()==="ar";
+  var tnc=tnClub(x),club=/^tn/.test(String(x.id))?(tnc?{ar:tnc.ar,legends:tnc.leg||[]}:null):findClub(x.f,x.n),ar=lg()==="ar";
   var r=await Promise.allSettled([teamMeta(x.id),teamStory([x.f,x.n].filter(Boolean))]);
   if(!dl.open)return;
   var meta=r[0].value||null,story=r[1].value||null;
@@ -5275,7 +5295,7 @@ async function openTeam(x){
   var crest=x.c||(meta&&meta.crest)||"";
   var text=(story&&story.extract)||(ar&&club&&club.hist)||"";
   var cups=cupsOf(x);
-  var legends=ar&&club&&club.legends&&club.legends.length?club.legends:[];
+  var legends=club&&club.legends&&club.legends.length&&(ar||tnc)?club.legends:[];
   var squad=!legends.length&&meta&&meta.squad?meta.squad.map(function(p){return p&&p.name}).filter(Boolean).slice(0,12):[];
   curTeam={name:name,text:text,cups:cups};
   var base=(meta&&meta.name)||x.f||x.n;
@@ -5326,12 +5346,33 @@ var TLAB={L:{eng:{fr:"Championnat d'Angleterre",ar:"الدوري الإنجلي�
   C:{eng:{fr:"FA Cup",ar:"كأس الاتحاد الإنجليزي",en:"FA Cup",zh:"足总杯"},esp:{fr:"Coupe du Roi",ar:"كأس ملك إسبانيا",en:"Copa del Rey",zh:"国王杯"},ita:{fr:"Coupe d'Italie",ar:"كأس إيطاليا",en:"Coppa Italia",zh:"意大利杯"},
     ger:{fr:"Coupe d'Allemagne",ar:"كأس ألمانيا",en:"DFB-Pokal",zh:"德国杯"},fra:{fr:"Coupe de France",ar:"كأس فرنسا",en:"Coupe de France",zh:"法国杯"}},
   U1:{fr:"Ligue des champions",ar:"دوري أبطال أوروبا",en:"Champions League",zh:"欧冠"},U3:{fr:"Ligue Europa / Coupe UEFA",ar:"الدوري الأوروبي / كأس الاتحاد الأوروبي",en:"Europa League / UEFA Cup",zh:"欧联杯/联盟杯"}};
+/* 🇹🇳 clubs tunisiens : palmarès (championnat, coupe, Ligue des champions CAF, Coupe de la CAF) — Wikipédia, à jour 2025-26 */
+var TNC=[
+ {k:["esperance"],ar:"الترجي الرياضي التونسي",L:34,C:17,CL:4,CC:0,leg:["Tarak Dhiab","Chokri El Ouaer","Khaled Ben Yahia","Oussama Darragi","Youssef Msakni"]},
+ {k:["club africain"],ar:"النادي الإفريقي",L:14,C:13,CL:1,CC:0,leg:["Sadok Sassi Attouga","Faouzi Rouissi","Adel Sellimi"]},
+ {k:["etoile du sahel","etoile sportive du sahel","es sahel"],ar:"النجم الرياضي الساحلي",L:11,C:10,CL:1,CC:2,leg:["Zoubeir Baya","Amine Chermiti","Ahmed Akaïchi"]},
+ {k:["sfaxien"],ar:"النادي الرياضي الصفاقسي",L:8,C:7,CL:0,CC:3,leg:["Hamadi Agrebi","Mohamed Ali Akid","Ferjani Sassi"]},
+ {k:["stade tunisien"],ar:"الملعب التونسي",L:4,C:7,CL:0,CC:0,leg:["Abdelmajid Chetali"]},
+ {k:["hammam-lif","hammam lif"],ar:"النادي الرياضي بحمام الأنف",L:4,C:9,CL:0,CC:0},
+ {k:["bizertin"],ar:"النادي البنزرتي",L:4,C:3,CL:0,CC:0},
+ {k:["marsa"],ar:"مستقبل المرسى",L:0,C:5,CL:0,CC:0},
+ {k:["beja"],ar:"الأولمبي الباجي",L:0,C:3,CL:0,CC:0},
+ {k:["monastir"],ar:"الاتحاد المنستيري",L:0,C:1,CL:0,CC:0},
+ {k:["zarzis"],ar:"الترجي الجرجيسي",L:0,C:1,CL:0,CC:0},
+ {k:["ben guerdane"],ar:"اتحاد بن قردان",L:0,C:0,CL:0,CC:0},
+ {k:["metlaoui"],ar:"مستقبل المتلوي",L:0,C:0,CL:0,CC:0}];
+var TNL={L:{fr:"Championnat de Tunisie",ar:"البطولة التونسية",en:"Tunisian champions",zh:"突尼斯联赛冠军"},C:{fr:"Coupe de Tunisie",ar:"كأس تونس",en:"Tunisian Cup",zh:"突尼斯杯"},
+  CL:{fr:"Ligue des champions CAF",ar:"دوري أبطال إفريقيا",en:"CAF Champions League",zh:"非洲冠军联赛"},CC:{fr:"Coupe de la Confédération CAF",ar:"كأس الكونفدرالية الإفريقية",en:"CAF Confederation Cup",zh:"非洲联合会杯"}};
+function tnClub(t){if(!t||!/^tn/.test(String(t.id)))return null;var hay=tnorm(t.f+" "+t.n);
+  for(var i=0;i<TNC.length;i++)if(TNC[i].k.some(function(k){return hay.indexOf(k)!==-1}))return TNC[i];return null}
 function tnorm(x){return String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function titlesOf(full,short){var hay=" "+tnorm(full)+" "+tnorm(short)+" ";
   for(var i=0;i<TITLES.length;i++){var e=TITLES[i];
     if(e[0].some(function(k){return new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9])").test(hay)}))return e}
   return null}
-function cupsOf(t){var e=t&&titlesOf(t.f,t.n);if(!e)return[];var L=lg(),o=[];
+function cupsOf(t){var L=lg(),o=[],tc=tnClub(t);
+  if(t&&/^tn/.test(String(t.id))){if(tc)["CL","CC","L","C"].forEach(function(x){if(tc[x])o.push((x==="CL"?"⭐ ":"")+TNL[x][L]+" ×"+tc[x])});return o}
+  var e=t&&titlesOf(t.f,t.n);if(!e)return[];
   if(e[4])o.push("⭐ "+TLAB.U1[L]+" ×"+e[4]);
   if(e[2]&&e[1])o.push(TLAB.L[e[1]][L]+" ×"+e[2]);
   if(e[5])o.push(TLAB.U3[L]+" ×"+e[5]);
