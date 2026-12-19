@@ -1162,8 +1162,16 @@ function add(who,text,opt){opt=opt||{};var d=document.createElement('div');d.cla
   log.appendChild(d);log.scrollTop=log.scrollHeight;
   if(who!=='me'&&!opt.silent)say(text);
   history.push({role:who==='me'?'user':'assistant',content:text});if(history.length>16)history.shift();return d}
-function chips(list){var c=$('fcChips');c.innerHTML='';(list||U().chips).forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;
-  b.onclick=function(){send(t.replace(/^\S+\s/,''))};c.appendChild(b)})}
+function chips(list){var c=$('fcChips');c.innerHTML='';
+  function mk(t,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;c.appendChild(b)}
+  function q(t){mk(t,function(){send(t.replace(/^\S+\s/,''))})}
+  if(list){list.forEach(q);return}
+  var base=U().chips;q(base[0]);
+  /* juste après « C'est quoi Alami ? » : toutes les rubriques d'Alami */
+  var li={fr:0,ar:1,en:2}[L3()]||0;
+  RUBS.forEach(function(r){var b=document.querySelector('#cats [data-c="'+r.id+'"]');if(!b)return;var nm=b.textContent.trim();if(!nm)return;
+    mk(nm,function(){add('me',nm);setTimeout(function(){add('fh',r.d[li]||r.d[0]);openCat(r.id)},300)})});
+  base.slice(1).forEach(q)}
 
 /* ---------- compréhension ---------- */
 function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064B-\u065F\u0670\u0640]/g,'')
