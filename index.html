@@ -4755,7 +4755,9 @@ start();
    Pour ne pas compter son propre appareil : ouvrir une fois l'adresse d'Alami suivie de #moi (une deuxième fois : il compte à nouveau)
    Une connexion = une ouverture d'Alami, ou un retour après 30 minutes sans activité.
    Une partie compte au plus une fois par connexion (touchée, ou affichée au moins 10 secondes).
-   Base : une ligne par appareil et par jour (kind « stv »), avec un numéro tiré au hasard : ni nom, ni compte, ni position. */
+   Base : une ligne par appareil et par jour (kind « stv »), avec un numéro tiré au hasard : ni nom, ni compte.
+   Position : si la personne a autorisé la position, elle est envoyée (kind « stv_pos », une ligne par appareil, mise à jour toutes les 10 min au plus)
+   pour les livraisons, et un message le lui dit une fois. Rien n'est envoyé pour un appareil marqué #moi. */
 (function(){
 "use strict";
 var REST='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',KEY='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U',KIND='stv';
@@ -4802,6 +4804,23 @@ if(actif())visite();
 setInterval(battre,PAS*1000);setInterval(function(){if(!document.hidden)envoyer()},60000);
 document.addEventListener('visibilitychange',function(){if(!actif())return;if(document.hidden)envoyer();else visite()});
 addEventListener('pagehide',envoyer);addEventListener('online',envoyer);
+
+/* ---------- position (pour les livraisons) ---------- */
+var posT=0;
+function avis(){if(get('alami-pos-avis',0)||document.getElementById('posAvis'))return;
+  var ar=(document.documentElement.lang||'').indexOf('ar')===0,d=document.createElement('div');d.id='posAvis';d.setAttribute('role','status');d.dir=ar?'rtl':'ltr';
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:520px;margin:auto;background:#141a2e;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)';
+  var t=document.createElement('span');t.style.flex='1';t.textContent=ar?'📍 يتلقى عالمي موقعك لكي يوصل إليك طلباتك.':'📍 Alami reçoit votre position pour pouvoir vous livrer vos commandes.';
+  var b=document.createElement('button');b.type='button';b.textContent='OK';b.style.cssText='border:0;border-radius:8px;background:#6f97f0;color:#fff;font:inherit;font-weight:600;min-height:40px;padding:0 16px;cursor:pointer';
+  b.onclick=function(){set('alami-pos-avis',1);d.remove()};d.appendChild(t);d.appendChild(b);document.body.appendChild(d)}
+function position(){if(!actif()||!navigator.geolocation||document.hidden||Date.now()-posT<10*60000)return;posT=Date.now();
+  navigator.geolocation.getCurrentPosition(function(p){var c=p.coords,iso=new Date().toISOString();avis();
+    fetch(REST+'?on_conflict=kind,key',{method:'POST',keepalive:true,cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify([{kind:'stv_pos',key:moi(),data:{lat:+c.latitude.toFixed(6),lng:+c.longitude.toFixed(6),acc:Math.round(c.accuracy||0),t:iso},updated_at:iso}])})
+    .then(function(r){set('alami-pos-err',r.ok?0:r.status)}).catch(function(){})},
+  function(){},{enableHighAccuracy:true,timeout:20000,maximumAge:120000})}
+position();setInterval(position,10*60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)position()});
 })();
 </script>
 </body>
