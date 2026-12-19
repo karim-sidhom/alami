@@ -3,6 +3,67 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+/* FILTRE : aucune mention d'Israël dans le site. Quelle que soit la source (Wikipédia, recherche, chatbot, radio, cartes…),
+   le nom est remplacé à l'affichage et à la voix : « Palestine occupée » (pays), « entité sioniste » (État), « sioniste » (adjectif). */
+(function(){
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,TEMPLATE:1};
+  function L(){return ((document.documentElement&&document.documentElement.lang)||'fr').slice(0,2)}
+  function clean(t){
+    if(!t||typeof t!=='string')return t;
+    if(!/isra[eëé]l|إ?سرائيل|ا?سرائيل|أسرائيل|以色列|ישראל|🇮🇱/i.test(t))return t;
+    var en=L()==='en';
+    var NOM=en?'occupied Palestine':'Palestine occupée', ETAT=en?'Zionist entity':'entité sioniste', ADJ=en?'Zionist':'sioniste';
+    t=t
+      /* l'État d'Israël / State of Israel / دولة إسرائيل / 以色列国 */
+      .replace(/([EÉé]tat|State)\s+(?:d['’]|of\s+)Isra[eëé]l/gi,function(m,a){return /^s/i.test(a)?'Zionist entity':'entité sioniste'})
+      .replace(/دولة\s+(?:ال)?إ?سرائيل|دولة\s+اسرائيل|كيان\s+إسرائيل/g,'الكيان الصهيوني')
+      .replace(/以色列国/g,'犹太复国主义实体')
+      /* adjectifs et gentilés */
+      .replace(/\bisra[eëé]lien(ne)?(s)?\b/gi,function(m,f,p){return ADJ+(p?'s':'')})
+      .replace(/\bisraeli(s)?\b/gi,function(m,p){return ADJ})
+      .replace(/إسرائيلي(ة|ون|ين|ات)?|اسرائيلي(ة|ون|ين|ات)?/g,function(m,a,b){var x=a||b||'';return 'صهيوني'+(x==='ون'?'ون':x==='ين'?'ين':x==='ات'?'ات':x==='ة'?'ة':'')})
+      .replace(/以色列人/g,'犹太复国主义者')
+      /* d'Israël → de Palestine occupée */
+      .replace(/\b([dD])['’]\s*Isra[eëé]l\b/g,function(m,d){return d+'e '+NOM})
+      .replace(/\b[lL]['’]\s*Isra[eëé]l\b/g,NOM)
+      .replace(/\bIsra[eëé]l\b/gi,NOM)
+      /* arabe */
+      .replace(/(?:إ|أ|ا)?سرائيل/g,'فلسطين المحتلة')
+      /* chinois, hébreu, drapeau */
+      .replace(/以色列/g,'被占领的巴勒斯坦')
+      .replace(/ישראל/g,'פלסטין הכבושה')
+      .replace(/🇮🇱/g,'🇵🇸');
+    return t;
+  }
+  window.__cleanIL=clean;
+  function node(n){
+    if(n.nodeType===3){var p=n.parentNode;if(p&&SKIP[p.nodeName])return;var v=n.nodeValue,c=clean(v);if(c!==v)n.nodeValue=c;return}
+    if(n.nodeType!==1||SKIP[n.nodeName])return;
+    var w=document.createTreeWalker(n,4,null),x;
+    while((x=w.nextNode())){var q=x.parentNode;if(q&&SKIP[q.nodeName])continue;var v2=x.nodeValue,c2=clean(v2);if(c2!==v2)x.nodeValue=c2}
+    attrs(n);var a=n.querySelectorAll?n.querySelectorAll('[title],[alt],[placeholder],[aria-label]'):[];for(var i=0;i<a.length;i++)attrs(a[i]);
+  }
+  function attrs(e){['title','alt','placeholder','aria-label'].forEach(function(k){var v=e.getAttribute&&e.getAttribute(k);if(v){var c=clean(v);if(c!==v)e.setAttribute(k,c)}})}
+  var queue=[],busy=false;
+  function flush(){busy=false;var q=queue;queue=[];for(var i=0;i<q.length;i++){try{node(q[i])}catch(e){}}if(document.title){var c=clean(document.title);if(c!==document.title)document.title=c}}
+  function push(n){queue.push(n);if(!busy){busy=true;(window.requestAnimationFrame||setTimeout)(flush)}}
+  new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){var m=ms[i];
+      if(m.type==='characterData')push(m.target);
+      else if(m.type==='attributes')attrs(m.target);
+      else for(var j=0;j<m.addedNodes.length;j++)push(m.addedNodes[j]);}
+  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','alt','placeholder','aria-label']});
+  document.addEventListener('DOMContentLoaded',function(){push(document.body)});
+  /* la voix (Farhoum, lecture Wikipédia, etc.) */
+  try{
+    var ss=window.speechSynthesis;
+    if(ss&&ss.speak){var sp=ss.speak.bind(ss);ss.speak=function(u){try{if(u&&typeof u.text==='string')u.text=clean(u.text)}catch(e){}return sp(u)}}
+    var d=Object.getOwnPropertyDescriptor(SpeechSynthesisUtterance.prototype,'text');
+    if(d&&d.set){Object.defineProperty(SpeechSynthesisUtterance.prototype,'text',{get:d.get,set:function(v){d.set.call(this,clean(v))},configurable:true})}
+  }catch(e){}
+})();
+</script>
 <meta name="robots" content="noindex,nofollow">
 <script>
 /* SITE DE TEST : tout ce qui est écrit dans la base est rangé à part (« t_… »). Les vrais utilisateurs ne voient rien, et rien de vrai n'est modifié. */
