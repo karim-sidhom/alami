@@ -5025,13 +5025,16 @@ start();
 (function(){
 "use strict";
 var API="https://radiofoot.lordsidhom78.workers.dev";
+/* 🇹🇳 Ligue 1 tunisienne : TheSportsDB (clé publique gratuite « 123 », ligue 4828), journée par journée. */
+var TSDB="https://www.thesportsdb.com/api/v1/json/123/",TN_ID=4828;
 var LG=[
+  {c:"TN",f:"🇹🇳",n:{fr:"Ligue 1 tunisienne",ar:"الرابطة المحترفة الأولى",en:"Tunisian Ligue 1",zh:"突尼斯甲级联赛"}},
   {c:"PL",f:"🇬🇧",n:{fr:"Premier League",ar:"الدوري الإنجليزي",en:"Premier League",zh:"英超"}},
   {c:"PD",f:"🇪🇸",n:{fr:"LaLiga",ar:"الدوري الإسباني",en:"LaLiga",zh:"西甲"}},
   {c:"SA",f:"🇮🇹",n:{fr:"Serie A",ar:"الدوري الإيطالي",en:"Serie A",zh:"意甲"}},
   {c:"BL1",f:"🇩🇪",n:{fr:"Bundesliga",ar:"الدوري الألماني",en:"Bundesliga",zh:"德甲"}},
   {c:"FL1",f:"🇫🇷",n:{fr:"Ligue 1",ar:"الدوري الفرنسي",en:"Ligue 1",zh:"法甲"}}];
-var CH={PL:{tn:"beIN Sports",fr:"Canal+"},PD:{tn:"beIN Sports",fr:"DAZN · Disney+"},SA:{tn:"STARZPLAY",fr:"DAZN"},
+var CH={TN:{tn:"Watania 1 · Al Kass",fr:""},PL:{tn:"beIN Sports",fr:"Canal+"},PD:{tn:"beIN Sports",fr:"DAZN · Disney+"},SA:{tn:"STARZPLAY",fr:"DAZN"},
   BL1:{tn:"MBC Action · Shahid",fr:"beIN Sports"},FL1:{tn:"beIN Sports",fr:"Ligue 1+"},CL:{tn:"beIN Sports",fr:"Canal+"}};
 var TX={
  fr:{t:"⚽ Football",wk:"📺 Les matchs de la semaine et où les regarder",motw:"⭐ Le match de la semaine",tods:"Auj.",tapd:"Touche un jour pour voir ses matchs",res:"Derniers résultats",md:"Journée {n}",live:"🔴 En direct",tab:"Classement",
@@ -5061,6 +5064,8 @@ function team(x){x=x||{};return{id:x.id,n:x.shortName||x.name||"?",f:x.name||"",
 function compact(code,raw){
   var all=raw.map(function(m){var ft=(m.score&&m.score.fullTime)||{};return{d:m.utcDate,s:m.status,md:m.matchday,h:team(m.homeTeam),a:team(m.awayTeam),hg:ft.home,ag:ft.away}})
     .filter(function(m){return m.h.id&&m.a.id});
+  return compactRows(code,all)}
+function compactRows(code,all){
   // classement calculé (3/1/0, puis différence de buts, puis buts marqués) — remplacé par l'officiel dès qu'il arrive
   var T={};all.forEach(function(m){if(m.s!=="FINISHED"||m.hg==null)return;
     [[m.h,m.hg,m.ag],[m.a,m.ag,m.hg]].forEach(function(x){var e=T[x[0].id]||(T[x[0].id]={t:x[0],p:0,gd:0,gf:0,pts:0});
@@ -5073,15 +5078,38 @@ function compact(code,raw){
   return{at:now,table:table,fin:finc,live:all.filter(function(m){return LIVE[m.s]}),res:res,md:code==="CL"?null:lastMd,
     next:all.filter(function(m){var x=new Date(m.d)-now;return(m.s==="TIMED"||m.s==="SCHEDULED")&&x>-3600e3&&x<8*864e5})};
 }
+/* ---- 🇹🇳 TheSportsDB → même forme que football-data (ids préfixés « tn ») ---- */
+function tnSeason(){var y=seasonNow();return y+"-"+(y+1)}
+var TNST={"1H":"IN_PLAY","2H":"IN_PLAY","ET":"IN_PLAY","P":"IN_PLAY","LIVE":"IN_PLAY","HT":"PAUSED","BT":"PAUSED",
+  FT:"FINISHED",AET:"FINISHED",PEN:"FINISHED","Match Finished":"FINISHED",NS:"TIMED","Not Started":"TIMED"};
+function tnRow(e){var st=TNST[e.strStatus]||(e.intHomeScore!=null&&e.intHomeScore!==""&&e.strPostponed!=="yes"&&new Date(e.strTimestamp+"Z")<Date.now()-3*36e5?"FINISHED":"TIMED");
+  if(e.strPostponed==="yes")st="POSTPONED";
+  var num=function(x){return x==null||x===""?null:+x};
+  return{d:e.strTimestamp?e.strTimestamp.replace(/Z?$/,"Z"):(e.dateEvent+"T"+(e.strTime||"00:00:00")+"Z"),s:st,md:num(e.intRound),
+    h:{id:"tn"+e.idHomeTeam,n:e.strHomeTeam||"?",f:e.strHomeTeam||"",c:e.strHomeTeamBadge||""},
+    a:{id:"tn"+e.idAwayTeam,n:e.strAwayTeam||"?",f:e.strAwayTeam||"",c:e.strAwayTeamBadge||""},
+    hg:st==="TIMED"?null:num(e.intHomeScore),ag:st==="TIMED"?null:num(e.intAwayScore)}}
+// une journée entièrement jouée ne change plus : gardée pour toujours
+function tnRound(r){var S=tnSeason(),k="alami-foot-tn-"+S+"-"+r,c=ls(k);if(c)return Promise.resolve(c);
+  return get(TSDB+"eventsround.php?id="+TN_ID+"&r="+r+"&s="+S).then(function(j){var rows=((j&&j.events)||[]).map(tnRow);
+    if(rows.length&&rows.every(function(m){return m.s==="FINISHED"}))ls(k,rows);return rows})}
+async function loadTN(){
+  var r=await Promise.allSettled([get(TSDB+"eventsnextleague.php?id="+TN_ID),get(TSDB+"eventspastleague.php?id="+TN_ID)]),cur=0;
+  r.forEach(function(x){((x.value&&x.value.events)||[]).forEach(function(e){cur=Math.max(cur,+e.intRound||0)})});
+  if(!cur)throw new Error("tn");
+  var all=[];
+  for(var i=1;i<=cur+1;i++){try{all=all.concat(await tnRound(i))}catch(e){if(i>=cur-1)throw e}}
+  return compactRows("TN",all)}
 function loadLeague(code){
   var c=ls("alami-foot-"+code);
   if(c&&Date.now()-c.at<(c.live&&c.live.length?3:20)*6e4){D[code]=c;return Promise.resolve(c)}
-  return get(API+"/matches/"+code).then(function(j){var d=compact(code,(j&&j.matches)||[]);
+  return(code==="TN"?loadTN():get(API+"/matches/"+code).then(function(j){return compact(code,(j&&j.matches)||[])})).then(function(d){
     D[code]=d;ls("alami-foot-"+code,d);return d})
   .catch(function(){if(c){D[code]=c;return c}D[code]={err:1};return D[code]});
 }
 function loadStandings(code){
   if(!OFF[code]){var c=ls("alami-foot-st-"+code);if(c&&c.tb)OFF[code]=c}
+  if(code==="TN")return;
   if(ST[code]||(OFF[code]&&Date.now()-OFF[code].at<20*6e4))return;ST[code]=1;
   get(API+"/standings/"+code).then(function(j){var s=(j&&j.standings)||[],b=s.filter(function(x){return x.type==="TOTAL"})[0]||s[0];
     if(!b||!b.table||!b.table.length)return;
@@ -5168,7 +5196,7 @@ function findClub(a,b){var hay=(String(a||"")+" "+String(b||"")).toLowerCase();
   for(var i=0;i<CLUBS.length;i++)for(var j=0;j<CLUBS[i].k.length;j++)if(hay.indexOf(CLUBS[i].k[j])!==-1)return CLUBS[i];return null}
 function tAttr(x){return' data-tid="'+esc(x.id)+'" data-tn="'+esc(x.n)+'" data-tf="'+esc(x.f||"")+'" data-tc="'+esc(x.c||"")+'"'}
 var META={},STORY={};
-function teamMeta(id){if(!id)return Promise.resolve(null);if(META[id])return META[id];
+function teamMeta(id){if(!id||/^tn/.test(id))return Promise.resolve(null);if(META[id])return META[id];
   return META[id]=get(API+"/team/"+id).then(function(d){return{name:d.name,short:d.shortName,crest:d.crest,founded:d.founded,colors:d.clubColors,venue:d.venue,website:d.website,squad:Array.isArray(d.squad)?d.squad:[]}}).catch(function(){META[id]=null;return null})}
 function cleanName(q){return String(q||"").replace(/\b(FC|CF|AFC|SC|AC|CD|RC|CP|BK|SK|VfL|VfB|TSG|SV|BSC|RCD|UD|SD|1\.)\b/gi,"").replace(/\s+/g," ").trim()}
 function isClub(sum){var desc=(sum.description||"").toLowerCase(),ex=sum.extract||"",head=ex.slice(0,130).toLowerCase();
@@ -5324,6 +5352,7 @@ function mReg(m,L){MREG.push({m:m,L:L});return'<button type="button" class="fh2h
 function seasonNow(){var n=new Date();return n.getMonth()>=6?n.getFullYear():n.getFullYear()-1}
 // saisons passées : gardées pour toujours (elles ne changent plus) ; saison en cours : celle déjà chargée
 function pastSeason(code,y){
+  if(code==="TN")return Promise.resolve([]);
   var k="alami-foot-h-"+code+"-"+y,c=ls(k);if(c)return Promise.resolve(c);
   return get(API+"/matches/"+code+"?season="+y).then(function(j){
     var f=((j&&j.matches)||[]).filter(function(m){return m.status==="FINISHED"&&m.score&&m.score.fullTime&&m.score.fullTime.home!=null&&m.homeTeam&&m.awayTeam})
@@ -5365,7 +5394,7 @@ function fmtDay(iso){var d=new Date(iso),n=new Date(),k=function(x){return x.get
   var hr=new Intl.DateTimeFormat(l,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);
   var day=k(d)===k(n)?t("tod"):k(d)===k(tm)?t("tom"):(function(){var w=new Intl.DateTimeFormat(l,{weekday:"short",day:"numeric"}).format(d);return w.charAt(0).toUpperCase()+w.slice(1)})();
   return day+" · "+hr}
-function chan(code){var c=CH[code];return'<span class="ftv">📺 🇹🇳 '+esc(c.tn)+'</span><span class="ftv">🇫🇷 '+esc(c.fr)+'</span>'}
+function chan(code){var c=CH[code];return'<span class="ftv">📺 🇹🇳 '+esc(c.tn)+'</span>'+(c.fr?'<span class="ftv">🇫🇷 '+esc(c.fr)+'</span>':'')}
 function row(m){var sc=m.hg!=null?scr(m.hg,m.ag):"–";
   return'<div class="fm'+(LIVE[m.s]?" lv":"")+'"><span class="fh"'+tAttr(m.h)+'>'+esc(m.h.n)+'</span><span'+tAttr(m.h)+'>'+img(m.h.c)+'</span><b>'+sc+'</b><span'+tAttr(m.a)+'>'+img(m.a.c)+'</span><span class="fa"'+tAttr(m.a)+'>'+esc(m.a.n)+'</span></div>'}
 function scr(a,b){return'<span dir="ltr">'+(lg()==="ar"?b+" – "+a:a+" – "+b)+'</span>'}
