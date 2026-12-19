@@ -913,7 +913,7 @@ body:has(#installBtn:not([hidden])) #fhChat{bottom:calc(168px + env(safe-area-in
 .fc-m.wait{opacity:.7;font-style:italic}
 .fc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fc-btns button{border:0;border-radius:99px;padding:7px 14px;background:#1b4b8a;color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer}.fc-btns button.on{background:#2f9e44}.fc-btns button:disabled:not(.on){opacity:.45;cursor:default}
 .fc-link{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:99px;background:#1b4b8a;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
-.fc-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;scrollbar-width:none}.fc-chips::-webkit-scrollbar{display:none}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:76px;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px;scrollbar-width:thin;scrollbar-color:rgba(217,180,90,.6) transparent}.fc-chips::-webkit-scrollbar{width:6px}.fc-chips::-webkit-scrollbar-thumb{background:rgba(217,180,90,.6);border-radius:3px}
 .fc-chips button{flex:none;border:1px solid rgba(217,180,90,.6);background:rgba(217,180,90,.12);color:#f3d68c;border-radius:99px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .fc-chips button:hover{background:rgba(217,180,90,.28)}
 .fc-bar{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid rgba(255,255,255,.08)}
@@ -1106,17 +1106,17 @@ var forceL=null;   // il répond dans la langue de la question (écriture arabe 
 function L3(){if(forceL)return forceL;var l=lg();return l==='zh'?'en':l}
 
 /* ---------- textes ---------- */
-var UI={fr:{sub:'Génie de la lampe · en ligne',ph:'Demande ce que tu veux…',hello:"Choubik lobbik, eddenya bin idik ! Je suis Farhoum, le génie d'Alami. Je t'explique tout l'appli et je fais les choses pour toi : prières, météo, restaurants, publier, écrire à un ami, inviter, changer la langue… Demande ce que tu veux !",
-    chips:['❓ C\'est quoi Alami ?','🕌 Prière','🌦️ Météo','🍽️ J\'ai faim','➕ Inviter un ami','✍️ Publier','🌐 Changer la langue','📖 Coran','📻 Radio','😄 Une blague'],
-    dunno:"Je n'ai pas compris 😅 Essaie « météo », « prière », « pizza », « Coran », « radio »… ou dis « aide ».",
+var UI={fr:{sub:'Génie de la lampe · en ligne',ph:'Demande ce que tu veux…',hello:"Choubik lobbik, eddenya bin idik ! Je suis Farhoum, le génie d'Alami. Je t'explique tout l'appli et je fais les choses pour toi : prières, météo, restaurants, publier, écrire à un ami, inviter, changer la langue… Et je réponds à toutes tes questions, sur Alami comme sur le reste du monde. Demande ce que tu veux !",
+    chips:['❓ C\'est quoi Alami ?','🕌 Prière','🌦️ Météo','🍽️ J\'ai faim','➕ Inviter un ami','✍️ Publier','🌐 Changer la langue','📖 Coran','📻 Radio','🗂️ Les rubriques','🌍 Qui était Ibn Khaldoun ?','😄 Une blague'],
+    dunno:"Je n'ai pas trouvé de réponse à ça 😅 Reformule ta question autrement, ou essaie « météo », « prière », « Coran », « les rubriques »… ou dis « aide ».",
     think:'Farhoum réfléchit…',aiErr:"Ma lampe a un souci de connexion… réessaie dans un instant."},
-  ar:{sub:'جنّي المصباح · متصل',ph:'اطلب ما تشاء…',hello:'شبّيك لبّيك، الدنيا بين يديك! أنا فرحوم، جنّي عالمي. أشرح لك التطبيق كله وأنجز الأمور نيابةً عنك: الصلاة، الطقس، المطاعم، النشر، مراسلة صديق، دعوة الأصدقاء، تغيير اللغة… اطلب ما تشاء!',
-    chips:['❓ ما هو عالمي؟','🕌 الصلاة','🌦️ الطقس','🍽️ أنا جائع','➕ ادعُ صديقًا','✍️ انشر','🌐 غيّر اللغة','📖 القرآن','📻 الراديو','😄 نكتة'],
-    dunno:'لم أفهم ما تقصد… 😅 جرّب «الطقس»، «الصلاة»، «بيتزا»، «القرآن»، «الراديو»… أو قل «مساعدة».',
+  ar:{sub:'جنّي المصباح · متصل',ph:'اطلب ما تشاء…',hello:'شبّيك لبّيك، الدنيا بين يديك! أنا فرحوم، جنّي عالمي. أشرح لك التطبيق كله وأنجز الأمور نيابةً عنك: الصلاة، الطقس، المطاعم، النشر، مراسلة صديق، دعوة الأصدقاء، تغيير اللغة… وأجيب عن كل أسئلتك، عن عالمي وعن العالم كله. اطلب ما تشاء!',
+    chips:['❓ ما هو عالمي؟','🕌 الصلاة','🌦️ الطقس','🍽️ أنا جائع','➕ ادعُ صديقًا','✍️ انشر','🌐 غيّر اللغة','📖 القرآن','📻 الراديو','🗂️ كل الأقسام','🌍 من هو ابن خلدون؟','😄 نكتة'],
+    dunno:'لم أجد جوابًا لهذا… 😅 أعد صياغة سؤالك، أو جرّب «الطقس»، «الصلاة»، «القرآن»، «كل الأقسام»… أو قل «مساعدة».',
     think:'فرحوم يفكّر…',aiErr:'في مصباحي مشكلة في الاتصال… أعد المحاولة بعد قليل.'},
-  en:{sub:'Genie of the lamp · online',ph:'Ask for anything…',hello:"Choubik lobbik, the world is in your hands! I'm Farhoum, Alami's genie. I explain the whole app and do things for you: prayers, weather, restaurants, posting, writing to a friend, inviting, changing language… Ask for anything!",
-    chips:['❓ What is Alami?','🕌 Prayer','🌦️ Weather','🍽️ I\'m hungry','➕ Invite a friend','✍️ Post','🌐 Change language','📖 Quran','📻 Radio','😄 A joke'],
-    dunno:"I didn't understand 😅 Try \"weather\", \"prayer\", \"pizza\", \"Quran\", \"radio\"… or say \"help\".",
+  en:{sub:'Genie of the lamp · online',ph:'Ask for anything…',hello:"Choubik lobbik, the world is in your hands! I'm Farhoum, Alami's genie. I explain the whole app and do things for you: prayers, weather, restaurants, posting, writing to a friend, inviting, changing language… And I answer all your questions, about Alami and about the whole world. Ask for anything!",
+    chips:['❓ What is Alami?','🕌 Prayer','🌦️ Weather','🍽️ I\'m hungry','➕ Invite a friend','✍️ Post','🌐 Change language','📖 Quran','📻 Radio','🗂️ All topics','🌍 Who was Ibn Khaldun?','😄 A joke'],
+    dunno:"I couldn't find an answer to that 😅 Try rephrasing, or try \"weather\", \"prayer\", \"Quran\", \"all topics\"… or say \"help\".",
     think:'Farhoum is thinking…',aiErr:'My lamp has a connection problem… try again in a moment.'}};
 function U(){return UI[L3()]}
 
@@ -1211,7 +1211,7 @@ function apps(n){var A={pharma:['Saydaliati','https://saydaliati.kieda.online/']
 
 var pend=null;
 /* ---------- Farhoum guide d'Alami + actions faites à ta place ---------- */
-var HOW=['comment','ماذا','اين','لماذا','هل يمكن','اشرح','ما معنى','comme ca marche','ca marche','c est quoi','cest quoi','qu est ce','explique','a quoi sert','sert a','je fais comment','on fait comment','je peux','possible de','ou est','ou se trouve','ou trouver','kifech','kifeh','chnowa','chnoua','how','what is','where','كيفاش','كيف','شنوه','شنيه','وين','علاش','فسرلي','اشرحلي','نجم','نجّم','ما هو','ما هي'];
+var HOW=['شكون','chkoun','qui a','who made','who created','من صنع','من صمم','comment','ماذا','اين','لماذا','هل يمكن','اشرح','ما معنى','comme ca marche','ca marche','c est quoi','cest quoi','qu est ce','explique','a quoi sert','sert a','je fais comment','on fait comment','je peux','possible de','ou est','ou se trouve','ou trouver','kifech','kifeh','chnowa','chnoua','how','what is','where','كيفاش','كيف','شنوه','شنيه','وين','علاش','فسرلي','اشرحلي','نجم','نجّم','ما هو','ما هي'];
 function member(){var c=$('comp');return !!(c&&!c.hidden)}
 function vis(id){var e=$(id);return !!(e&&!e.hidden&&e.offsetParent!==null)}
 function friends(){return[].slice.call(document.querySelectorAll('#frRow .fr-names a.fr')).map(function(a){return{n:a.getAttribute('title')||a.textContent.trim(),href:a.getAttribute('href')}})}
@@ -1317,11 +1317,68 @@ var GUIDE=[
      'أنا فرحوم، جنّي عالمي: اسألني فأشرح لك التطبيق، وأعطيك أوقات الصلاة والطقس، وأنجز أمورًا نيابةً عنك: النشر، مراسلة صديق، فتح موضوع، تغيير اللغة، تثبيت التطبيق… اضغط 🎤 لتحدّثني، و🔊 لإيقاف صوتي.',
      "I, Farhoum, am Alami's genie: ask me anything, I explain the app, give prayer times and weather, and do things for you: post, write to a friend, open a topic, change language, install the app… Tap 🎤 to talk to me, 🔊 to mute my voice."]}
 ];
+/* ---------- toutes les rubriques d'Alami (ce que Farhoum sait de chacune) ---------- */
+var RUBS=[
+ {id:'une',k:['actualites','actualite','les infos','les nouvelles','fil d info','اخبار','الاخبار','akhbar','headlines'],d:["La rubrique Actualités rassemble les infos du monde entier, venues de nombreux journaux et chaînes, en articles et en vidéos. Tu peux chercher un mot avec « Rechercher dans le fil ».","قسم الأخبار يجمع أخبار العالم كله من صحف وقنوات كثيرة، مقالات وفيديوهات. ويمكنك البحث عن كلمة بخانة «ابحث في الأخبار».","The News topic gathers news from all over the world, from many papers and channels, as articles and videos. Use \"Search the feed\" to find a word."]},
+ {id:'prem',k:['premiere mondiale','world premiere','العرض العالمي','عرض عالمي','premiere'],d:["« 🌍 Première mondiale » montre la vidéo de lancement, présentée par farhoum.kieda.online et signée Lord Sidhom I (le concepteur) et Hamdi BSG (le testeur).","«🌍 العرض العالمي الأول» يعرض فيديو الإطلاق، من farhoum.kieda.online، بتوقيع Lord Sidhom I (المصمّم) وHamdi BSG (المختبِر).","\"🌍 World premiere\" shows the launch video, presented by farhoum.kieda.online and signed Lord Sidhom I (the conceptor) and Hamdi BSG (the tester)."]},
+ {id:'eco',k:['economie','bourse','finance','marches','economy','stock market','اقتصاد','الاقتصاد','البورصه'],d:["La rubrique Économie & Bourse donne les nouvelles de l'économie, des entreprises et des marchés.","قسم الاقتصاد والبورصة يقدّم أخبار الاقتصاد والشركات والأسواق.","The Economy & Stock market topic brings news on the economy, companies and markets."]},
+ {id:'sport',k:['sport','football','foot','championnat','classement','resultats','matchs','رياضه','الرياضه','كوره','بطوله','الترتيب'],d:["La rubrique Sport donne les dernières nouvelles, et fait défiler les championnats : derniers résultats, classements, puis les grands matchs de la semaine avec les chaînes qui les diffusent.","قسم الرياضة فيه آخر الأخبار، والبطولات تمرّ أمامك: آخر النتائج والترتيب، ثم أهمّ مباريات الأسبوع والقنوات التي تنقلها.","The Sport topic has the latest news and scrolls through the leagues: latest results, tables, then the week's big matches and the channels showing them."]},
+ {id:'golf',k:['golf','قولف','غولف'],d:["La rubrique Golf suit les tournois et les nouvelles du golf.","قسم الغولف يتابع البطولات وأخبار الغولف.","The Golf topic follows tournaments and golf news."]},
+ {id:'sci',k:['science','sciences','scientifique','علوم','العلوم','علم'],d:["La rubrique Science rassemble les découvertes et les actualités scientifiques.","قسم العلوم يجمع الاكتشافات والأخبار العلمية.","The Science topic gathers discoveries and science news."]},
+ {id:'tech',k:['tech','technologie','high tech','informatique','technology','تكنولوجيا','التكنولوجيا','تقنيه'],d:["La rubrique Tech suit la technologie : téléphones, informatique, intelligence artificielle…","قسم التكنولوجيا يتابع الهواتف والإعلامية والذكاء الاصطناعي…","The Tech topic follows technology: phones, computing, AI…"]},
+ {id:'auto',k:['auto moto','auto','moto','voiture','voitures','cars','سيارات','سياره','دراجات ناريه','كراهب','كرهبه'],d:["La rubrique Auto & Moto parle de voitures, de motos et de courses.","قسم السيارات والدراجات يتحدّث عن السيارات والدراجات النارية والسباقات.","The Cars & Bikes topic covers cars, motorbikes and racing."]},
+ {id:'boat',k:['bateau','bateaux','voile','nautisme','boat','boats','مراكب','قوارب','سفن','بحريه'],d:["La rubrique Bateau parle de voile, de navigation et du monde de la mer.","قسم المراكب يتحدّث عن الإبحار والملاحة وعالم البحر.","The Boats topic covers sailing, navigation and the sea."]},
+ {id:'travel',k:['voyage','voyages','tourisme','travel','سفر','السفر','سياحه'],d:["La rubrique Voyage propose des idées de destinations et l'actualité du tourisme.","قسم السفر يقترح وجهات وأخبار السياحة.","The Travel topic offers destination ideas and tourism news."]},
+ {id:'hist',k:['rubrique histoire','histoire','history','تاريخ','التاريخ'],d:["La rubrique Histoire raconte le passé : grands événements, civilisations, découvertes.","قسم التاريخ يروي الماضي: الأحداث الكبرى والحضارات والاكتشافات.","The History topic tells the past: big events, civilisations, discoveries."]},
+ {id:'cult',k:['culture','arts','art','expositions','ثقافه','الثقافه','فنون'],d:["La rubrique Culture & Arts suit les expositions, les livres, le théâtre et les artistes.","قسم الثقافة والفنون يتابع المعارض والكتب والمسرح والفنانين.","The Culture & Arts topic follows exhibitions, books, theatre and artists."]},
+ {id:'cine',k:['cinema','films','film','series','cinéma','movies','سينما','السينما','افلام','فيلم'],d:["La rubrique 🎬 Cinéma donne les nouvelles des films, des séries et des sorties.","قسم 🎬 السينما فيه أخبار الأفلام والمسلسلات والإصدارات الجديدة.","The 🎬 Cinema topic brings news of films, series and releases."]},
+ {id:'docs',k:['documentaires','documentaire','docs','documentary','documentaries','وثائقي','وثائقيات','الوثائقيات'],d:["La rubrique Documentaires propose des films documentaires choisis selon ta langue.","قسم الوثائقيات يقدّم أفلامًا وثائقية مختارة حسب لغتك.","The Documentaries topic offers documentaries chosen for your language."]},
+ {id:'wow',k:['incroyable mais vrai','incroyable','histoires vraies','unbelievable','true stories','لا يصدق','غريب لكنه حقيقي','قصص حقيقيه'],d:["« Incroyable mais vrai » raconte des histoires vraies qu'on a du mal à croire : l'infirmière qui a survécu au Titanic et à ses deux navires jumeaux, la jeune fille tombée du ciel dans la jungle du Pérou…","«لا يُصدَّق لكنه حقيقي» يروي قصصًا حقيقية يصعب تصديقها: الممرّضة التي نجت من التايتانيك وأختيه، والفتاة التي سقطت من السماء في غابة البيرو…","\"Unbelievable but true\" tells true stories that are hard to believe: the nurse who survived the Titanic and both its sister ships, the girl who fell from the sky into the Peruvian jungle…"]},
+ {id:'antan',k:['photos d antan','photos anciennes','vieilles photos','anciennes photos','old photos','صور قديمه','صور زمان','صور الماضي'],d:["« 📷 Photos d'antan » montre de vraies photos anciennes du monde entier, avec leur légende d'époque.","«📷 صور زمان» تعرض صورًا قديمة حقيقية من العالم كله، مع تعليقها الأصلي.","\"📷 Photos of yesteryear\" shows real old photos from all over the world, with their period captions."]},
+ {id:'contes',k:['le conteur','conteur','contes','veillee','storyteller','الحكواتي','حكواتي','حكايات','خرافات'],d:["« 🎙️ Le conteur » : installe-toi, la veillée commence ! Des contes de Bretagne, de Gascogne, d'Angleterre et d'ailleurs, lus à voix haute. Dis-moi « raconte une histoire » et je lance le conteur.","«🎙️ الحكواتي»: استرخِ، السهرة بدأت! حكايات من بلدان كثيرة تُروى بصوت عالٍ. قل لي «احكيلي حكاية» وأشغّل الحكواتي.","\"🎙️ The storyteller\": sit back, the evening begins! Tales from Brittany, Gascony, England and elsewhere, read aloud. Say \"tell me a story\" and I'll start it."]},
+ {id:'health',k:['sante','medecine','health','صحه','الصحه'],d:["La rubrique Santé donne des nouvelles et des conseils sur la santé et le bien-être.","قسم الصحة فيه أخبار ونصائح عن الصحة والعافية.","The Health topic has news and tips on health and well-being."]},
+ {id:'radio',k:['radio','radios','fm','راديو','اذاعه','اذاعات'],d:["La rubrique Radio te fait écouter des radios en direct du monde entier, avec un raccourci pour les radios tunisiennes. Choisis une station et elle joue tout de suite.","قسم الراديو يتيح لك الاستماع إلى إذاعات مباشرة من العالم كله، مع اختصار للإذاعات التونسية. اختر محطة فتبدأ فورًا.","The Radio topic plays live radio stations from all over the world, with a shortcut for Tunisian stations. Pick one and it starts right away."]},
+ {id:'music',k:['legendes de l art','legendes','musique','chanteur','chanteuse','artistes','music','legends','موسيقى','اساطير الفن','مطرب','مطربه','فنانين'],d:["« 🎵 Légendes de l'art » : des radios dédiées aux grands artistes, rangées en rubriques — Monde arabe (Oum Kalthoum, Fairuz, Amr Diab…), International (Bob Marley, Michael Jackson, Elvis…), Chanson française et Classique. Choisis un artiste, sa radio démarre.","«🎵 أساطير الفن»: إذاعات مخصّصة لكبار الفنانين، في أقسام: العالم العربي (أم كلثوم، فيروز، عمرو دياب…)، العالمي (بوب مارلي، مايكل جاكسون، إلفيس…)، الأغنية الفرنسية والكلاسيكية. اختر فنانًا فتبدأ إذاعته.","\"🎵 Legends of art\": radios devoted to great artists, in sections — Arab world (Oum Kalthoum, Fairuz, Amr Diab…), International (Bob Marley, Michael Jackson, Elvis…), French song and Classical. Pick an artist and their radio starts."]},
+ {id:'tv',k:['tele','television','chaines','tv','تلفزه','تلفاز','قنوات','تلفزيون'],d:["La rubrique Télé montre des chaînes en direct. Elles jouent toutes sans le son : touche 🔇 pour écouter une chaîne, ⛶ pour l'agrandir.","قسم التلفاز يعرض قنوات مباشرة. كلّها تعمل بدون صوت: اضغط 🔇 لسماع قناة، و⛶ لتكبيرها.","The TV topic shows live channels. They all play muted: tap 🔇 to hear one, ⛶ to enlarge it."]},
+ {id:'coran',k:['coran','quran','hizb','hafs','qalun','tafsir','boukhari','bukhari','hadith','قران','القران','حزب','حفص','قالون','تفسير','البخاري','حديث'],d:["La rubrique Coran contient le Coran en 60 hizb avec le hizb du jour, en lecture Hafs ’an Assim ou Qalun ’an Nafi’ (Tunisie / Maghreb), avec le tafsir. Il y a aussi Sahih al-Boukhari en entier (97 livres) et un hadith du jour.","قسم القرآن فيه القرآن الكريم في 60 حزبًا مع حزب اليوم، برواية حفص عن عاصم أو قالون عن نافع (تونس والمغرب العربي)، مع التفسير. وفيه أيضًا صحيح البخاري كاملًا (97 كتابًا) وحديث اليوم.","The Quran topic has the Quran in 60 hizb with today's hizb, in the Hafs ’an Asim or Qalun ’an Nafi’ reading (Tunisia / Maghreb), with tafsir. There is also the full Sahih al-Bukhari (97 books) and a hadith of the day."]},
+ {id:'faim',k:['restaurants','restaurant','fast food','resto','مطاعم','مطعم'],d:["La rubrique 🍽️ Restaurants trouve les restaurants autour de toi. Dis-moi un plat (pizza, makloub, sandwich…) et je le cherche, du moins cher au plus cher.","قسم 🍽️ المطاعم يجد المطاعم القريبة منك. قل لي طبقًا (بيتزا، مقلوب، ساندويتش…) وأبحث عنه من الأرخص إلى الأغلى.","The 🍽️ Restaurants topic finds restaurants near you. Tell me a dish (pizza, makloub, sandwich…) and I'll search it, cheapest first."]},
+ {id:'serv',k:['services proches','services','pres de chez moi','nearby services','الخدمات القريبه','خدمات'],d:["« 📍 Services proches » montre ce qu'il y a autour de toi : pharmacies, stations-service, coiffeurs et autres services utiles.","«📍 الخدمات القريبة» تعرض ما حولك: صيدليات، محطات وقود، حلاقون وخدمات مفيدة أخرى.","\"📍 Nearby services\" shows what's around you: pharmacies, fuel stations, hairdressers and other useful services."]},
+ {id:'apps',k:['mes applications','applications','applis','famille d applications','my apps','apps','تطبيقاتي','التطبيقات'],d:["« Mes applications » regroupe la famille Alami : Farhoum (le génie : météo, menus, annonces), Salati (prière, qibla, Coran, hadith, mosquées), Quitari (alerte train, aussi en Suisse, France, Amsterdam, Istanbul et Dubaï), Saydaliati (pharmacies), Mahattati (stations-service), Salouni (coiffeurs et salons de beauté) et Idhaati (radio 24h/24).","«تطبيقاتي» تجمع عائلة عالمي: فرحوم (الجنّي: الطقس، قوائم المطاعم، الإعلانات)، صلاتي (الصلاة، القبلة، القرآن، الحديث، المساجد)، قطاري (منبّه القطار، وأيضًا في سويسرا وفرنسا وأمستردام وإسطنبول ودبي)، صيدليتي (الصيدليات)، محطتي (محطات الوقود)، صالوني (الحلاقون وصالونات التجميل) وإذاعتي (راديو 24/24).","\"My apps\" gathers the Alami family: Farhoum (the genie: weather, menus, ads), Salati (prayer, qibla, Quran, hadith, mosques), Quitari (train alarm, also in Switzerland, France, Amsterdam, Istanbul and Dubai), Saydaliati (pharmacies), Mahattati (fuel stations), Salouni (hairdressers and beauty salons) and Idhaati (24/7 radio)."]},
+ {id:'acts',k:['mes activites','activites','passages radio','interview','interviews','my activities','نشاطاتي','النشاطات','حوار','لقاء اذاعي'],d:["« Mes activités » montre les passages à la radio où l'on parle des applis : Radio Med Tunisie (avec Abdelkarim Sidhom, le créateur de Quitari et Farhoum) et RTCI (« Quitari et Farhoum : deux applications tunisiennes au service de la sécurité et de l'autonomie »).","«نشاطاتي» تعرض المرور في الإذاعة للحديث عن التطبيقات: راديو المتوسط تونس (مع عبد الكريم سيدهم، صاحب قطاري وفرحوم) وRTCI.","\"My activities\" shows radio appearances about the apps: Radio Med Tunisie (with Abdelkarim Sidhom, creator of Quitari and Farhoum) and RTCI (\"Quitari and Farhoum: two Tunisian apps for safety and independence\")."]},
+ {id:'ciel',k:['la terre dans l espace','terre dans l espace','planetes','systeme solaire','earth in space','solar system','planets','الارض في الفضاء','الكواكب','المجموعه الشمسيه'],d:["« 🪐 La Terre dans l'espace » montre où sont la Terre, la Lune et les planètes autour du Soleil en ce moment, calculé en direct, vu de dessus depuis le nord (les distances sont resserrées pour que tout tienne à l'écran).","«🪐 الأرض في الفضاء» تبيّن مواقع الأرض والقمر والكواكب حول الشمس في هذه اللحظة، محسوبة مباشرة، من الأعلى من جهة الشمال (المسافات مقرّبة ليظهر كل شيء).","\"🪐 Earth in space\" shows where the Earth, the Moon and the planets are around the Sun right now, worked out live, seen from above from the north (distances are squeezed to fit the screen)."]}
+];
+function rubName(id){var b=document.querySelector('#cats [data-c="'+id+'"]');return b?b.textContent.trim():id}
+function rubOf(t){var best=null,sc=0;RUBS.forEach(function(r){var s=0;r.k.forEach(function(w){if(has(t,[w]))s+=norm(w).length});if(s>sc){sc=s;best=r}});return best}
+RUBS.forEach(function(r){GUIDE.push({k:r.k,t:r.d,rub:1,do:'cat:'+r.id,b:['👉 Ouvrir la rubrique','👉 افتح القسم','👉 Open the topic']})});
+/* les autres choses à savoir sur Alami */
+GUIDE.push(
+ {k:['createur','createurs','fondateur','qui a cree','qui a fait','qui a developpe','developpeur','concepteur','sidhom','abdelkarim','lord sidhom','hamdi','testeur','creator','founder','who made','who created','developer','مؤسس','صاحب التطبيق','صاحب التطبيقه','من صنع','من صمم','من طور','مطور','سيدهم','عبد الكريم','شكون عمل','شكون صنع','شكون عمل التطبيق'],
+  t:["Alami et sa famille d'applis (Farhoum, Quitari, Salati…) viennent de kieda.online. Le concepteur est Abdelkarim Sidhom, alias « Lord Sidhom I, the conceptor », et Hamdi BSG est « the tester ». Abdelkarim a présenté Quitari et Farhoum sur Radio Med Tunisie et sur RTCI : les vidéos sont dans « Mes activités ».",
+     'عالمي وعائلة تطبيقاته (فرحوم، قطاري، صلاتي…) من kieda.online. المصمّم هو عبد الكريم سيدهم، الملقّب «Lord Sidhom I, the conceptor»، وHamdi BSG هو «the tester». قدّم عبد الكريم قطاري وفرحوم على راديو المتوسط تونس وعلى RTCI: الفيديوهات في «نشاطاتي».',
+     "Alami and its family of apps (Farhoum, Quitari, Salati…) come from kieda.online. The conceptor is Abdelkarim Sidhom, aka \"Lord Sidhom I, the conceptor\", and Hamdi BSG is \"the tester\". Abdelkarim presented Quitari and Farhoum on Radio Med Tunisie and RTCI: the videos are in \"My activities\"."],do:'cat:acts',b:['📻 Voir les passages radio','📻 شاهد اللقاءات','📻 See the radio shows']},
+ {k:['salati','صلاتي'],t:["Salati est l'appli de prière de la famille Alami : horaires de prière, qibla, Coran, hadith du jour et mosquées historiques.","صلاتي هو تطبيق الصلاة في عائلة عالمي: أوقات الصلاة، القبلة، القرآن، حديث اليوم والمساجد التاريخية.","Salati is the Alami family's prayer app: prayer times, qibla, Quran, hadith of the day and historic mosques."],do:'url:https://salati.kieda.online/',b:['🕌 Ouvrir Salati','🕌 افتح صلاتي','🕌 Open Salati']},
+ {k:['saydaliati','صيدليتي'],t:["Saydaliati trouve les pharmacies les plus proches de toi, avec les horaires de prière et les numéros d'urgence.","صيدليتي يجد لك أقرب الصيدليات، مع أوقات الصلاة وأرقام الطوارئ.","Saydaliati finds the pharmacies nearest to you, with prayer times and emergency numbers."],do:'url:https://saydaliati.kieda.online/',b:['💊 Ouvrir Saydaliati','💊 افتح صيدليتي','💊 Open Saydaliati']},
+ {k:['mahattati','محطتي'],t:["Mahattati trouve les stations-service les plus proches de toi, avec les horaires de prière et les numéros d'urgence.","محطتي يجد لك أقرب محطات الوقود، مع أوقات الصلاة وأرقام الطوارئ.","Mahattati finds the fuel stations nearest to you, with prayer times and emergency numbers."],do:'url:https://mahattati.kieda.online/',b:['⛽ Ouvrir Mahattati','⛽ افتح محطتي','⛽ Open Mahattati']},
+ {k:['salouni','hallaqui','صالوني'],t:["Salouni trouve les coiffeurs et salons de beauté les plus proches de toi, avec les horaires de prière et l'itinéraire.","صالوني يجد لك أقرب الحلاقين وصالونات التجميل، مع أوقات الصلاة والطريق.","Salouni finds the hairdressers and beauty salons nearest to you, with prayer times and directions."],do:'url:https://hallaqui.kieda.online/',b:['💈 Ouvrir Salouni','💈 افتح صالوني','💈 Open Salouni']},
+ {k:['idhaati','اذاعتي'],t:["Idhaati est la radio de la famille Alami, en direct 24h/24 : musique, clips et créations.","إذاعتي هي راديو عائلة عالمي، مباشر 24/24: موسيقى، كليبات وإبداعات.","Idhaati is the Alami family radio, live 24/7: music, clips and creations."],do:'url:https://idhaati.kieda.online/',b:['📻 Ouvrir Idhaati','📻 افتح إذاعتي','📻 Open Idhaati']},
+ {k:['quitari suisse','quitari france','quitari amsterdam','quitari istanbul','quitari dubai','train suisse','sncf','cff','metro dubai','metro amsterdam','metro istanbul'],t:["Quitari existe aussi en versions locales : Suisse (trains CFF en direct), France (trains SNCF et passages à niveau), Amsterdam (métro, tram, bus, vols de Schiphol), Istanbul (métro, Marmaray, tram, funiculaire, Metrobüs) et Dubaï (métro rouge et vert, tram). Elles sont toutes dans « Mes applications ».","لقطاري نسخ محلية أيضًا: سويسرا (قطارات CFF مباشرة)، فرنسا (قطارات SNCF والممرات)، أمستردام (مترو، ترام، حافلات، رحلات سخيبول)، إسطنبول (مترو، مرمراي، ترام، تلفريك، ميتروبوس) ودبي (المترو الأحمر والأخضر والترام). كلّها في «تطبيقاتي».","Quitari also has local versions: Switzerland (live CFF trains), France (SNCF trains and level crossings), Amsterdam (metro, tram, bus, Schiphol flights), Istanbul (metro, Marmaray, tram, funicular, Metrobüs) and Dubai (red and green metro, tram). They're all in \"My apps\"."],do:'cat:apps',b:['📱 Mes applications','📱 تطبيقاتي','📱 My apps']},
+ {k:['adage','proverbe du jour','citation du jour','proverb of the day','حكمه اليوم','مثل اليوم'],t:["Chaque jour, Alami affiche un adage (un proverbe ou un conseil) dans ta langue. Dis-moi « un proverbe » et je te le lis.","كل يوم يعرض عالمي حكمة (مثلًا أو نصيحة) بلغتك. قل لي «حكمة» وأقرأها لك.","Every day Alami shows an adage (a proverb or piece of advice) in your language. Say \"a proverb\" and I'll read it to you."]},
+ {k:['horloge','date hegire','hegire','calendrier hegirien','clock','hijri','التاريخ الهجري','الهجري','الساعه في الاعلى'],t:["L'horloge en haut donne l'heure en direct, et les horaires de prière affichent aussi la date de l'hégire. Demande-moi « quelle heure est-il ? » ou « quel jour on est ? ».","الساعة في الأعلى تعطي الوقت مباشرة، وأوقات الصلاة تعرض التاريخ الهجري أيضًا. اسألني «كم الساعة؟» أو «ما اليوم؟».","The clock at the top shows the live time, and the prayer times also show the Hijri date. Ask me \"what time is it?\" or \"what day is it?\"."]}
+);
+function runDo(d,R){
+  if(d.indexOf('cat:')===0){var id=d.slice(4);return openCat(id)?{t:R('Voilà « '+rubName(id)+' » ! 👆','تفضّل «'+rubName(id)+'»! 👆','Here is "'+rubName(id)+'"! 👆')}:{t:R('Cette rubrique n\'est pas disponible pour l\'instant.','هذا القسم غير متوفّر حاليًا.','This topic isn\'t available right now.')}}
+  if(d.indexOf('url:')===0){var u=d.slice(4);try{window.open(u,'_blank','noopener')}catch(e){}return{t:R('Je l\'ouvre dans un nouvel onglet. ↗','أفتحه في نافذة جديدة. ↗','Opening it in a new tab. ↗'),link:{url:u,label:'↗ '+u.replace(/^https:\/\/|\/$/g,'')}}}
+  return DO[d]?DO[d](R):null}
+/* artistes de « Légendes de l'art » (pour proposer d'écouter) */
+function artists(){try{return window.AlamiArt?window.AlamiArt.reduce(function(a,g){return a.concat(g.a.map(function(x){return{n:x.n,ar:x.ar,g:g.g}}))},[]):[]}catch(e){return[]}}
+function artistOf(t){var A=artists();for(var i=0;i<A.length;i++){if(has(t,[A[i].n])||(A[i].ar&&has(t,[A[i].ar])))return A[i]}return null}
+function playArtist(a){openCat('music');var n=0;(function w(){var c=document.querySelector('#musicView .mu-a[data-a="'+a.n.replace(/"/g,'\\"')+'"]');if(c){c.click();return}
+  var s=document.querySelector('#musicView .mu-sec[data-g="'+a.g.replace(/"/g,'\\"')+'"]');if(s&&!s.dataset.fhDone){s.dataset.fhDone=1;s.click()}if(++n<30)setTimeout(w,200)})()}
 function guide(t,l,R,strong){var best=null,score=0;
-  GUIDE.forEach(function(g){var s=0;g.k.forEach(function(w){if(has(t,[w]))s+=w.length>6?2:1});if(s>score){score=s;best=g}});
+  GUIDE.forEach(function(g){var s=0;g.k.forEach(function(w){if(has(t,[w]))s+=w.length>6?2:1});if(s&&g.rub&&has(t,['rubrique','section','قسم','topic','category']))s+=2;if(s>score){score=s;best=g}});
   if(!best||(!strong&&score<2))return null;
   var i=l==='ar'?1:l==='en'?2:0,r={t:best.t[i]};
-  if(best.do)r.btns=[{label:best.b[i],fn:function(){var x=DO[best.do](R);return x}}];
+  if(best.do)r.btns=[{label:best.b[i],fn:function(){return runDo(best.do,R)}}];
   return r}
 
 /* phrases d'action (« publie : … », « écris à Sami », « change la langue »…) */
@@ -1336,11 +1393,19 @@ function actions(raw,t,l,R){var m;
   if(has(t,['active les notifications','activer les notifications','turn on notifications','فعل الاشعارات','تفعيل الاشعارات']))return DO.notif(R);
   if(has(t,['mon parcours','mon profil','mes souvenirs','my profile','my journey','مساري','البروفيل متاعي','ذكرياتي','ملفي']))return DO.profile(R);
   if(has(t,['ouvre la messagerie','ouvrir la messagerie','open messages','حل الرسائل','افتح الرسائل']))return DO.msgr(R);
-  if(has(t,['raconte','raconte moi','une histoire','un conte','tell me a story','احكيلي','حكايه','خرافه','احك لي','قصه']))return DO.tale(R);
+  if(has(t,['raconte','raconte moi','une histoire','un conte','tell me a story','احكيلي','حكايه','خرافه','احك لي','قصه'])&&!has(t,K.joke))return DO.tale(R);
   if(has(t,['en haut','remonte','tout en haut','scroll up','back to top','الفوق','اطلع الفوق','الى الاعلى']))return DO.top(R);
   if(has(t,['ma connexion','vitesse internet','my connection','الاتصال متاعي','اتصالي']))return DO.net(R);
   if(has(t,['mes applications','autres applications','vos applications','my apps','تطبيقاتي','التطبيقات']))return DO.apps(R);
   if(has(t,['tais toi','silence','chut','stop la voix','be quiet','اسكت','سكت','اصمت']))return{t:R('D\'accord, je me tais. 🤐 (Touche 🔊 pour me rendre la voix.)','حسنًا، سأصمت. 🤐 (اضغط 🔊 لأعود إلى الكلام.)','OK, I\'ll be quiet. 🤐 (Tap 🔊 to give me my voice back.)'),after:function(){if(voiceOn)$('fcVoice').click()}};
+  if(has(t,['les rubriques','liste des rubriques','toutes les rubriques','quelles rubriques','quelles sont les rubriques','all topics','list of topics','which topics','الاقسام','كل الاقسام','المواضيع']))
+    {var nm=[].map.call(document.querySelectorAll('#cats [data-c]'),function(b){return b.textContent.trim()});
+     return{t:R('Les rubriques d\'Alami : ','أقسام عالمي: ','Alami\'s topics: ')+nm.join(' · ')+R('\nDis « ouvre » + un nom, ou demande-moi ce qu\'il y a dedans.','\nقل «افتح» + اسم القسم، أو اسألني عمّا فيه.','\nSay "open" + a name, or ask me what\'s inside.')}}
+  var mp=raw.match(/^\s*(?:joue|jouer|[ée]coute|[ée]couter|mets|lance|play|listen\s+to|شغل|شغّل|شغللي|سمعني|حطلي)\s+(.+)$/i),ar0=mp&&artistOf(norm(mp[1]));
+  if(ar0){playArtist(ar0);return{t:R('Choubik lobbik ! La radio de '+ar0.n+' démarre. 🎵','شبّيك لبّيك! تبدأ إذاعة '+(ar0.ar||ar0.n)+'. 🎵','Choubik lobbik! '+ar0.n+'\'s radio is starting. 🎵')}}
+  var mo=raw.match(/^\s*(?:ouvre[- ]moi|ouvre|ouvrir|montre[- ]moi|montre|affiche|va\s+(?:à|a|dans|sur)|mets|open|show(?:\s+me)?|go\s+to|افتحلي|افتح|اعرض|حللي|حلّ|حل|وريني|ورّيني)\s+(.+)$/i),
+      tg=mo?norm(mo[1]):t,rr=rubOf(tg);
+  if(rr&&(mo||rr.k.some(function(w){return norm(w)===t})||norm(rubName(rr.id))===t))return runDo('cat:'+rr.id,R);
   return null}
 
 function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'?ar:l==='en'?en:fr};
@@ -1354,7 +1419,7 @@ function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'
   if(has(t,K.how))return{t:R('Très bien, al hamdoulillah ! Sorti de ma lampe, en pleine forme. Et toi, comment vas-tu ?','بخير والحمد لله! خرجتُ من المصباح وأنا في كامل نشاطي. وأنت، كيف حالك؟','Very well, al hamdoulillah! Out of my lamp and full of energy. And you?')};
   if(has(t,K.thanks))return{t:R('Avec plaisir ! Choubik lobbik, je suis là quand tu veux. 🧞','لا شكر على واجب! شبّيك لبّيك، أنا هنا متى شئت. 🧞','You\'re welcome! Choubik lobbik, I\'m here whenever you want. 🧞')};
   if(has(t,K.bye))return{t:R('Au revoir ! Frotte la lampe quand tu veux, je reviens. 👋','مع السلامة! افرك المصباح متى شئت وسأعود. 👋','Goodbye! Rub the lamp whenever you like, I\'ll be back. 👋'),after:function(){setTimeout(close,1500)}};
-  if(has(t,K.help))return{t:R('Je peux :\n🕌 te donner l\'heure des prières\n🌦️ la météo d\'aujourd\'hui et de la semaine\n🍽️ trouver un plat ou un restaurant (dis « pizza », « sandwich »…)\n📖 ouvrir le Coran, 📻 la radio, 📺 la télé, 🎵 la musique\n💊 pharmacie, ⛽ station, 💈 coiffeur, 🚆 train\n💬 ouvrir la messagerie, écrire à un ami (« écris à Sami »)\n✍️ publier pour toi (« publie : … »), inviter un ami, changer la langue, installer l\'appli\n❓ t\'expliquer tout Alami (« comment ajouter un ami ? »)\n😄 te raconter une blague','أستطيع:\n🕌 إخبارك بأوقات الصلاة\n🌦️ طقس اليوم والأسبوع كله\n🍽️ إيجاد طبق أو مطعم (قل «بيتزا»، «ساندويتش»…)\n📖 فتح القرآن، 📻 الراديو، 📺 التلفاز، 🎵 الموسيقى\n💊 صيدلية، ⛽ محطة وقود، 💈 حلاق، 🚆 القطار\n💬 فتح الرسائل ومراسلة صديق («اكتب إلى سامي»)\n✍️ النشر نيابةً عنك («انشر: …»)، دعوة صديق، تغيير اللغة، تثبيت التطبيق\n❓ شرح عالمي كله («كيف أضيف صديقًا؟»)\n😄 إخبارك بنكتة','I can:\n🕌 give you prayer times\n🌦️ today\'s and the week\'s weather\n🍽️ find a dish or restaurant (say "pizza", "sandwich"…)\n📖 open the Quran, 📻 radio, 📺 TV, 🎵 music\n💊 pharmacy, ⛽ fuel station, 💈 hairdresser, 🚆 train\n💬 open messages, write to a friend ("write to Sami")\n✍️ post for you ("post: …"), invite a friend, change language, install the app\n❓ explain all of Alami ("how do I add a friend?")\n😄 tell you a joke')};
+  if(has(t,K.help))return{t:R('Je peux :\n🕌 te donner l\'heure des prières\n🌦️ la météo d\'aujourd\'hui et de la semaine\n🍽️ trouver un plat ou un restaurant (dis « pizza », « sandwich »…)\n📖 ouvrir le Coran, 📻 la radio, 📺 la télé, 🎵 la musique\n💊 pharmacie, ⛽ station, 💈 coiffeur, 🚆 train\n💬 ouvrir la messagerie, écrire à un ami (« écris à Sami »)\n✍️ publier pour toi (« publie : … »), inviter un ami, changer la langue, installer l\'appli\n❓ t\'expliquer tout Alami et chaque rubrique (« c\'est quoi Photos d\'antan ? »)\n🌍 répondre à tes questions sur tout : histoire, science, pays, personnalités (« qui était Ibn Khaldoun ? »)\n🎵 lancer un artiste (« écoute Fairuz »)\n😄 te raconter une blague','أستطيع:\n🕌 إخبارك بأوقات الصلاة\n🌦️ طقس اليوم والأسبوع كله\n🍽️ إيجاد طبق أو مطعم (قل «بيتزا»، «ساندويتش»…)\n📖 فتح القرآن، 📻 الراديو، 📺 التلفاز، 🎵 الموسيقى\n💊 صيدلية، ⛽ محطة وقود، 💈 حلاق، 🚆 القطار\n💬 فتح الرسائل ومراسلة صديق («اكتب إلى سامي»)\n✍️ النشر نيابةً عنك («انشر: …»)، دعوة صديق، تغيير اللغة، تثبيت التطبيق\n❓ شرح عالمي كله وكل قسم فيه («كيف أضيف صديقًا؟»)\n🌍 الإجابة عن أسئلتك في كل شيء: التاريخ، العلوم، البلدان، الشخصيات («من هو ابن خلدون؟»)\n🎵 تشغيل فنان («شغّل فيروز»)\n😄 إخبارك بنكتة','I can:\n🕌 give you prayer times\n🌦️ today\'s and the week\'s weather\n🍽️ find a dish or restaurant (say "pizza", "sandwich"…)\n📖 open the Quran, 📻 radio, 📺 TV, 🎵 music\n💊 pharmacy, ⛽ fuel station, 💈 hairdresser, 🚆 train\n💬 open messages, write to a friend ("write to Sami")\n✍️ post for you ("post: …"), invite a friend, change language, install the app\n❓ explain all of Alami and every topic ("how do I add a friend?")\n🌍 answer your questions on anything: history, science, countries, famous people ("who was Ibn Khaldun?")\n🎵 play an artist ("play Fairuz")\n😄 tell you a joke')};
   if(has(t,K.prayer)){var P=prayers(),AN=['الفجر','الظهر','العصر','المغرب','العشاء'],EN=['Fajr','Dhuhr','Asr','Maghrib','Isha'],mis=L3()!==lg();
     if(mis)P.forEach(function(p,i){p.n=(l==='ar'?AN:EN)[i]||p.n;p.w=''});show('salat');if(!P.length)return{t:R('Les horaires de prière ne sont pas encore prêts, regarde en haut de la page.','أوقات الصلاة ليست جاهزة بعد، انظر أعلى الصفحة.','Prayer times aren\'t ready yet, look at the top of the page.')};
     for(var i=0;i<PR.length;i++)if(has(t,PR[i])&&P[i])return{t:R(P[i].n+' : '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌',P[i].n+': '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌',P[i].n+': '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌')};
@@ -1374,7 +1439,7 @@ function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'
   if(has(t,K.radio)){openCat('radio');return{t:R('La radio arrive ! 📻','ها هو الراديو! 📻','Here comes the radio! 📻')}}
   if(has(t,K.music)){openCat('music');return{t:R('Place à la musique et aux légendes de l\'art ! 🎵','وقت الموسيقى! 🎵','Music time! 🎵')}}
   if(has(t,K.tv)){openCat('tv');return{t:R('Je t\'allume la télé. 📺','شغّلتُ لك التلفاز. 📺','Turning on the TV. 📺')}}
-  if(has(t,K.tale)){openCat('contes');return{t:R('Installe-toi, le conteur va commencer… 🎙️','استرخِ، الحكواتي سيبدأ… 🎙️','Sit back, the storyteller is starting… 🎙️')}}
+  if(has(t,K.tale)&&!has(t,K.joke)){openCat('contes');return{t:R('Installe-toi, le conteur va commencer… 🎙️','استرخِ، الحكواتي سيبدأ… 🎙️','Sit back, the storyteller is starting… 🎙️')}}
   if(has(t,K.sport)){openCat('sport');return{t:R('Les dernières nouvelles du sport ! ⚽','آخر أخبار الرياضة! ⚽','The latest sports news! ⚽')}}
   if(has(t,K.news)){openCat('une');return{t:R('Voici les actualités. 📰','إليك الأخبار. 📰','Here is the news. 📰')}}
   var ap=['pharma','fuel','hair','train'].filter(function(k){return has(t,K[k])})[0];
@@ -1398,14 +1463,65 @@ function askAI(text){var wait=add('fh',U().think,{silent:true});wait.classList.a
    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){wait.remove();history.pop();add('fh',(j&&j.reply)||U().dunno)})
    .catch(function(){wait.remove();history.pop();add('fh',U().aiErr)})}
 
+/* ---------- savoir général : ce qui n'est pas dans Alami, Farhoum le répond quand même ---------- */
+var LEADS=['qu est ce que c est que','qu est ce que c est','qu est ce que','qu est ce qu','qu est ce qui','c est quoi','cest quoi','c etait quoi','c est qui','qui est','qui etait','qui sont','qui etaient','qui a invente','qui a cree','qui a ecrit','qui a fonde','qui a decouvert','qui a construit','qui a peint','qui a gagne','que signifie','que veut dire','definition de','definition du','definition','definis','explique moi','parle moi de','parle moi du','parle moi des','parle moi d','dis moi qui est','dis moi ce qu est','raconte moi l histoire de','je veux savoir','donne moi des infos sur','infos sur','quelle est','quel est','quels sont','quelles sont','quel etait','quelle etait','combien de','combien','quand est','quand a','quand','pourquoi','ou se trouve','ou se situe','ou est ne','ou est','ou sont','comment fonctionne','comment marche',
+ 'what is','what are','what was','what were','what s','whats','who is','who was','who are','who were','who invented','who wrote','who founded','who discovered','who painted','tell me about','define','definition of','explain','why is','why do','why does','why','when was','when did','when','where is','where are','where was','how does','how do','how many','how much','meaning of',
+ 'ما هو','ما هي','ماهو','ماهي','من هو','من هي','من هم','من كان','ما معني','ما تعريف','تعريف','عرف','عرفني ب','حدثني عن','احكيلي على','احكي لي عن','اخبرني عن','كلمني على','متي','لماذا','علاش','اين يقع','اين تقع','وين جا','وين','كم عدد','كم','شنوه هو','شنوه هي','شنوه','شنيه','شنيا','شنوا','شكون هو','شكون هي','شكون','اشكون','ما',
+ 'chnowa','chnoua','chniya','chkoun'];
+var EN_LEADS=LEADS.filter(function(s){return /^(what|who|tell|define|definition of|explain|why|when|where|how|meaning)/.test(s)});
+var LEADT=LEADS.map(function(s){return s.split(' ')}).sort(function(a,b){return b.length-a.length||b.join('').length-a.join('').length});
+var STOPW=['le','la','les','l','un','une','des','du','de','d','au','aux','est','etait','sont','etaient','a','ont','fut','se','s','ce','cette','the','an','is','was','are','were','of','about','عن','هو','هي','على','ب','في'];
+function toks(raw){return String(raw).replace(/[?？!.؟،,;:«»"“”()\[\]]/g,' ').split(/[\s'’`\-]+/).filter(function(w){return norm(w)})}
+/* renvoie le sujet d'une question de culture générale (ou '' si ce n'en est pas une) */
+function knowQ(raw,any){var T=toks(raw),N=T.map(norm),i=0,lead=false;
+  for(var k=0;k<LEADT.length;k++){var L=LEADT[k];if(L.length<=N.length&&L.every(function(w,j){return N[j]===w})){i=L.length;lead=true;if(!forceL&&EN_LEADS.indexOf(L.join(' '))>=0)forceL='en';break}}
+  if(!lead&&!any)return'';
+  while(i<T.length-1&&STOPW.indexOf(N[i])>=0)i++;
+  var s=T.slice(i).join(' ').trim();return s.length>=2?s:''}
+var ALAMI_W=['alami','aalami','عالمي','farhoum','فرحوم','quitari','قطاري','salati','صلاتي','saydaliati','صيدليتي','mahattati','محطتي','salouni','hallaqui','صالوني','idhaati','اذاعتي','kieda','sidhom','سيدهم','appli','application','cette appli','l appli','le site','ce site','cette page','bouton','rubrique','rubriques','this app','the app','التطبيق','التطبيقه','القسم','الزر','toi','tu','ton','ta','tes','vous','votre','you','your','انت','نتي'];
+var LOCW=['aujourd hui','demain','ce soir','maintenant','tawa','ghodwa','pres de moi','autour de moi','quelle heure','heure est','quel jour','la date','meteo','quel temps','priere','prieres','salat','today','tomorrow','tonight','right now','near me','what time','weather','prayer','اليوم','غدا','غدوه','الليله','الان','توا','قريب مني','الطقس','الجو','الصلاه','الساعه','كم الساعه'];
+function alamiSubj(s){var t=norm(s);if(has(t,ALAMI_W)||has(t,LOCW))return true;
+  return GUIDE.some(function(g){return g.k.some(function(w){return /\s/.test(norm(w))&&has(t,[w])})})}
+var WK={};
+function tidy(x){x=String(x).replace(/\s*\((?:[^()]|\([^()]*\))*\)/g,function(m){return /[\/ˈˌ]|[;；]|né|née|born|ولد/.test(m)||m.length>60?'':m})
+  .replace(/\s+([,.;:])/g,'$1').replace(/[ \t]{2,}/g,' ').replace(/\n{2,}/g,'\n').trim();
+  if(x.length>700){var c=x.slice(0,700),p=Math.max(c.lastIndexOf('. '),c.lastIndexOf('。'),c.lastIndexOf('؟ '),c.lastIndexOf('! '));x=p>200?c.slice(0,p+1):c.replace(/\s+\S*$/,'')+'…'}
+  return x}
+function wiki(q,cb){var l=L3();var key=l+'|'+norm(q);if(WK[key]!==undefined)return cb(WK[key]);
+  var u='https://'+l+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&utf8=1&redirects=1&generator=search&gsrlimit=5&gsrsearch='+encodeURIComponent(q)+
+    '&prop=extracts|pageprops&ppprop=disambiguation&exintro=1&explaintext=1&exsentences=5&exlimit=5';
+  var done=false,to=setTimeout(function(){if(!done){done=true;cb(null)}},9000);
+  fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(done)return;done=true;clearTimeout(to);
+    var P=(j&&j.query&&j.query.pages)||{},arr=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return(a.index||0)-(b.index||0)})
+      .filter(function(p){return !(p.pageprops&&('disambiguation' in p.pageprops))&&p.extract&&p.extract.length>40});
+    if(arr[0]){var r=tidy(arr[0].extract);WK[key]=r;return cb(r)}
+    /* plan B : le résumé de la première page trouvée */
+    var first=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return(a.index||0)-(b.index||0)}).filter(function(p){return !(p.pageprops&&('disambiguation' in p.pageprops))})[0];
+    if(!first){WK[key]=null;return cb(null)}
+    fetch('https://'+l+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(first.title.replace(/ /g,'_'))).then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(x){var e=x&&x.type!=='disambiguation'&&x.extract;var r=e&&e.length>40?tidy(e):null;WK[key]=r;cb(r)}).catch(function(){cb(null)})})
+   .catch(function(){if(done)return;done=true;clearTimeout(to);cb(null)})}
+/* boutons utiles à côté d'une réponse de culture générale : la rubrique d'Alami ou l'artiste qui en parle */
+function extraBtns(raw,R){var t=norm(raw),B=[],a=artistOf(t);
+  if(a)B.push({label:'🎵 '+R('Écouter ','استمع إلى ','Listen to ')+(L3()==='ar'&&a.ar?a.ar:a.n),fn:function(){playArtist(a);return R('Sa radio démarre dans « Légendes de l\'art ». 🎵','تبدأ إذاعته في «أساطير الفن». 🎵','Their radio is starting in "Legends of art". 🎵')}});
+  var r=rubOf(t);if(r&&(!a||r.id!=='music'))B.push({label:'👉 '+rubName(r.id),fn:function(){return runDo('cat:'+r.id,R)}});
+  return B.length?B:null}
+function learn(q,raw){var R=function(fr,ar,en){var l=L3();return l==='ar'?ar:l==='en'?en:fr};
+  if(!q||q.length<2){add('fh',U().dunno);chips();return}
+  var wait=add('fh',U().think,{silent:true});wait.classList.add('wait');history.pop();
+  wiki(q,function(x){wait.remove();
+    if(x){add('fh',x,{btns:extraBtns(raw,R)});chips();return}
+    if(FH_AI_URL){askAI(raw);return}
+    add('fh',U().dunno);chips()})}
+
 /* ---------- envoyer ---------- */
 function send(text){text=String(text||'').trim();if(!text)return;$('fcIn').value='';add('me',text);
   var ui=lg()==='zh'?'en':lg();forceL=/[\u0600-\u06FF]/.test(text)?'ar':(ui==='ar'?'fr':null);
-  var a=answer(text);
+  /* question de culture générale dont le sujet n'est pas Alami : réponse encyclopédique directe */
+  var subj=pend?'':knowQ(text),a=(subj&&!alamiSubj(subj))?null:answer(text);
   setTimeout(function(){
     if(a){add('fh',a.t,{link:a.link,btns:a.btns});chips(a.chips);if(a.after)a.after();return}
-    if(FH_AI_URL){askAI(text);return}
-    add('fh',U().dunno);chips()},350)}
+    learn(subj||knowQ(text,true),text)},350)}
 $('fcForm').addEventListener('submit',function(e){e.preventDefault();send($('fcIn').value)});
 
 /* ---------- micro ---------- */
@@ -3018,6 +3134,7 @@ const MUSIC=(()=>{
       if(e.target.closest('.mu-x'))stop()});
   }
   return{show(){if(!built)build();else bar()},leave(){},stop,_art:ART}})();
+try{window.AlamiArt=MUSIC._art}catch(e){}
 const APPS=(()=>{
   const LIST=[
     {name:'Quitari',ar:'قطاري',ic:'🚆',url:'https://quitari.kieda.online/',d:'Alerte danger sur la voie ferrée, radios et météo'},
