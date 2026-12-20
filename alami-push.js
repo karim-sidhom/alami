@@ -13,6 +13,11 @@
   try { ok = 'serviceWorker' in navigator && !!navigator.serviceWorker && 'PushManager' in window && 'Notification' in window; } catch (e) {}
 
   function dev() { try { return localStorage.getItem('shk_dev') || ''; } catch (e) { return ''; } }
+  function devs() {   // l'identifiant actuel + ceux des autres comptes Alami ouverts sur ce téléphone : les amis peuvent avoir gardé un ancien
+    var l = [dev()];
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('alami-prof-') === 0) { try { var d = JSON.parse(localStorage.getItem(k) || '{}').shk_dev; if (d) l.push(d); } catch (e) {} } } } catch (e) {}
+    return l.filter(function (d, i) { return /^[A-Za-z0-9_-]{3,40}$/.test(d) && l.indexOf(d) === i; });
+  }
   function lang() { var l = (window.AalamiLang && AalamiLang.lang) || document.documentElement.lang || 'fr'; l = String(l).slice(0, 2); return /^(fr|ar|en|zh)$/.test(l) ? l : 'fr'; }
   function keyBytes(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
   function sameKey(sub) { try { var k = sub.options && sub.options.applicationServerKey; if (!k) return true; var a = new Uint8Array(k), b = keyBytes(VAPID); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); } catch (e) { return true; } }
@@ -29,13 +34,13 @@
         var sub = await reg.pushManager.getSubscription();
         if (sub && !sameKey(sub)) { try { await sub.unsubscribe(); } catch (e) {} sub = null; }
         if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) });
-        var j = sub.toJSON(), sig = dev() + '|' + lang() + '|' + j.endpoint, last = {};
+        var j = sub.toJSON(), ids = devs(), sig = ids.join(',') + '|' + lang() + '|' + j.endpoint, last = {};
         try { last = JSON.parse(localStorage.getItem('alami-push') || '{}'); } catch (e) {}
         if (last.sig === sig && Date.now() - (last.t || 0) < 3 * 864e5) return true;   // déjà rangé il y a moins de 3 jours
         var app = matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0;
         var r = await fetch(REST + '?on_conflict=kind,key', {
           method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify([{ kind: 'push', key: dev(), data: { sub: { endpoint: j.endpoint, keys: j.keys }, lang: lang(), app: app ? 1 : 0, t: Date.now() }, updated_at: new Date().toISOString() }])
+          body: JSON.stringify(ids.map(function (id) { return { kind: 'push', key: id, data: { sub: { endpoint: j.endpoint, keys: j.keys }, lang: lang(), app: app ? 1 : 0, t: Date.now() }, updated_at: new Date().toISOString() }; }))
         });
         if (r.ok) try { localStorage.setItem('alami-push', JSON.stringify({ sig: sig, t: Date.now() })); } catch (e) {}
         return r.ok;
