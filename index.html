@@ -4250,7 +4250,7 @@ const ANTAN=(()=>{
     }).filter(Boolean);
   }
   /* troisième source : Gallica (BnF), photos du domaine public, via le worker Cloudflare (réponse SRU en XML) */
-  const GAL='https://gallica.lordsidhom78.workers.dev',DCNS='http://purl.org/dc/elements/1.1/';
+  const GALIMG='https://gallica-img.lordsidhom78.workers.dev',GAL='https://gallica.lordsidhom78.workers.dev',DCNS='http://purl.org/dc/elements/1.1/';
   const PHOTOFR=/photogr|n[ée]gatif|[ée]preuve|phototype|tirage|st[ée]r[ée]o|autochrome|plaque|daguerr|albumin|g[ée]latin|diapositive/i;
   const gtot={};
   async function gallica(q,d){
@@ -4276,7 +4276,7 @@ const ANTAN=(()=>{
       if(t.length>320)t=t.slice(0,317).replace(/\s+\S*$/,'')+'…';
       if(t&&title&&t.toLowerCase().replace(/\W/g,'').startsWith(title.toLowerCase().replace(/\W/g,'')))title='';
       if(!title&&!t)return null;
-      return{src:'Gallica (BnF)',id,url:ark,big:ark+'.medres',th:ark+'.thumbnail',title,txt:t,date:String(y),
+      return{src:'Gallica (BnF)',id,url:ark,big:GALIMG+'/?ark='+ark.split('/').pop()+'&w=1600',th:GALIMG+'/?ark='+ark.split('/').pop()+'&w=240',title,txt:t,date:String(y),
         place:/\d/.test(g('coverage')[0]||'')?'':(g('coverage')[0]||'').slice(0,60),by:(g('creator')[0]||'').replace(/\s*\(.*$/,'').replace(/\.\s*(Photographe|Agence photographique|[ÉE]diteur|Imprimeur|Dessinateur).*$/i,'').slice(0,60),fr:true};
     }).filter(Boolean);
   }
