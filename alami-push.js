@@ -18,7 +18,7 @@
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('alami-prof-') === 0) { try { var d = JSON.parse(localStorage.getItem(k) || '{}').shk_dev; if (d) l.push(d); } catch (e) {} } } } catch (e) {}
     l = l.filter(function (d, i) { return /^[A-Za-z0-9_-]{3,40}$/.test(d) && l.indexOf(d) === i; });
     var u = ''; try { u = (window.AalamiStore && AalamiStore.uid && AalamiStore.uid()) || localStorage.getItem('aalami-uid') || ''; } catch (e) {}
-    if (/^[A-Za-z0-9_-]{3,40}$/.test(u)) l.push('u.' + u);   // le compte de la personne : la suit sur tous ses téléphones
+    if (/^[A-Za-z0-9_-]{3,40}$/.test(u) && l[0]) l.push('u.' + u + '.' + l[0]);   // le compte de la personne, un rang par appareil : la suit sur tous ses téléphones
     return l;
   }
   function lang() { var l = (window.AalamiLang && AalamiLang.lang) || document.documentElement.lang || 'fr'; l = String(l).slice(0, 2); return /^(fr|ar|en|zh)$/.test(l) ? l : 'fr'; }
@@ -51,7 +51,7 @@
         var app = matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0;
         var r = await fetch(REST + '?on_conflict=kind,key', {
           method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify(ids.map(function (id) { return { kind: 'push', key: id, data: { sub: { endpoint: j.endpoint, keys: j.keys }, lang: lang(), app: app ? 1 : 0, t: Date.now() }, updated_at: new Date().toISOString() }; }))
+          body: JSON.stringify(ids.map(function (id) { return { kind: 'push', key: id, data: { sub: { endpoint: j.endpoint, keys: j.keys }, dev: dev(), lang: lang(), app: app ? 1 : 0, t: Date.now() }, updated_at: new Date().toISOString() }; }))
         });
         if (r.ok) try { localStorage.setItem('alami-push', JSON.stringify({ sig: sig, t: Date.now() })); } catch (e) {}
         diag(r.ok ? 'saved' : 'save-failed', r.status);
