@@ -4116,7 +4116,8 @@ const WOW=(()=>{
 /* ---------- 📷 Photos d'antan : vraies photos anciennes du monde entier, avec leur légende d'époque ---------- */
 /* source : Bibliothèque du Congrès (loc.gov), API publique gratuite, sans clé. Les légendes d'origine sont en anglais :
    quand Alami n'est pas en anglais, on les traduit automatiquement (MyMemory, gratuit, sans clé) et l'original reste à un geste.
-   La ligne « Photo : Library of Congress » renvoie à la fiche de la photo : ne pas l'enlever. */
+   La ligne « Photo : Library of Congress » renvoie à la fiche de la photo : ne pas l'enlever.
+   Troisième source : Gallica (BnF), via le worker Cloudflare gallica.lordsidhom78.workers.dev (Gallica n'autorise pas l'appel direct depuis un navigateur). */
 const ANTAN=(()=>{
   const L=T.info?.c||'fr',rtl=L==='ar';
   const S=(D=>D[L]||D.fr)({
@@ -4144,6 +4145,17 @@ const ANTAN=(()=>{
     ['circus','parade','folk dance','football','band musicians','fair','carnival','picnic','children playing','boat race'],
     ['harvest','village','farm','sheep','shepherd','vineyard','olive','windmill'],
     ['ruins','cathedral','mosque','palace','monument','temple','castle','lighthouse']];
+  /* mêmes thèmes, en français, pour Gallica */
+  const QF=[null,
+    ['tunis','tunisie','kairouan','carthage','sfax','bizerte','sousse','tunisiens'],
+    ['alger','algérie','maroc','fès','tanger','le caire','damas','jérusalem','constantinople','bagdad','beyrouth','oasis'],
+    ['rue','marché','port','pont','place publique','boutiques','boulevard'],
+    ['forgeron','pêcheur','potier','tisserand','marchand ambulant','cordonnier','boulanger','paysan','couturière','charpentier','porteur d\'eau'],
+    ['train','automobile','tramway','avion','paquebot','bicyclette','caravane de chameaux','voiture à cheval','ballon'],
+    ['costume traditionnel','portrait de famille','mariage','écoliers','vieillard','femmes du village','hommes en turban'],
+    ['cirque','défilé','danse populaire','football','musiciens','fête foraine','carnaval','pique-nique','enfants jouant','régates'],
+    ['moisson','village','ferme','moutons','berger','vignoble','olivier','moulin à vent'],
+    ['ruines','cathédrale','mosquée','palais','monument','temple','château','phare']];
   const ERA=['1840/1950','1840/1899','1900/1929','1930/1950'];
   const LOC=L==='ar'?'ar-TN':L==='zh'?'zh-CN':L==='en'?'en-GB':'fr-FR';
   const tot={},seen=new Set();
@@ -4227,7 +4239,39 @@ const ANTAN=(()=>{
         th:i.thumburl.replace(/\/\d+px-([^/]+)$/,'/240px-$1'),title,txt:t,date:String(y),place:'',by:v('Artist').replace(/\s*\(.*$/,'').slice(0,60)};
     }).filter(Boolean);
   }
-  /* un lot : loc.gov d'abord (2 essais) ; s'il ne répond pas, Wikimedia Commons prend le relais.
+  /* troisième source : Gallica (BnF), photos du domaine public, via le worker Cloudflare (réponse SRU en XML) */
+  const GAL='https://gallica.lordsidhom78.workers.dev',DCNS='http://purl.org/dc/elements/1.1/';
+  const PHOTOFR=/photogr|n[ée]gatif|[ée]preuve|phototype|tirage|st[ée]r[ée]o|autochrome|plaque|daguerr|albumin|g[ée]latin|diapositive/i;
+  const gtot={};
+  async function gallica(q,d){
+    const [y0,y1]=d.split('/').map(Number),k=q+'|g';
+    const start=1+24*Math.floor(Math.random()*Math.max(1,Math.min(40,Math.ceil((gtot[k]||24)/24))));
+    const r=await fetch(GAL+'/?'+new URLSearchParams({q,start,n:24}),{signal:AbortSignal.timeout?.(25000)});
+    if(!r.ok)throw new Error('gallica '+r.status);
+    const doc=new DOMParser().parseFromString(await r.text(),'application/xml');
+    if(doc.getElementsByTagName('parsererror').length||doc.getElementsByTagNameNS('*','diagnostics').length)throw new Error('SRU');
+    gtot[k]=+(doc.getElementsByTagNameNS('*','numberOfRecords')[0]?.textContent||0);
+    return [...doc.getElementsByTagNameNS('*','recordData')].map(rec=>{
+      const g=n=>[...rec.getElementsByTagNameNS(DCNS,n)].map(e=>txt0(e.textContent)).filter(Boolean);
+      const ti=g('title')[0]||'',ds=g('description'),fm=g('format').join(' '),all=[ti,ds.join(' '),g('subject').join(' '),fm].join(' ');
+      const ark=g('identifier').map(u=>u.replace(/^http:/,'https:')).find(u=>/^https:\/\/gallica\.bnf\.fr\/ark:\/12148\/\w+$/.test(u));
+      if(!ark||!/domaine public|public domain/i.test(g('rights').join(' ')))return null;
+      if(!PHOTOFR.test(fm+' '+ds.join(' ')))return null;
+      if(BAD.test(all)||ART.test(all)||/\b(cartes?|plan|atlas|affiche)\b/i.test(ti))return null;
+      const ys=(g('date').join(' ').match(/\b1[89]\d\d\b/g)||[]).map(Number);if(!ys.length)return null;
+      const y=Math.min(...ys);if(y<y0||y>y1)return null;
+      const id='g'+ark.split('/').pop();if(seen.has(id))return null;
+      let title=ti.replace(/\s+\/\s+.*$/,'').replace(/^\[|\]$/g,'').replace(/\s*\.\s*$/,'').trim();
+      let t=ds.find(p=>!/^\d+\s/.test(p)&&!/^(photogr|[ée]preuve|n[ée]gatif|tirage)/i.test(p)&&p.length>3)||'';
+      if(t.length>320)t=t.slice(0,317).replace(/\s+\S*$/,'')+'…';
+      if(t&&title&&t.toLowerCase().replace(/\W/g,'').startsWith(title.toLowerCase().replace(/\W/g,'')))title='';
+      if(!title&&!t)return null;
+      const base='https://gallica.bnf.fr/iiif/ark:/12148/'+ark.split('/').pop()+'/f1/full/';
+      return{src:'Gallica (BnF)',id,url:ark,big:base+'!1100,1100/0/native.jpg',th:base+'!240,240/0/native.jpg',title,txt:t,date:String(y),
+        place:(g('coverage')[0]||'').slice(0,60),by:(g('creator')[0]||'').replace(/\s*\(.*$/,'').slice(0,60),fr:true};
+    }).filter(Boolean);
+  }
+  /* un lot : loc.gov d'abord (2 essais) ; s'il ne répond pas, Wikimedia Commons prend le relais, puis Gallica.
      En cas d'échec total, on garde la raison exacte pour l'afficher en petit sous le message d'erreur */
   let why='';
   const nap=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4243,6 +4287,8 @@ const ANTAN=(()=>{
       }
       try{let a=await commons(q,d);if(!a.length)a=await commons(q,d,true,true);if(a.length)return a;errs.push('Commons : aucune photo pour « '+q+' »')}
       catch(e){errs.push(why1('Commons',e));await nap(1200)}
+      try{const a=await gallica(pick(QF[t]),d);if(a.length)return a;errs.push('Gallica : aucune photo pour « '+q+' »')}
+      catch(e){errs.push(why1('Gallica',e))}
     }
     why=[...new Set(errs)].slice(-3).join(' · ');
     if(errs.length)throw new Error(why);
@@ -4254,29 +4300,29 @@ const ANTAN=(()=>{
      Quand il est épuisé, on le note pour la journée et Google Traduction (accès public non officiel) prend le relais. */
   const DAY=new Date().toISOString().slice(0,10),MK='alami-antan-mmoff';
   let mmOff=false;try{mmOff=localStorage.getItem(MK)===DAY}catch(e){}
-  async function mm(s){
-    const r=await fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:s.slice(0,480),langpair:'en|'+(L==='zh'?'zh-CN':L)}),{signal:AbortSignal.timeout?.(9000)});
+  async function mm(s,f){
+    const r=await fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:s.slice(0,480),langpair:(f||'en')+'|'+(L==='zh'?'zh-CN':L)}),{signal:AbortSignal.timeout?.(9000)});
     const j=await r.json(),t=+j?.responseStatus===200&&j.responseData?.translatedText;
     if(j?.quotaFinished||+j?.responseStatus===429||/MYMEMORY WARNING|USED ALL AVAILABLE/i.test(t||j?.responseDetails||'')){mmOff=true;try{localStorage.setItem(MK,DAY)}catch(e){}throw 0}
     if(!t||/QUERY LENGTH|INVALID/i.test(t))throw 0;
     return t;
   }
-  async function gg(s){
-    const r=await fetch('https://translate.googleapis.com/translate_a/single?'+new URLSearchParams({client:'gtx',sl:'en',tl:L==='zh'?'zh-CN':L,dt:'t',q:s.slice(0,1500)}),{signal:AbortSignal.timeout?.(9000)});
+  async function gg(s,f){
+    const r=await fetch('https://translate.googleapis.com/translate_a/single?'+new URLSearchParams({client:'gtx',sl:f||'en',tl:L==='zh'?'zh-CN':L,dt:'t',q:s.slice(0,1500)}),{signal:AbortSignal.timeout?.(9000)});
     if(!r.ok)throw 0;
     const j=await r.json(),t=Array.isArray(j?.[0])?j[0].map(x=>x?.[0]||'').join(''):'';
     if(!t)throw 0;return t;
   }
-  async function tr1(s){
-    if(!s||L==='en')return s;if(TR[s])return TR[s];
+  async function tr1(s,f){
+    if(!s||L===(f||'en'))return s;if(TR[s])return TR[s];
     let t='';
-    if(!mmOff){try{t=await mm(s)}catch(e){}}
-    if(!t)t=await gg(s);
+    if(!mmOff){try{t=await mm(s,f)}catch(e){}}
+    if(!t)t=await gg(s,f);
     const o=strip(t);
     try{if(Object.keys(TR).length>500)TR={};TR[s]=o;localStorage.setItem(TK,JSON.stringify(TR))}catch(e){}
     return o;
   }
-  const trAll=x=>Promise.all([tr1(x.title),tr1(x.txt),tr1(x.place)]);
+  const trAll=x=>{const f=x.fr?'fr':'en';return Promise.all([tr1(x.title,f),tr1(x.txt,f),tr1(x.place,f)])};
   function fill(force){
     if(loading)return loading;
     if(pool.length>=12&&!force)return Promise.resolve();
@@ -4311,11 +4357,11 @@ const ANTAN=(()=>{
     im.onload=()=>{bad=0;if(cur===x)arm()};
     im.onerror=()=>{if(cur!==x)return;if(++bad>=5){bad=0;why=(x.src||'')+' : images bloquées (réseau ou bloqueur)';fail();return}next()};im.src=x.big;
     strip2();
-    if(L!=='en')trAll(x).then(([a,b,c])=>{if(cur!==x)return;x.tt=a;x.tx=b;x.tp=c;text(true);h.querySelector('.at-tr').hidden=false})
+    if(L!=='en'&&!(x.fr&&L==='fr'))trAll(x).then(([a,b,c])=>{if(cur!==x)return;x.tt=a;x.tx=b;x.tp=c;text(true);h.querySelector('.at-tr').hidden=false})
       .catch(()=>{if(cur!==x)return;const n=h.querySelector('.at-tr');n.querySelector('span').textContent=X.trno;n.querySelector('button').hidden=true;n.hidden=false;const c=h.querySelector('.at-cap');if(c&&!c.querySelector('.at-cn'))c.insertAdjacentHTML('beforeend',`<em class="at-cp at-cn">${esc(X.trno)}</em>`)});
   }
   function text(t){const h=H(),x=cur,a=h.querySelector('h3'),p=h.querySelector('.at-txt');if(!a)return;
-    const lg=t?L:'en',dr=t&&rtl?'rtl':'ltr';
+    const lg=t?L:(x.fr?'fr':'en'),dr=t&&rtl?'rtl':'ltr';
     a.textContent=(t?x.tt:x.title)||(t?x.tx:x.txt)||'';p.textContent=(t?x.tt:x.title)?(t?x.tx:x.txt)||'':'';p.hidden=!p.textContent;
     const pl=h.querySelector('.at-pl');if(pl)pl.textContent=(t?x.tp:x.place)||x.place;
     [a,p,pl].forEach(e=>{if(e){e.lang=lg;e.dir=dr}});
