@@ -3,7 +3,7 @@
    copie locale seulement si hors ligne.
    Tout ce qui vient d'ailleurs (actus, base de données, traduction, YouTube) passe sans être gardé.
    🔔 Reçoit aussi les notifications (messages et appels) envoyées par le relais alami-push, même Alami fermé. */
-const VERSION = 'alami-v30';
+const VERSION = 'alami-v31';
 const SHELL = [
   './', 'index.html', 'memoire.html', 'messagerie.html',
   'aalami-lang.js?v=9', 'aalami-store.js?v=8', 'alami-media.js?v=15', 'alami-mosque.js?v=9', 'kieda-compte.js?v=1', 'memoire-bridge.js?v=7', 'alami-push.js?v=2', 'aalami-lang.js?v=7', 'aalami-store.js?v=7', 'manifest.webmanifest',
@@ -40,7 +40,7 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
     // la messagerie est ouverte et regardée : elle sonne déjà elle-même
-    if (wins.some(c => c.visibilityState === 'visible' && c.focused && /messagerie\.html/.test(c.url))) return;
+    if (wins.some(c => c.visibilityState === 'visible' && c.focused && /messagerie\.html/.test(c.url))) { recu(d, 'page-ouverte'); return; }
     const from = String(d.from || ''), call = d.type === 'call';
     const o = {
       body: d.body || 'Alami', icon: 'icons/icon-192.png', badge: 'icons/favicon-64.png', dir: 'auto',
@@ -50,7 +50,9 @@ self.addEventListener('push', e => {
       vibrate: call ? [900, 400, 900, 400, 900, 400, 900, 400, 900] : [200, 100, 200],
       data: { url: 'messagerie.html', type: d.type, from, sid: d.sid, until: call ? Date.now() + 45000 : 0 }
     };
-    await self.registration.showNotification(d.title || 'Alami', o);
+    let shown = 'ok';
+    try { await self.registration.showNotification(d.title || 'Alami', o); } catch (x) { shown = String(x && (x.name + ': ' + x.message)).slice(0, 150); }
+    recu(d, shown);
   })());
 });
 
@@ -70,3 +72,13 @@ self.addEventListener('notificationclick', e => {
     await clients.openWindow(target);   // appli fermée : on l'ouvre ; avec « Décrocher », elle décroche dès que l'appel arrive
   })());
 });
+
+/* accusé de réception (rubrique pushrecv) : pour vérifier à distance que les notifications arrivent */
+function recu(d, shown) {
+  try {
+    const K = 'sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+    return fetch('https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store?on_conflict=kind,key', { method: 'POST',
+      headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify([{ kind: 'pushrecv', key: String(d.to || 'x') + '.' + Date.now(), data: { type: d.type, from: d.from, sid: d.sid, shown, v: VERSION, t: Date.now() }, updated_at: new Date().toISOString() }]) }).catch(() => {});
+  } catch (x) {}
+}
