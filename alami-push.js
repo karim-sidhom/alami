@@ -24,8 +24,16 @@
 
   /* ----- abonnement de ce téléphone ----- */
   var busy = null;
+  function diag(st, err) {
+    try {
+      if (!/^[A-Za-z0-9_-]{3,40}$/.test(dev())) return;
+      var d = { st: st, err: String(err || '').slice(0, 200), perm: ('Notification' in window) ? Notification.permission : 'none', ok: ok ? 1 : 0, app: (function () { try { return matchMedia('(display-mode: standalone)').matches ? 1 : 0; } catch (e) { return 0; } })(), ref: String(document.referrer || '').slice(0, 60), ua: navigator.userAgent.slice(0, 160), page: location.pathname, t: Date.now() };
+      fetch(REST + '?on_conflict=kind,key', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([{ kind: 'pushdiag', key: dev(), data: d, updated_at: new Date().toISOString() }]) }).catch(function () {});
+    } catch (e) {}
+  }
   function ensure() {
-    if (!ok || Notification.permission !== 'granted' || !/^[A-Za-z0-9_-]{3,40}$/.test(dev())) return Promise.resolve(false);
+    if (!ok || Notification.permission !== 'granted' || !/^[A-Za-z0-9_-]{3,40}$/.test(dev())) { diag('skip'); return Promise.resolve(false); }
     return busy || (busy = (async function () {
       try {
         var reg = await navigator.serviceWorker.getRegistration();
@@ -36,15 +44,16 @@
         if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) });
         var j = sub.toJSON(), ids = devs(), sig = ids.join(',') + '|' + lang() + '|' + j.endpoint, last = {};
         try { last = JSON.parse(localStorage.getItem('alami-push') || '{}'); } catch (e) {}
-        if (last.sig === sig && Date.now() - (last.t || 0) < 3 * 864e5) return true;   // déjà rangé il y a moins de 3 jours
+        if (last.sig === sig && Date.now() - (last.t || 0) < 3 * 864e5) { diag('cached'); return true; }   // déjà rangé il y a moins de 3 jours
         var app = matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0;
         var r = await fetch(REST + '?on_conflict=kind,key', {
           method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify(ids.map(function (id) { return { kind: 'push', key: id, data: { sub: { endpoint: j.endpoint, keys: j.keys }, lang: lang(), app: app ? 1 : 0, t: Date.now() }, updated_at: new Date().toISOString() }; }))
         });
         if (r.ok) try { localStorage.setItem('alami-push', JSON.stringify({ sig: sig, t: Date.now() })); } catch (e) {}
+        diag(r.ok ? 'saved' : 'save-failed', r.status);
         return r.ok;
-      } catch (e) { return false; } finally { busy = null; }
+      } catch (e) { diag('error', e && (e.name + ': ' + e.message)); return false; } finally { busy = null; }
     })());
   }
 
