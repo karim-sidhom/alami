@@ -4261,14 +4261,13 @@ const ANTAN=(()=>{
       const ys=(g('date').join(' ').match(/\b1[89]\d\d\b/g)||[]).map(Number);if(!ys.length)return null;
       const y=Math.min(...ys);if(y<y0||y>y1)return null;
       const id='g'+ark.split('/').pop();if(seen.has(id))return null;
-      let title=ti.replace(/\s+\/\s+.*$/,'').replace(/^\[|\]$/g,'').replace(/\s*\.\s*$/,'').trim();
-      let t=ds.find(p=>!/^\d+\s/.test(p)&&!/^(photogr|[ée]preuve|n[ée]gatif|tirage)/i.test(p)&&p.length>3)||'';
+      let title=ti.replace(/\s+\/\s+.*$/,'').replace(/[\[\]]/g,'').replace(/\s*\.\s*$/,'').trim();
+      let t=ds.find(p=>!/^\d+\s/.test(p)&&!/^(photogr|[ée]preuve|n[ée]gatif|tirage|r[ée]f[ée]rence|appartient|num[ée]ro)/i.test(p)&&p.length>3)||'';
       if(t.length>320)t=t.slice(0,317).replace(/\s+\S*$/,'')+'…';
       if(t&&title&&t.toLowerCase().replace(/\W/g,'').startsWith(title.toLowerCase().replace(/\W/g,'')))title='';
       if(!title&&!t)return null;
-      const base='https://gallica.bnf.fr/iiif/ark:/12148/'+ark.split('/').pop()+'/f1/full/';
-      return{src:'Gallica (BnF)',id,url:ark,big:base+'!1100,1100/0/native.jpg',th:base+'!240,240/0/native.jpg',title,txt:t,date:String(y),
-        place:(g('coverage')[0]||'').slice(0,60),by:(g('creator')[0]||'').replace(/\s*\(.*$/,'').slice(0,60),fr:true};
+      return{src:'Gallica (BnF)',id,url:ark,big:ark+'.medres',th:ark+'.thumbnail',title,txt:t,date:String(y),
+        place:/\d/.test(g('coverage')[0]||'')?'':(g('coverage')[0]||'').slice(0,60),by:(g('creator')[0]||'').replace(/\s*\(.*$/,'').replace(/\.\s*(Photographe|Agence photographique|[ÉE]diteur|Imprimeur|Dessinateur).*$/i,'').slice(0,60),fr:true};
     }).filter(Boolean);
   }
   /* un lot : loc.gov d'abord (2 essais) ; s'il ne répond pas, Wikimedia Commons prend le relais, puis Gallica.
