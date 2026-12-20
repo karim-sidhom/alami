@@ -16,7 +16,10 @@
   function devs() {   // l'identifiant actuel + ceux des autres comptes Alami ouverts sur ce téléphone : les amis peuvent avoir gardé un ancien
     var l = [dev()];
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('alami-prof-') === 0) { try { var d = JSON.parse(localStorage.getItem(k) || '{}').shk_dev; if (d) l.push(d); } catch (e) {} } } } catch (e) {}
-    return l.filter(function (d, i) { return /^[A-Za-z0-9_-]{3,40}$/.test(d) && l.indexOf(d) === i; });
+    l = l.filter(function (d, i) { return /^[A-Za-z0-9_-]{3,40}$/.test(d) && l.indexOf(d) === i; });
+    var u = ''; try { u = (window.AalamiStore && AalamiStore.uid && AalamiStore.uid()) || localStorage.getItem('aalami-uid') || ''; } catch (e) {}
+    if (/^[A-Za-z0-9_-]{3,40}$/.test(u)) l.push('u.' + u);   // le compte de la personne : la suit sur tous ses téléphones
+    return l;
   }
   function lang() { var l = (window.AalamiLang && AalamiLang.lang) || document.documentElement.lang || 'fr'; l = String(l).slice(0, 2); return /^(fr|ar|en|zh)$/.test(l) ? l : 'fr'; }
   function keyBytes(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
