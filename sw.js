@@ -1,11 +1,12 @@
 /* Alami — service worker : rend le site installable et l'ouvre même sans réseau (dernière version vue).
    Pages et fichiers du site : toujours la dernière version du serveur (sans passer par la mémoire du navigateur),
    copie locale seulement si hors ligne.
-   Tout ce qui vient d'ailleurs (actus, base de données, traduction, YouTube) passe sans être gardé. */
-const VERSION = 'alami-v27';
+   Tout ce qui vient d'ailleurs (actus, base de données, traduction, YouTube) passe sans être gardé.
+   🔔 Reçoit aussi les notifications (messages et appels) envoyées par le relais alami-push, même Alami fermé. */
+const VERSION = 'alami-v29';
 const SHELL = [
   './', 'index.html', 'memoire.html', 'messagerie.html',
-  'aalami-lang.js?v=9', 'aalami-store.js?v=8', 'alami-media.js?v=15', 'alami-mosque.js?v=9', 'kieda-compte.js?v=1', 'memoire-bridge.js?v=7', 'aalami-lang.js?v=7', 'aalami-store.js?v=7', 'manifest.webmanifest',
+  'aalami-lang.js?v=9', 'aalami-store.js?v=8', 'alami-media.js?v=15', 'alami-mosque.js?v=9', 'kieda-compte.js?v=1', 'memoire-bridge.js?v=7', 'alami-push.js?v=1', 'aalami-lang.js?v=7', 'aalami-store.js?v=7', 'manifest.webmanifest',
   'icons/sigle.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
@@ -30,4 +31,35 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(req, { ignoreSearch: req.mode === 'navigate' })
       .then(r => r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );
+});
+
+/* ---------- 🔔 notifications : messages et appels ---------- */
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  e.waitUntil((async () => {
+    const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    // la messagerie est ouverte et regardée : elle sonne déjà elle-même
+    if (wins.some(c => c.visibilityState === 'visible' && c.focused && /messagerie\.html/.test(c.url))) return;
+    const from = String(d.from || ''), call = d.type === 'call';
+    const o = {
+      body: d.body || 'Alami', icon: 'icons/icon-192.png', badge: 'icons/favicon-64.png', dir: 'auto',
+      tag: (d.type === 'msg' ? 'msg-' : 'call-') + from, renotify: true, timestamp: d.t || Date.now(),
+      requireInteraction: call, silent: false,
+      vibrate: call ? [900, 400, 900, 400, 900, 400, 900, 400, 900] : [200, 100, 200],
+      data: { url: 'messagerie.html', type: d.type, from, sid: d.sid, until: call ? Date.now() + 45000 : 0 }
+    };
+    await self.registration.showNotification(d.title || 'Alami', o);
+  })());
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const d = e.notification.data || {}, target = new URL(d.url || 'messagerie.html', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const w = wins.find(c => /messagerie\.html/.test(c.url)) || null;
+    if (w) { try { await w.focus(); return; } catch (x) {} }
+    await clients.openWindow(target);
+  })());
 });

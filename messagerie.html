@@ -1310,7 +1310,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
         b.textContent='⏳ 0%'; x.send(body);
       });
       b.textContent=lab;
-      if(r.ok){ hSave(dd,'out',tgtName); toast((typeof online!=='undefined'&&contacts[to]&&!online[to])?'✅ Envoyé · il le recevra dès qu’il se connecte · سيستلمها عند الاتصال':'✅ تم الإرسال / Envoyé',3500); recReset(); photoReset(); fileReset(); vidReset(); $('qmSend').style.display='none'; }
+      if(r.ok){ try{ if(window.AlamiPush) AlamiPush.notify(to,'msg',{id:dd.id,name:pairName}); }catch(x){} hSave(dd,'out',tgtName); toast((typeof online!=='undefined'&&contacts[to]&&!online[to])?'✅ Envoyé · il le recevra dès qu’il se connecte · سيستلمها عند الاتصال':'✅ تم الإرسال / Envoyé',3500); recReset(); photoReset(); fileReset(); vidReset(); $('qmSend').style.display='none'; }
       else alert('⚠️ فشل الإرسال / Échec ('+r.status+')\n'+r.txt.slice(0,200));
     }catch(e){ b.textContent=lab; alert('⚠️ '+e.message); }
     b.disabled=false;
@@ -1880,6 +1880,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   function hang(){
     var t=S.st==='calling'?'cancel':S.st==='ringing'?'decline':'bye';
     S.byMe=1; if(S.peer) tx(S.peer,{t:t});
+    if(t==='cancel'&&S.peer){ try{ if(window.AlamiPush) AlamiPush.notify(S.peer,'missed',{sid:S.sid,name:S.myName||pairName}); }catch(x){} }
     cleanup(t==='decline'?'':'📴 انتهت المكالمة / Appel terminé');
   }
   window.addEventListener('pagehide',function(){ if(S.st!=='idle'&&S.peer) tx(S.peer,{t:S.st==='calling'?'cancel':S.st==='ringing'?'decline':'bye'}); });
@@ -1898,6 +1899,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
     S.chan=Chan(dev,onSig); ui(); takeWL(); ringStart('out');
     var ring=function(){ tx(dev,{t:'ring',name:S.myName,v:S.video?1:0,lord:isLord()?1:0}); };
     ring(); S.resend=setInterval(ring,3000);
+    try{ if(window.AlamiPush) AlamiPush.notify(dev,'call',{sid:S.sid,name:S.myName||pairName,v:S.video?1:0}); }catch(x){}
   };
 
   /* appelé */
@@ -2214,6 +2216,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   };
 })();
 </script>
+<script src="alami-push.js?v=1"></script>
 <script src="alami-train.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+/* Alami — 🔔 notifications même quand Alami est fermé (messages et appels).
+   1. Ce téléphone s'abonne aux notifications (Web Push) et range son abonnement dans la base (rubrique « push », clé = identifiant du téléphone).
+   2. Quand on envoie un message ou qu'on appelle, la page demande au relais (Cloudflare Worker « alami-push ») de prévenir l'autre téléphone.
+   3. Le service worker (sw.js) affiche la notification ; la toucher ouvre la messagerie.
+   Chargé dans index.html et messagerie.html.                                                                          */
+(function () {
+  'use strict';
+  if (window.AlamiPush) return;
+  var RELAIS = 'https://alami-push.lordsidhom78.workers.dev';
+  var VAPID = 'BB8CEhMU-vZpuQIo8oKVHZyeym9-dcc7nHS37wZsntbv2THfMHUQqLujTKpEY21-1UAxn1pZBTz_KTFGjw2Ism4';
+  var REST = 'https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store', KEY = 'sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U';
+  var ok = false;
+  try { ok = 'serviceWorker' in navigator && !!navigator.serviceWorker && 'PushManager' in window && 'Notification' in window; } catch (e) {}
+
+  function dev() { try { return localStorage.getItem('shk_dev') || ''; } catch (e) { return ''; } }
+  function lang() { var l = (window.AalamiLang && AalamiLang.lang) || document.documentElement.lang || 'fr'; l = String(l).slice(0, 2); return /^(fr|ar|en|zh)$/.test(l) ? l : 'fr'; }
+  function keyBytes(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
+  function sameKey(sub) { try { var k = sub.options && sub.options.applicationServerKey; if (!k) return true; var a = new Uint8Array(k), b = keyBytes(VAPID); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); } catch (e) { return true; } }
+
+  /* ----- abonnement de ce téléphone ----- */
+  var busy = null;
+  function ensure() {
+    if (!ok || Notification.permission !== 'granted' || !/^[A-Za-z0-9_-]{3,40}$/.test(dev())) return Promise.resolve(false);
+    return busy || (busy = (async function () {
+      try {
+        var reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+        reg = await navigator.serviceWorker.ready;
+        var sub = await reg.pushManager.getSubscription();
+        if (sub && !sameKey(sub)) { try { await sub.unsubscribe(); } catch (e) {} sub = null; }
+        if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) });
+        var j = sub.toJSON(), sig = dev() + '|' + lang() + '|' + j.endpoint, last = {};
+        try { last = JSON.parse(localStorage.getItem('alami-push') || '{}'); } catch (e) {}
+        if (last.sig === sig && Date.now() - (last.t || 0) < 3 * 864e5) return true;   // déjà rangé il y a moins de 3 jours
+        var app = matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0;
+        var r = await fetch(REST + '?on_conflict=kind,key', {
+          method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify([{ kind: 'push', key: dev(), data: { sub: { endpoint: j.endpoint, keys: j.keys }, lang: lang(), app: app ? 1 : 0, t: Date.now() }, updated_at: new Date().toISOString() }])
+        });
+        if (r.ok) try { localStorage.setItem('alami-push', JSON.stringify({ sig: sig, t: Date.now() })); } catch (e) {}
+        return r.ok;
+      } catch (e) { return false; } finally { busy = null; }
+    })());
+  }
+
+  /* quand un bouton du site demande la permission (ex. 🔔 dans « Mes amis »), on s'abonne dans la foulée */
+  if (ok && Notification.requestPermission) {
+    var ask = Notification.requestPermission.bind(Notification);
+    try {
+      Notification.requestPermission = function (cb) {
+        var p = ask(); return Promise.resolve(p).then(function (r) { if (r === 'granted') ensure(); hideBar(); if (typeof cb === 'function') cb(r); return r; });
+      };
+    } catch (e) {}
+  }
+
+  /* ----- petite barre « 🔔 Activer » (le téléphone ne demande la permission qu'après un toucher) ----- */
+  var TX = {
+    fr: ['🔔 Être prévenu des messages et des appels, même Alami fermé', 'Activer', 'Plus tard'],
+    ar: ['🔔 تلقَّ إشعارًا بالرسائل والمكالمات حتى وعالمي مغلق', 'تفعيل', 'لاحقًا'],
+    en: ['🔔 Get notified of messages and calls, even when Alami is closed', 'Turn on', 'Later'],
+    zh: ['🔔 即使 Alami 关闭也能收到消息和来电通知', '开启', '以后']
+  };
+  var bar = null;
+  function hideBar() { if (bar) { bar.remove(); bar = null; } }
+  function showBar() {
+    if (!ok || Notification.permission !== 'default' || bar || document.getElementById('frBell')) return;
+    try { if (Date.now() - (+localStorage.getItem('alami-push-later') || 0) < 3 * 864e5) return; } catch (e) {}
+    var t = TX[lang()] || TX.fr;
+    bar = document.createElement('div'); bar.id = 'alamiPushBar'; bar.setAttribute('data-notr', ''); bar.dir = lang() === 'ar' ? 'rtl' : 'ltr';
+    bar.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147481000;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:#132f7a;color:#fff;border:1.5px solid #d9b45a;box-shadow:0 8px 28px #0007;font:600 14.5px/1.4 system-ui,sans-serif';
+    bar.innerHTML = '<span style="flex:1 1 200px"></span><button type="button" data-a="on" style="min-height:42px;border:0;border-radius:10px;padding:0 16px;background:linear-gradient(#f6dd8e,#d4a73d);color:#2b1d00;font:800 15px system-ui,sans-serif;cursor:pointer"></button><button type="button" data-a="no" style="min-height:42px;border:0;background:none;color:#f3d68c;font:600 14px system-ui,sans-serif;cursor:pointer;text-decoration:underline"></button>';
+    bar.querySelector('span').textContent = t[0]; bar.querySelector('[data-a=on]').textContent = t[1]; bar.querySelector('[data-a=no]').textContent = t[2];
+    bar.querySelector('[data-a=on]').onclick = function () { Notification.requestPermission().catch(function () {}); hideBar(); };
+    bar.querySelector('[data-a=no]').onclick = function () { try { localStorage.setItem('alami-push-later', String(Date.now())); } catch (e) {} hideBar(); };
+    document.body.appendChild(bar);
+  }
+
+  /* ----- prévenir l'autre téléphone ----- */
+  function notify(to, type, o) {
+    if (!/^[A-Za-z0-9_-]{3,40}$/.test(String(to || '')) || !dev()) return;
+    var body = JSON.stringify(Object.assign({ to: to, from: dev(), type: type }, o || {}));
+    setTimeout(function () {
+      try { fetch(RELAIS + '/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true, mode: 'cors' }).catch(function () {}); } catch (e) {}
+    }, type === 'msg' ? 0 : 600);
+  }
+
+  function boot() { ensure(); setTimeout(showBar, 2500); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) ensure(); });
+
+  window.AlamiPush = { notify: notify, ensure: ensure, supported: ok };
+})();

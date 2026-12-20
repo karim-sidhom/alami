@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.kieda.alami",
+      "sha256_cert_fingerprints": [
+        "69:DF:94:08:13:32:EB:38:89:48:37:09:00:8A:D3:C1:1C:BE:10:6B:30:E3:AD:5E:E4:33:17:5E:51:F2:7C:ED"
+      ]
+    }
+  }
+]
