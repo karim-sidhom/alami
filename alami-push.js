@@ -108,5 +108,28 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   document.addEventListener('visibilitychange', function () { if (!document.hidden) ensure(); });
 
-  window.AlamiPush = { notify: notify, ensure: ensure, supported: ok };
+  /* ----- appel entrant pendant que l'appli est en arrière-plan : notification avec Décrocher / Refuser ----- */
+  var ringing = null;
+  function callNote() {
+    if (!ringing || !ok || Notification.permission !== 'granted') return;
+    var r = ringing;
+    navigator.serviceWorker.ready.then(function (reg) {
+      if (ringing !== r) return;
+      return reg.showNotification('📞 ' + (r.name || 'Alami'), {
+        body: r.video ? 'مكالمة فيديو… / Appel vidéo…' : 'يتصل بك… / vous appelle…', tag: 'call-' + r.peer, renotify: true,
+        requireInteraction: true, icon: 'icons/icon-192.png', badge: 'icons/favicon-64.png', vibrate: [900, 400, 900, 400, 900, 400, 900],
+        actions: [{ action: 'answer', title: '📞 رد / Décrocher' }, { action: 'decline', title: 'رفض / Refuser' }],
+        data: { url: 'messagerie.html', type: 'call', from: r.peer }
+      });
+    }).catch(function () {});
+  }
+  function callStart(peer, name, video) { ringing = { peer: String(peer || ''), name: String(name || ''), video: !!video }; if (document.hidden) callNote(); }
+  function callStop() {
+    var r = ringing; ringing = null; if (!r || !ok) return;
+    navigator.serviceWorker.ready.then(function (reg) { return reg.getNotifications({ tag: 'call-' + r.peer }); })
+      .then(function (l) { (l || []).forEach(function (n) { if (!n.data || n.data.type === 'call') n.close(); }); }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) callNote(); });
+
+  window.AlamiPush = { notify: notify, ensure: ensure, supported: ok, callStart: callStart, callStop: callStop };
 })();

@@ -1762,7 +1762,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
     }
     cycle(); S.ringT=setInterval(cycle,kind==='out'?4000:3200);
   }
-  function ringStop(){ if(S.ringT){ clearInterval(S.ringT); S.ringT=null; } try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){} }
+  function ringStop(){ try{ if(window.AlamiPush&&AlamiPush.callStop) AlamiPush.callStop(); }catch(x){} if(S.ringT){ clearInterval(S.ringT); S.ringT=null; } try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){} }
   /* le son n'est autorisé par le navigateur qu'après un geste de l'utilisateur : on "débloque" l'audio dès le premier toucher */
   ['touchstart','click','keydown'].forEach(function(ev){ document.addEventListener(ev,function(){ try{ ac(); }catch(e){} },{passive:true}); });
   async function takeWL(){ try{ if(navigator.wakeLock&&!wl){ wl=await navigator.wakeLock.request('screen'); wl.addEventListener('release',function(){ wl=null; }); } }catch(e){} }
@@ -1883,6 +1883,12 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
     if(t==='cancel'&&S.peer){ try{ if(window.AlamiPush) AlamiPush.notify(S.peer,'missed',{sid:S.sid,name:S.myName||pairName}); }catch(x){} }
     cleanup(t==='decline'?'':'📴 انتهت المكالمة / Appel terminé');
   }
+  /* boutons Décrocher / Refuser de la notification d'appel */
+  var wantAnswer=/#answer/.test(location.hash)?Date.now():0;
+  if(wantAnswer){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(x){} }
+  try{ if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',function(e){ var d=e.data||{}; if(d.type!=='alami-call') return;
+    if(d.act==='answer'){ if(S.st==='ringing') accept(); else wantAnswer=Date.now(); }
+    else if(d.act==='decline'&&S.st==='ringing') hang(); }); }catch(x){}
   window.addEventListener('pagehide',function(){ if(S.st!=='idle'&&S.peer) tx(S.peer,{t:S.st==='calling'?'cancel':S.st==='ringing'?'decline':'bye'}); });
 
   /* appelant */
@@ -1926,7 +1932,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
       S.st='ringing'; S.role='callee'; S.peer=o.from; S.sid=o.sid; S.name=String(o.name||'').trim(); S.chan=perm; S.cs=Date.now(); S.v0=!!o.v; S.video=!!o.v; S.spk=!!o.v; S.lordCall=!!o.lord;
       if(S.video&&vqLeft()<=0){ S.video=false; S.vqNo=1; }
       if(AUTO_ANSWER){ ui(); var _sid=o.sid; setTimeout(function(){ if(S.st==='ringing'&&S.sid===_sid) accept(); },400); }
-      else { ringStart('in'); ui(); }
+      else { ringStart('in'); ui(); try{ if(window.AlamiPush&&AlamiPush.callStart) AlamiPush.callStart(S.peer,S.name,S.video); }catch(x){} if(wantAnswer&&Date.now()-wantAnswer<90000){ wantAnswer=0; var _s=o.sid; setTimeout(function(){ if(S.st==='ringing'&&S.sid===_s) accept(); },300); } }
       return;
     }
     if(o.sid!==S.sid||o.from!==S.peer||S.st==='idle') return;
@@ -2216,7 +2222,7 @@ function shareGroup(g){ window.shareLink(groupUrl(g),inviteText(g),'Lien du grou
   };
 })();
 </script>
-<script src="alami-push.js?v=1"></script>
+<script src="alami-push.js?v=2"></script>
 <script src="alami-train.js?v=1"></script>
 </body>
 </html>
