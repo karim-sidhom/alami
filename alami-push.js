@@ -99,8 +99,31 @@
   }
 
   function inApp() { try { return matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0; } catch (e) { return false; } }
+  /* première ouverture de l'appli : un seul écran qui dit le réglage à faire pour recevoir les appels appli fermée */
+  var GUIDE = {
+    fr: ['📞 Pour recevoir les appels, même Alami fermé', 'Une seule fois : dans les Paramètres du téléphone, ouvre Applications › Alami › Batterie, et choisis « Sans restriction ». Fais pareil pour Chrome.', 'Ouvrir les réglages', 'C’est fait'],
+    ar: ['📞 لتلقّي المكالمات حتى وعالمي مغلق', 'مرة واحدة فقط: في إعدادات الهاتف، افتح التطبيقات › عالمي › البطارية، واختر «بدون قيود». افعل نفس الشيء لكروم.', 'فتح الإعدادات', 'تم'],
+    en: ['📞 To get calls even when Alami is closed', 'Once only: in your phone Settings, open Apps › Alami › Battery and choose “Unrestricted”. Do the same for Chrome.', 'Open settings', 'Done'],
+    zh: ['📞 即使 Alami 关闭也能接到来电', '只需一次：在手机设置中打开 应用 › Alami › 电池，选择“无限制”。对 Chrome 也这样做。', '打开设置', '完成']
+  };
+  function guide() {
+    try { if (localStorage.getItem('alami-guide-bat') || !inApp() || !/android/i.test(navigator.userAgent)) return; } catch (e) { return; }
+    var t = GUIDE[lang()] || GUIDE.fr, d = document.createElement('div');
+    d.setAttribute('data-notr', ''); d.dir = lang() === 'ar' ? 'rtl' : 'ltr';
+    d.style.cssText = 'position:fixed;inset:0;z-index:2147481500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,14,40,.7);font:15px/1.5 system-ui,sans-serif';
+    d.innerHTML = '<div style="width:min(400px,100%);background:#132f7a;color:#fff;border:2px solid #d9b45a;border-radius:18px;padding:20px"><b style="display:block;font-size:18px;color:#f3d68c;margin-bottom:8px"></b><p style="margin:0 0 14px"></p><a data-a="set" style="display:block;text-align:center;min-height:46px;line-height:46px;border-radius:12px;background:linear-gradient(#f6dd8e,#d4a73d);color:#2b1d00;font-weight:800;text-decoration:none;margin-bottom:8px"></a><button type="button" data-a="ok" style="display:block;width:100%;min-height:44px;border:1px solid #d9b45a;border-radius:12px;background:none;color:#fff;font:700 15px system-ui,sans-serif"></button></div>';
+    d.querySelector('b').textContent = t[0]; d.querySelector('p').textContent = t[1];
+    var a = d.querySelector('[data-a=set]'); a.textContent = t[2];
+    a.href = 'intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;data=package:online.kieda.alami;end';
+    a.onclick = function () { try { localStorage.setItem('alami-guide-bat', '1'); } catch (e) {} };
+    d.querySelector('[data-a=ok]').textContent = t[3];
+    d.querySelector('[data-a=ok]').onclick = function () { try { localStorage.setItem('alami-guide-bat', '1'); } catch (e) {} d.remove(); };
+    document.body.appendChild(d);
+  }
+
   function boot() {
     ensure();
+    setTimeout(guide, 1500);
     if (ok && inApp() && Notification.permission === 'default') { try { Notification.requestPermission().catch(function () {}); } catch (e) {} }   // appli installée : Android pose la question tout seul
     // sinon, au premier toucher n'importe où sur la page
     if (ok && Notification.permission === 'default') { var once = function () { document.removeEventListener('pointerup', once, true); if (Notification.permission === 'default') try { Notification.requestPermission().catch(function () {}); } catch (e) {} }; document.addEventListener('pointerup', once, true); }
