@@ -89,7 +89,13 @@
     }, type === 'msg' ? 0 : 600);
   }
 
-  function boot() { ensure(); setTimeout(showBar, 2500); }
+  function inApp() { try { return matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0; } catch (e) { return false; } }
+  function boot() {
+    ensure();
+    if (ok && inApp() && Notification.permission === 'default') { try { Notification.requestPermission().catch(function () {}); } catch (e) {} }   // appli installée : Android pose la question tout seul
+    // sinon, au premier toucher n'importe où sur la page
+    if (ok && Notification.permission === 'default') { var once = function () { document.removeEventListener('pointerup', once, true); if (Notification.permission === 'default') try { Notification.requestPermission().catch(function () {}); } catch (e) {} }; document.addEventListener('pointerup', once, true); }
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   document.addEventListener('visibilitychange', function () { if (!document.hidden) ensure(); });
 
