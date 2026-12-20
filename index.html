@@ -786,13 +786,17 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 #antanHero.fs .at-fsb{display:flex;flex-direction:column;position:absolute;inset:auto 0 0 0;gap:10px;padding:28px 14px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;z-index:2;transition:opacity .35s}
 #antanHero.fs .at-x{display:grid;position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-end:10px;z-index:3;transition:opacity .35s}
 .at-btns{display:flex;gap:8px;align-items:center;transition:opacity .35s}
+.at-sp{display:flex;align-items:center;gap:8px;margin:8px 0;color:#cdd6f5;font-size:.88rem;transition:opacity .35s}
+.at-rg{flex:1;min-width:110px;height:32px;accent-color:#f3d68c;cursor:pointer}
+.at-spv{flex:none;min-width:8.5em;font-weight:600;font-size:.85rem;color:#f3d68c}
+#antanHero.fs .at-sp{margin:0;color:#fff}
 .at-cap{align-self:stretch;max-height:34vh;overflow-y:auto;font-size:.95rem;line-height:1.45;text-shadow:0 1px 3px #000}
 .at-cap small{display:block;color:#f3d68c;font-size:.85rem}.at-cap b{display:block;font-size:1.08rem;color:#f3d68c}
 .at-cd{display:block;margin-top:3px}.at-cd:empty,.at-cp:empty{display:none}.at-cp{display:block;margin-top:4px;font-style:normal;font-size:.85rem;color:#cdd6f5}
 .at-ib{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .at-ib:hover{background:rgba(255,255,255,.18)}.at-ib.on{background:#f3d68c;color:#132f7a;border-color:#f3d68c}
 .at-ib:disabled{opacity:.35;cursor:default}
-#antanHero.fs.idle .at-btns,#antanHero.fs.idle .at-x{opacity:0;pointer-events:none}#antanHero.fs.idle{cursor:none}
+#antanHero.fs.idle .at-btns,#antanHero.fs.idle .at-sp,#antanHero.fs.idle .at-x{opacity:0;pointer-events:none}#antanHero.fs.idle{cursor:none}
 .qb.at-on{background:#f3d68c;color:#132f7a;border-color:#f3d68c}
 body.at-lock{overflow:hidden}
 @media(max-width:600px){.antan .ww-acts .qb:not(.gold){flex:1 1 40%;white-space:nowrap}}
@@ -4121,16 +4125,16 @@ const WOW=(()=>{
 const ANTAN=(()=>{
   const L=T.info?.c||'fr',rtl=L==='ar';
   const S=(D=>D[L]||D.fr)({
-    fr:{t:'📷 Photos d’antan',s:'De vraies photos anciennes du monde entier, avec leur légende d’époque.',next:'🎲 Une autre photo',share:'Partager',big:'🔍 Voir la fiche',load:'Recherche de photos…',err:'Photos indisponibles pour le moment. Vérifie ta connexion et réessaie.',retry:'Réessayer',src:'Photo : {s}',auto:'Légende traduite automatiquement de l’anglais.',orig:'Voir l’original',tra:'Voir la traduction',more:'À suivre',trno:'Traduction indisponible pour le moment : légende en anglais.',play:'▶ Diaporama',pause:'⏸ Pause',fs:'⛶ Plein écran',exit:'Quitter le plein écran',prev:'Photo précédente',nxt:'Photo suivante',
+    fr:{t:'📷 Photos d’antan',s:'De vraies photos anciennes du monde entier, avec leur légende d’époque.',next:'🎲 Une autre photo',share:'Partager',big:'🔍 Voir la fiche',load:'Recherche de photos…',err:'Photos indisponibles pour le moment. Vérifie ta connexion et réessaie.',retry:'Réessayer',src:'Photo : {s}',auto:'Légende traduite automatiquement de l’anglais.',orig:'Voir l’original',tra:'Voir la traduction',more:'À suivre',trno:'Traduction indisponible pour le moment : légende en anglais.',play:'▶ Diaporama',pause:'⏸ Pause',fs:'⛶ Plein écran',exit:'Quitter le plein écran',prev:'Photo précédente',nxt:'Photo suivante',sp:'Vitesse du diaporama',sl:['Très lent','Lent','Posé','Normal','Rapide','Très rapide'],su:'s',
       th:['🎲 Au hasard','🇹🇳 Tunisie','🕌 Maghreb & Orient','🏙️ Villes & rues','👷 Métiers','🚂 Transports','👗 Portraits & costumes','🎪 Loisirs & fêtes','🌾 Campagne','🏛️ Monuments'],
       er:['Toutes les époques','Avant 1900','1900 – 1929','1930 – 1950']},
-    ar:{t:'📷 صور من الزمن الجميل',s:'صور قديمة حقيقية من كل أنحاء العالم، مع تعليقها الأصلي.',next:'🎲 صورة أخرى',share:'مشاركة',big:'🔍 عرض البطاقة',load:'جارٍ البحث عن الصور…',err:'الصور غير متاحة حاليًا. تحقّق من الاتصال وأعد المحاولة.',retry:'أعد المحاولة',src:'الصورة: {s}',auto:'التعليق مترجم آليًا من الإنجليزية.',orig:'عرض الأصل',tra:'عرض الترجمة',more:'التالي',trno:'الترجمة غير متاحة حاليًا: التعليق بالإنجليزية.',play:'▶ عرض متتالٍ',pause:'⏸ إيقاف مؤقت',fs:'⛶ ملء الشاشة',exit:'الخروج من ملء الشاشة',prev:'الصورة السابقة',nxt:'الصورة التالية',
+    ar:{t:'📷 صور من الزمن الجميل',s:'صور قديمة حقيقية من كل أنحاء العالم، مع تعليقها الأصلي.',next:'🎲 صورة أخرى',share:'مشاركة',big:'🔍 عرض البطاقة',load:'جارٍ البحث عن الصور…',err:'الصور غير متاحة حاليًا. تحقّق من الاتصال وأعد المحاولة.',retry:'أعد المحاولة',src:'الصورة: {s}',auto:'التعليق مترجم آليًا من الإنجليزية.',orig:'عرض الأصل',tra:'عرض الترجمة',more:'التالي',trno:'الترجمة غير متاحة حاليًا: التعليق بالإنجليزية.',play:'▶ عرض متتالٍ',pause:'⏸ إيقاف مؤقت',fs:'⛶ ملء الشاشة',exit:'الخروج من ملء الشاشة',prev:'الصورة السابقة',nxt:'الصورة التالية',sp:'سرعة العرض',sl:['بطيء جدًا','بطيء','هادئ','عادي','سريع','سريع جدًا'],su:'ث',
       th:['🎲 عشوائي','🇹🇳 تونس','🕌 المغرب العربي والمشرق','🏙️ مدن وشوارع','👷 مهن','🚂 وسائل النقل','👗 وجوه وأزياء','🎪 تسلية وأعياد','🌾 الريف','🏛️ معالم'],
       er:['كل العصور','قبل 1900','1900 – 1929','1930 – 1950']},
-    en:{t:'📷 Photos of yesteryear',s:'Real old photos from all over the world, with their original captions.',next:'🎲 Another photo',share:'Share',big:'🔍 See the record',load:'Looking for photos…',err:'Photos unavailable right now. Check your connection and try again.',retry:'Try again',src:'Photo: {s}',auto:'',orig:'',tra:'',more:'Coming up',trno:'',play:'▶ Slideshow',pause:'⏸ Pause',fs:'⛶ Full screen',exit:'Exit full screen',prev:'Previous photo',nxt:'Next photo',
+    en:{t:'📷 Photos of yesteryear',s:'Real old photos from all over the world, with their original captions.',next:'🎲 Another photo',share:'Share',big:'🔍 See the record',load:'Looking for photos…',err:'Photos unavailable right now. Check your connection and try again.',retry:'Try again',src:'Photo: {s}',auto:'',orig:'',tra:'',more:'Coming up',trno:'',play:'▶ Slideshow',pause:'⏸ Pause',fs:'⛶ Full screen',exit:'Exit full screen',prev:'Previous photo',nxt:'Next photo',sp:'Slideshow speed',sl:['Very slow','Slow','Relaxed','Normal','Fast','Very fast'],su:'s',
       th:['🎲 Surprise me','🇹🇳 Tunisia','🕌 Maghreb & Middle East','🏙️ Cities & streets','👷 Trades','🚂 Transport','👗 Portraits & dress','🎪 Leisure & festivities','🌾 Countryside','🏛️ Monuments'],
       er:['All eras','Before 1900','1900 – 1929','1930 – 1950']},
-    zh:{t:'📷 老照片',s:'来自世界各地的真实老照片，附当年的原始说明。',next:'🎲 换一张',share:'分享',big:'🔍 查看档案',load:'正在寻找照片…',err:'暂时无法加载照片，请检查网络后重试。',retry:'重试',src:'照片：{s}',auto:'说明由英文自动翻译。',orig:'查看原文',tra:'查看译文',more:'接下来',trno:'暂时无法翻译：说明为英文。',play:'▶ 幻灯片',pause:'⏸ 暂停',fs:'⛶ 全屏',exit:'退出全屏',prev:'上一张',nxt:'下一张',
+    zh:{t:'📷 老照片',s:'来自世界各地的真实老照片，附当年的原始说明。',next:'🎲 换一张',share:'分享',big:'🔍 查看档案',load:'正在寻找照片…',err:'暂时无法加载照片，请检查网络后重试。',retry:'重试',src:'照片：{s}',auto:'说明由英文自动翻译。',orig:'查看原文',tra:'查看译文',more:'接下来',trno:'暂时无法翻译：说明为英文。',play:'▶ 幻灯片',pause:'⏸ 暂停',fs:'⛶ 全屏',exit:'退出全屏',prev:'上一张',nxt:'下一张',sp:'播放速度',sl:['很慢','慢','舒缓','正常','快','很快'],su:'秒',
       th:['🎲 随机','🇹🇳 突尼斯','🕌 马格里布与中东','🏙️ 城市街道','👷 行业','🚂 交通','👗 人像与服饰','🎪 娱乐与节庆','🌾 乡村','🏛️ 名胜古迹'],
       er:['所有年代','1900年以前','1900 – 1929','1930 – 1950']}});
   const X=S;
@@ -4160,7 +4164,12 @@ const ANTAN=(()=>{
   const LOC=L==='ar'?'ar-TN':L==='zh'?'zh-CN':L==='en'?'en-GB':'fr-FR';
   const tot={},seen=new Set();
   let bad=0,theme=0,era=0,pool=[],cur=null,built=false,orig=false,gen=0,loading=null;
-  const hist=[];let play=false,tm=0,fs=false,idleT=0,wl=null;const DUR=7000;
+  const hist=[];let play=false,tm=0,fs=false,idleT=0,wl=null;const LV=[40000,25000,15000,10000,6000,3500];let SPD=3;try{const q=+localStorage.getItem('alami-antan-spd');if(q>=1&&q<=6)SPD=q}catch(e){}let DUR=LV[SPD-1];
+  const spLbl=()=>X.sl[SPD-1]+' · '+(LV[SPD-1]/1000)+' '+X.su;
+  function spd(){return `<label class="at-sp"><span aria-hidden="true">🐢</span><input type="range" class="at-rg" min="1" max="6" step="1" value="${SPD}" aria-label="${esc(X.sp)}" aria-valuetext="${esc(spLbl())}"><span aria-hidden="true">🐇</span><b class="at-spv">${esc(spLbl())}</b></label>`}
+  function setSpd(v){SPD=v;DUR=LV[v-1];try{localStorage.setItem('alami-antan-spd',v)}catch(e){}
+    const h=H();if(!h)return;h.querySelectorAll('.at-rg').forEach(r=>{r.value=v;r.setAttribute('aria-valuetext',spLbl())});h.querySelectorAll('.at-spv').forEach(b=>b.textContent=spLbl());
+    if(play){const im=h.querySelector('.at-pic img');if(im?.complete&&im.naturalWidth)arm()}}
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const cap=s=>String(s||'').replace(/(^|[\s(.-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
   const PHOTO=/photo|negative|albumen|stereograph|transparenc|lantern|glass|gelatin|platinum|cyanotype|daguerreotype|ambrotype|tintype|collodion/i;
@@ -4346,11 +4355,11 @@ const ANTAN=(()=>{
       <div class="at-btns"><button type="button" class="at-ib" data-a="prev" aria-label="${esc(X.prev)}"${hist.length?'':' disabled'}>${rtl?'›':'‹'}</button>
       <button type="button" class="at-ib${play?' on':''}" data-a="play" aria-label="${esc(play?X.pause:X.play)}" aria-pressed="${play}">${play?'⏸':'▶'}</button>
       <button type="button" class="at-ib" data-a="next" aria-label="${esc(X.nxt)}">${rtl?'‹':'›'}</button>
-</div></div></div><div class="ww-b">${x.date?`<div class="ww-day"><bdi>${esc(x.date)}</bdi></div>`:''}
+</div>${spd()}</div></div><div class="ww-b">${x.date?`<div class="ww-day"><bdi>${esc(x.date)}</bdi></div>`:''}
       <h3 tabindex="-1" lang="en" dir="ltr"></h3><p class="at-txt" lang="en" dir="ltr"></p>${x.place?`<div class="ww-y">📍 <bdi class="at-pl" lang="en"></bdi></div>`:''}
       <div class="at-tr" hidden><span>${esc(X.auto)}</span> <button type="button" class="at-lnk" data-a="orig">${esc(X.orig)}</button></div>
       <small class="at-src">${esc(X.src).replace('{s}',`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`)}${x.by?` · <bdi>${esc(x.by)}</bdi>`:''}</small>
-      <div class="ww-acts"><button type="button" class="qb gold" data-a="next">${esc(X.next)}</button><button type="button" class="qb${play?' at-on':''}" data-a="play" aria-pressed="${play}">${esc(play?X.pause:X.play)}</button><button type="button" class="qb" data-a="fs">${esc(X.fs)}</button><button type="button" class="qb" data-a="share">${shareI}${esc(X.share)}</button><a class="qb" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(X.big)}</a></div></div>`;
+      ${spd()}<div class="ww-acts"><button type="button" class="qb gold" data-a="next">${esc(X.next)}</button><button type="button" class="qb${play?' at-on':''}" data-a="play" aria-pressed="${play}">${esc(play?X.pause:X.play)}</button><button type="button" class="qb" data-a="fs">${esc(X.fs)}</button><button type="button" class="qb" data-a="share">${shareI}${esc(X.share)}</button><a class="qb" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(X.big)}</a></div></div>`;
     text(false);
     const im=h.querySelector('img');im.alt=x.title||x.txt;
     im.onload=()=>{bad=0;if(cur===x)arm()};
@@ -4400,6 +4409,7 @@ const ANTAN=(()=>{
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(fs&&!fsEl()&&!H()?.classList.contains('fs-css'))setFs(false)}));
   document.addEventListener('visibilitychange',()=>{if(play){if(document.hidden)clearTimeout(tm);else arm()}});
   document.addEventListener('keydown',e=>{if(!fs||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+    if(e.target.classList?.contains('at-rg')&&k.startsWith('Arrow')){poke();return}
     const fw=rtl?'ArrowLeft':'ArrowRight',bw=rtl?'ArrowRight':'ArrowLeft';
     if(k===fw){e.preventDefault();next()}else if(k===bw){e.preventDefault();prev()}
     else if(k===' '||k==='k'){e.preventDefault();play?stop():start()}
@@ -4430,8 +4440,9 @@ const ANTAN=(()=>{
         else if(a==='share'&&cur){const x=cur,tt=(orig?x.title:x.tt)||x.title||x.txt,tx=(orig?x.txt:x.tx)||x.txt;
           shareBox({title:tt,what:tt,text:'📷 '+tt+(x.date?' ('+x.date+')':'')+(tx&&tx!==tt?'\n'+tx:'')+'\n'+x.url,url:ALAMI_URL})}}});
     const h=H();let sx=null,sy=0;
+    h.addEventListener('input',e=>{if(e.target.classList?.contains('at-rg')){setSpd(+e.target.value);poke()}});
     h.addEventListener('pointermove',poke);
-    h.addEventListener('touchstart',e=>{if(!fs)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;poke()},{passive:true});
+    h.addEventListener('touchstart',e=>{if(!fs||e.target.closest('.at-sp')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;poke()},{passive:true});
     h.addEventListener('touchend',e=>{if(!fs||sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
       if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){((dx<0)!==rtl)?next():prev()}},{passive:true});
     h.addEventListener('click',e=>{if(fs&&e.target.tagName==='IMG')h.classList.toggle('idle')});
