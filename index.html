@@ -1820,6 +1820,19 @@ function watchCoran(){try{var cv0=document.getElementById('coranView');if(cv0)ne
   </ol>
   <button style="margin-top:16px">Compris</button>
 </form></dialog>
+<dialog id="apkDlg"><form method="dialog">
+  <span class="sigil"><img src="icons/sigle.png" alt=""></span>
+  <h2>Installer l'appli Alami sur Android</h2>
+  <ol class="steps">
+    <li>Le téléchargement de « Alami.apk » commence. Attends qu'il se termine.</li>
+    <li>Touche la notification « Alami.apk », ou ouvre le fichier dans « Téléchargements ».</li>
+    <li>Si Android bloque : touche « Paramètres », active « Autoriser depuis cette source », puis reviens.</li>
+    <li>Touche « Installer », puis « Ouvrir ».</li>
+    <li>Dans la messagerie, touche « 🔔 Activer » pour être prévenu des messages et des appels.</li>
+  </ol>
+  <p style="margin:10px 0 0"><a href="Alami.apk" download="Alami.apk" data-notr style="font-weight:700">⬇️ Alami.apk</a></p>
+  <button style="margin-top:16px">Compris</button>
+</form></dialog>
 <dialog id="frDlg" aria-labelledby="frDlgN"><form method="dialog">
   <div class="frd-head"><span id="frDlgAv"></span><h2 id="frDlgN" data-notr></h2></div>
   <a class="frd-go frd-msg" id="frDlgMsg"><span class="ic" aria-hidden="true">💬</span><span><b>Messagerie</b><small>Écrire, appeler</small></span></a>
@@ -2242,8 +2255,12 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!standalone())$('installBtn').hidden=false});
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;installEvt=null;toast('Alami est installé')});
-if(isIOS&&!standalone())$('installBtn').hidden=false;      // Safari n'a pas d'installation automatique : on explique
+if(isIOS&&!standalone())$('installBtn').hidden=false;
+  // Android : on propose la vraie appli (Alami.apk), avec les notifications de messages et d'appels
+  const isAndroid=/android/i.test(navigator.userAgent)&&!/; wv\)/.test(navigator.userAgent);
+  if(isAndroid&&!standalone()&&document.referrer.indexOf('android-app://')!==0)$('installBtn').hidden=false;      // Safari n'a pas d'installation automatique : on explique
 $('installBtn').onclick=async()=>{
+    if(isAndroid){const a=document.createElement('a');a.href='Alami.apk';a.download='Alami.apk';document.body.appendChild(a);a.click();a.remove();$('apkDlg').showModal();return}
   if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);if(r?.outcome==='accepted')$('installBtn').hidden=true;installEvt=null}
   else if(isIOS)$('iosDlg').showModal();
 };
