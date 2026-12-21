@@ -1015,6 +1015,18 @@ body.at-lock{overflow:hidden}
   50%{background:#0d2457;color:#f3d68c;border-color:#d9b45a;box-shadow:none}}
 .pm{overflow:hidden;border-radius:18px;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid #d9b45a;box-shadow:0 0 0 4px rgba(217,180,90,.15),0 6px 22px rgba(9,24,45,.22)}
 .pm h2{margin:0;padding:14px 16px;text-align:center;font:800 1.5rem/1.3 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#f3d68c}
+/* ===== 💪 Les héros · ذوي الهمم · The Invincibles ===== */
+.heros{background:linear-gradient(160deg,#0b1440,#13307a);color:#fff;border:1.5px solid #d9b45a;border-radius:18px;padding:22px 18px;display:grid;gap:18px;font-size:17px;line-height:1.55}
+.heros h2{margin:0;font:800 28px/1.25 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#f3dc9a}
+.heros p{margin:0}.heros h2+p{margin-top:6px}
+.he-app{background:#0a1236;border:1px solid #d9b45a88;border-radius:16px;padding:18px;display:grid;gap:14px}
+.he-top{display:flex;align-items:center;gap:14px}.he-top img{width:84px;height:84px;object-fit:contain;flex:none}
+.he-top h3{margin:0;font:800 23px/1.3 'Schibsted Grotesk','Noto Kufi Arabic',sans-serif;color:#f3dc9a}
+.he-app ul{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.he-go{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 18px;border-radius:14px;background:#f3dc9a;color:#13204f;font-weight:800;font-size:20px;text-align:center;text-decoration:none}
+.he-ic{width:84px;height:84px;flex:none;display:grid;place-items:center;font-size:44px;border-radius:50%;background:#1b3a86;border:2px solid #d9b45a}
+.he-w{border-inline-start:4px solid #f3dc9a;padding-inline-start:12px;font-weight:600}
+.he-go:hover{background:#fff0b8}.he-go:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:18px 14px 14px;box-shadow:0 6px 22px rgba(9,24,45,.22);transition:transform .15s,box-shadow .15s}
 .app:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(9,24,45,.35),0 0 0 2px rgba(217,180,90,.35)}
@@ -1564,6 +1576,7 @@ var GUIDE=[
 var RUBS=[
  {id:'une',k:['actualites','actualite','les infos','les nouvelles','fil d info','اخبار','الاخبار','akhbar','headlines'],d:["La rubrique Actualités rassemble les infos du monde entier, venues de nombreux journaux et chaînes, en articles et en vidéos. Tu peux chercher un mot avec « Rechercher dans le fil ».","قسم الأخبار يجمع أخبار العالم كله من صحف وقنوات كثيرة، مقالات وفيديوهات. ويمكنك البحث عن كلمة بخانة «ابحث في الأخبار».","The News topic gathers news from all over the world, from many papers and channels, as articles and videos. Use \"Search the feed\" to find a word."]},
  {id:'prem',k:['premiere mondiale','world premiere','العرض العالمي','عرض عالمي','premiere'],d:["« 🌍 Première mondiale » montre la vidéo de lancement, présentée par farhoum.kieda.online et signée Lord Sidhom I (le concepteur) et Hamdi BSG (le testeur).","«🌍 العرض العالمي الأول» يعرض فيديو الإطلاق، من farhoum.kieda.online، بتوقيع Lord Sidhom I (المصمّم) وHamdi BSG (المختبِر).","\"🌍 World premiere\" shows the launch video, presented by farhoum.kieda.online and signed Lord Sidhom I (the conceptor) and Hamdi BSG (the tester)."]},
+ {id:'heros',k:['les heros','heros','handicap','handicape','handicapes','aveugle','aveugles','malvoyant','malvoyants','non voyant','invincible','the invincible','disability','disabled','blind','ذوي الهمم','الهمم','اصحاب الهمم','ذوي الاعاقه','اعاقه','مكفوف','المكفوفين','ضعاف البصر','sans canne','sanscanne','canne blanche','without a cane','white cane','بلا عصا'],d:["« 💪 Les héros » est l'espace des personnes en situation de handicap. Tu y trouves Farhoum, l'assistant vocal pour les personnes aveugles et malvoyantes, et « Sans canne », l'alerte trottoir par GPS. Le GPS peut se tromper : garde ta canne avec toi.","«💪 ذوي الهمم» فضاء مخصّص لذوي الهمم. تجد فيه فرحوم، المساعد الصوتي للمكفوفين وضعاف البصر، و«بلا عصا»، منبّه الرصيف عبر GPS. قد يخطئ GPS، فأبقِ عصاك معك.","\"💪 The Invincibles\" is the space for people with disabilities. You'll find Farhoum there, the voice assistant for blind and visually impaired people, and Without a Cane, the GPS pavement alert. GPS can be wrong, so keep your cane with you."]},
  {id:'eco',k:['economie','bourse','finance','marches','economy','stock market','اقتصاد','الاقتصاد','البورصه'],d:["La rubrique Économie & Bourse donne les nouvelles de l'économie, des entreprises et des marchés.","قسم الاقتصاد والبورصة يقدّم أخبار الاقتصاد والشركات والأسواق.","The Economy & Stock market topic brings news on the economy, companies and markets."]},
  {id:'sport',k:['sport','football','foot','championnat','classement','resultats','matchs','رياضه','الرياضه','كوره','بطوله','الترتيب'],d:["La rubrique Sport donne les dernières nouvelles, et fait défiler les championnats : derniers résultats, classements, puis les grands matchs de la semaine avec les chaînes qui les diffusent.","قسم الرياضة فيه آخر الأخبار، والبطولات تمرّ أمامك: آخر النتائج والترتيب، ثم أهمّ مباريات الأسبوع والقنوات التي تنقلها.","The Sport topic has the latest news and scrolls through the leagues: latest results, tables, then the week's big matches and the channels showing them."]},
  {id:'golf',k:['golf','قولف','غولف'],d:["La rubrique Golf suit les tournois et les nouvelles du golf.","قسم الغولف يتابع البطولات وأخبار الغولف.","The Golf topic follows tournaments and golf news."]},
@@ -2072,6 +2085,7 @@ T.addDict({
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
  "🪐 La Terre dans l'espace":{ar:"🪐 الأرض في الفضاء",en:"🪐 Earth in space",zh:"🪐 太空中的地球"},
  "🍽️ Restaurants":{ar:"🍽️ مطاعم",en:"🍽️ Restaurants",zh:"🍽️ 餐厅"},
+ "💪 Les héros":{ar:"💪 ذوي الهمم",en:"💪 The Invincibles",zh:"💪 无畏勇者"},
  "Mes applications":{ar:"تطبيقاتي",en:"My apps",zh:"我的应用"},
  "Mes activités":{ar:"نشاطاتي",en:"My activities",zh:"我的活动"},
  "Ouvrir ↗":{ar:"فتح ↗",en:"Open ↗",zh:"打开 ↗"},
@@ -2456,6 +2470,7 @@ const CATS=[
   {id:'org',name:'🧞 Farhoum organise ma journée',view:'org',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
   {id:'prem',name:'🌍 Première mondiale',view:'prem',gold:true,feeds:[]},
+  {id:'heros',name:'💪 Les héros',view:'heros',feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
     {grp:'',id:'marketwatch',lang:'en',name:'MarketWatch',color:'#2b8a3e',url:'https://feeds.content.dowjones.io/public/rss/mw_topstories'},
     {grp:'',id:'bbcbiz',lang:'en',name:'BBC Business',color:'#b80000',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
@@ -3429,6 +3444,33 @@ const APPS=(()=>{
       <span class="app-d">${esc(a.d)}</span>
       <span class="app-u" data-notr>${esc(new URL(a.url).host)}</span>
       <span class="app-go">Ouvrir ↗</span></a>`).join('')+'</div>'}};
+})();
+/* ---------- 💪 Les héros · ذوي الهمم · The Invincibles : applis pour les personnes en situation de handicap.
+   Les liens sont dans URL_F (Farhoum) et URL_S (Sans canne). ---------- */
+const HEROS=(()=>{
+  const URL_F='https://farhoum.kieda.online/',URL_S='https://sanscanne.kieda.online/';
+  const TX={
+    fr:{t:'💪 Les héros',s:'Un espace pour les personnes en situation de handicap.',n:'Farhoum',d:'L’assistant vocal pour les personnes aveugles et malvoyantes.',
+      l:['Il te dit où tu es et ce qu’il y a autour de toi.','Il trouve les pharmacies, les restaurants et les autres services proches.','Il met la radio et le Coran.','Tu touches l’écran, tu parles, il te répond.'],go:'Ouvrir Farhoum',nw:'nouvelle fenêtre',
+      s2:{n:'Sans canne',d:'L’alerte trottoir pour les personnes aveugles et malvoyantes.',l:['Bip lent : tu es hors de la chaussée. Le bip accélère : la chaussée est proche. Bip très rapide : tu es sur la chaussée.','Bip grave : GPS perdu ou imprécis, ou rues non chargées. Ne te fie plus à l’alerte.','Elle utilise le GPS du téléphone, avec le son et la voix (en français).'],w:'Attention : le GPS peut se tromper de plusieurs mètres. L’alerte aide, mais garde ta canne ou un accompagnant avec toi.',go:'Ouvrir Sans canne'}},
+    ar:{t:'💪 ذوي الهمم',s:'فضاء مخصّص لذوي الهمم.',n:'فرحوم',d:'المساعد الصوتي للمكفوفين وضعاف البصر.',
+      l:['يخبرك أين أنت وماذا يوجد حولك.','يجد الصيدليات والمطاعم والخدمات القريبة منك.','يشغّل الإذاعة والقرآن الكريم.','المس الشاشة وتكلّم، وهو يجيبك.'],go:'افتح فرحوم',nw:'نافذة جديدة',
+      s2:{n:'بلا عصا',d:'منبّه الرصيف للمكفوفين وضعاف البصر.',l:['صفير بطيء: أنت خارج طريق السيارات. الصفير يتسارع: الطريق قريب. صفير سريع جدًا: أنت على طريق السيارات.','صفير غليظ: إشارة GPS ضائعة أو غير دقيقة، أو الشوارع غير محمّلة. لا تعتمد على المنبّه.','يستعمل GPS الهاتف مع الصوت والكلام (بالفرنسية).'],w:'تنبيه: قد يخطئ GPS بعدة أمتار. هذا المنبّه يساعدك، لكن أبقِ عصاك أو مرافقًا معك.',go:'افتح بلا عصا'}},
+    en:{t:'💪 The Invincibles',s:'A space for people with disabilities.',n:'Farhoum',d:'The voice assistant for blind and visually impaired people.',
+      l:['It tells you where you are and what is around you.','It finds pharmacies, restaurants and other nearby services.','It plays the radio and the Quran.','Touch the screen, speak, and it answers you.'],go:'Open Farhoum',nw:'new window',
+      s2:{n:'Without a Cane',d:'The pavement alert for blind and visually impaired people.',l:['Slow beep: you are off the road. Beeps speeding up: the road is close. Very fast beep: you are on the road.','Low-pitched beep: GPS lost or inaccurate, or streets not loaded. Do not rely on the alert.','It uses the phone’s GPS, with sound and voice (in French).'],w:'Warning: GPS can be wrong by several metres. The alert helps, but keep your cane or a companion with you.',go:'Open Without a Cane'}},
+    zh:{t:'💪 无畏勇者',s:'为残障人士打造的空间。',n:'Farhoum',d:'为盲人和视障人士设计的语音助手。',
+      l:['告诉你身在何处、周围有什么。','查找附近的药店、餐厅和其他服务。','播放广播和《古兰经》。','触摸屏幕，开口说话，它就会回答你。'],go:'打开 Farhoum',nw:'新窗口',
+      s2:{n:'无杖',d:'为盲人和视障人士设计的人行道警报。',l:['慢速提示音：你不在车行道上。提示音加快：车行道就在附近。极快提示音：你在车行道上。','低沉提示音：GPS 丢失或不准确，或街道未加载。请勿依赖警报。','使用手机 GPS，配有声音和语音（法语）。'],w:'注意：GPS 可能有数米误差。警报只是辅助，请随身携带盲杖或有人陪同。',go:'打开“无杖”'}}};
+  let built=false;
+  return{show(){if(built)return;built=true;
+    const c=T.info?.c||'fr',L=TX[c]?c:'fr',X=TX[L],img=document.querySelector('#fhDock img')?.src||'';
+    const card=(a,ic,url)=>`<div class="he-app"><div class="he-top">${ic}<div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div></div>
+        <ul>${a.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${a.w?`<p class="he-w">${esc(a.w)}</p>`:''}
+        <a class="he-go" href="${url}" target="_blank" rel="noopener" aria-label="${esc(a.go)} (${esc(X.nw)})">${esc(a.go)} <span aria-hidden="true">&nbsp;↗</span></a></div>`;
+    // langue sans texte prêt : on laisse la traduction automatique du site s'en charger
+    $('herosView').innerHTML=`<div class="heros"${TX[c]?' data-notr':''} lang="${L}" dir="${L==='ar'?'rtl':'ltr'}"><div><h2>${esc(X.t)}</h2><p>${esc(X.s)}</p></div>
+      ${card(X,img?`<img src="${esc(img)}" alt="">`:'',URL_F)}${card(X.s2,'<span class="he-ic" aria-hidden="true">🦯</span>',URL_S)}</div>`}};
 })();
 /* ---------- Mes activités : passages radio (vidéos YouTube). Pour en ajouter un, ajoute une ligne dans LIST :
    v = identifiant YouTube (après watch?v=), start = début en secondes (le &t=…s du lien), radio, title, dir (rtl pour l'arabe) ---------- */
@@ -5664,6 +5706,7 @@ function compose(){
   if(v==='apps')APPS.show();
   if(v==='music')MUSIC.show();else MUSIC.leave?.();
   if(v==='acts')ACTS.show();
+  if(v==='heros')HEROS.show();
   if(v==='prem')PREM.show();else PREM.leave();
   if(v==='ciel')CIEL.show();else CIEL.leave();
   if(v==='sav')SAV.show();else SAV.leave();
