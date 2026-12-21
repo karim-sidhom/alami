@@ -5178,6 +5178,10 @@ const ORG=(()=>{
   const p2=n=>String(n).padStart(2,'0'),kd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dk=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)};
   const shift=(k,n)=>{const d=dk(k);d.setDate(d.getDate()+n);return kd(d)},TODAY=()=>kd(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
   const mn=t=>{const m=/^(\d\d?):(\d\d)/.exec(t||'');return m?+m[1]*60+ +m[2]:null},hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)};
+  // 00:30 choisi pour 12:30 (matin / après-midi confondus) : un déjeuner avant le réveil, ou un dîner le matin, est remis à la bonne moitié du jour. Pas pour qui travaille la nuit.
+  const fixH=p=>{if(!p)return;const w=mn(p.wake)??420,s=mn(p.start)??480,e=mn(p.end)??1020;if(w>=720||(p.job!=='none'&&e<=s))return;
+    const l=mn(p.lt),d=mn(p.dt);if(l!=null&&l<w)p.lt=hm(l+720);if(d!=null&&d>=240&&d<720)p.dt=hm(d+720)};
+  fixH(S.p);
   const day=k=>S.d[k]||{a:{},x:[]},mut=k=>S.d[k]||(S.d[k]={a:{},x:[]});
   const loc={fr:'fr-FR',ar:'ar-TN',en:'en-GB',zh:'zh-CN'}[L];
   const num=v=>String(Math.round(v*1000)/1000).replace('.',L==='fr'?',':'.'),money=v=>num(v)+' '+(S.p?.cur||'DT');
@@ -5455,9 +5459,9 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
   function pOk(){
     const q=pfl()[pi],p=S.p;
     if(q.k==='hours'){if(!mn(dr.a)&&mn(dr.a)!==0||mn(dr.b)==null)return;p.start=dr.a;p.end=dr.b;p.days=dr.days}
-    else if(q.k==='lunch'){p.lunch=dr.v||'home';p.lt=mn(dr.t)!=null?dr.t:'13:00'}
+    else if(q.k==='lunch'){p.lunch=dr.v||'home';p.lt=mn(dr.t)!=null?dr.t:'13:00';fixH(p)}
     else if(q.k==='bud'){p.bud=amt(dr.v);p.cur=dr.c}
-    else if(q.k==='time'){if(mn(dr.v)==null)return;p[q.id]=dr.v}
+    else if(q.k==='time'){if(mn(dr.v)==null)return;p[q.id]=dr.v;if(q.id==='dt')fixH(p)}
     else if(q.k==='foot'){p.fl=dr.fl;p.ft=dr.ft;p.teamTx=(dr.tx||'').trim()}
     else p[q.id]=dr.v;
     if(['topics','teams'].includes(q.id)){INF=null;ftT=0}
