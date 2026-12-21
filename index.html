@@ -5178,9 +5178,9 @@ const ORG=(()=>{
   const p2=n=>String(n).padStart(2,'0'),kd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dk=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)};
   const shift=(k,n)=>{const d=dk(k);d.setDate(d.getDate()+n);return kd(d)},TODAY=()=>kd(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
   const mn=t=>{const m=/^(\d\d?):(\d\d)/.exec(t||'');return m?+m[1]*60+ +m[2]:null},hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)};
-  // 00:30 choisi pour 12:30 (matin / après-midi confondus) : un déjeuner avant le réveil, ou un dîner le matin, est remis à la bonne moitié du jour. Pas pour qui travaille la nuit.
+  // 00:30 choisi pour 12:30 (matin / après-midi confondus) : un déjeuner avant 6 h, ou un dîner le matin, est remis à la bonne moitié du jour. Pas pour qui travaille la nuit.
   const fixH=p=>{if(!p)return;const w=mn(p.wake)??420,s=mn(p.start)??480,e=mn(p.end)??1020;if(w>=720||(p.job!=='none'&&e<=s))return;
-    const l=mn(p.lt),d=mn(p.dt);if(l!=null&&l<w)p.lt=hm(l+720);if(d!=null&&d>=240&&d<720)p.dt=hm(d+720)};
+    const l=mn(p.lt),d=mn(p.dt);if(l!=null&&l<360&&l<w)p.lt=hm(l+720);if(d!=null&&d>=240&&d<720)p.dt=hm(d+720)};
   fixH(S.p);
   const day=k=>S.d[k]||{a:{},x:[]},mut=k=>S.d[k]||(S.d[k]={a:{},x:[]});
   const loc={fr:'fr-FR',ar:'ar-TN',en:'en-GB',zh:'zh-CN'}[L];
@@ -5331,11 +5331,12 @@ const ORG=(()=>{
     const p=S.p,a=day(k).a,o=[],add=(m,ic,t,q)=>{const e={m,ic,t,sub:[],...q};o.push(e);return e};
     const wake=mn(a.wake?.v)??mn(p.wake)??420,W=works(k),F=fasting(k),P=p.pray!=='no'?prs(k):[],mode=(!a.go?.s&&a.go?.v)||p.mode||'car';
     const st=mn(p.start)??480;let en=mn(p.end)??1020;if(en<=st)en+=1440;
-    const tr=trip(mode),tm=tr?tr.min:30,early=st-tm-10,out=!F&&W&&p.bfw!=='home'&&!(p.bf||[]).includes('none')&&early-20>=wake+15,leave0=early-(out?20:0),tight=W&&leave0<wake+15&&wake<st+60,leave=tight?wake+15:leave0,home=en+tm;   // levé en retard : on ne part pas avant de se lever
+    const tr=trip(mode),tm=tr?tr.min:30,early=st-tm-10,out=!F&&W&&p.bfw!=='home'&&!(p.bf||[]).includes('none')&&early<wake+240&&wake<st,leave0=early-(out?20:0),tight=W&&leave0<wake+15&&wake<st+60,leave=tight?wake+(out?10:15):leave0,home=en+tm;   // levé en retard : on ne part pas avant de se lever
     const Hp=homeP(),Wp=W?p.work:null,at=m=>W&&m>=st-30&&m<en?Wp:Hp,spots=[];
     // va à pied depuis c : écrit le lieu, la distance, le temps, l'heure de départ et de retour
     const goTo=(e,z,c,stay)=>{if(!z)return;const f=foot(c,z),w=f.min;
-      if(!e.pr)for(const q of o)if(q.pr&&q.end&&q.go<e.m&&q.end>e.m-w&&e.id!=='shop'&&e.id!=='out')e.m=q.end+w+1;   // on rentre de la mosquée avant de repartir
+      const V0=w>25?road(c,z,1):null,tv=w>25?(V0?Math.max(1,Math.round(V0.t/60*1.25)):Math.round(f.km/25*60+3)):w,m0=e.m;   // trop loin à pied : on compte le temps en voiture
+      if(!e.pr)for(const q of o)if(q.pr&&q.end&&q.go<e.m&&q.end>e.m-tv&&q.end+tv+1<=m0+90&&e.id!=='shop'&&e.id!=='out')e.m=q.end+tv+1;   // on rentre de la mosquée avant de repartir
       e.end=e.m+(stay||0)+w;e.at=z;e.from=c;e.w=w;
       if(w>25){const V=road(c,z,1);e.sub.unshift(x('pickf',{n:z.n,d:kmT(V?V.d/1000:f.km),w:dur(V?Math.max(1,Math.round(V.t/60*1.25)):Math.round(f.km/25*60+3))}));e.km=(V?V.d/1000:f.km)*2;e.tm=(V?Math.round(V.t/60*1.25):Math.round(f.km/25*60+3))*2;e.car=1;{const t=e.tm/2;e.go=e.m-t;e.sub.splice(1,0,stay?x('when',{a:hm(e.go),b:hm(e.m),c:hm(e.m+stay+t)}):x('when1',{a:hm(e.go),b:hm(e.m)}));if(z.dish)e.sub.splice(1,0,x('dish',{x:z.dish,p:money(z.c)}))}spots.push(e);return}   // trop loin à pied
       e.go=e.m-w;e.sub.unshift(x('pick',{n:z.n,d:kmT(f.km),w:dur(w)}));
@@ -5343,13 +5344,13 @@ const ORG=(()=>{
     add(wake,'⏰',x('iwake'),{id:'wake'});
     const eatS=(q,e)=>{const u=usual(q,k);if(a[q]&&!a[q].s){const n=names(a[q],q==='bf'?BF:q==='cafe'?CUP:FOOD);if(n)e.sub.push(n+(a[q].c?', '+money(a[q].c):''))}else if(u)e.sub.push(x('usual',{x:money(Math.round(u*10)/10)}))};
     if(F){const f=P.find(q=>q.id==='Fajr');if(f)add(f.m-10,'🌙',x('isuh'),{id:'suh'})}
-    else if(!(p.bf||[]).includes('none')){const e=add(out?st-20:W?Math.max(wake+5,Math.min(wake+20,leave-20)):wake+20,'🥐',x('ibf'),{id:'bf',q:'bf'});
+    else if(!(p.bf||[]).includes('none')){const e=add(out?Math.max(st-20,leave+tm):W?Math.max(wake+5,Math.min(wake+20,leave-20)):wake+20,'🥐',x('ibf'),{id:'bf',q:'bf'});
       if(!a.bf)e.sub.push((p.bf||[]).map(b=>ne(BF[b]||'')).filter(Boolean).join(', '));eatS('bf',e);if(out&&!a.bf){e.near='cafe';if(p.bfw==='cafe'){const z=choose(k,'bf','cafe',Wp,.6);if(z){goTo(e,z,Wp,0);e.sub[1]=null;e.go=null}}}
-      else if(!W&&p.bfw==='cafe'&&!a.bf){e.near='cafe';e.rem=1;goTo(e,choose(k,'bf','cafe',Hp,1),Hp,30)}}
+      else if(!out&&p.bfw==='cafe'&&!a.bf){e.near='cafe';e.rem=1;goTo(e,choose(k,'bf','cafe',Hp,1),Hp,30)}}
     if(W){const sc=p.job==='study'?'S':'',e=add(leave,(MODE[mode]||'🚗').split(' ')[0],x('ileave'+sc),{id:'leave',rem:1});
       if(tr){e.sub.push(x('trip',{m:MODE[mode].replace(/^\S+ /,''),n:tr.min,d:kmT(tr.km)}));const w=trip('walk');if(mode!=='walk'&&mode!=='bike'&&w.min<=20)e.sub.push(x('walk',{n:w.min,c:p.cur||'DT'}));e.dir=1}
       else e.sub.push(x('trip0'));
-      if(!F&&!a.wake&&(p.bfw==='home'||tight)&&!(p.bf||[]).includes('none')&&leave-wake<35)e.sub.push(x('late',{t:hm(early-40)}));
+      if(!F&&!a.wake&&(p.bfw==='home'||tight)&&!(p.bf||[]).includes('none')&&leave-wake<35)e.sub.push(x('late',{t:hm(out?leave0-10:early-40)}));
       add(st,p.job==='study'?'🎓':'💼',x('istart'+sc));add(en,'🏁',x('iend'+sc));add(home,'🏠',x('ihome'),{id:'home'})}
     P.forEach(q=>{const e=add(q.m,'🕌',q.n,{id:'p'+q.id,pr:q.id,rem:2});if(a['p'+q.id]?.v==='yes'){e.done=1;e.sub.push(x('prayed'))}
       else if(W&&((q.m>=leave&&q.m<st)||(q.m>=en&&q.m<home)))e.sub.push(x('pt'));
@@ -5359,7 +5360,9 @@ const ORG=(()=>{
     const idea=(q,e)=>{const seen=new Set();for(let i=1;i<=3;i++)['lunch','dinner'].forEach(z=>[].concat(day(shift(k,-i)).a[z]?.v||[]).forEach(v=>seen.add(v)));
       const L2=Object.keys(FOOD).filter(f=>!['none','home','pizza','burger','sand'].includes(f)&&!seen.has(f));if(seen.size&&L2.length)e.sub.push(x('idea',{x:FOOD[L2[(dk(k).getDate()+(q==='dinner'?1:0))%L2.length]]}))};
     if(F){const g=P.find(q=>q.id==='Maghrib');if(g){const e=add(g.m+1,'🌙',x('iift'),{id:'dinner',q:'dinner',rem:1});eatS('dinner',e);if(!a.dinner)idea('dinner',e)}}
-    else{const lt=free(mn(p.lt)??780),e=add(lt,'🍽️',x('ilunch'),{id:'lunch',q:'lunch',rem:1});eatS('lunch',e);
+    else{let l0=mn(p.lt)??780;if(wake<720&&l0<wake+60&&(l0>=360||en<=1440))l0=wake+90;   // jamais avant le réveil
+      if(W&&l0>leave-45&&l0<st&&leave-50>wake+60)l0=leave-50;else if(W&&l0>=en&&l0<home+10)l0=home+15;   // ni pendant le trajet
+      let lt=free(l0);if(W&&lt>leave-45&&lt<st&&l0<=leave-45)lt=l0;const e=add(lt,'🍽️',x('ilunch'),{id:'lunch',q:'lunch',rem:1});eatS('lunch',e);
       if(!a.lunch){if(p.lunch==='resto'||!p.lunch){e.near='food';goTo(e,choose(k,'lunch','resto',at(lt),1.2),at(lt),40);if(e.at&&!e.at.dish&&p.bud&&k===TODAY()){const v=p.bud-total(k);if(v>0)e.sub.splice(1,0,x('bl',{a:money(Math.round(v*10)/10)}))}}
         else if(p.lunch==='home'&&W&&tr&&tr.min*2>40&&lt>=st&&lt<en)e.sub.unshift(x('far',{t:dur(tr.min*2)}));else e.sub.unshift({home:x('lh'),box:x('lb'),canteen:x('lc')}[p.lunch]);
         if(!e.at?.dish)idea('lunch',e)}
@@ -5375,7 +5378,7 @@ const ORG=(()=>{
       if(z){const f=foot(Hp,z).min,V=f>25?road(Hp,z,1):null,w=f>25?(V?Math.max(2,Math.round(V.t/60*1.25)):12):f;const B=P.map(q=>[q.m-3,q.m+26]).concat(o.filter(e=>['cafe','lunch','dinner'].includes(e.id)).map(e=>[(e.go??e.m)-2,e.m+45+(e.go!=null?e.m-e.go:0)]));let s0=W?home+10:Math.max(wake+90,540);
         for(let i=0;i<9;i++){const q=B.find(q=>q[0]<s0+30+2*w&&q[1]>s0);if(!q)break;s0=q[1]}   // après le retour, jamais pendant une prière ou un repas
         const m=s0+w;if(m<1230)goTo(add(m,'🛒',x('ishop'),{id:'shop',rem:1}),z,Hp,30)}}
-    let sl=mn(p.sleep)??1380;if(sl<=wake)sl+=1440;add(sl,'🛏️',x('isleep'),{id:'sleep',rem:1});
+    let sl=mn(p.sleep)??1380;if(sl<=wake)sl+=1440;if(W&&sl>leave&&sl<home+20)sl=home+30;add(sl,'🛏️',x('isleep'),{id:'sleep',rem:1});
     // les infos, au moment choisi ; les matchs du jour, à leur heure
     if(likes()){const by=q=>o.find(e=>e.id===q),R=p.read||'eve',e=R==='bf'?by('bf'):R==='go'&&['bus','train','taxi'].includes(mode)?by('leave'):R==='cafe'?by('cafe'):R==='lunch'?by('lunch'):null;
       const z=add(e?e.m+(R==='go'?5:R==='lunch'?10:2):Math.min((by('dinner')?.m??1200)+45,sl-20),'📰',x('iread'),{id:'read',rem:1});
