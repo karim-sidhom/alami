@@ -1795,11 +1795,13 @@ function watchCoran(){try{var cv0=document.getElementById('coranView');if(cv0)ne
     <section id="savView" hidden></section>
     <section id="tvView" hidden></section>
     <section id="coranView" hidden></section>
+    <section id="orgView" hidden></section>
     <section id="faimView" hidden></section>
     <section id="appsView" hidden></section>
     <section id="actsView" hidden></section>
     <section id="premView" hidden></section>
     <section id="cielView" hidden></section>
+    <section id="herosView" hidden></section>
     <audio id="qitariRadioAudio" preload="none"></audio><audio id="worldRadioAudio" preload="none"></audio>
     <footer class="droits" id="droits" data-notr>© 2026 Alami, tous droits réservés</footer>
   </main>
@@ -4937,7 +4939,7 @@ const SAV=(()=>{
 function compose(){
   const v=VIEW();
   $('qtTravel').hidden=!(cat==='travel'&&!v);
-  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('antanView').hidden=v!=='antan';$('contesView').hidden=v!=='contes';$('savView').hidden=v!=='sav';$('premView').hidden=v!=='prem';$('cielView').hidden=v!=='ciel';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
+  $('feed').hidden=!!v;$('radioView').hidden=v!=='radio';$('musicView').hidden=v!=='music';$('tvView').hidden=v!=='tv';$('coranView').hidden=v!=='coran';$('orgView').hidden=v!=='org';$('faimView').hidden=v!=='faim';$('appsView').hidden=v!=='apps';$('actsView').hidden=v!=='acts';$('wowView').hidden=v!=='wow';$('antanView').hidden=v!=='antan';$('contesView').hidden=v!=='contes';$('savView').hidden=v!=='sav';$('premView').hidden=v!=='prem';$('cielView').hidden=v!=='ciel';$('herosView').hidden=v!=='heros';$('servProches').hidden=v!=='serv';window.AlamiServices?.show(v==='serv');
   if(v==='wow')WOW.show();
   if(v==='antan')ANTAN.show();
   if(v==='contes')CONTES.show();else CONTES.stop();
