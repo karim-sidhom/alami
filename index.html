@@ -609,6 +609,98 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .invc .later{border:0;background:var(--hover);color:var(--ink);border-radius:8px;padding:0 18px;min-height:40px;font-weight:600}
 .invc h2 span{color:var(--brand)}
 @media(max-width:600px){.friends{padding:10px 10px 10px;margin-bottom:10px}}
+/* ===== 🧞 Farhoum organise ma journée : l'organisateur =====
+   Une fiche ivoire sous un bandeau nuit ; l'or ne sert qu'à l'action et à l'étape en cours. */
+.org{--i:#17203f;--m:#5f6579;--g:#80590a;--l:#e6dfcd;--p:#fffdf8;--s:#f6f1e4;--n:#0c1c50;--o:#e0b95c;display:grid;gap:14px;color:var(--i);font-size:16px;line-height:1.45}
+.org button{cursor:pointer;font-family:inherit}
+.org h2,.og-nx time,.og-say b,.og-st b{font-family:'Schibsted Grotesk',Inter,sans-serif}.org[dir=rtl] h2,.org[dir=rtl] .og-say b{font-family:'Noto Kufi Arabic',sans-serif}
+.org[dir=rtl] .og-fl{display:inline-block;transform:scaleX(-1)}
+.org :focus-visible,.og-al :focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+.og-top{background:var(--n);color:#fff;border-radius:22px;padding:18px 20px 20px}
+.og-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.og-nav h2{margin:0;font-size:20px;line-height:1.2;font-weight:700;text-align:center;color:#fff}.og-nav h2::first-letter{text-transform:uppercase}
+.og-nav small{display:block;font:500 14px/1.4 Inter,sans-serif;color:#b9c4ea}
+.og-nav button{border:0;background:none;color:#fff;width:44px;height:44px;font-size:30px;line-height:1;border-radius:50%}.og-nav button:hover{background:#ffffff1a}.og-nav button:disabled{opacity:.3}
+.og-nx{margin-top:16px}.og-nx p{margin:0;color:#b9c4ea;font-size:14.5px}
+.og-nx .h{display:flex;gap:16px;align-items:flex-start;margin-top:4px}
+.og-nx time{flex:none;font-size:42px;line-height:1.05;font-weight:800;color:var(--o);font-variant-numeric:normal;letter-spacing:-.02em}
+.og-nx .h>div{padding-top:5px}.og-nx b{display:block;font-size:19px;line-height:1.25}.og-nx .h span{display:block;color:#dfe5fb;font-size:15px;margin-top:2px}
+.og-nx .b{display:flex;gap:10px;margin-top:16px}
+.og-go,.og-alt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;padding:0 20px;border:0}
+.og-go{background:var(--o);color:#1d1503;flex:1}.og-alt{background:#ffffff1c;color:#fff}
+.og-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff26}
+.og-st small,.og-st span{display:block;color:#b9c4ea;font-size:14px}.og-st b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.og-st .bad{color:#ffb3a0}
+.og-dots{display:flex!important;gap:6px;margin-top:7px}.og-dots i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8f9ed2}.og-dots .on{background:var(--o);box-shadow:none}
+.og-top .qc-note{color:#ffe3ae;margin-top:14px!important}
+.og-late{margin:16px 0 0;background:#ffe1d8;color:#6d1a05;border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px}
+.og-card{background:var(--p);border-radius:22px;padding:18px 20px;box-shadow:0 1px 0 var(--l),0 10px 26px -18px #0c1c5055}
+.og-flat{padding:0 20px}
+.og-quiet,.org .og-card .qc-note{margin:0 0 12px;color:var(--m);font-size:14.5px;line-height:1.5}.og-flat .og-quiet{margin:0}
+.og-say{margin-bottom:16px}.og-say b{display:block;font-size:22px;line-height:1.25;font-weight:700;text-wrap:balance}.og-say small{display:block;color:var(--m);font-size:15px;margin-top:5px}
+.og-pf .og-bar{height:5px;border-radius:9px;background:var(--l);overflow:hidden;margin:0 0 22px!important}.og-bar i{display:block;height:100%;background:var(--n)}
+.og-op{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.og-o{border:1px solid #d5ccb4;background:#fff;color:var(--i);border-radius:14px;min-height:48px;padding:0 16px;font-weight:600;font-size:15.5px;text-align:start}
+.og-o:hover{border-color:var(--n)}.og-o.on{background:var(--n);border-color:var(--n);color:#fff}
+.og-lb{display:block;font-size:14.5px;color:var(--m);margin:0 0 8px}
+.org input:not([type=checkbox]),.org select{background:#fff;color:var(--i);border:1px solid #d5ccb4;border-radius:12px;padding:11px 13px;font-size:16px;min-width:0;font-family:inherit;color-scheme:light}.org input::placeholder{color:#7d8294}
+.og-row{display:flex;gap:9px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.og-row .gr{flex:1 1 150px}.og-row .og-nb{width:112px;flex:1 1 90px;max-width:160px}.og-row select[name=k]{flex:1 1 130px}
+.org .qb{background:#fff;color:var(--i);border:1px solid #d5ccb4;border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;box-shadow:none;text-decoration:none;display:inline-flex;align-items:center}.org .qb:hover{border-color:var(--n)}
+.org .qb.gold{background:var(--n);border-color:var(--n);color:#fff;justify-content:center}.org .qb:disabled{opacity:.4;cursor:default}.org .qb.on{background:var(--n);border-color:var(--n);color:#fff}.org .qb.red{color:#9b2310}
+.og-act{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.og-act .gold{flex:1;min-height:50px;font-size:16.5px}
+.og-map{position:relative;isolation:isolate;height:320px;border-radius:16px;overflow:hidden;margin-bottom:12px;background:#dfe7ea;color:#14201d}.og-map>div:first-child{position:absolute;inset:0}
+.og-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:36px;line-height:1;z-index:1000;pointer-events:none}.og-map .wt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.og-tabs{display:grid;grid-template-columns:repeat(4,auto);gap:4px;background:#e2e5ef;border-radius:16px;padding:4px}
+.og-tabs button{border:0;background:none;color:#3b4365;font-weight:600;font-size:14.5px;min-height:44px;border-radius:12px;padding:0 6px}.og-tabs [aria-selected=true]{background:#fff;color:var(--i);box-shadow:0 1px 3px #0c1c5033}
+.og-sw{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;min-height:44px;font-weight:600;cursor:pointer;margin:-4px 0 6px}
+.og-sw input{appearance:none;width:50px;height:30px;border-radius:99px;background:#c9c5b8;margin:0;position:relative;cursor:pointer;transition:background .15s}.og-sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:inset-inline-start .15s}.og-sw input:checked{background:var(--n)}.og-sw input:checked::after{inset-inline-start:23px}
+.og-mb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.og-tl{list-style:none;margin:0;padding:0}.og-tl>li{position:relative;border-top:1px solid var(--l)}.og-tl>li:first-child{border-top:0}
+.org .og-tl summary,.org .og-tl .ro{display:grid;grid-template-columns:50px 24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;padding:9px 0;color:var(--i);font-weight:400}
+.og-tl summary{list-style:none;cursor:pointer}.og-tl summary::-webkit-details-marker{display:none}
+.og-tl time{font-weight:700;font-variant-numeric:tabular-nums;font-size:15.5px}.og-tl .ic{color:var(--m);display:grid;place-items:center}
+.og-tl .ic i{width:24px;height:24px;border-radius:50%;background:#b3125f;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}
+.og-tl b{display:block;font-size:16px;font-weight:600;line-height:1.3}.og-tl .tx small{display:block;color:var(--m);font-weight:400;font-size:14.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.org[dir=rtl] .og-tl .tx small{text-align:right}.org[dir=ltr] .og-tl .tx small{text-align:left}
+.og-tl .mi{color:var(--m);font-size:14px;white-space:nowrap}
+.og-tl .past time,.og-tl .past .tx b{color:var(--m);font-weight:500}.og-tl .next{background:var(--s);margin:0 -12px;padding:0 12px;border-radius:14px;border-top-color:transparent}.og-tl .next+li{border-top-color:transparent}.og-tl .next time,.og-tl .next .ic{color:var(--g)}
+.og-ck{position:absolute;top:14px;inset-inline-end:0;width:34px;height:34px;border-radius:50%;border:1.5px solid #b9b19b;background:#fff;color:transparent;display:grid;place-items:center;padding:0}.og-ck::after{content:"";position:absolute;inset:-6px}.og-ck.on{background:#1d7a4d;border-color:#1d7a4d;color:#fff}
+.og-tl li:has(.og-ck) .tx{padding-inline-end:44px}.og-tl li:has(.og-ck) .mi{display:none}.og-tl .next .og-ck{inset-inline-end:12px}
+.og-tl .mo{padding:0 0 14px;padding-inline-start:86px}.og-tl .mo p{margin:0 0 4px;color:var(--m);font-size:14.5px}
+.og-ln{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.og-ln .qb{min-height:42px;font-size:14.5px;padding:0 13px}
+.og-sum{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--l);color:var(--m);font-size:14.5px}
+.og-link{border:0;background:none;color:var(--n);font-weight:600;font-size:15px;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#0c1c5055}
+.og-card summary,.og-flat summary{cursor:pointer;color:var(--i);font-weight:600;min-height:44px;display:flex;align-items:center}
+.og-pl{display:grid;margin-top:4px}.og-pl a{color:var(--i);display:flex;justify-content:space-between;gap:14px;padding:12px 0;font-size:15.5px;line-height:1.4;text-decoration:none;border-top:1px solid var(--l)}.og-pl a:first-child{border-top:0}.og-pl a:hover b{text-decoration:underline}.og-pl a b{font-weight:600}.og-pl a span,.og-pl small{color:var(--m);font-size:14px;font-weight:400;white-space:nowrap}.og-pl a b small{display:block;white-space:normal;margin-top:2px}
+.og-an,.og-ex{list-style:none;margin:0 0 14px;padding:0}.og-an li,.og-ex li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--l);font-size:15.5px}.og-an li:first-child,.og-ex li:first-child{border-top:0}.og-an span,.og-ex span{flex:1;overflow-wrap:anywhere}.og-an small{display:block;color:var(--m);font-size:14px}.og-ex b{white-space:nowrap}
+.og-x{border:0;background:none;color:var(--m);min-width:44px;min-height:44px;font-size:16px}
+.og-h4{margin:20px 0 10px;font-size:17px;color:var(--i)}
+.og-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.og-wk button{border:0;background:none;color:var(--m);padding:0;font-size:13px}.og-wk .v{height:20px;color:var(--i);white-space:nowrap}.og-wk .p{height:84px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #cfc7b1}.og-wk .p i{display:block;width:60%;max-width:24px;background:#9aa6cf;border-radius:4px 4px 0 0}.og-wk .on .p i{background:var(--n)}.og-wk .on{color:var(--i);font-weight:700}
+.og-ct{display:grid;gap:9px}.og-ct>div{display:grid;grid-template-columns:minmax(104px,auto) 1fr auto;gap:10px;align-items:center;font-size:15px}.og-ct i{display:block;height:8px;background:var(--n);border-radius:0 4px 4px 0;min-width:2px}.org[dir=rtl] .og-ct i{border-radius:4px 0 0 4px}
+.og-set{display:flex;flex-wrap:wrap;gap:9px}
+.og-se{list-style:none;margin:-6px 0;padding:0}.og-se li+li{border-top:1px solid var(--l)}.og-se button{width:100%;border:0;background:none;text-align:start;padding:12px 0;color:var(--i)}.og-se small{display:block;color:var(--m);font-size:14px}.og-se b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}.og-se button:hover b{text-decoration:underline}
+.og-fm{display:grid;margin-bottom:12px}.og-fm button,.og-tm{width:100%;border:0;border-top:1px solid var(--l);background:none;color:var(--i);padding:12px 0;font:inherit}.og-fm button:first-child{border-top:0}
+.og-fm button{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 10px;align-items:center;text-align:center}.og-fm .t{font-weight:600;font-size:15px;overflow-wrap:anywhere}.og-fm img{display:block;width:32px;height:32px;object-fit:contain;margin:0 auto 4px}.og-fm b{font-size:19px;font-variant-numeric:tabular-nums}.og-fm b small{display:block;font-size:13.5px;font-weight:500;color:var(--m)}.og-fm .l{grid-column:1/-1;color:var(--m);font-size:14px}
+.og-tm{text-align:start}.og-tm small{display:block;color:var(--m);font-size:14px;margin-top:2px}
+.og-cl{align-items:center}.og-cl>small{flex-basis:100%;color:var(--m);font-weight:600;font-size:14.5px}.og-cl .og-o{min-height:44px;padding:0 13px;font-size:15px}
+#og-mos .og-h4:first-child{margin-top:4px}
+#og-carte{margin-bottom:12px}.og-cm{height:340px;border-radius:16px;overflow:hidden;background:#dfe7ea;color:#14201d;isolation:isolate;position:relative}
+.og-mk{overflow:visible!important}.og-mk span{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#0c1c50;border:2px solid #0c1c50;display:grid;place-items:center;box-shadow:0 2px 6px #0005}
+.og-mk b{position:absolute;transform:translate(-50%,20px);background:#0c1c50;color:#fff;font:600 12.5px/1.6 Inter,sans-serif;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.og-mk i{position:absolute;transform:translate(6px,-27px);background:#b3125f;color:#fff;border:2px solid #fff;border-radius:50%;width:23px;height:23px;font:700 12.5px/19px Inter,sans-serif;text-align:center}
+.og-cs.big{position:fixed;inset:0;z-index:9500;border-radius:0;margin:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}.og-cs.big .og-sw{display:none}.og-cs.big #og-carte{flex:0 0 46%;min-height:0}.og-cs.big #og-plan{flex:1;overflow:auto;min-height:0}.og-cs.big .og-cm{height:100%}
+.og-al{position:fixed;z-index:9600;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin:auto;max-width:460px;background:#fffdf8;color:#17203f;border-radius:20px;padding:18px;box-shadow:0 18px 50px #0c1c5080}
+.og-al b{display:block;font:700 19px/1.3 'Schibsted Grotesk',Inter,sans-serif}.og-al p{margin:4px 0 14px;font-size:15px;color:#5f6579}
+.og-al .og-set{display:flex;flex-wrap:wrap;gap:9px}.og-al button{min-height:46px;border-radius:12px;border:1px solid #d5ccb4;background:#fff;color:#17203f;font:600 15px Inter,sans-serif;padding:0 15px;cursor:pointer}.og-al button.g{background:#0c1c50;border-color:#0c1c50;color:#fff}
+@media(prefers-reduced-motion:reduce){.og-sw *{transition:none!important}}
+.og-hr{margin-bottom:16px}.og-hr>div{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:10px}
+.og-hr button{border:1px solid #d5ccb4;background:#fff;color:var(--i);border-radius:16px;font-size:30px;line-height:1;min-height:72px}.og-hr button:hover{border-color:var(--n)}
+.org .og-hr input{width:100%;min-height:72px;text-align:center;font:800 38px/1 'Schibsted Grotesk',Inter,sans-serif;border-radius:16px;padding:6px;display:block;-webkit-appearance:none;appearance:none}.org .og-hr input::-webkit-date-and-time-value{text-align:center}.org .og-hr input::-webkit-datetime-edit{display:flex;justify-content:center}.org .og-hr input::-webkit-calendar-picker-indicator{position:absolute;opacity:0;width:100%;height:72px;cursor:pointer}.og-hr>div{position:relative}
+.og-tl .tx small.pl{color:#8a5a00;font-weight:600}
+#og-all{position:fixed;inset:0;width:100%;max-width:720px;height:100%;max-height:100%;margin:auto;padding:0;border:0;background:#fffdf7;color:#0c1c4f}#og-all[open]{display:flex;flex-direction:column}
+#og-all .ah{background:#0c1c4f;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;font-size:21px}#og-all .ah span{font-weight:400;opacity:.85}#og-all .ah button{width:46px;height:46px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:18px}
+#og-all .af{display:flex;gap:10px;padding:14px 18px;border-bottom:1px solid #e6dfca}#og-all .af input{flex:1;min-width:0;min-height:48px;font-size:17px;border:1px solid #d5ccb4;border-radius:14px;padding:0 14px;background:#fff;color:inherit}#og-all .af button{min-height:48px;white-space:nowrap;margin:0}
+#og-all .al{flex:1;overflow:auto;padding:0 18px calc(20px + env(safe-area-inset-bottom,0px))}#og-all ul{list-style:none;margin:0;padding:0}#og-all li{padding:14px 0;border-bottom:1px solid #e6dfca}#og-all li>div:first-child{display:flex;justify-content:space-between;gap:14px;font-size:17.5px}#og-all li span{white-space:nowrap;color:#5a6076}
+#og-all:not([open]){display:none}#og-all button,#og-all .og-ln .qb{width:auto;flex:0 0 auto;text-align:center;justify-content:center}#og-all{border-radius:0}#og-all .af .og-o{padding:0 16px}
 /* ===== Coran (repris de Salati) : 60 hizb, lectures Hafs / Qalun, tafsir, et Sahih al-Boukhari ===== */
 .coran{display:grid;gap:14px}
 .qc{background:linear-gradient(160deg,#0d2457,#132f7a 60%,#0b1d4a);color:#fff;border:1.5px solid rgba(217,180,90,.55);border-radius:16px;padding:14px;box-shadow:0 6px 22px rgba(9,24,45,.22)}
@@ -1493,6 +1585,7 @@ var RUBS=[
  {id:'music',k:['legendes de l art','legendes','musique','chanteur','chanteuse','artistes','music','legends','موسيقى','اساطير الفن','مطرب','مطربه','فنانين'],d:["« 🎵 Légendes de l'art » : des radios dédiées aux grands artistes, rangées en rubriques — Monde arabe (Oum Kalthoum, Fairuz, Amr Diab…), International (Bob Marley, Michael Jackson, Elvis…), Chanson française et Classique. Choisis un artiste, sa radio démarre.","«🎵 أساطير الفن»: إذاعات مخصّصة لكبار الفنانين، في أقسام: العالم العربي (أم كلثوم، فيروز، عمرو دياب…)، العالمي (بوب مارلي، مايكل جاكسون، إلفيس…)، الأغنية الفرنسية والكلاسيكية. اختر فنانًا فتبدأ إذاعته.","\"🎵 Legends of art\": radios devoted to great artists, in sections — Arab world (Oum Kalthoum, Fairuz, Amr Diab…), International (Bob Marley, Michael Jackson, Elvis…), French song and Classical. Pick an artist and their radio starts."]},
  {id:'tv',k:['tele','television','chaines','tv','تلفزه','تلفاز','قنوات','تلفزيون'],d:["La rubrique Télé montre des chaînes en direct. Elles jouent toutes sans le son : touche 🔇 pour écouter une chaîne, ⛶ pour l'agrandir.","قسم التلفاز يعرض قنوات مباشرة. كلّها تعمل بدون صوت: اضغط 🔇 لسماع قناة، و⛶ لتكبيرها.","The TV topic shows live channels. They all play muted: tap 🔇 to hear one, ⛶ to enlarge it."]},
  {id:'coran',k:['coran','quran','hizb','hafs','qalun','tafsir','boukhari','bukhari','hadith','قران','القران','حزب','حفص','قالون','تفسير','البخاري','حديث'],d:["La rubrique Coran contient le Coran en 60 hizb avec le hizb du jour, en lecture Hafs ’an Assim ou Qalun ’an Nafi’ (Tunisie / Maghreb), avec le tafsir. Il y a aussi Sahih al-Boukhari en entier (97 livres) et un hadith du jour.","قسم القرآن فيه القرآن الكريم في 60 حزبًا مع حزب اليوم، برواية حفص عن عاصم أو قالون عن نافع (تونس والمغرب العربي)، مع التفسير. وفيه أيضًا صحيح البخاري كاملًا (97 كتابًا) وحديث اليوم.","The Quran topic has the Quran in 60 hizb with today's hizb, in the Hafs ’an Asim or Qalun ’an Nafi’ reading (Tunisia / Maghreb), with tafsir. There is also the full Sahih al-Bukhari (97 books) and a hadith of the day."]},
+ {id:'org',k:['ma journee','farhoum organise ma journee','farhoum organise','فرحوم ينظم يومي','farhoum plans my day','organisateur','organise ma journee','organiser','mon plan','mes depenses','depenses','budget','my day','planner','my spending','يومي','نظم يومي','مصاريفي','ميزانيه'],d:["Dans « 🧞 Farhoum organise ma journée », je te pose des questions au fil du jour (lever, repas, trajet, prières, dépenses), et tu as ton plan, tes rappels et ton budget.","في «🧞 فرحوم ينظّم يومي» أطرح عليك أسئلة على مدار اليوم (الاستيقاظ، الأكل، الطريق، الصلوات، المصاريف)، ومعها برنامجك وتذكيراتك وميزانيتك.","In \"🧞 Farhoum plans my day\", I ask you questions through the day (waking, meals, trips, prayers, spending), with your plan, reminders and budget."]},
  {id:'faim',k:['restaurants','restaurant','fast food','resto','مطاعم','مطعم'],d:["La rubrique 🍽️ Restaurants trouve les restaurants autour de toi. Dis-moi un plat (pizza, makloub, sandwich…) et je le cherche, du moins cher au plus cher.","قسم 🍽️ المطاعم يجد المطاعم القريبة منك. قل لي طبقًا (بيتزا، مقلوب، ساندويتش…) وأبحث عنه من الأرخص إلى الأغلى.","The 🍽️ Restaurants topic finds restaurants near you. Tell me a dish (pizza, makloub, sandwich…) and I'll search it, cheapest first."]},
  {id:'serv',k:['services proches','services','pres de chez moi','nearby services','الخدمات القريبه','خدمات'],d:["« 📍 Services proches » montre ce qu'il y a autour de toi : pharmacies, stations-service, coiffeurs et autres services utiles.","«📍 الخدمات القريبة» تعرض ما حولك: صيدليات، محطات وقود، حلاقون وخدمات مفيدة أخرى.","\"📍 Nearby services\" shows what's around you: pharmacies, fuel stations, hairdressers and other useful services."]},
  {id:'apps',k:['mes applications','applications','applis','famille d applications','my apps','apps','تطبيقاتي','التطبيقات'],d:["« Mes applications » regroupe la famille Alami : Farhoum (le génie : météo, menus, annonces), Salati (prière, qibla, Coran, hadith, mosquées), Quitari (alerte train, aussi en Suisse, France, Amsterdam, Istanbul et Dubaï), Saydaliati (pharmacies), Mahattati (stations-service), Salouni (coiffeurs et salons de beauté) et Idhaati (radio 24h/24).","«تطبيقاتي» تجمع عائلة عالمي: فرحوم (الجنّي: الطقس، قوائم المطاعم، الإعلانات)، صلاتي (الصلاة، القبلة، القرآن، الحديث، المساجد)، قطاري (منبّه القطار، وأيضًا في سويسرا وفرنسا وأمستردام وإسطنبول ودبي)، صيدليتي (الصيدليات)، محطتي (محطات الوقود)، صالوني (الحلاقون وصالونات التجميل) وإذاعتي (راديو 24/24).","\"My apps\" gathers the Alami family: Farhoum (the genie: weather, menus, ads), Salati (prayer, qibla, Quran, hadith, mosques), Quitari (train alarm, also in Switzerland, France, Amsterdam, Istanbul and Dubai), Saydaliati (pharmacies), Mahattati (fuel stations), Salouni (hairdressers and beauty salons) and Idhaati (24/7 radio)."]},
@@ -1882,7 +1975,7 @@ const A=window.AalamiStore||{uid:()=>{try{return localStorage.getItem('aalami-ui
    Si un autre compte s'ouvre sur ce téléphone, on range les données du précédent et on sort celles du nouveau :
    personne ne voit plus les amis d'un autre. Fait tout de suite, avant que les amis et les messages ne se chargent. */
 {
-  const KEYS=['shk_dev','ct_list','ct_reqseen','ct_pending','pair_name','pair_avatar','pair_code','gr_list','gr_migrated','qm_seen_ids','qm_seen_annex','e2e_pins','alami-notified','alami-photo','alami-photo-todo','alami-visible','alami-posok','alami-pospins','alami-possent','alami-poswipe','alami-poskey'];
+  const KEYS=['shk_dev','ct_list','ct_reqseen','ct_pending','pair_name','pair_avatar','pair_code','gr_list','gr_migrated','qm_seen_ids','qm_seen_annex','e2e_pins','alami-notified','alami-photo','alami-photo-todo','alami-visible','alami-posok','alami-org','alami-pospins','alami-possent','alami-poswipe','alami-poskey'];
   try{
     const ls=localStorage,uid=String((A&&A.uid&&A.uid())||''),who=uid||'_anon',cur=ls.getItem('alami-owner');
     if(cur===null){if(uid)ls.setItem('alami-owner',uid)}   // première fois : les données déjà là sont celles de ce compte
@@ -1975,6 +2068,7 @@ T.addDict({
  "🌍 Première mondiale":{ar:"🌍 الأول عالميًا",en:"🌍 World first",zh:"🌍 全球首创"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
+ "🧞 Farhoum organise ma journée":{ar:"🧞 فرحوم ينظّم يومي",en:"🧞 Farhoum plans my day",zh:"🧞 Farhoum 安排我的一天"},
  "Coran":{ar:"القرآن",en:"Quran",zh:"古兰经"},
  "🪐 La Terre dans l'espace":{ar:"🪐 الأرض في الفضاء",en:"🪐 Earth in space",zh:"🪐 太空中的地球"},
  "🍽️ Restaurants":{ar:"🍽️ مطاعم",en:"🍽️ Restaurants",zh:"🍽️ 餐厅"},
@@ -2126,6 +2220,7 @@ T.addDict({
     $('salatWhere').textContent='· '+pos.name;
     try{$('salatHijri').textContent='· '+new Intl.DateTimeFormat((L==='ar'?'ar-TN':L==='zh'?'zh-CN':L)+'-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
   }
+  window.AlamiSalat={times:d=>prayers(pos.lat,pos.lng,d),pos:()=>pos};   // pour « Ma journée » : mêmes horaires, même position
   draw();setInterval(draw,30000);
 
   /* mosquée la plus proche + heures d'iqama (mêmes recherches que Salati) */
@@ -2358,6 +2453,7 @@ const FEEDS=[
 /* rubriques : chacune a ses propres sources */
 const CATS=[
   {id:'coran',name:'Coran',view:'coran',feeds:[]},
+  {id:'org',name:'🧞 Farhoum organise ma journée',view:'org',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
   {id:'prem',name:'🌍 Première mondiale',view:'prem',gold:true,feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
@@ -3693,7 +3789,10 @@ const FAIM=(()=>{
       if(e.target.id==='fm-more'){limit+=20;draw($q('list').querySelector('.fm-head')?.textContent)}};
     around();
   }
-  return{show(){if(!built)build()}};
+  // pour « Ma journée » : les restaurants déjà situés, autour d'un point, avec leurs plats et leurs prix
+  async function spots(lat,lng,m){const c=near(lat,lng);if(!c)return[];const z=(await zone(c)).filter(r=>r.lat!=null&&r.lon!=null).map(r=>({r,d:dist(lat,lng,r.lat,r.lon)})).filter(q=>q.d<=m).sort((a,b)=>a.d-b.d).slice(0,8);
+    await Promise.all(z.map(q=>plats(q.r,c)));return z.map(q=>({n:q.r.nom,lat:q.r.lat,lng:q.r.lon,d:q.d/1000,dishes:(q.r.plats||[]).map(p=>({nom:String(p.nom||''),prix:Number(p.prix)})).filter(p=>p.nom&&p.prix>0)}))}
+  return{spots,show(){if(!built)build()}};
 })();
 /* ---------- 🎙️ Le conteur : une rubrique de contes, un conteur par langue ----------
    Les contes sont écrits pour Alami, différents dans chaque langue, chacun selon sa culture (ce ne sont pas des traductions).
@@ -4936,6 +5035,622 @@ const SAV=(()=>{
     v.querySelector('.sv-q').addEventListener('input',e=>{query=e.target.value;list()})}
   return{show(){if(!built)build()},leave(){stopSay()},open(id){if(!built)build();const p=P.find(x=>x.id===id);if(p)show(p,true)}};
 })();
+/* ---------- 🧞 Farhoum organise ma journée : l'organisateur ----------
+   1) quelques questions une seule fois (lever, petit déj, travail sur la carte, transport, repas, prière, budget) ;
+   2) chaque jour, les questions arrivent à leur heure (levé ? mangé quoi ? payé combien ? prié ?) ;
+   3) avec ça : le plan du jour, les rappels, les cafés et restaurants proches, les dépenses.
+   Tout reste sur le téléphone, dans localStorage « alami-org ». Pour ajouter une question du jour : une ligne dans QS. ---------- */
+const ORG=(()=>{
+  const L=['ar','fr','en','zh'].includes(T.info?.c)?T.info.c:'fr',li={fr:0,ar:1,en:2,zh:3}[L];
+  // textes : [français, arabe, anglais, chinois]
+  const TX={
+    t:['🧞 Farhoum organise ma journée','🧞 فرحوم ينظّم يومي','🧞 Farhoum plans my day','🧞 Farhoum 安排我的一天'],today:['Aujourd’hui','اليوم','Today','今天'],yest:['Hier','أمس','Yesterday','昨天'],tom:['Demain','غدًا','Tomorrow','明天'],
+    prev:['Jour précédent','اليوم السابق','Previous day','前一天'],nextd:['Jour suivant','اليوم التالي','Next day','后一天'],
+    spent:['Dépensé','المصروف','Spent','已花费'],left:['Il reste','المتبقي','Left','剩余'],over:['Dépassé de','تجاوزت بـ','Over by','超支'],pr:['Prières','الصلوات','Prayers','礼拜'],waitQ:['Questions','الأسئلة','Questions','问题'],
+    hello:['On fait connaissance','لنتعارف','Let’s get to know you','先认识一下'],once:['Je te le demande une seule fois. Tu pourras tout changer.','أسألك مرة واحدة فقط. ويمكنك تغيير كل شيء.','I only ask this once. You can change everything later.','只问一次，以后都可以修改。'],
+    ok:['Valider','تأكيد','OK','确定'],back:['Retour','رجوع','Back','返回'],skip:['Passer','تخطَّ','Skip','跳过'],cancel:['Annuler','إلغاء','Cancel','取消'],step:['Question {a} sur {b}','السؤال {a} من {b}','Question {a} of {b}','第 {a}/{b} 题'],
+    wake:['Tu te lèves à quelle heure d’habitude ?','في أي ساعة تستيقظ عادةً؟','What time do you usually get up?','你平时几点起床？'],
+    bf:['Que prends-tu au petit déjeuner ?','ماذا تتناول في فطور الصباح؟','What do you have for breakfast?','你早餐吃什么？'],many:['Tu peux choisir plusieurs réponses.','يمكنك اختيار أكثر من جواب.','You can pick several.','可以多选。'],
+    bfw:['Tu le prends où ?','أين تتناوله؟','Where do you have it?','在哪里吃？'],
+    job:['Tu travailles ou tu étudies ?','هل تعمل أم تدرس؟','Do you work or study?','你在工作还是上学？'],
+    place:['Montre-moi ton lieu de travail (ou d’études) sur la carte','أرني مكان عملك (أو دراستك) على الخريطة','Show me your workplace (or school) on the map','请在地图上标出你的工作（或学习）地点'],
+    home:['Et ta maison, elle est où ?','وأين بيتك؟','And where is your home?','你家在哪里？'],
+    mapS:['Déplace la carte pour mettre l’épingle au bon endroit. Je m’en sers pour calculer ton trajet.','حرّك الخريطة حتى تكون العلامة في المكان الصحيح. أستعملها لحساب طريقك.','Move the map until the pin is on the right spot. I use it to work out your trip.','移动地图，让图钉对准位置。我用它来估算路程。'],
+    find:['Chercher une adresse','ابحث عن عنوان','Search an address','搜索地址'],go:['Chercher','بحث','Search','搜索'],me:['📍 Je suis ici','📍 أنا هنا','📍 I’m here','📍 我在这里'],here:['C’est ici ✓','هنا ✓','It’s here ✓','就是这里 ✓'],
+    mapL:['La carte se charge…','الخريطة تُحمّل…','Loading the map…','地图加载中…'],mapE:['La carte n’a pas pu se charger. Utilise « Je suis ici » quand tu y es, ou passe.','تعذّر تحميل الخريطة. استعمل «أنا هنا» عندما تكون في المكان، أو تخطَّ.','The map could not load. Use “I’m here” when you are there, or skip.','地图无法加载。到达后点“我在这里”，或跳过。'],
+    nf:['Adresse non trouvée','لم أجد العنوان','Address not found','找不到地址'],noPos:['Position introuvable : autorise-la dans le navigateur','تعذّر تحديد الموقع: اسمح به في المتصفح','Location not found: allow it in the browser','无法定位：请在浏览器中允许'],
+    hours:['Tu commences et tu finis à quelle heure ?','متى تبدأ ومتى تنتهي؟','What time do you start and finish?','几点开始，几点结束？'],from:['Début','البداية','Start','开始'],to:['Fin','النهاية','End','结束'],days:['Quels jours ?','أي أيام؟','Which days?','哪几天？'],
+    mode:['Comment tu y vas ?','كيف تذهب؟','How do you get there?','你怎么去？'],
+    lunch:['Le midi, tu manges où ?','أين تتغدّى؟','Where do you have lunch?','午饭在哪里吃？'],lt:['Vers quelle heure ?','في أي ساعة تقريبًا؟','Around what time?','大约几点？'],
+    dinner:['Et le soir, tu dînes vers quelle heure ?','وفي المساء، متى تتعشّى؟','And what time is dinner?','晚饭大约几点？'],
+    pray:['Veux-tu que je te rappelle les prières ?','هل تريد أن أذكّرك بالصلوات؟','Would you like prayer reminders?','需要提醒礼拜时间吗？'],prayS:['J’utilise les horaires affichés en haut de la page.','أستعمل المواقيت الظاهرة أعلى الصفحة.','I use the times shown at the top of the page.','使用页面顶部显示的时间。'],
+    bud:['Combien veux-tu dépenser par jour, au maximum ?','كم تريد أن تصرف في اليوم كحدّ أقصى؟','What is the most you want to spend per day?','每天最多想花多少钱？'],cur:['Monnaie','العملة','Currency','货币'],
+    sleep:['Tu te couches à quelle heure ?','متى تنام؟','What time do you go to bed?','你几点睡觉？'],
+    qwake:['Tu t’es levé(e) à quelle heure ?','في أي ساعة استيقظت؟','What time did you get up?','今天几点起床的？'],qfast:['C’est ramadan. Tu jeûnes ce jour-là ?','إنه رمضان. هل أنت صائم في هذا اليوم؟','It’s Ramadan. Are you fasting that day?','现在是斋月，当天封斋吗？'],
+    qbf:['Qu’as-tu pris au petit déjeuner ?','ماذا تناولت في الفطور؟','What did you have for breakfast?','早餐吃了什么？'],qwork:['Tu travailles (ou tu as cours) ce jour-là ?','هل لديك عمل (أو دراسة) في هذا اليوم؟','Do you have work (or class) that day?','当天要上班（或上课）吗？'],
+    qgo:['Tu y es allé(e) comment ?','كيف ذهبت؟','How did you get there?','你怎么去的？'],qgoS:['Compte l’aller et le retour.','احسب الذهاب والإياب.','Count the way there and back.','请把往返都算上。'],
+    qcafe:['Tu as pris un café ou une boisson dehors ?','هل شربت قهوة أو مشروبًا خارج البيت؟','Did you buy a coffee or a drink?','今天在外面喝咖啡或饮料了吗？'],qlunch:['Qu’as-tu mangé à midi ?','ماذا أكلت في الغداء؟','What did you have for lunch?','午饭吃了什么？'],qdinner:['Et au dîner, tu as mangé quoi ?','وماذا أكلت في العشاء؟','And what did you have for dinner?','晚饭吃了什么？'],qiftar:['Qu’as-tu mangé à l’iftar ?','ماذا أكلت في الإفطار؟','What did you have at iftar?','开斋饭吃了什么？'],
+    qpr:['As-tu prié {n} ?','هل صلّيت {n}؟','Have you prayed {n}?','{n}做了吗？'],qx:['D’autres dépenses ce jour-là ?','هل من مصاريف أخرى في هذا اليوم؟','Any other spending that day?','当天还有别的开销吗？'],qxS:['Courses, téléphone, essence… Ajoute-les plus bas, puis réponds ici.','مشتريات، هاتف، بنزين… أضفها في الأسفل ثم أجب هنا.','Groceries, phone, fuel… Add them below, then answer here.','购物、话费、加油……先在下面添加，再回答。'],qxD:['C’est tout, rien d’autre','هذا كل شيء','That’s everything','没有别的了'],
+    paid:['Tu as payé combien ?','كم دفعت؟','How much did you pay?','花了多少钱？'],other:['Autre chose…','شيء آخر…','Something else…','其他……'],like:['Comme la dernière fois','مثل المرة السابقة','Same as last time','和上次一样'],
+    yes:['Oui','نعم','Yes','是'],no:['Non','لا','No','否'],notyet:['Pas encore','ليس بعد','Not yet','还没有'],
+    done0:['C’est noté, tu es à jour ✓','سجّلت كل شيء ✓','All noted, you’re up to date ✓','都记好了 ✓'],nextq:['Prochaine question vers {t}.','السؤال القادم حوالي {t}.','Next question around {t}.','下一个问题大约在 {t}。'],end:['Plus de question pour ce jour.','لا أسئلة أخرى لهذا اليوم.','No more questions for this day.','当天没有更多问题了。'],futq:['Je te poserai les questions le jour même. Voici déjà ton plan.','سأسألك في اليوم نفسه. هذا برنامجك مسبقًا.','I’ll ask the questions on the day. Here is your plan already.','当天再问你问题，先看看计划。'],
+    ans:['Mes réponses ({n})','أجوبتي ({n})','My answers ({n})','我的回答（{n}）'],edit:['Modifier','تعديل','Edit','修改'],nothing:['Sauté','تم التخطي','Skipped','已跳过'],
+    plan:['Le plan','البرنامج','The plan','计划'],iwake:['Lever','الاستيقاظ','Wake up','起床'],ibf:['Petit déjeuner','فطور الصباح','Breakfast','早餐'],isuh:['Fin du souhour','نهاية السحور','End of suhoor','封斋饭结束'],iift:['Iftar','الإفطار','Iftar','开斋'],
+    ileave:['Pars au travail','اخرج إلى العمل','Leave for work','出门上班'],istart:['Début du travail','بداية العمل','Work starts','开始工作'],iend:['Fin du travail','نهاية العمل','Work ends','下班'],ihome:['Retour à la maison','العودة إلى البيت','Back home','到家'],
+    ileaveS:['Pars en cours','اخرج إلى الدراسة','Leave for class','出门上学'],istartS:['Début des cours','بداية الدروس','Class starts','开始上课'],iendS:['Fin des cours','نهاية الدروس','Class ends','放学'],
+    icafe:['Pause café','استراحة قهوة','Coffee break','咖啡时间'],ilunch:['Déjeuner','الغداء','Lunch','午饭'],idinner:['Dîner','وجبة العشاء','Dinner','晚饭'],isleep:['Au lit','النوم','Bedtime','睡觉'],
+    trip:['{m}, environ {n} min ({d})','{m}، حوالي {n} د ({d})','{m}, about {n} min ({d})','{m}，约{n}分钟（{d}）'],trip0:['Mets ton travail sur la carte (Mes réglages) pour calculer le trajet. Je compte 30 min.','ضع مكان عملك على الخريطة (إعداداتي) لحساب الطريق. أحسب 30 دقيقة.','Put your work on the map (My settings) to work out the trip. I’m counting 30 min.','在“我的设置”里标出工作地点即可估算路程，暂按30分钟算。'],
+    route:['Itinéraire','الطريق','Directions','路线'],near:['Autour de toi','قربك','Near you','附近'],
+    walk:['C’est près : à pied, environ {n} min et 0 {c}.','المكان قريب: مشيًا حوالي {n} د ومجانًا.','It’s close: about {n} min on foot, for free.','很近：步行约{n}分钟，免费。'],late:['Matin serré : lève-toi vers {t} pour manger tranquille.','صباح ضيّق: استيقظ حوالي {t} لتفطر براحة.','Tight morning: get up around {t} to eat in peace.','早上有点赶：{t} 左右起床可以从容吃早餐。'],
+    pw:['Pendant ton travail : prévois une petite pause.','أثناء عملك: خصّص استراحة قصيرة.','During work: plan a short break.','工作时间内：请预留片刻休息。'],pt:['Pendant ton trajet : prie en arrivant.','أثناء الطريق: صلِّ عند الوصول.','During your trip: pray when you arrive.','路途中：到达后再做。'],prayed:['Prière faite ✓','تمّت الصلاة ✓','Prayed ✓','已完成 ✓'],mark:['J’ai prié','صلّيت','I prayed','已礼拜'],
+    idea:['Idée : {x} (pas mangé ces derniers jours).','فكرة: {x} (لم تأكله في الأيام الأخيرة).','Idea: {x} (not eaten in recent days).','建议：{x}（最近几天没吃过）。'],usual:['D’habitude : {x}','عادةً: {x}','Usually: {x}','平时：{x}'],
+    eat:['Où manger','أين آكل','Where to eat','去哪吃'],cafes:['Cafés proches','مقاهٍ قريبة','Cafés nearby','附近咖啡馆'],menus:['Menus et prix','القوائم والأسعار','Menus and prices','菜单与价格'],srch:['Je cherche…','أبحث…','Searching…','搜索中……'],noP:['Je n’ai pas trouvé de lieu ici.','لم أجد مكانًا هنا.','I found no place here.','这里没有找到地点。'],gm:['Voir sur Google Maps','على خرائط Google','See on Google Maps','在 Google 地图查看'],nw:['Près de ton travail','قرب عملك','Near your work','在工作地点附近'],
+    exp:['Mes dépenses','مصاريفي','My spending','我的开销'],addx:['Ajouter une dépense','أضف مصروفًا','Add an expense','添加开销'],what:['C’est quoi ?','ما هو؟','What was it?','买了什么？'],add:['Ajouter','أضف','Add','添加'],amt:['Montant','المبلغ','Amount','金额'],none:['Rien dépensé pour l’instant.','لا مصاريف حتى الآن.','Nothing spent yet.','还没有花费。'],del:['Supprimer','حذف','Delete','删除'],
+    wk:['7 derniers jours ({c})','آخر 7 أيام ({c})','Last 7 days ({c})','最近7天（{c}）'],mon:['Ce mois-ci : {a}, soit {b} par jour en moyenne (jours notés : {n}).','هذا الشهر: {a}، بمعدل {b} في اليوم ({n} أيام مسجّلة).','This month: {a}, or {b} a day on average ({n} days recorded).','本月：{a}，平均每天 {b}（已记录 {n} 天）。'],cats:['Où part l’argent ce mois-ci','أين يذهب المال هذا الشهر','Where the money goes this month','本月花在哪里'],
+    warn:['Avec tes habitudes, tu finirais vers {a}, pour un budget de {b}. Le plus simple à réduire : {x}.','حسب عاداتك ستصل إلى حوالي {a} والميزانية {b}. الأسهل تقليله: {x}.','At your usual pace you’d end near {a}, for a budget of {b}. Easiest to cut: {x}.','按平时习惯今天约花 {a}，预算 {b}。最容易节省的是：{x}。'],
+    food:['🍽️ Repas','🍽️ الأكل','🍽️ Meals','🍽️ 餐饮'],cafe:['☕ Cafés','☕ المقهى','☕ Coffee','☕ 咖啡'],trans:['🚌 Transport','🚌 النقل','🚌 Transport','🚌 交通'],shop:['🛒 Courses','🛒 مشتريات','🛒 Groceries','🛒 购物'],misc:['📦 Autre','📦 أخرى','📦 Other','📦 其他'],
+    set:['Mes réglages','إعداداتي','My settings','我的设置'],redo:['Refaire toutes les questions','أعد كل الأسئلة','Redo all the questions','重新回答全部问题'],notOn:['Activer les notifications','تفعيل الإشعارات','Turn on notifications','开启通知'],notOk:['Notifications activées','الإشعارات مفعّلة','Notifications on','通知已开启'],notNo:['Notifications bloquées : autorise-les dans les réglages du navigateur','الإشعارات محظورة: اسمح بها من إعدادات المتصفح','Notifications blocked: allow them in your browser settings','通知被阻止：请在浏览器设置中允许'],
+    ics:['Rappels dans mon calendrier','التذكيرات في تقويمي','Reminders in my calendar','提醒加入日历'],icsS:['Les rappels d’Alami sonnent quand Alami est ouvert. Pour être rappelé même quand il est fermé, mets les 30 prochains jours dans ton calendrier.','تذكيرات عالمي ترنّ عندما يكون عالمي مفتوحًا. لتصلك حتى وهو مغلق، ضع الأيام الثلاثين القادمة في تقويمك.','Alami’s reminders ring while Alami is open. To be reminded even when it’s closed, put the next 30 days in your calendar.','Alami 打开时才会提醒。若想关闭后也收到提醒，请把未来30天加入日历。'],
+    wipe:['Tout effacer','مسح كل شيء','Erase everything','全部清除'],wipeQ:['Effacer toutes tes réponses et tes dépenses ? C’est définitif.','هل تريد مسح كل أجوبتك ومصاريفك؟ لا يمكن التراجع.','Erase all your answers and spending? This can’t be undone.','清除所有回答和开销？此操作无法撤销。'],priv:['Tes réponses sont gardées sur ce téléphone.','أجوبتك محفوظة في هذا الهاتف.','Your answers are kept on this phone.','你的回答保存在这部手机上。'],full:['La mémoire du téléphone est pleine : rien n’a été enregistré','ذاكرة الهاتف ممتلئة: لم يُحفظ شيء','Phone storage is full: nothing was saved','手机存储已满：未能保存'],
+    rp0:['{n} dans {m} min','{n} بعد {m} د','{n} in {m} min','{n}还有 {m} 分钟'],rp0S:['Prépare-toi pour la prière, à {t}.','استعدّ للصلاة، على الساعة {t}.','Get ready to pray, at {t}.','请准备礼拜，时间 {t}。'],rp1:['C’est l’heure de {n}','حان وقت {n}','It’s time for {n}','{n}时间到了'],rl:['C’est l’heure de partir','حان وقت الخروج','Time to leave','该出门了'],later:['Dans 10 min','بعد 10 د','In 10 min','10 分钟后'],close:['OK','حسنًا','OK','好'],answer:['Répondre','أجب','Answer','回答'],rmeal:['Ensuite, dis-moi ce que tu as mangé et combien tu as payé.','ثم قل لي ماذا أكلت وكم دفعت.','Then tell me what you ate and what you paid.','吃完告诉我吃了什么、花了多少。'],
+    qtop:['Qu’est-ce qui t’intéresse ?','ما الذي يهمّك؟','What are you interested in?','你对什么感兴趣？'],qtopS:['Je te prépare tes infos. Tu peux choisir plusieurs sujets.','سأجهّز لك أخبارك. يمكنك اختيار عدة مواضيع.','I’ll get your news ready. You can pick several topics.','我会为你准备资讯，可以多选。'],
+    qteam:['Quel championnat et quelle équipe veux-tu suivre ?','أي فريق أو بطولة تريد أن تتابع؟','Which team or league do you want to follow?','你想关注哪支球队或哪个联赛？'],qteamS:['Je te donnerai ses infos et son prochain match.','سأعطيك أخباره ومباراته القادمة.','I’ll give you its news and next match.','我会提供它的新闻和下一场比赛。'],qteamO:['Autre équipe, sport ou joueur (infos seulement)','فريق أو رياضة أو لاعب آخر (أخبار فقط)','Another team, sport or player (news only)','其他球队、运动或球员（仅新闻）'],
+    qread:['Quand veux-tu lire tes infos ?','متى تريد أن تقرأ أخبارك؟','When do you want to read your news?','你想什么时候看资讯？'],rbf:['🥐 Au petit déjeuner','🥐 مع الفطور','🥐 At breakfast','🥐 早餐时'],rgo:['🚌 Dans le bus, le train ou le taxi','🚌 في الحافلة أو القطار أو التاكسي','🚌 On the bus, train or taxi','🚌 乘车时'],rcafe:['☕ À la pause café','☕ في استراحة القهوة','☕ At coffee break','☕ 咖啡时间'],rlunch:['🍽️ Au déjeuner','🍽️ مع الغداء','🍽️ At lunch','🍽️ 午饭时'],reve:['🌙 Le soir, après le dîner','🌙 في المساء بعد العشاء','🌙 In the evening, after dinner','🌙 晚饭后'],
+    iread:['Tes infos','أخبارك','Your news','你的资讯'],foryou:['Pour toi','لك','For you','为你推荐'],invite:['Choisir ce qui m’intéresse','اختر ما يهمّني','Choose what interests me','选择我感兴趣的'],inviteS:['Sport, équipe, championnat, actualités… Dis-moi ce que tu aimes et quand tu veux le lire.','رياضة، فريق، بطولة، أخبار… قل لي ما تحب ومتى تريد أن تقرأه.','Sport, a team, a league, news… Tell me what you like and when you want to read it.','体育、球队、联赛、新闻……告诉我你喜欢什么、什么时候看。'],
+    nmatch:['Prochains matchs','المباريات القادمة','Next matches','接下来的比赛'],tbc:['heure à confirmer','الوقت غير مؤكد','time to be confirmed','时间待定'],m15:['Match dans {m} min','المباراة بعد {m} د','Match in {m} min','{m} 分钟后开赛'],nolu:['Je n’ai pas reçu d’infos pour l’instant. Je réessaie dans quelques minutes.','لم تصلني أخبار الآن. سأعيد المحاولة بعد دقائق.','No news received yet. I’ll try again in a few minutes.','暂时没有收到资讯，几分钟后重试。'],loadn:['Je prépare tes infos…','أجهّز أخبارك…','Getting your news ready…','正在准备资讯……'],chg:['Changer mes choix','غيّر اختياراتي','Change my choices','更改选择'],fLg:['1. Choisis un ou plusieurs championnats','1. اختر بطولة أو أكثر','1. Pick one or more leagues','1. 选择一个或多个联赛'],fTm:['2. Puis ton équipe (si tu en as une)','2. ثم فريقك (إن كان لك فريق)','2. Then your team (if you have one)','2. 再选你的球队（如果有）'],fLoad:['Chargement des équipes…','جارٍ تحميل الفرق…','Loading teams…','正在加载球队……'],fNo:['Équipes indisponibles pour l’instant.','الفرق غير متاحة الآن.','Teams unavailable for now.','暂时无法加载球队。'],fOpen:['Ouvrir Football','افتح كرة القدم','Open Football','打开足球'],fRes:['Dernier résultat','آخر نتيجة','Latest result','最近赛果'],fPos:['Place {n} au classement, {p} pts','المركز {n}، {p} نقطة','No. {n} in the table, {p} pts','排名第 {n}，{p} 分'],fLive:['🔴 En direct','🔴 مباشر','🔴 Live','🔴 直播中'],fNone:['Pas de match annoncé dans les 8 prochains jours.','لا مباريات معلنة في الأيام الثمانية القادمة.','No match announced in the next 8 days.','未来8天没有比赛。'],
+    iqa:['Iqama : {t}','الإقامة: {t}','Iqama: {t}','成拜：{t}'],ishop:['Courses','المشتريات','Groceries','买菜购物'],seeS:['La rue','الشارع','Street','街景'],seeN:['Pas de photo de rue ici','لا توجد صورة للشارع هنا','No street photo here','这里没有街景'],mnu:['Menu','القائمة','Menu','菜单'],callB:['Appeler','اتصل','Call','电话'],svs:['📍 Services proches','📍 خدمات قريبة','📍 Nearby services','📍 附近服务'],
+    dinO:['Dîner dehors','العشاء خارج البيت','Eat out','出去吃'],dinH:['Dîner à la maison','العشاء في البيت','Eat at home','在家吃'],mosH:['Près de la maison','قرب البيت','Near home','家附近'],mosW:['Près du travail','قرب العمل','Near work','工作地点附近'],mosT:['Mosquées proches','المساجد القريبة','Nearby mosques','附近的清真寺'],
+    qpw:['Où pries-tu ?','أين تصلّي؟','Where do you pray?','你在哪里礼拜？'],qpwS:['À la maison : je te rappelle seulement l’heure. Je ne te propose aucune mosquée.','في البيت: أذكّرك بالوقت فقط، ولا أقترح أي مسجد.','At home: I only remind you of the time. I suggest no mosque.','在家：只提醒时间，不推荐清真寺。'],pwH:['À la maison','في البيت','At home','在家'],pwM:['À la mosquée','في المسجد','At the mosque','在清真寺'],pwF:['À la maison, et le vendredi à la mosquée','في البيت، ويوم الجمعة في المسجد','At home, and at the mosque on Fridays','平时在家，周五去清真寺'],
+    chk:['Afficher la carte','أظهر الخريطة','Show the map','显示地图'],tP:['Programme','البرنامج','Plan','计划'],tI:['Infos','الأخبار','News','资讯'],tD:['Dépenses','المصاريف','Spending','开销'],tR:['Réglages','الإعدادات','Settings','设置'],plOk:['Placé sur la carte','محدّد على الخريطة','Set on the map','已标出'],plNo:['Pas encore placé','غير محدّد','Not set yet','未标出'],ofn:['{a} sur {b}','{a} من {b}','{a} of {b}','{a}/{b}'],leftN:['{a} restants','بقي {a}','{a} left','剩余 {a}'],overN:['{a} de trop','تجاوز {a}','{a} over','超支 {a}'],allS:['Voir tous les services proches','كل الخدمات القريبة','See all nearby services','查看附近服务'],back2:['Retour vers {c}','العودة حوالي {c}','Back around {c}','约 {c} 回来'],lv:['Départ {a}','الخروج {a}','Leave {a}','{a} 出发'],
+    dishL:['{x}, {p}','{x}، {p}','{x}, {p}','{x}，{p}'],
+    seeAll:['Voir tout','عرض الكل','See all','查看全部'],pickB:['Choisir','اختيار','Choose','选这个'],findN:['Chercher un nom','ابحث عن اسم','Search a name','搜索名称'],withM:['Avec menu','مع قائمة الطعام','With menu','有菜单'],nofind:['Aucun résultat.','لا نتائج.','No results.','没有结果。'],closA:['Fermer','إغلاق','Close','关闭'],
+    al_resto:['Restaurants','المطاعم','Restaurants','餐厅'],al_cafe:['Cafés','المقاهي','Cafés','咖啡馆'],al_marche:['Supermarchés','المتاجر','Supermarkets','超市'],al_mosq:['Mosquées','المساجد','Mosques','清真寺'],al_park:['Parcs et jardins','الحدائق','Parks and gardens','公园'],
+    free:['Touche l’heure pour mettre celle que tu veux.','المس الساعة لتضع الوقت الذي تريده.','Tap the time to set any time you want.','点一下时间，可以设成任意时间。'],
+    bl:['Il te reste {a} aujourd’hui. Prix du restaurant inconnu : demande avant.','بقي لك {a} اليوم. سعر المطعم غير معروف: اسأل قبل الطلب.','You have {a} left today. Price unknown: ask first.','今天还剩 {a}。餐馆价格未知，请先询问。'],mapT:['Mon programme et la carte','برنامجي والخريطة','My plan and the map','我的计划与地图'],mzA:['Tout','الكل','All','全部'],mzH:['🏠 Maison','🏠 البيت','🏠 Home','🏠 家'],mzW:['💼 Travail','💼 العمل','💼 Work','💼 工作'],mzB:['Grande carte','خريطة كبيرة','Big map','大地图'],mzS:['Réduire','تصغير','Close','缩小'],mapE2:['La carte n’a pas pu se charger.','تعذّر تحميل الخريطة.','The map could not load.','地图无法加载。'],lateN:['Tu risques d’être en retard. Si tu n’es pas parti, pars maintenant : arrivée vers {t}.','قد تتأخر. إن لم تخرج بعد فاخرج الآن: الوصول حوالي {t}.','You may be late. If you haven’t left, leave now: you’ll arrive around {t}.','你可能会迟到。还没出门的话请马上出发：约 {t} 到达。'],
+    pws:['Pendant tes cours : prie à la pause.','أثناء الدروس: صلِّ في الاستراحة.','During class: pray at the break.','上课时间：请在课间礼拜。'],mosN:['Mosquée du quartier','مسجد الحي','Neighbourhood mosque','街区清真寺'],
+    now:['maintenant','الآن','now','现在'],nx:['Prochaine étape','الخطوة القادمة','Next step','下一步'],inm:['dans {m}','بعد {m}','in {m}','{m}后'],mi:['{n} min','{n} د','{n} min','{n}分钟'],hr:['{h} h {n}','{h} س {n} د','{h} h {n}','{h}小时{n}分'],
+    pick:['{n}, {w} à pied ({d})','{n}، {w} مشيًا ({d})','{n}, {w} on foot ({d})','{n}，步行{w}（{d}）'],pickf:['{n}, {w} en voiture ou en taxi ({d})','{n}، {w} بالسيارة أو التاكسي ({d})','{n}, {w} by car or taxi ({d})','{n}，开车或打车{w}（{d}）'],when:['Pars à {a}, arrive à {b}, retour vers {c}','اخرج على {a}، تصل على {b}، والعودة حوالي {c}','Leave at {a}, arrive at {b}, back around {c}','{a} 出发，{b} 到达，约 {c} 回来'],when1:['Pars à {a}, arrive à {b}','اخرج على {a}، تصل على {b}','Leave at {a}, arrive at {b}','{a} 出发，{b} 到达'],
+    dish:['{x} : {p} (prix du menu)','{x}: {p} (سعر القائمة)','{x}: {p} (menu price)','{x}：{p}（菜单价）'],swap:['Un autre','مكان آخر','Another one','换一个'],iout:['Sortie','نزهة','Outing','外出散步'],
+    sum:['{k} km dans la journée, {t} de trajet','{k} كم في اليوم، {t} في الطريق','{k} km today, {t} on the way','全天 {k} 公里，路上 {t}'],sumc:['environ {c} à prévoir','حوالي {c} متوقعة','about {c} to plan for','预计约 {c}'],wait:['Je choisis tes lieux…','أختار لك الأماكن…','Choosing your places…','正在为你挑选地点……'],nopl:['Je n’ai pas pu charger les lieux. Je réessaie dans quelques minutes.','تعذّر تحميل الأماكن. سأعيد المحاولة بعد دقائق.','I couldn’t load the places. I’ll try again in a few minutes.','无法加载地点，几分钟后重试。'],
+    needp:['Mets ta maison et ton travail sur la carte (Mes réglages) : je choisirai tes lieux.','ضع بيتك وعملك على الخريطة (إعداداتي) وسأختار لك الأماكن.','Put your home and work on the map (My settings) and I’ll choose your places.','在“我的设置”里标出家和工作地点，我就能为你选地点。'],far:['Rentrer manger prendrait {t} aller-retour : emporte plutôt ton repas.','العودة للأكل تأخذ {t} ذهابًا وإيابًا: الأفضل أن تحمل أكلك.','Going home to eat would take {t} both ways: better take your lunch.','回家吃饭来回要{t}：建议自带午饭。'],goT:['Pars : {n}','اخرج: {n}','Leave for: {n}','出发：{n}'],
+    homeW:['À la maison','في البيت','At home','在家'],cafeW:['Au café','في المقهى','At a café','咖啡馆'],workW:['Au travail','في العمل','At work','在单位'],
+    jw:['💼 Je travaille','💼 أعمل','💼 I work','💼 工作'],js:['🎓 J’étudie','🎓 أدرس','🎓 I study','🎓 上学'],jn:['🏠 Ni l’un ni l’autre','🏠 لا هذا ولا ذاك','🏠 Neither','🏠 都没有'],
+    lh:['🏠 À la maison','🏠 في البيت','🏠 At home','🏠 在家'],lb:['🥡 Repas emporté','🥡 أكل من البيت','🥡 Packed lunch','🥡 自带'],lr:['🍽️ Au restaurant','🍽️ في المطعم','🍽️ Restaurant','🍽️ 餐馆'],lc:['🏢 À la cantine','🏢 في المقصف','🏢 Canteen','🏢 食堂'],
+    juma:['Joumoua','الجمعة','Jumuah','聚礼'],p10:['Oui, 10 min avant','نعم، قبلها بـ10 د','Yes, 10 min before','是，提前10分钟'],p0:['Oui, à l’heure','نعم، في وقتها','Yes, on time','是，准时']};
+  const x=(k,o)=>{const v=TX[k];return String(v?v[li]:k).replace(/ (?=[?!:;])/g,'\u00a0').replace(/\{(\w+)\}/g,(_,a)=>{const v=o?.[a]??'';return v!==''&&(L==='ar'||/[\u0590-\u06ff]/.test(v))?'\u2068'+v+'\u2069':v})};   // en arabe, chaque nom ou nombre inséré garde son sens de lecture
+  const W=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v[0]+' '+v[1+li]]));
+  const MODE=W({car:['🚗','Voiture','سيارة','Car','汽车'],bus:['🚌','Bus','حافلة','Bus','公交'],train:['🚆','Train ou métro','قطار أو مترو','Train or metro','火车/地铁'],taxi:['🚕','Taxi','تاكسي','Taxi','出租车'],moto:['🛵','Moto','دراجة نارية','Motorbike','摩托'],bike:['🚲','Vélo','دراجة','Bike','自行车'],walk:['🚶','À pied','مشيًا','On foot','步行']});
+  const BF=W({coffee:['☕','Café','قهوة','Coffee','咖啡'],tea:['🫖','Thé','شاي','Tea','茶'],milk:['🥛','Lait','حليب','Milk','牛奶'],bread:['🥖','Pain','خبز','Bread','面包'],crois:['🥐','Croissant','كرواسون','Croissant','可颂'],egg:['🥚','Œufs','بيض','Eggs','鸡蛋'],cheese:['🧀','Fromage','جبن','Cheese','奶酪'],fruit:['🍎','Fruit','غلال','Fruit','水果'],cereal:['🥣','Céréales','حبوب','Cereal','麦片'],none:['✖️','Rien','لا شيء','Nothing','没吃']});
+  const FOOD=W({home:['🍲','Plat maison','أكل البيت','Home cooking','家常菜'],cous:['🥘','Couscous','كسكسي','Couscous','古斯古斯'],pasta:['🍝','Pâtes','مقرونة','Pasta','意面'],chick:['🍗','Poulet','دجاج','Chicken','鸡肉'],fish:['🐟','Poisson','سمك','Fish','鱼'],salad:['🥗','Salade','سلطة','Salad','沙拉'],soup:['🥣','Soupe','شربة','Soup','汤'],sand:['🥪','Sandwich','ساندويتش','Sandwich','三明治'],pizza:['🍕','Pizza','بيتزا','Pizza','披萨'],burger:['🍔','Burger','برجر','Burger','汉堡'],none:['✖️','Rien','لا شيء','Nothing','没吃']});
+  const CUP=W({coffee:['☕','Café','قهوة','Coffee','咖啡'],tea:['🫖','Thé','شاي','Tea','茶'],juice:['🧃','Jus ou soda','عصير أو مشروب غازي','Juice or soda','果汁/汽水'],water:['💧','Eau','ماء','Water','水'],none:['✖️','Rien','لا شيء','Nothing','没有']});
+  // sujets : les mêmes identifiants que les rubriques d'Alami (leurs sources servent ici)
+  const TOP=W({sport:['⚽','Sport','رياضة','Sport','体育'],une:['🌍','Actualités','الأخبار','News','新闻'],eco:['📈','Économie','الاقتصاد','Business','财经'],tech:['💻','Tech','تقنية','Tech','科技'],sci:['🔬','Science','علوم','Science','科学'],health:['🩺','Santé','صحة','Health','健康'],auto:['🏎️','Auto et moto','سيارات ودراجات','Cars and bikes','汽车摩托'],cine:['🎬','Cinéma','سينما','Cinema','电影'],cult:['🎨','Culture','ثقافة','Culture','文化'],hist:['🏛️','Histoire','تاريخ','History','历史'],travel:['✈️','Voyage','سفر','Travel','旅行'],golf:['⛳','Golf','غولف','Golf','高尔夫'],none:['✖️','Rien','لا شيء','Nothing','没有']});
+  const ne=s=>String(s??'').replace(/^[^\p{L}\p{N}]+/u,'');   // un libellé sans son émoji
+  const PN={Fajr:['Fajr','الفجر','Fajr','晨礼'],Dhuhr:['Dhuhr','الظهر','Dhuhr','晌礼'],Asr:['Asr','العصر','Asr','晡礼'],Maghrib:['Maghrib','المغرب','Maghrib','昏礼'],Isha:['Isha','صلاة العشاء','Isha','宵礼']};
+  const CATK=['food','cafe','trans','shop','misc'];
+
+  /* ----- mémoire ----- */
+  const KEY='alami-org';let S={p:null,d:{}};
+  try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')S={p:j.p||null,d:j.d||{},f:j.f||{}}}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(x('full'))}};
+  const p2=n=>String(n).padStart(2,'0'),kd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dk=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)};
+  const shift=(k,n)=>{const d=dk(k);d.setDate(d.getDate()+n);return kd(d)},TODAY=()=>kd(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+  const mn=t=>{const m=/^(\d\d?):(\d\d)/.exec(t||'');return m?+m[1]*60+ +m[2]:null},hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)};
+  const day=k=>S.d[k]||{a:{},x:[]},mut=k=>S.d[k]||(S.d[k]={a:{},x:[]});
+  const loc={fr:'fr-FR',ar:'ar-TN',en:'en-GB',zh:'zh-CN'}[L];
+  const num=v=>String(Math.round(v*1000)/1000).replace('.',L==='fr'?',':'.'),money=v=>num(v)+' '+(S.p?.cur||'DT');
+  const amt=s=>{const v=parseFloat(String(s||'').replace(',','.'));return isFinite(v)&&v>0?Math.min(v,1e9):0};
+  const CAT={bf:'food',lunch:'food',dinner:'food',cafe:'cafe',go:'trans'};
+  const costs=k=>{const d=day(k),o=[];for(const q in CAT)if(d.a[q]?.c)o.push({q,c:d.a[q].c,k:CAT[q]});d.x.forEach((e,i)=>o.push({i,c:e.c,k:e.k,l:e.l}));return o};
+  const total=k=>costs(k).reduce((s,e)=>s+e.c,0),noted=k=>!!S.d[k]&&(Object.keys(S.d[k].a).length>0||S.d[k].x.length>0);
+  // ce que la personne paie d'habitude pour une chose (moyenne des 21 derniers jours notés), et sa dernière réponse
+  const usual=(q,k)=>{let s=0,n=0;for(let i=1;i<=21;i++){const a=day(shift(k,-i)).a[q];if(a&&!a.s){s+=a.c||0;n++}}return n?s/n:null};
+  const last=(q,k)=>{for(let i=1;i<=30;i++){const a=day(shift(k,-i)).a[q];if(a&&!a.s&&(a.v!=null||a.tx))return a}return null};
+
+  /* ----- trajets : distance à vol d'oiseau × 1,3 et vitesse moyenne en ville (estimation) ----- */
+  const rad=d=>d*Math.PI/180,dist=(a,b)=>{const q=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 2*6371*Math.asin(Math.sqrt(q))};
+  const SPD={car:[25,5],bus:[15,10],train:[28,14],taxi:[25,6],moto:[28,3],bike:[14,2],walk:[4.8,0]};
+  function trip(mode){const p=S.p;if(!p?.work||!p.home)return null;const w=road(p.home,p.work,mode!=='walk'),km=w?w.d/1000:dist(p.home,p.work)*1.3,s=SPD[mode]||SPD.car;if(w&&(mode==='walk'||mode==='car'||mode==='taxi'))return{km,min:Math.max(1,Math.round(mode==='walk'?w.t/60:w.t/60*1.25+s[1]))};return{km,min:Math.max(1,Math.round(km/s[0]*60+s[1]))}}
+  const kmT=k=>k<1?Math.max(10,Math.round(k*100)*10)+(L==='ar'?' م':' m'):num(Math.round(k*10)/10)+(L==='ar'?' كم':' km');
+  const gmDir=()=>{const p=S.p,m=day(cur).a.go?.v||p.mode;return'https://www.google.com/maps/dir/?api=1&origin='+p.home.lat+','+p.home.lng+'&destination='+p.work.lat+','+p.work.lng+'&travelmode='+({bus:'transit',train:'transit',walk:'walking',bike:'bicycling'}[m]||'driving')};
+
+  const ramadan=k=>{try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric'}).format(dk(k))===9}catch(e){return false}};
+  const prs=k=>(window.AlamiSalat?.times(dk(k))||[]).filter(p=>p[1]!=null&&isFinite(p[1])).map(p=>{let m=Math.round(p[1]*60);m=((m%1440)+1440)%1440;return{id:p[0],m,n:p[0]==='Dhuhr'&&dk(k).getDay()===5?x('juma'):PN[p[0]][li]}});
+  const works=k=>{const p=S.p,a=day(k).a.work;if(!p||p.job==='none')return false;return a&&!a.s?a.v==='yes':(p.days||[]).includes(dk(k).getDay())};
+  const fasting=k=>{const a=day(k).a.fast;return ramadan(k)&&S.p?.pray!=='no'&&(a&&!a.s?a.v==='yes':true)};
+  const names=(a,M)=>a?[].concat(a.v??[]).map(v=>ne(M[v]||'')).concat(a.tx||[]).filter(Boolean).join(', '):'';
+
+  /* ----- les lieux : Alami choisit lui-même le café, le restaurant, la mosquée, la sortie -----
+     Les lieux, les menus, les photos de rue et les chemins viennent de la rubrique 📍 Services proches (AlamiServices), les prix aussi de 🍽️ Restaurants (FAIM),
+     la mosquée et son heure d'iqama d'AlamiMosque. Ici, on ne fait que choisir. */
+  const PK='alami-org-pl7';let PL={};try{PL=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){}
+  const MN={},bad={},run={},pkey=c=>c.lat.toFixed(3)+','+c.lng.toFixed(3);
+  const SV=()=>window.AlamiServices?.around?window.AlamiServices:null,ll=c=>({lat:c.lat,lon:c.lng});
+  // le vrai chemin (même calcul que Services proches) ; en attendant la réponse : une estimation
+  let RT={},rtQ=[],rtOn=0;try{RT=JSON.parse(localStorage.getItem('alami-org-rt')||'{}')||{}}catch(e){}
+  function road(a,b,car){if(!a||!b)return null;const k=(car?'v':'p')+pkey(a)+'>'+b.lat.toFixed(4)+','+b.lng.toFixed(4),v=RT[k];if(v===undefined&&SV()){RT[k]=null;rtQ.push([k,a,b,car]);roads()}return v||null}
+  async function roads(){if(rtOn)return;rtOn=1;let n=0;while(rtQ.length){const[k,a,b,car]=rtQ.shift();try{const w=await SV().way(ll(a),ll(b),car);if(isFinite(w.d)&&isFinite(w.t)){RT[k]={d:Math.round(w.d),t:Math.round(w.t)};n++}}catch(e){setTimeout(()=>{delete RT[k]},3e5)}await new Promise(o=>setTimeout(o,250))}
+    rtOn=0;if(n){const K=Object.keys(RT).filter(k=>RT[k]);K.slice(0,Math.max(0,K.length-80)).forEach(k=>delete RT[k]);try{localStorage.setItem('alami-org-rt',JSON.stringify(Object.fromEntries(Object.entries(RT).filter(e=>e[1]))))}catch(e){}paint()}}
+  // une mosquée sans nom reçoit parfois le nom de sa rue : on prend alors le nom de Services proches, sinon « Mosquée la plus proche »
+  const isMos=n=>/مسجد|جامع|مصلى|زاوية|mosqu|masjid|jam[aeio]|jemaa|zaouia/i.test(n||'')&&!/^(مسجد|جامع|mosqu[eé]e?)$/i.test(String(n).trim());
+  const mosName=(p,l)=>{if(isMos(p.name))return p.name;const q=(l||[]).find(q=>dist({lat:q.lat,lng:q.lon},p)<.08&&isMos(q.n));return q?q.n:p.mawaqit?.name||x('mosN')};
+  // toutes les mosquées proches : celles du module mosquée (avec l'iqama) + celles de Services proches, sans doublon, de la plus proche à la plus loin
+  const mosAll=(c,Q,l)=>{const T=(Q?.pois||[]).map(p=>({n:mosName(p,l),lat:p.lat,lng:p.lng,d:Math.round(p.dist)/1000,iq:p.mawaqit?.iqama||null,ju:p.mawaqit?.jumua?.[0]||'',j:TODAY(),z:0})),st=n=>/^(rue|avenue|av\.?|impasse|street|نهج|شارع)\s/i.test(n);
+    (l||[]).forEach(p=>T.push({n:isMos(p.n)?p.n:st(p.n)||/^(مسجد|جامع|mosqu[eé]e?)$/i.test(p.n)?x('mosN'):(L==='ar'?'مسجد ':L==='fr'?'Mosquée ':'')+p.n,lat:+p.lat.toFixed(5),lng:+p.lon.toFixed(5),d:Math.round(p.d)/1000,z:1}));
+    T.sort((a,b)=>a.d-b.d||a.z-b.z);const o=[];   // la même mosquée connue deux fois n'apparaît qu'une fois
+    T.forEach(p=>{if(st(p.n))p.n=x('mosN');for(let i=o.length-1;i>=0&&p.d-o[i].d<.8;i--){const q=o[i],d=dist(q,p),same=q.n.toLowerCase()===p.n.toLowerCase();if(d<.09||(same&&p.n!==x('mosN')&&d<.8)||(same&&d<.3&&q.z!==p.z)){if(q.n===x('mosN')&&p.n!==x('mosN'))q.n=p.n;if(!q.iq&&p.iq)Object.assign(q,{iq:p.iq,ju:p.ju,j:p.j});return}}o.push(p)});return o};
+  const homeP=()=>{const g=window.AlamiSalat?.pos();return S.p?.home||(g&&g.gps?{lat:g.lat,lng:g.lng}:null)};
+  const foot=(c,z)=>{const w=road(c,z);return{km:w?w.d/1000:z.d*1.3,min:Math.max(1,Math.round(w?w.t/60:z.d*1.3/4.8*60))}},dur=m=>m<60?x('mi',{n:m}):x('hr',{h:Math.floor(m/60),n:p2(m%60)});
+  const FULL={},setOf=c=>FULL[pkey(c)]||PL[pkey(c)];
+  async function loadPl(c){
+    const k=pkey(c);if(run[k]||bad[k]>Date.now())return;const h=PL[k];if(h&&FULL[k]&&MN[k])return;run[k]=1;
+    const J=[];
+    if(!FULL[k])J.push((async()=>{const V=SV();if(!V){bad[k]=Date.now()+3e5;return}
+      try{const conv=l=>(l||[]).map(p=>({n:p.n,lat:+p.lat.toFixed(5),lng:+p.lon.toFixed(5),d:Math.round(p.d)/1000,tel:p.tel||'',m:p.m||''}));
+        const[A,Q,K]=await Promise.all([V.around(c.lat,c.lng,1e7),window.AlamiMosque?.search(c.lat,c.lng).catch(()=>null),V.osm(`[out:json][timeout:20];nwr["leisure"="park"]["name"](around:20000,${c.lat},${c.lng});out center;`).catch(()=>[])]);
+        // aucune limite : tous les lieux du pays, du plus proche au plus loin
+        FULL[k]={cafe:conv(A.cafe),resto:conv(A.resto),marche:conv(A.marche),mosq:mosAll(c,Q,A.mosquee),
+          park:(K||[]).map(e=>{const g=e.center||e;return{n:e.tags?.['name:'+L]||e.tags?.name,lat:g.lat,lng:g.lon}}).filter(p=>p.n&&isFinite(p.lat)).map(p=>({...p,d:Math.round(dist(c,p)*1000)/1000})).sort((a,b)=>a.d-b.d)};
+        PL[k]={t:Date.now()};Object.keys(FULL[k]).forEach(z=>PL[k][z]=FULL[k][z].slice(0,150));   // sur le téléphone : de quoi ouvrir sans réseau, le reste se recharge tout seul
+        const O=Object.keys(PL).sort((a,b)=>PL[b].t-PL[a].t);O.slice(6).forEach(z=>delete PL[z]);try{localStorage.setItem(PK,JSON.stringify(PL))}catch(e){}}catch(e){bad[k]=Date.now()+3e5}})());
+    J.push((async()=>{try{MN[k]=await FAIM.spots(c.lat,c.lng,1500)}catch(e){MN[k]=[]}})());
+    await Promise.all(J);
+    // les restaurants de Services proches qui ont un menu : leurs plats et leurs prix aussi
+    const V=SV(),M=((FULL[k]||PL[k])?.resto||[]).filter(p=>p.m&&p.d<=1.5&&!(MN[k]||[]).some(q=>q.n.toLowerCase()===p.n.toLowerCase()));
+    if(V&&M.length)(await Promise.all(M.map(async p=>{try{return{...p,dishes:(await V.dishes(p.m)).map(z=>({nom:String(z.nom||''),prix:Number(z.prix)})).filter(z=>z.nom&&z.prix>0)}}catch(e){return null}}))).forEach(q=>{if(q?.dishes.length)(MN[k]=MN[k]||[]).push(q)});
+    delete run[k];paint()}
+  const WD={cous:/couscous|kosksi|كسكسي|tajine|طاجين|ojja|عجة/,pasta:/pasta|pates|spaghetti|penne|lasagne|tagliatelle|مقرونة|معكرونة/,chick:/poulet|chicken|escalope|دجاج/,fish:/poisson|fish|dorade|loup|crevette|calamar|حوت|سمك/,salad:/salade|salad|سلطة/,soup:/soupe|chorba|lablabi|شربة|لبلابي/,sand:/sandwich|panini|chawarma|shawarma|makloub|ma9loub|tacos|ساندويتش|شاورما|مقلوب/,pizza:/pizza|بيتزا/,burger:/burger|برجر/};
+  const kindOf=n=>{n=String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();for(const k in WD)if(WD[k].test(n))return k;return''};
+  const dayN=k=>Math.round(dk(k)/864e5);
+  const SWEET=/p[aâ]tiss|\bcakes?\b|glacier|gelat|donut|cupcake|confiser|boulanger|حلويات|مرطبات|مخبزة|مثلجات/i;   // pas un vrai repas
+  // les plats d'un restaurant : celui qu'Alami propose (dans le budget de la personne si possible, un genre différent des 3 derniers jours si possible)
+  function dishOf(k,r){
+    const seen=new Set();for(let i=1;i<=3;i++)['lunch','dinner'].forEach(z=>[].concat(day(shift(k,-i)).a[z]?.v||[]).forEach(v=>seen.add(v)));
+    const cap=S.p.bud?Math.max(0,S.p.bud-total(k)-['go','cafe','dinner'].reduce((s,q)=>s+(day(k).a[q]?0:usual(q,k)||0),0)):Infinity;
+    const g=(r.dishes||[]).map(z=>({z,f:kindOf(z.nom)})).filter(q=>q.f&&!/pi[eè]ce|suppl[eé]ment|sauce|extra|enfant|kids|قطعة/i.test(q.z.nom)),pref=(l,f)=>{const a=l.filter(f);return a.length?a:l};
+    const u=pref(pref(pref(g,q=>q.z.prix<=cap),q=>!seen.has(q.f)),q=>q.z.prix>=5).sort((a,b)=>a.z.prix-b.z.prix),t=u[Math.floor(u.length*.3)];
+    return t&&{dish:t.z.nom,c:t.z.prix,s:(seen.has(t.f)?100:0)+(t.z.prix>cap?1000:0)+t.z.prix*.3}}
+  // le choix du jour : un lieu proche, différent chaque jour ; « Un autre » continue sur tous les autres, « Voir tout » les montre tous
+  function choose(k,id,kind,c,max,plus=0,not=''){
+    if(!c)return null;const P=day(k).pl||{},h=setOf(c),K=pkey(c),dt=(S.p.cur||'DT')==='DT',pk=P[id+'_p'],M=MN[K]||[];
+    if(pk){let r=M.find(q=>q.n===pk.n);if(!r&&pk.m)wantDish(K,pk);const d=dt&&r&&dishOf(k,r);return{...pk,d:Math.round(dist(c,pk)*1000)/1000,...(d||{}),many:true}}
+    const sw=(P[id]||0)+plus,all=h?.[kind]||[];
+    if(kind==='resto'&&dt){const o=[];M.forEach(r=>{const d=dishOf(k,r);if(d)o.push({m:r.m||'',tel:r.tel||'',n:r.n,lat:r.lat,lng:r.lng,d:r.d,...d,s:d.s+r.d*10+(r.d>max?500:0)+(SWEET.test(r.n)?300:0)+(r.n===not?2000:0)})});
+      if(o.length){o.sort((a,b)=>a.s-b.s);const T0=o.concat(all.filter(z=>!o.some(q=>q.n===z.n&&dist(q,z)<.2))),T=T0.filter(z=>z.n!==not).concat(T0.filter(z=>z.n===not));return{...T[sw%T.length],many:T.length>1}}}
+    if(!all.length)return null;const odd=z=>z.n===not||/\(sans nom\)|\(بلا اسم\)|\(no name\)|（无名称）/.test(z.n)||(kind==='resto'&&SWEET.test(z.n))||(kind==='marche'&&/sport|nutrition|fitness|meuble|bricol/i.test(z.n));
+    const near=all.filter(z=>z.d<=max&&!odd(z)),l=near.concat(all.filter(z=>!(z.d<=max)&&!odd(z)),all.filter(odd)),n=kind==='mosq'||kind==='marche'?1:Math.max(1,near.length),s=dayN(k)%n;
+    return{...l[sw?(sw<=s?sw-1:sw)%l.length:s],many:l.length>1};
+  }
+  const asked={};async function wantDish(K,p){if(asked[K+p.m]||!SV())return;asked[K+p.m]=1;try{const l=(await SV().dishes(p.m)).map(z=>({nom:String(z.nom||''),prix:Number(z.prix)})).filter(z=>z.nom&&z.prix>0);if(l.length){(MN[K]=MN[K]||[]).push({...p,dishes:l});paint()}}catch(e){delete asked[K+p.m]}}
+
+  /* ----- « Voir tout » : tous les lieux, sans limite, du plus proche au plus loin ; la personne cherche, regarde et choisit ----- */
+  const KIND={bf:'cafe',cafe:'cafe',lunch:'resto',dinner:'resto',shop:'marche',out:'park'},kindFor=id=>/^p[A-Z]/.test(id)?'mosq':KIND[id];
+  function openAll(kind,c,id){
+    let D=$('og-all');if(!D){D=document.createElement('dialog');D.id='og-all';D.className='org';D.setAttribute('data-notr','');document.body.append(D)}
+    const src=()=>(setOf(c)?.[kind]||[]),nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let l=[],at=0,only=false;
+    D.dir=L==='ar'?'rtl':'ltr';D.innerHTML=`<div class="ah"><b>${esc(x('al_'+kind))} <span></span></b><button type="button" data-x aria-label="${esc(x('closA'))}">✕</button></div><div class="af"><input type="search" placeholder="${esc(x('findN'))}" aria-label="${esc(x('findN'))}">${kind==='resto'?`<button type="button" class="og-o" data-m aria-pressed="false">${esc(x('withM'))}</button>`:''}</div><div class="al"><ul></ul><i></i></div>`;
+    const U=D.querySelector('ul'),box=D.querySelector('.al'),inp=D.querySelector('input'),cnt=D.querySelector('.ah span');
+    const row=(p,i)=>`<li><div><b dir="auto">${esc(p.n)}</b><span>${esc(kmT(p.d))}</span></div><div class="og-ln">${id?`<button type="button" class="qb gold" data-p="${i}">${esc(x('pickB'))}</button>`:''}${p.m?`<button type="button" class="qb" data-n="${i}">${esc(x('mnu'))}</button>`:''}<a class="qb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${c.lat},${c.lng}&destination=${p.lat},${p.lng}">${esc(x('route'))}</a>${String(p.tel||'').replace(/\D/g,'').length>5?`<a class="qb" href="tel:${esc(String(p.tel).split(/[;,]/)[0].replace(/[^\d+]/g,''))}">${esc(x('callB'))}</a>`:''}</div></li>`;
+    const more=()=>{if(at>=l.length)return;U.insertAdjacentHTML('beforeend',l.slice(at,at+60).map((p,i)=>row(p,at+i)).join(''));at+=60};   // la suite arrive en descendant, jusqu'au dernier
+    const fill=()=>{const q=nz(inp.value.trim());l=src().filter(p=>(!only||p.m)&&(!q||nz(p.n).includes(q))).sort((a,b)=>a.d-b.d);at=0;U.innerHTML='';cnt.textContent='('+l.length+')';if(!l.length)U.innerHTML=`<li>${esc(x('nofind'))}</li>`;more();box.scrollTop=0};
+    box.onscroll=()=>{if(box.scrollTop+box.clientHeight>box.scrollHeight-900)more()};inp.oninput=fill;
+    D.onclick=e=>{const b=e.target.closest('button');if(e.target===D||b?.hasAttribute('data-x')){D.close();return}if(!b)return;
+      if(b.hasAttribute('data-m')){only=!only;b.classList.toggle('on',only);b.setAttribute('aria-pressed',only);fill()}
+      else if(b.dataset.n){const p=l[+b.dataset.n];SV()?.menu(p.n,p.m)}
+      else if(b.dataset.p){const p=l[+b.dataset.p],d=mut(cur);d.pl=d.pl||{};d.pl[id+'_p']={n:p.n,lat:p.lat,lng:p.lng,tel:p.tel||'',m:p.m||'',iq:p.iq||null,ju:p.ju||'',j:p.j||''};save();D.close();paint()}};
+    fill();if(!D.open)D.showModal()}
+
+  /* ----- ce qui intéresse la personne : ses infos (sources d'Alami + Google Actualités pour son équipe) et ses matchs ----- */
+  let INF=null,infRun=0;
+  const plain=s=>{const t=document.createElement('textarea');t.innerHTML=String(s).replace(/</g,'&lt;');return t.value.trim()};   // « &amp; » → « & »
+  async function loadInfo(){
+    if(!likes()||infRun||(INF&&Date.now()-INF.t<(INF.l.length?9e5:3e5)))return;infRun=1;
+    const p=S.p,F=[],G={fr:'hl=fr&gl=FR&ceid=FR:fr',ar:'hl=ar&gl=AE&ceid=AE:ar',en:'hl=en-US&gl=US&ceid=US:en',zh:'hl=zh-CN&gl=CN&ceid=CN:zh-Hans'}[L];
+    if(p.topics.includes('sport'))(p.ft||[]).map(t=>t.f||t.n).concat((p.ft||[]).length?[]:(p.fl||[]).map(c=>FT()?.league(c).n||'')).concat((p.teamTx||'').split(/[,،;\n]/)).map(q=>q.trim()).filter(Boolean).forEach(q=>F.push({id:'orgq-'+hash(q+L),url:'https://news.google.com/rss/search?q='+encodeURIComponent('"'+q+'" when:7d')+'&'+G,name:q}));
+    const team=F.length;p.topics.filter(t=>t!=='none').forEach(t=>{if(t==='sport'&&team)return;const f=CATS.find(c=>c.id===t)?.feeds||[],m=f.filter(z=>z.lang===L);(m.length?m:f).forEach(z=>F.push(z))});
+    const A=await Promise.all(F.map(async f=>{try{return(await fetchFeed(f)).items.filter(i=>{const m=/(\d\d)\/(\d\d)\/(20\d\d)/.exec(i.title||'');return i.title&&/^https?:/.test(i.link)&&!(m&&Date.now()-new Date(m[3],m[2]-1,m[1])>6912e5)}).sort((a,b)=>b.t-a.t).map(i=>({t:plain(i.title).slice(0,160),u:i.link,s:f.name}))}catch(e){return[]}}));
+    const l=[],vu=new Set();for(let i=0,N=Math.max(0,...A.map(a=>a.length));i<N;i++)A.forEach(a=>{if(a[i]&&!vu.has(a[i].t)){vu.add(a[i].t);l.push(a[i])}});
+    INF={t:Date.now(),l};infRun=0;paint()}
+  // Football : tout vient de la section ⚽ Football d'Alami (window.AlamiFoot) : mêmes championnats, clubs, scores, classements et chaînes
+  const FT=()=>window.AlamiFoot,sportOn=()=>!!S.p?.topics?.includes('sport');
+  if(S.p?.teams){const O={t137650:['TN','tn137650','Espérance de Tunis'],t139862:['TN','tn139862','Club Africain'],t138999:['TN','tn138999','Étoile du Sahel'],t139866:['TN','tn139866','CS Sfaxien'],t139863:['TN','tn139863','CA Bizertin'],t133738:['PD',86,'Real Madrid'],t133739:['PD',81,'Barcelona'],t133714:['FL1',524,'Paris Saint-Germain'],t133602:['PL',64,'Liverpool'],l4828:['TN'],l4335:['PD'],l4328:['PL']};
+    S.p.fl=S.p.fl||[];S.p.ft=S.p.ft||[];S.p.teams.forEach(k=>{const o=O[k];if(!o)return;if(!S.p.fl.includes(o[0]))S.p.fl.push(o[0]);if(o[1])S.p.ft.push({id:o[1],n:o[2],f:o[2],c:'',lg:o[0]})});delete S.p.teams;save()}   // choix faits avec l'ancienne liste
+  let ftT=0;function loadMatch(){const K=S.p?.fl||[];if(!sportOn()||!FT()||!K.length||Date.now()-ftT<6e4)return;ftT=Date.now();FT().load(K,()=>{if(pi<0)paint()})}
+  const mine=m=>(S.p.ft||[]).some(t=>String(t.id)===String(m.h.id)||String(t.id)===String(m.a.id));
+  // les matchs suivis : ceux de ses équipes ; pour un championnat sans équipe choisie, les 2 plus grandes affiches
+  function matches(){if(!sportOn()||!FT())return[];const o=[];(S.p.fl||[]).forEach(c=>{const d=FT().data(c);if(!d)return;const has1=(S.p.ft||[]).some(t=>t.lg===c),rk=Object.fromEntries(d.table.map(z=>[z.t.id,z.pos])),
+      all=d.next.concat(d.live).filter((m,i,a)=>a.findIndex(q=>q.h.id===m.h.id&&q.a.id===m.a.id&&q.d===m.d)===i),l=has1?all.filter(mine):all.sort((a,b)=>(rk[a.h.id]||30)+(rk[a.a.id]||30)-(rk[b.h.id]||30)-(rk[b.a.id]||30)).slice(0,2);
+      l.forEach(m=>o.push({m,lg:c,id:c+m.h.id+'-'+m.a.id+m.d.slice(0,10),n:m.h.n+' – '+m.a.n,l:FT().league(c).n+(FT().tv(c)?(L==='ar'?'، ':', ')+FT().tv(c).replace(/ · /g,L==='ar'?'، ':', '):''),at:Date.parse(m.d),h:m.s!=='SCHEDULED',live:m.s==='IN_PLAY'||m.s==='PAUSED'}))});
+    return o.filter(e=>isFinite(e.at)).sort((a,b)=>a.at-b.at)}
+  let FM=[];
+  function footHtml(){if(!sportOn())return'';if(!(S.p.fl||[]).length)return'';if(!FT())return'';loadMatch();FM=matches().filter(e=>e.live||e.at>Date.now()-72e5);let h='';
+    const wait=S.p.fl.some(c=>!FT().data(c)&&!FT().bad(c)),bad=S.p.fl.every(c=>FT().bad(c));
+    h+=`<h4 class="og-h4" style="margin-top:0">${esc(x('nmatch'))}</h4>`;
+    if(FM.length)h+=`<div class="og-fm">${FM.map((e,i)=>{const d=new Date(e.at),lg=z=>/^https:/.test(z.c||'')?`<img src="${esc(z.c)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'⚽';return`<button type="button" data-a="fmatch" data-n="${i}"><span class="t">${lg(e.m.h)} ${esc(e.m.h.n)}</span><b>${e.live?`<bdi dir="ltr">${e.m.hg??0} – ${e.m.ag??0}</bdi><small>${esc(x('fLive'))}</small>`:`${e.h?hm(d.getHours()*60+d.getMinutes()):'–'}<small>${esc(kd(d)===TODAY()?x('today'):kd(d)===shift(TODAY(),1)?x('tom'):d.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'}))}</small>`}</b><span class="t">${lg(e.m.a)} ${esc(e.m.a.n)}</span><small class="l">${esc(e.l)}${e.h?'':' · '+esc(x('tbc'))}</small></button>`}).join('')}</div>`;
+    else h+=`<p class="qc-note" style="margin:0 0 10px">${esc(x(wait?'loadn':bad?'fNo':'fNone'))}</p>`;
+    // chaque équipe suivie : classement + dernier résultat ; un toucher ouvre sa fiche (celle de Football)
+    h+=(S.p.ft||[]).map((t,i)=>{const d=FT().data(t.lg);if(!d)return'';const z=d.table.find(q=>String(q.t.id)===String(t.id)),R=d.fin.filter(q=>String(q[1])===String(t.id)||String(q[2])===String(t.id)).sort((a,b)=>a[0]<b[0]?1:-1)[0],nm=id=>d.table.find(q=>String(q.t.id)===String(id))?.t.n||'?';
+      return`<button type="button" class="og-tm" data-a="fteam" data-n="${i}"><b>${esc(t.n)}</b>${z?`<small>${esc(x('fPos',{n:z.pos,p:z.pts}))}</small>`:''}${R?`<small>${esc(x('fRes'))} : ${esc(nm(R[1]))} <bdi dir="ltr">${esc(R[3])} – ${esc(R[4])}</bdi> ${esc(nm(R[2]))}</small>`:''}</button>`}).join('');
+    return h+`<div class="og-set" style="margin:10px 0 14px"><button type="button" class="qb gold" data-a="fopen">${esc(x('fOpen'))}</button></div>`}
+  function infoHtml(){
+    if(!likes())return`<p class="qc-note" style="margin:0 0 10px">${esc(x('inviteS'))}</p><button type="button" class="qb gold wide" data-a="likes">${esc(x('invite'))}</button>`;
+    loadInfo();let h=footHtml();
+    h+=INF?.l.length?`<div class="og-pl">${INF.l.map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener" dir="auto"><b>${esc(i.t)}<small>${esc(i.s)}</small></b></a>`).join('')}</div>`:`<p class="qc-note" style="margin:0">${esc(x(INF?'nolu':'loadn'))}</p>`;
+    return h+`<div class="og-set" style="margin-top:12px"><button type="button" class="qb" data-a="likes">${esc(x('chg'))}</button></div>`}
+
+  /* ----- le plan du jour ----- */
+  function plan(k){
+    const p=S.p,a=day(k).a,o=[],add=(m,ic,t,q)=>{const e={m,ic,t,sub:[],...q};o.push(e);return e};
+    const wake=mn(a.wake?.v)??mn(p.wake)??420,W=works(k),F=fasting(k),P=p.pray!=='no'?prs(k):[],mode=(!a.go?.s&&a.go?.v)||p.mode||'car';
+    const st=mn(p.start)??480;let en=mn(p.end)??1020;if(en<=st)en+=1440;
+    const tr=trip(mode),tm=tr?tr.min:30,out=!F&&W&&p.bfw!=='home'&&!(p.bf||[]).includes('none'),leave0=st-tm-10-(out?20:0),leave=a.wake&&!a.wake.s&&leave0<wake+5?Math.min(wake+10,wake<st+60?wake+10:leave0):leave0,home=en+tm;   // levé en retard : on ne part pas avant de se lever
+    const Hp=homeP(),Wp=W?p.work:null,at=m=>W&&m>=st-30&&m<en?Wp:Hp,spots=[];
+    // va à pied depuis c : écrit le lieu, la distance, le temps, l'heure de départ et de retour
+    const goTo=(e,z,c,stay)=>{if(!z)return;const f=foot(c,z),w=f.min;
+      if(!e.pr)for(const q of o)if(q.pr&&q.end&&q.go<e.m&&q.end>e.m-w&&e.id!=='shop'&&e.id!=='out')e.m=q.end+w+1;   // on rentre de la mosquée avant de repartir
+      e.end=e.m+(stay||0)+w;e.at=z;e.from=c;e.w=w;
+      if(w>25){const V=road(c,z,1);e.sub.unshift(x('pickf',{n:z.n,d:kmT(V?V.d/1000:f.km),w:dur(V?Math.max(1,Math.round(V.t/60*1.25)):Math.round(f.km/25*60+3))}));e.km=(V?V.d/1000:f.km)*2;e.tm=(V?Math.round(V.t/60*1.25):Math.round(f.km/25*60+3))*2;e.car=1;{const t=e.tm/2;e.go=e.m-t;e.sub.splice(1,0,stay?x('when',{a:hm(e.go),b:hm(e.m),c:hm(e.m+stay+t)}):x('when1',{a:hm(e.go),b:hm(e.m)}));if(z.dish)e.sub.splice(1,0,x('dish',{x:z.dish,p:money(z.c)}))}spots.push(e);return}   // trop loin à pied
+      e.go=e.m-w;e.sub.unshift(x('pick',{n:z.n,d:kmT(f.km),w:dur(w)}));
+      if(z.dish)e.sub.splice(1,0,x('dish',{x:z.dish,p:money(z.c)}));e.sub.splice(z.dish?2:1,0,stay?x('when',{a:hm(e.go),b:hm(e.m),c:hm(e.m+stay+w)}):x('when1',{a:hm(e.go),b:hm(e.m)}));e.km=f.km*(stay?2:1);e.tm=w*(stay?2:1);spots.push(e)};
+    add(wake,'⏰',x('iwake'),{id:'wake'});
+    const eatS=(q,e)=>{const u=usual(q,k);if(a[q]&&!a[q].s){const n=names(a[q],q==='bf'?BF:q==='cafe'?CUP:FOOD);if(n)e.sub.push(n+(a[q].c?', '+money(a[q].c):''))}else if(u)e.sub.push(x('usual',{x:money(Math.round(u*10)/10)}))};
+    if(F){const f=P.find(q=>q.id==='Fajr');if(f)add(f.m-10,'🌙',x('isuh'),{id:'suh'})}
+    else if(!(p.bf||[]).includes('none')){const e=add(out?st-20:W?Math.max(wake+5,Math.min(wake+20,leave-20)):wake+20,'🥐',x('ibf'),{id:'bf',q:'bf'});
+      if(!a.bf)e.sub.push((p.bf||[]).map(b=>ne(BF[b]||'')).filter(Boolean).join(', '));eatS('bf',e);if(out&&!a.bf){e.near='cafe';if(p.bfw==='cafe'){const z=choose(k,'bf','cafe',Wp,.6);if(z){goTo(e,z,Wp,0);e.sub[1]=null;e.go=null}}}
+      else if(!W&&p.bfw==='cafe'&&!a.bf){e.near='cafe';e.rem=1;goTo(e,choose(k,'bf','cafe',Hp,1),Hp,30)}}
+    if(W){const sc=p.job==='study'?'S':'',e=add(leave,(MODE[mode]||'🚗').split(' ')[0],x('ileave'+sc),{id:'leave',rem:1});
+      if(tr){e.sub.push(x('trip',{m:MODE[mode].replace(/^\S+ /,''),n:tr.min,d:kmT(tr.km)}));const w=trip('walk');if(mode!=='walk'&&mode!=='bike'&&w.min<=20)e.sub.push(x('walk',{n:w.min,c:p.cur||'DT'}));e.dir=1}
+      else e.sub.push(x('trip0'));
+      if(!F&&!a.wake&&p.bfw==='home'&&!(p.bf||[]).includes('none')&&leave-wake<35)e.sub.push(x('late',{t:hm(leave-40)}));
+      add(st,p.job==='study'?'🎓':'💼',x('istart'+sc));add(en,'🏁',x('iend'+sc));add(home,'🏠',x('ihome'),{id:'home'})}
+    P.forEach(q=>{const e=add(q.m,'🕌',q.n,{id:'p'+q.id,pr:q.id,rem:2});if(a['p'+q.id]?.v==='yes'){e.done=1;e.sub.push(x('prayed'))}
+      else if(W&&((q.m>=leave&&q.m<st)||(q.m>=en&&q.m<home)))e.sub.push(x('pt'));
+      if(!e.done&&(p.prayW==='mosque'||p.prayW==='fri'&&q.id==='Dhuhr'&&dk(k).getDay()===5)&&q.m>=wake&&!(F&&q.id==='Maghrib')&&!(W&&((q.m>=leave&&q.m<st)||(q.m>=en&&q.m<home)))){const c=at(q.m),z=choose(k,'p'+q.id,'mosq',c,c===Wp&&Wp?(q.id==='Dhuhr'&&dk(k).getDay()===5?3:1.2):5);if(z){const J5=q.id==='Dhuhr'&&dk(k).getDay()===5;goTo(e,z,c,J5?45:15);const iq=z.j===k?(J5&&z.ju)||z.iq?.[['Fajr','Dhuhr','Asr','Maghrib','Isha'].indexOf(q.id)]:'';if(iq)e.sub.splice(1,0,x('iqa',{t:iq}))}}});
+    // un repas ne tombe pas pile sur une prière : on mange 20 minutes après
+    const free=m=>{const q=P.find(q=>q.m>m-15&&q.m<m+25);return q?q.m+20:m};
+    const idea=(q,e)=>{const seen=new Set();for(let i=1;i<=3;i++)['lunch','dinner'].forEach(z=>[].concat(day(shift(k,-i)).a[z]?.v||[]).forEach(v=>seen.add(v)));
+      const L2=Object.keys(FOOD).filter(f=>!['none','home','pizza','burger','sand'].includes(f)&&!seen.has(f));if(seen.size&&L2.length)e.sub.push(x('idea',{x:FOOD[L2[(dk(k).getDate()+(q==='dinner'?1:0))%L2.length]]}))};
+    if(F){const g=P.find(q=>q.id==='Maghrib');if(g){const e=add(g.m+1,'🌙',x('iift'),{id:'dinner',q:'dinner',rem:1});eatS('dinner',e);if(!a.dinner)idea('dinner',e)}}
+    else{const lt=free(mn(p.lt)??780),e=add(lt,'🍽️',x('ilunch'),{id:'lunch',q:'lunch',rem:1});eatS('lunch',e);
+      if(!a.lunch){if(p.lunch==='resto'||!p.lunch){e.near='food';goTo(e,choose(k,'lunch','resto',at(lt),1.2),at(lt),40);if(e.at&&!e.at.dish&&p.bud&&k===TODAY()){const v=p.bud-total(k);if(v>0)e.sub.splice(1,0,x('bl',{a:money(Math.round(v*10)/10)}))}}
+        else if(p.lunch==='home'&&W&&tr&&tr.min*2>40&&lt>=st&&lt<en)e.sub.unshift(x('far',{t:dur(tr.min*2)}));else e.sub.unshift({home:x('lh'),box:x('lb'),canteen:x('lc')}[p.lunch]);
+        if(!e.at?.dish)idea('lunch',e)}
+      const c=W?Math.min(st+120,lt-60):Math.max(wake+150,630);
+      if(c>wake+45&&c<lt-30){const e2=add(free(c)<lt-30?free(c):c,'☕',x('icafe'),{id:'cafe',q:'cafe'});eatS('cafe',e2);if(!a.cafe){e2.near='cafe';e2.rem=1;const c2=at(e2.m),b0=o.find(q=>q.id==='bf')?.at;let z2=choose(k,'cafe','cafe',c2,.7);if(z2&&b0&&z2.n===b0.n)z2=choose(k,'cafe','cafe',c2,.7,1)||z2;goTo(e2,z2,c2,15)}}
+      if(!W){const z=choose(k,'out','park',Hp,3);   // la sortie tient entre Asr et Maghrib
+        if(z){const w=foot(Hp,z).min,A=P.find(q=>q.id==='Asr'),G=P.find(q=>q.id==='Maghrib'),f0=A?A.m+35:975-w,stay=G?Math.min(60,G.m-15-f0-2*w):60;if(stay>=20&&f0>wake+60)goTo(add(f0+w,'🌳',x('iout'),{id:'out',rem:1}),z,Hp,stay)}}
+      const e3=add(free(mn(p.dt)??1200),'🌆',x('idinner'),{id:'dinner',q:'dinner',rem:1});eatS('dinner',e3);e3.out=day(k).pl?.dout??(!W&&p.lunch==='resto'?1:0);
+      if(!a.dinner&&e3.out){const z=choose(k,'dinner','resto',Hp,1.6,0,o.find(q=>q.id==='lunch')?.at?.n||'-');goTo(e3,z,Hp,60)}
+      if(!a.dinner&&!e3.at?.dish)idea('dinner',e3)}
+    // courses : le supermarché le plus proche de la maison, si rien n'a été acheté depuis 3 jours
+    if(![0,1,2,3].some(i=>day(shift(k,-i)).x.some(e=>e.k==='shop'))){const z=choose(k,'shop','marche',Hp,3);
+      if(z){const f=foot(Hp,z).min,V=f>25?road(Hp,z,1):null,w=f>25?(V?Math.max(2,Math.round(V.t/60*1.25)):12):f;const B=P.map(q=>[q.m-3,q.m+26]).concat(o.filter(e=>['cafe','lunch','dinner'].includes(e.id)).map(e=>[(e.go??e.m)-2,e.m+45+(e.go!=null?e.m-e.go:0)]));let s0=W?home+10:Math.max(wake+90,540);
+        for(let i=0;i<9;i++){const q=B.find(q=>q[0]<s0+30+2*w&&q[1]>s0);if(!q)break;s0=q[1]}   // après le retour, jamais pendant une prière ou un repas
+        const m=s0+w;if(m<1230)goTo(add(m,'🛒',x('ishop'),{id:'shop',rem:1}),z,Hp,30)}}
+    let sl=mn(p.sleep)??1380;if(sl<=wake)sl+=1440;add(sl,'🛏️',x('isleep'),{id:'sleep',rem:1});
+    // les infos, au moment choisi ; les matchs du jour, à leur heure
+    if(likes()){const by=q=>o.find(e=>e.id===q),R=p.read||'eve',e=R==='bf'?by('bf'):R==='go'&&['bus','train','taxi'].includes(mode)?by('leave'):R==='cafe'?by('cafe'):R==='lunch'?by('lunch'):null;
+      const z=add(e?e.m+(R==='go'?5:R==='lunch'?10:2):Math.min((by('dinner')?.m??1200)+45,sl-20),'📰',x('iread'),{id:'read',rem:1});
+      const l=k===TODAY()&&INF?INF.l.slice(0,3):[];if(l.length)z.links=l;else z.sub.push(p.topics.map(t=>TOP[t]).concat((p.ft||[]).map(t=>'⚽ '+t.n)).filter(Boolean).slice(0,6).join(', '))}
+    matches().filter(e=>e.h&&kd(new Date(e.at))===k).forEach(e=>{const d=new Date(e.at);add(d.getHours()*60+d.getMinutes(),'⚽',e.n,{id:'mt'+e.id,rem:1,mt:1}).sub.push(e.l)});
+    if(W&&tr){o.km=tr.km*2;o.tm=tr.min*2}o.forEach(e=>{o.km=(o.km||0)+(e.km||0);o.tm=(o.tm||0)+(e.tm||0)});
+    // dépense prévue : déjà payé + prix du plat choisi, sinon le prix habituel
+    o.cost=total(k);['bf','go','cafe','lunch','dinner'].forEach(q=>{if(a[q]||(q==='go'&&!W)||(F&&['bf','cafe','lunch'].includes(q)))return;const e=o.find(e=>e.q===q);o.cost+=e?.at?.c??usual(q,k)??0});
+    return o.sort((a,b)=>a.m-b.m);
+  }
+
+  /* ----- les questions du jour : [identifiant, à partir de quelle minute, texte, type, options] ----- */
+  function QS(k){
+    const p=S.p,W=works(k),F=fasting(k),a=day(k).a,w=mn(a.wake?.v)??mn(p.wake)??420,o=[],lt=mn(p.lt)??780,dt=mn(p.dt)??1200;
+    // la question du réveil est là dès 3 h pour les lève-tôt ; ouverte avant l'heure habituelle, elle propose l'heure qu'il est
+    const uw=mn(p.wake)??420,nw=nowM(),tot=k===TODAY()&&uw<720&&nw>=180&&nw<uw;
+    o.push({id:'wake',m:uw<720?Math.min(w,uw,180):Math.min(w,uw),t:x('qwake'),k:'time',def:tot?hm(nw):p.wake});
+    if(ramadan(k)&&p.pray!=='no')o.push({id:'fast',m:w+1,t:x('qfast'),k:'yn'});
+    if(!F)o.push({id:'bf',m:w+10,t:x('qbf'),k:'eat',M:BF});
+    if(p.job!=='none'){o.push({id:'work',m:w+15,t:x('qwork'),k:'yn'});if(W)o.push({id:'go',m:mn(p.start)??480,t:x('qgo'),s:x('qgoS'),k:'eat',M:MODE,one:1})}
+    if(!F){o.push({id:'cafe',m:Math.max(w+60,660),t:x('qcafe'),k:'eat',M:CUP});o.push({id:'lunch',m:lt+20,t:x('qlunch'),k:'eat',M:FOOD})}
+    const mg=F&&prs(k).find(q=>q.id==='Maghrib');
+    o.push({id:'dinner',m:mg?mg.m+30:dt+20,t:x(F?'qiftar':'qdinner'),k:'eat',M:FOOD});
+    if(p.pray!=='no')prs(k).forEach(q=>o.push({id:'p'+q.id,m:q.id==='Fajr'?Math.max(q.m+10,w):q.m+10,t:x('qpr',{n:q.n}),k:'pray'}));
+    o.push({id:'extra',m:Math.max(dt+40,1230),t:x('qx'),s:x('qxS'),k:'done'});
+    return o.sort((a,b)=>a.m-b.m);
+  }
+  const snooze={};
+  function pending(k){const T0=TODAY(),n=k<T0?9999:k>T0?-1:nowM();const all=QS(k).filter(q=>!day(k).a[q.id]);
+    return{due:all.filter(q=>q.m<=n&&!(snooze[k+q.id]>Date.now())),next:all.find(q=>q.m>n)}}
+
+  /* ----- les questions du début ----- */
+  const has=()=>S.p?.job&&S.p.job!=='none';
+  const PF=[
+    {id:'wake',t:'wake',k:'time',def:'07:00'},
+    {id:'bf',t:'bf',s:'many',k:'multi',M:BF},
+    {id:'bfw',t:'bfw',k:'one',M:()=>({home:'🏠 '+x('homeW'),cafe:'☕ '+x('cafeW'),work:'💼 '+x('workW')}),if:()=>!(S.p.bf||[]).includes('none')},
+    {id:'job',t:'job',k:'one',M:()=>({work:x('jw'),study:x('js'),none:x('jn')})},
+    {id:'work',t:'place',s:'mapS',k:'map',if:has},{id:'home',t:'home',s:'mapS',k:'map',if:has},
+    {id:'hours',t:'hours',k:'hours',if:has},{id:'mode',t:'mode',k:'one',M:MODE,if:has},
+    {id:'lunch',t:'lunch',k:'lunch',M:()=>({home:x('lh'),box:x('lb'),resto:x('lr'),canteen:x('lc')})},
+    {id:'dt',t:'dinner',k:'time',def:'20:00'},
+    {id:'pray',t:'pray',s:'prayS',k:'one',M:()=>({ten:'🕌 '+x('p10'),on:'🕌 '+x('p0'),no:x('no')})},
+    {id:'prayW',t:'qpw',s:'qpwS',k:'one',M:()=>({home:x('pwH'),mosque:x('pwM'),fri:x('pwF')}),if:()=>S.p.pray&&S.p.pray!=='no'},
+    {id:'topics',t:'qtop',s:'qtopS',k:'multi',M:TOP},
+    {id:'teams',t:'qteam',s:'qteamS',k:'foot',tx:1,if:()=>(S.p.topics||[]).includes('sport')},
+    {id:'read',t:'qread',k:'one',M:()=>{const o={bf:x('rbf'),go:x('rgo'),cafe:x('rcafe'),lunch:x('rlunch'),eve:x('reve')};if(!has()||!['bus','train','taxi'].includes(S.p.mode))delete o.go;if((S.p.bf||[]).includes('none'))delete o.bf;return o},if:()=>likes()},
+    {id:'bud',t:'bud',k:'bud'},{id:'sleep',t:'sleep',k:'time',def:'23:00'}];
+  const likes=()=>!!S.p&&(S.p.topics||[]).some(t=>t!=='none');
+  const pfl=()=>PF.filter(q=>!q.if||q.if());
+
+  let built=false,cur=TODAY(),seenDay=cur,pi=-1,single=false,ed=null,dr={},mapO=null,openD=false,root=null;
+  const on=(b)=>b?' on':'',chip=(v,t,sel)=>`<button type="button" class="og-o${on(sel)}" data-v="${esc(v)}" aria-pressed="${!!sel}">${esc(t)}</button>`;
+const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
+  // heure libre : on touche l'heure pour mettre celle qu'on veut, − et + avancent de 15 minutes. Aucun horaire imposé
+  const timeBox=(id,v,lb)=>`<div class="og-hr">${lb?`<span class="og-lb">${esc(lb)}</span>`:''}<div><button type="button" data-a="tstep" data-t="${id}" data-n="-15" aria-label="− 15 min">−</button><input type="time" data-i="${id}" value="${esc(v||'')}" aria-label="${esc(lb||x('lt'))}"><button type="button" data-a="tstep" data-t="${id}" data-n="15" aria-label="+ 15 min">+</button></div></div>`;
+  const acts=(a,b)=>`<div class="og-act">${a||''}<button type="button" class="qb gold" data-a="ok"${b?' disabled':''}>${esc(x('ok'))}</button></div>`;
+
+  /* ----- dessin : les questions du début ----- */
+  function drawProfile(){
+    const L0=pfl(),q=L0[pi],p=S.p,M=typeof q.M==='function'?q.M():q.M;let h='';
+    if(dr.id!==q.id){dr={id:q.id,v:p[q.id]??(q.k==='multi'?[]:q.k==='time'?q.def:null)};
+      if(q.k==='hours')dr={id:q.id,a:p.start||'08:00',b:p.end||'17:00',days:p.days||[1,2,3,4,5]};
+      if(q.tx){dr.tx=p.teamTx||'';dr.fl=[...(p.fl||[])];dr.ft=[...(p.ft||[])]}if(q.k==='lunch')dr.t=p.lt||'13:00';if(q.k==='bud'){dr.v=p.bud||'';dr.c=p.cur||'DT'}}
+    if(q.k==='time')h=timeBox('v',dr.v)+`<p class="og-quiet">${esc(x('free'))}</p>`;
+    if(q.k==='multi')h=`<div class="og-op">${Object.keys(M).map(o=>chip(o,q.M===BF?M[o]:ne(M[o]),dr.v.includes(o))).join('')}</div>`;
+    if(q.k==='foot'){const A=FT();if(A&&dr.fl.length)A.load(dr.fl,()=>{if(pi>=0&&dr.id==='teams'&&document.activeElement?.dataset?.i!=='tx')drawProfile()});
+      h=`<span class="og-lb">${esc(x('fLg'))}</span><div class="og-op">${A?A.leagues().map(z=>chip('L:'+z.c,z.f+' '+z.n,dr.fl.includes(z.c))).join(''):''}</div>`;
+      if(dr.fl.length)h+=`<span class="og-lb">${esc(x('fTm'))}</span>`+dr.fl.map(c=>{const T0=A?A.clubs(c):[];return`<div class="og-op og-cl"><small>${esc(A?A.league(c).f+' '+A.league(c).n:c)}</small>${T0.length?T0.map(t=>chip('T:'+c+':'+t.id,t.n,dr.ft.some(z=>String(z.id)===String(t.id)))).join(''):`<small>${esc(x(A?.bad(c)?'fNo':'fLoad'))}</small>`}</div>`}).join('');
+      h+=`<div class="og-row"><input class="gr" data-i="tx" maxlength="60" value="${esc(dr.tx||'')}" placeholder="${esc(x('qteamO'))}" aria-label="${esc(x('qteamO'))}"></div>`}
+    if(q.k==='one'||q.k==='lunch')h=`<div class="og-op">${Object.keys(M).map(o=>chip(o,ne(M[o]),dr.v===o)).join('')}</div>`;
+    if(q.k==='lunch')h+=`${timeBox('t',dr.t,x('lt'))}`;
+    if(q.k==='hours'){const f=new Intl.DateTimeFormat(loc,{weekday:'short'});h=`${timeBox('a',dr.a,x('from'))}${timeBox('b',dr.b,x('to'))}<span class="og-lb">${esc(x('days'))}</span><div class="og-op">${[1,2,3,4,5,6,0].map(d=>chip(d,f.format(new Date(2024,8,1+d)),dr.days.includes(d))).join('')}</div>`}
+    if(q.k==='bud')h=`<div class="og-op">${[10,20,30,50].map(o=>chip(o,o,+dr.v===o)).join('')}</div><div class="og-row"><input class="og-nb" data-i="v" inputmode="decimal" value="${esc(dr.v)}" aria-label="${esc(x('amt'))}" placeholder="${esc(x('amt'))}"><label class="og-lb" style="margin:0">${esc(x('cur'))} <select data-i="c">${['DT','€','$','DA','DH','£','CHF','¥','₦','FCFA'].map(c=>`<option${c===dr.c?' selected':''}>${c}</option>`).join('')}</select></label></div>`;
+    if(q.k==='map')h=`<form class="og-row" data-f="find"><input class="gr" data-i="q" type="search" placeholder="${esc(x('find'))}" aria-label="${esc(x('find'))}"><button class="qb">${esc(x('go'))}</button></form><div class="og-map"><div id="og-map"></div><div class="wt" id="og-wt">${esc(x('mapL'))}</div><span class="og-pin" aria-hidden="true">📍</span></div><div class="og-row"><button type="button" class="qb" data-a="me">${esc(x('me'))}</button></div>`;
+    const cant=q.k==='one'?!dr.v:q.k==='multi'?!dr.v.length:q.k==='map'&&!dr.v;
+    const bk=single?`<button type="button" class="qb" data-a="cancel">${esc(x('cancel'))}</button>`:pi>0?`<button type="button" class="qb" data-a="back">${esc(x('back'))}</button>`:'';
+    root.innerHTML=`<section class="og-card og-pf">${single?'':`<p class="og-quiet">${esc(x('step',{a:pi+1,b:L0.length}))}${pi?'':'. '+esc(x('once'))}</p><div class="og-bar" style="margin:0 0 14px"><i style="width:${(pi+1)/L0.length*100}%"></i></div>`}
+      ${say(x(q.t),q.s?x(q.s):'')}${h}${acts(bk+(q.k==='map'||q.k==='bud'?`<button type="button" class="qb" data-a="pskip">${esc(x('skip'))}</button>`:''),cant).replace(esc(x('ok'))+'</button></div>',esc(x(q.k==='map'?'here':'ok'))+'</button></div>')}
+      ${pi?'':`<p class="og-quiet" style="margin:14px 0 0">${esc(x('priv'))}</p>`}</section>`;
+    if(q.k==='map')startMap();
+  }
+  function pOk(){
+    const q=pfl()[pi],p=S.p;
+    if(q.k==='hours'){if(!mn(dr.a)&&mn(dr.a)!==0||mn(dr.b)==null)return;p.start=dr.a;p.end=dr.b;p.days=dr.days}
+    else if(q.k==='lunch'){p.lunch=dr.v||'home';p.lt=mn(dr.t)!=null?dr.t:'13:00'}
+    else if(q.k==='bud'){p.bud=amt(dr.v);p.cur=dr.c}
+    else if(q.k==='time'){if(mn(dr.v)==null)return;p[q.id]=dr.v}
+    else if(q.k==='foot'){p.fl=dr.fl;p.ft=dr.ft;p.teamTx=(dr.tx||'').trim()}
+    else p[q.id]=dr.v;
+    if(['topics','teams'].includes(q.id)){INF=null;ftT=0}
+    pNext();
+  }
+  function pNext(){const w=pfl()[pi]?.id;dr={};if(single&&((w==='topics'||w==='teams')&&likes()||w==='pray'&&S.p.pray!=='no'))pi++;else if(single||pi>=pfl().length-1){pi=-1;single=false;S.p.ok=1}else pi++;save();draw();root.scrollIntoView({block:'start'})}
+
+  /* ----- la carte (Leaflet + OpenStreetMap), chargée seulement quand on en a besoin ----- */
+  let lfP=null;const leaflet=()=>lfP||(lfP=new Promise((ok,no)=>{if(window.L?.map)return ok(window.L);const u='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min';
+    const c=document.createElement('link');c.rel='stylesheet';c.href=u+'.css';document.head.appendChild(c);
+    const s=document.createElement('script');s.src=u+'.js';s.onload=()=>window.L?.map?ok(window.L):no();s.onerror=no;document.head.appendChild(s)}).catch(e=>{lfP=null;throw e}));
+  const setOk=b=>{const e=root.querySelector('[data-a=ok]');if(e)e.disabled=!b};
+  async function startMap(){const id=dr.id,g=window.AlamiSalat?.pos()||{lat:36.8065,lng:10.1815},c=dr.v||(id==='home'&&!g.gps&&S.p.work)||g;
+    try{const F=await leaflet(),el=$('og-map');if(!el||dr.id!==id)return;try{mapO?.remove()}catch(e){}
+      const m=mapO=F.map(el,{zoomControl:true}).setView([c.lat,c.lng],dr.v?16:13);
+      F.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+      $('og-wt').hidden=true;const f=()=>{if(dr.id!==id)return;const z=m.getCenter();dr.v={lat:+z.lat.toFixed(5),lng:+z.lng.toFixed(5)};setOk(true)};
+      m.on('moveend',f);
+      f();   // l'épingle est visible : on peut valider tout de suite, sans être obligé de bouger la carte
+    }catch(e){const w=$('og-wt');if(w&&dr.id===id){w.hidden=false;w.textContent=x('mapE')}}}
+  function moveTo(lat,lng){dr.v={lat,lng};setOk(true);if(mapO&&$('og-map')?.classList.contains('leaflet-container'))mapO.setView([lat,lng],17);else{const w=$('og-wt');if(w)w.textContent='📍 '+lat.toFixed(4)+', '+lng.toFixed(4)}}
+  async function find(q){q=q.trim();if(!q)return;const id=dr.id;toast(x('srch'));try{const g=window.AlamiSalat?.pos(),r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language='+L+(g?`&viewbox=${g.lng-1},${g.lat+1},${g.lng+1},${g.lat-1}`:'')+'&q='+encodeURIComponent(q)),j=await r.json();
+      if(dr.id!==id)return;if(j[0])moveTo(+j[0].lat,+j[0].lon);else toast(x('nf'))}catch(e){toast(x('nf'))}}
+
+  /* ----- icônes au trait, une seule famille ----- */
+  const IC={alarm:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M5 4 2.5 6.500M19 4l2.500 2.500"/>',cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3v2.500M12 3v2.500"/>',plate:'<path d="M7 3v7a2 2 0 0 1-2-2V3M9 3v5a2 2 0 0 1-2 2v11M17 21v-7h-2.500V7c0-2.500 1.200-4 2.500-4z"/>',bus:'<rect x="5" y="4" width="14" height="13" rx="2.500"/><path d="M5 11h14M8 17v2.500M16 17v2.500M8.500 14h.01M15.500 14h.01"/>',car:'<path d="M4 16v-3.500l2-5A2 2 0 0 1 8 6h8a2 2 0 0 1 2 1.500l2 5V16zM4.500 12h15M6.500 16v2M17.500 16v2"/>',walk:'<circle cx="13" cy="4.500" r="1.700"/><path d="M10 21l2-6-2.500-2.500L11 8l3 1 1.500 2.500L18 12M12 15l3 6M9.500 12.500 8 11l1-3 2-.500"/>',bike:'<circle cx="6" cy="16" r="3.500"/><circle cx="18" cy="16" r="3.500"/><path d="M6 16l3.500-7H15l3 7M9.500 9l3.500 7H6M14 6h2"/>',brief:'<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v2M4 13h16"/>',flag:'<path d="M6 21V4h11l-2 4 2 4H6"/>',home:'<path d="M4 11.500 12 5l8 6.500M6 10v9h12v-9M10 19v-5h4v5"/>',mosque:'<path d="M12 3v2M6 20v-7c0-4 6-5 6-8 0 3 6 4 6 8v7zM10 20v-3a2 2 0 0 1 4 0v3M3 20V9M21 20V9M2 20h20"/>',bag:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',moon:'<path d="M19 14.500A7.500 7.500 0 1 1 10 5a6 6 0 0 0 9 9.500z"/>',tree:'<path d="M12 21v-6M12 15c-4 0-6-2-6-5a6 6 0 0 1 12 0c0 3-2 5-6 5z"/>',news:'<path d="M5 5h11v14H7a2 2 0 0 1-2-2zM16 9h3v8a2 2 0 0 1-2 2M8 9h5M8 12.500h5M8 16h3"/>',ball:'<circle cx="12" cy="12" r="8"/><path d="m12 8.500 3.300 2.400-1.300 3.900h-4l-1.300-3.900zM12 4v4.500M19.500 10l-4.200.900M16.500 18.500 14 14.800M7.500 18.500l2.500-3.700M4.500 10l4.200.900"/>',study:'<path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c3 2.500 8 2.500 11 0v-4.500"/>'};
+  const EI={'⏰':'alarm','🥐':'cup','☕':'cup','🍽️':'plate','🌆':'plate','🚌':'bus','🚆':'bus','🚕':'car','🚗':'car','🛵':'bike','🚲':'bike','🚶':'walk','💼':'brief','🎓':'study','🏁':'flag','🏠':'home','🕌':'mosque','🛒':'bag','🌙':'moon','🛏️':'moon','🌳':'tree','📰':'news','⚽':'ball'};
+  const svg=e=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[EI[e]||e]||IC.flag}</svg>`;
+
+  /* ----- dessin : le jour ----- */
+  function qHtml(){
+    if(cur>TODAY())return`<p class="og-quiet">${esc(x('futq'))}</p>`;
+    const P=pending(cur),q=ed?QS(cur).find(q=>q.id===ed):P.due[0];
+    if(!q){dr={};return`<p class="og-quiet">${esc(P.next?x('nextq',{t:hm(P.next.m)}):x('end'))}</p>`}
+    const old=day(cur).a[q.id];
+    if(dr.id!==q.id||dr.k!==cur){dr={id:q.id,k:cur,v:old?.v??(q.k==='time'?q.def:q.k==='eat'&&!q.one?[]:null),tx:old?.tx||'',c:old?.c?num(old.c):''};if(q.id==='go'&&!old)dr.v=S.p.mode||null}
+    const l=last(q.id,cur),sk=`<button type="button" class="qb" data-a="${ed?'cancel':'skip'}">${esc(x(ed?'cancel':'skip'))}</button>`;let h=say(q.t,q.s||(q.k==='eat'&&!q.one?x('many'):''));
+    if(q.k==='yn')return h+`<div class="og-op">${chip('yes',x('yes'),dr.v==='yes')}${chip('no',x('no'),dr.v==='no')}</div><div class="og-act">${sk}</div>`;
+    if(q.k==='pray')return h+`<div class="og-op">${chip('yes',x('yes')+' ✓',dr.v==='yes')}${chip('later',x('notyet'),false)}</div><div class="og-act">${sk}</div>`;
+    if(q.k==='done')return h+`<div class="og-op">${chip('ok',x('qxD'),false)}</div>`;
+    if(q.k==='time')return h+timeBox('v',dr.v)+acts(sk);
+    const sel=o=>q.one?dr.v===o:dr.v.includes(o),pay=[...new Set([l?.c,1,2,5,10,20].filter(Boolean))].slice(0,5).sort((a,b)=>a-b);
+    if(l&&!old&&!q.one)h+=`<div class="og-op"><button type="button" class="og-o" data-a="same">↻ ${esc(x('like'))} : ${esc(names(l,q.M)+(l.c?' · '+money(l.c):''))}</button></div>`;
+    return h+`<div class="og-op">${Object.keys(q.M).map(o=>chip(o,q.M===MODE?ne(q.M[o]):q.M[o],sel(o))).join('')}</div>${q.one?'':`<div class="og-row"><input class="gr" data-i="tx" maxlength="60" value="${esc(dr.tx)}" placeholder="${esc(x('other'))}" aria-label="${esc(x('other'))}"></div>`}
+      <span class="og-lb">${esc(x('paid'))}</span><div class="og-op">${[0,...pay].map(o=>`<button type="button" class="og-o${on(dr.c!==''&&amt(dr.c)===o)}" data-c="${o}">${esc(num(o))}</button>`).join('')}</div><div class="og-row"><input class="og-nb" data-i="c" inputmode="decimal" value="${esc(dr.c)}" placeholder="0" aria-label="${esc(x('paid'))}"><span>${esc(S.p.cur||'DT')}</span></div>`+acts(sk);
+  }
+  function ansHtml(){const a=day(cur).a,Q=QS(cur).filter(q=>a[q.id]);if(!Q.length)return'';
+    const v=(q,r)=>r.s?x('nothing'):q.k==='time'?r.v:q.k==='eat'?names(r,q.M)+(r.c?' · '+money(r.c):''):q.k==='done'?'✓':x(r.v);
+    return`<details data-d="ans"${openD?' open':''}><summary>${esc(x('ans',{n:Q.length}))}</summary><ul class="og-an">${Q.map(q=>`<li><span><small>${esc(q.t)}</small>${esc(v(q,a[q.id])||'✓')}</span><button type="button" class="og-x" data-a="edit" data-q="${q.id}" aria-label="${esc(x('edit')+' : '+q.t)}">✎</button></li>`).join('')}</ul></details>`}
+  function nearHtml(e){let h=`<div class="og-ln">${e.at?`<a class="qb" href="https://www.google.com/maps/dir/?api=1&origin=${e.from.lat},${e.from.lng}&destination=${e.at.lat},${e.at.lng}&travelmode=${e.car?'driving':'walking'}" target="_blank" rel="noopener">${esc(x('route'))}</a>${e.at.m&&SV()?`<button type="button" class="qb" data-a="pmenu" data-q="${e.id}">${esc(x('mnu'))}</button>`:''}${SV()?`<button type="button" class="qb" data-a="pstreet" data-q="${e.id}">${esc(x('seeS'))}</button>`:''}${String(e.at.tel||'').replace(/[^\d+]/g,'').length>5?`<a class="qb" href="tel:${esc(String(e.at.tel).split(/[;,]/)[0].replace(/[^\d+]/g,''))}">${esc(x('callB'))}</a>`:''}${e.at.many?`<button type="button" class="qb" data-a="swap" data-q="${e.id}">${esc(x('swap'))}</button>`:''}`:''}${e.id==='dinner'&&e.out!=null&&!day(cur).a.dinner&&cur>=TODAY()?`<button type="button" class="qb" data-a="dout" data-n="${e.out?0:1}">${esc(x(e.out?'dinH':'dinO'))}</button>`:''}${e.dir?`<a class="qb" href="${esc(gmDir())}" target="_blank" rel="noopener">${esc(x('route'))}</a>`:''}${e.near&&!e.at?`<button type="button" class="qb" data-a="near" data-q="${e.id}" data-n="${e.near}">${esc(x(e.near==='cafe'?'cafes':'eat'))}</button>`:''}${kindFor(e.id)&&(e.at||e.near)&&setOf(e.from||homeP()||S.p.work||{lat:0,lng:0})?`<button type="button" class="qb" data-a="all" data-q="${e.id}">${esc(x('seeAll'))}</button>`:''}${e.near==='food'?`<button type="button" class="qb" data-a="menus">${esc(x('menus'))}</button>`:''}</div>`;
+    if(e.links)h+=`<div class="og-pl">${e.links.map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener" dir="auto">${esc(i.t)}</a>`).join('')}</div><div class="og-ln"><button type="button" class="qb" data-a="tab" data-n="i">${esc(x('seeAll'))}</button></div>`;
+    return h.replace('<div class="og-ln"></div>','')}
+  function sumHtml(P){const c=[S.p.work&&works(cur)?S.p.work:null,homeP()].filter(Boolean),k=c.map(pkey);let s='';
+    if(P.km)s=x('sum',{k:num(Math.round(P.km*10)/10),t:dur(P.tm)});if(P.cost)s+=(s?', ':'')+x('sumc',{c:money(Math.round(P.cost*10)/10)});
+    const w=!c.length?x('needp'):k.some(z=>run[z])?x('wait'):k.some(z=>!PL[z]&&bad[z])?x('nopl'):'';
+    return(s?`<p class="og-sum">${esc(s)}</p>`:'')+(w?`<p class="qc-note" style="margin:0 0 10px">${esc(w)}</p>`:'')}
+  function lateHtml(){const k=TODAY(),a=day(k).a;if(cur!==k||!works(k)||a.go)return'';const st=mn(S.p.start)??480,n=nowM(),tr=trip(S.p.mode||'car'),tm=tr?tr.min:30;return n>st-tm+1&&n<st+15?`<p class="og-late" role="alert">${esc(x('lateN',{t:hm(n+tm)}))}</p>`:''}
+  function nextHtml(){return lateHtml()+nextStep()}
+  function nextStep(){if(cur!==TODAY())return'';const n=nowM(),T0=e=>e.go??e.m,e=plan(cur).filter(e=>!e.done&&T0(e)>=n&&!(e.q&&day(cur).a[e.q])).sort((a,b)=>T0(a)-T0(b))[0];if(!e)return'';
+    const L0=e.sub.filter(Boolean),d=e.at?.dish?x('dish',{x:e.at.dish,p:money(e.at.c)}):'';
+    return`<div class="og-nx"><p>${esc(x('nx')+(L==='zh'?'，':L==='ar'?'، ':', ')+(T0(e)-n<1?x('now'):x('inm',{m:dur(T0(e)-n)})))}</p><div class="h"><time>${hm(T0(e))}</time><div><b>${esc(e.t)}</b>${L0[0]?`<span>${esc(L0[0])}</span>`:''}${d?`<span>${esc(d)}</span>`:''}</div></div>${e.at||e.dir?`<div class="b"><a class="og-go" href="${esc(e.at?dirOf(e):gmDir())}" target="_blank" rel="noopener">${esc(x('route'))}</a>${e.at?.many?`<button type="button" class="og-alt" data-a="swap" data-q="${e.id}">${esc(x('swap'))}</button>`:''}</div>`:''}</div>`}
+  const dirOf=e=>`https://www.google.com/maps/dir/?api=1&origin=${e.from.lat},${e.from.lng}&destination=${e.at.lat},${e.at.lng}&travelmode=${e.car?'driving':'walking'}`;
+  function paint(){if(!root||pi>=0||$('orgView').hidden)return;const a=$('og-plan'),b=$('og-nx');if(a)a.innerHTML=planHtml();if(b)b.innerHTML=nextHtml();const c=$('og-info');if(c)c.innerHTML=infoHtml();const m=$('og-mos');if(m)m.innerHTML=mosHtml();carte()}
+  function mosHtml(){const c=[[x('mosH'),homeP(),'h'],[x('mosW'),S.p.job!=='none'?S.p.work:null,'w']].filter(z=>z[1]),nw=nowM();
+    const h=c.map(([t,q,w])=>{const l=setOf(q)?.mosq||[];if(!l.length)return'';return`<h4 class="og-h4">${esc(t)}</h4><div class="og-pl">${l.slice(0,6).map(m=>({...m,D:m.d<1.7?foot(q,m).km:m.d*1.3})).sort((a,b)=>a.D-b.D).map(m=>{const N5=['Fajr','Dhuhr','Asr','Maghrib','Isha'],P=prs(TODAY()),i=m.j===TODAY()&&m.iq?P.findIndex(z=>z.m+25>nw):-1,ix=i>=0?N5.indexOf(P[i].id):-1;
+      return`<a href="https://www.google.com/maps/dir/?api=1&origin=${q.lat},${q.lng}&destination=${m.lat},${m.lng}${m.d<1.7?'&travelmode=walking':''}" target="_blank" rel="noopener"><b><bdi>${esc(m.n)}</bdi>${ix>=0&&m.iq[ix]?`<small>${esc(P[i].n+' · '+x('iqa',{t:m.iq[ix]}))}</small>`:''}</b><span>${esc(kmT(m.D))}</span></a>`}).join('')}</div>${l.length>6?`<div class="og-ln"><button type="button" class="qb" data-a="allm" data-n="${w}">${esc(x('seeAll'))} (${l.length})</button></div>`:''}`}).join('');
+    return h||`<p class="qc-note" style="margin:0">${esc(x(c.length?(c.some(z=>run[pkey(z[1])])?'wait':'nopl'):'needp'))}</p>`}
+  /* ----- 🗺️ la carte de la journée : maison, travail et tous les lieux choisis, avec les vrais chemins (Leaflet + OpenStreetMap) ----- */
+  let cEl=null,cM=null,cL=null,cSig='',cZone='all',cBig=false;const LN={};
+  function mapPts(){let no=0;const P=plan(cur),o=[],add=(q,ic,n,t)=>{const m=o.find(z=>dist(z,q)<.012);if(m){if(t&&!m.t.includes(t))m.t.push(t);if(n&&!m.n.includes(n))m.n.push(n)}else o.push({lat:q.lat,lng:q.lng,ic,n:[n],t:t?[t]:[]})},h=homeP();
+    if(h)add(h,'🏠',x('homeW'));if(S.p.work&&works(cur))add(S.p.work,S.p.job==='study'?'🎓':'💼',x('workW'),hm(mn(S.p.start)??480));
+    const w=[];if(h&&S.p.work&&works(cur))w.push([h,S.p.work,S.p.mode!=='walk',1]);
+    P.forEach(e=>{if(!e.at)return;add(e.at,e.ic,e.t+' : '+e.at.n,hm(e.m));const z0=o.find(z=>dist(z,e.at)<.012);if(z0&&!z0.no&&!'🏠💼🎓'.includes(z0.ic))z0.no=++no;if(!w.some(z=>z[0]===e.from&&dist(z[1],e.at)<.01))w.push([e.from,e.at,!!e.car,0])});return{o,w}}
+  async function lineOf(z){const k=(z[2]?'v':'p')+pkey(z[0])+'>'+z[1].lat.toFixed(4)+','+z[1].lng.toFixed(4);if(LN[k])return LN[k];
+    try{const l=(await SV().way(ll(z[0]),ll(z[1]),z[2],true)).l;if(l&&l.length>1)return LN[k]=l}catch(e){}return null}
+  async function carte(){
+    const slot=$('og-carte');if(!slot||pi>=0)return;const D=mapPts();if(D.o.length<2)return;
+    if(!cEl){cEl=document.createElement('div');cEl.className='og-cm'}if(cEl.parentNode!==slot){slot.textContent='';slot.appendChild(cEl);cM?.invalidateSize()}
+    const sig=JSON.stringify([cur,D.o.map(z=>[z.lat,z.lng,z.t,z.ic]),D.w.length]);if(sig===cSig)return;cSig=sig;let F;try{F=await leaflet()}catch(e){cSig='';cEl.textContent=x('mapE2');return}if(cSig!==sig)return;
+    if(!cM){cEl.textContent='';cM=F.map(cEl,{scrollWheelZoom:false,dragging:!F.Browser.mobile,zoomControl:true});F.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(cM);cL=F.layerGroup().addTo(cM)}
+    cL.clearLayers();D.o.forEach(z=>F.marker([z.lat,z.lng],{title:z.n[0],icon:F.divIcon({className:'og-mk',html:`<span>${svg(z.ic)}</span>${z.no?`<i>${z.no}</i>`:''}${z.t.length?`<b>${esc(z.t.slice(0,2).join(' · ')+(z.t.length>2?' …':''))}</b>`:''}`,iconSize:[0,0]})}).bindPopup(`<div dir="auto"><b>${z.n.map(esc).join('<br>')}</b>${z.t.length?'<br>'+esc(z.t.join(' · ')):''}</div>`).addTo(cL));zoomTo(cZone);
+    for(const z of D.w){const st=z[3]?{color:'#1a5fe0',weight:6,opacity:.85}:{color:'#d6127e',weight:5,opacity:.9},t=F.polyline([[z[0].lat,z[0].lng],[z[1].lat,z[1].lng]],{...st,dashArray:'2 9'}).addTo(cL),l=await lineOf(z);if(cSig!==sig)return;if(l){t.setLatLngs([[z[0].lat,z[0].lng],...l,[z[1].lat,z[1].lng]]);t.setStyle({dashArray:null})}}
+  }
+  function zoomTo(k){cZone=k;if(!cM)return;const D=mapPts().o,c=k==='home'?homeP():k==='work'?S.p.work:null;let l=c?D.filter(z=>dist(z,c)<1.6):D;if(l.length<2)l=c?[c]:D;cM.fitBounds(l.map(z=>[z.lat,z.lng]),{padding:[46,46],maxZoom:17,animate:false});document.querySelectorAll('[data-a=mz]').forEach(b=>b.classList.toggle('on',b.dataset.n===k))}
+  const openI=new Set();let tab='p';
+  const noOf=(e,O)=>e.at?O.find(z=>dist(z,e.at)<.012)?.no:0;
+  function planHtml(){[S.p.work&&works(cur)?S.p.work:null,homeP()].filter(Boolean).forEach(loadPl);const n=cur===TODAY()?nowM():cur<TODAY()?9999:-1,Pn=plan(cur),nx=n>=0&&n<9999?Pn.findIndex(e=>e.m>n):-1;
+    if(likes())loadInfo();const O=S.p.map?mapPts().o:[];
+    const row=(e,i)=>{const no=noOf(e,O),L0=e.sub.filter(Boolean),sum=e.at?e.at.n:L0[0]||'',rest=e.at?L0:L0.slice(1),act=nearHtml(e),chkP=e.pr&&cur<=TODAY()&&(e.done||cur<TODAY()||e.m<=n),more=rest.length||act;
+      const right=chkP?`<button type="button" class="og-ck${e.done?' on':''}" data-a="${e.done?'unpray':'prayed'}" data-q="${e.pr}" aria-pressed="${!!e.done}" aria-label="${esc(x('mark')+' : '+e.t)}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button>`:'';
+      const line=`<time>${hm(e.m)}</time><span class="ic">${no?`<i>${no}</i>`:svg(e.ic)}</span><span class="tx"><b>${esc(e.t)}</b>${sum&&!(e.done&&!e.at)?`<small dir="auto">${esc(sum)}</small>`:''}${e.at?.dish?`<small class="pl" dir="auto">${esc(x('dishL',{x:e.at.dish,p:money(e.at.c)}))}</small>`:''}</span>${e.at?`<span class="mi">${esc(dur(e.car?Math.round(e.tm/2):e.w))}</span>`:''}`;
+      return`<li class="${i===nx?'next':e.m<=n?'past':''}">${more?`<details data-d="i" data-id="${e.id||i}"${openI.has(cur+(e.id||i))?' open':''}><summary>${line}</summary><div class="mo">${rest.map(s=>`<p>${esc(s)}</p>`).join('')}${act}</div></details>`:`<div class="ro">${line}</div>`}${right}</li>`};
+    return`<ol class="og-tl">${Pn.map(row).join('')}</ol>`+sumHtml(Pn)+(SV()?`<button type="button" class="og-link" data-a="servs">${esc(x('allS'))}</button>`:'')}
+  function spendHtml(){
+    const C=costs(cur),qn={bf:'ibf',lunch:'ilunch',dinner:'idinner',cafe:'icafe',go:'trans'},k0=cur>TODAY()?TODAY():cur;
+    let h=C.length?`<ul class="og-ex">${C.map(e=>`<li><span>${esc(e.q?ne(x(qn[e.q])):e.l||ne(x(e.k)))}${!e.q&&e.l?`<small style="display:block;color:var(--m)">${esc(ne(x(e.k)))}</small>`:''}</span><b>${esc(money(e.c))}</b>${e.q?`<button type="button" class="og-x" data-a="edit" data-q="${e.q}" aria-label="${esc(x('edit'))}">✎</button>`:`<button type="button" class="og-x" data-a="delx" data-n="${e.i}" aria-label="${esc(x('del'))}">✕</button>`}</li>`).join('')}</ul>`:`<p class="qc-note" style="margin:0 0 10px">${esc(x('none'))}</p>`;
+    if(cur<=TODAY())h+=`<form data-f="exp"><span class="og-lb">${esc(x('addx'))}</span><div class="og-row"><select name="k" aria-label="${esc(x('what'))}">${['shop','cafe','food','trans','misc'].map(k=>`<option value="${k}">${esc(ne(x(k)))}</option>`).join('')}</select><input class="gr" name="l" maxlength="40" placeholder="${esc(x('what'))}" aria-label="${esc(x('what'))}"><input class="og-nb" name="c" inputmode="decimal" placeholder="${esc(x('amt'))}" aria-label="${esc(x('amt'))}"><button class="qb gold">${esc(x('add'))}</button></div></form>`;
+    const D=[...Array(7)].map((_,i)=>shift(k0,i-6)),V=D.map(total),mx=Math.max(...V,1);
+    if(V.some(v=>v>0)){const f=new Intl.DateTimeFormat(loc,{weekday:'short'});h+=`<h4 class="og-h4">${esc(x('wk',{c:S.p.cur||'DT'}))}</h4><div class="og-wk">${D.map((k,i)=>`<button type="button" class="${k===cur?'on':''}" data-a="goto" data-k="${k}" title="${esc(dk(k).toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'})+' : '+money(V[i]))}" aria-label="${esc(dk(k).toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'})+' : '+money(V[i]))}"><span class="v" style="display:block">${V[i]?esc(num(Math.round(V[i]*10)/10)):''}</span><span class="p"><i style="height:${V[i]?Math.max(3,V[i]/mx*80):0}px"></i></span><span>${esc(f.format(dk(k)))}</span></button>`).join('')}</div>`;
+      const m=k0.slice(0,7),K=Object.keys(S.d).filter(k=>k.startsWith(m)&&noted(k)),s=K.reduce((z,k)=>z+total(k),0),by={};K.forEach(k=>costs(k).forEach(e=>by[e.k]=(by[e.k]||0)+e.c));
+      if(K.length&&s)h+=`<p class="qc-note" style="margin:12px 0 0">${esc(x('mon',{a:money(s),b:money(Math.round(s/K.length*10)/10),n:K.length}))}</p><h4 class="og-h4">${esc(x('cats'))}</h4><div class="og-ct">${CATK.filter(c=>by[c]).sort((a,b)=>by[b]-by[a]).map(c=>`<div><span>${esc(ne(x(c)))}</span><i style="width:${by[c]/Math.max(...Object.values(by))*100}%"></i><b>${esc(money(by[c]))}</b></div>`).join('')}</div>`}
+    return h}
+  function warn(){if(cur!==TODAY()||!S.p.bud)return'';const a=day(cur).a,by={};let s=total(cur);if(s>S.p.bud)return'';
+    ['cafe','lunch','dinner'].forEach(q=>{if(a[q]||fasting(cur)&&q!=='dinner')return;const u=usual(q,cur);if(u){s+=u;by[q]=u}});
+    const b=Object.keys(by).sort((i,j)=>by[j]-by[i])[0];if(!b||s<=S.p.bud)return'';return`<p class="qc-note" style="margin:10px 0 0">⚠️ ${esc(x('warn',{a:money(Math.round(s*10)/10),b:money(S.p.bud),x:x({cafe:'icafe',lunch:'ilunch',dinner:'idinner'}[b])}))}</p>`}
+  function draw(){
+    if(!root)return;if(!S.p?.ok&&pi<0){S.p=S.p||{};pi=0}
+    if(pi>=0){drawProfile();return}
+    const T0=TODAY(),dd=dk(cur),nm=cur===T0?x('today'):cur===shift(T0,-1)?x('yest'):cur===shift(T0,1)?x('tom'):'',s=total(cur),b=S.p.bud||0,P=S.p.pray!=='no'?prs(cur):[],dn=P.filter(q=>day(cur).a['p'+q.id]?.v==='yes').length,due=cur>T0?0:pending(cur).due.length;
+    const dt=dd.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
+    const dayT=dd.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}),qp=cur<=T0&&(ed||pending(cur).due.length);
+    const valOf=q=>{const p=S.p,M=typeof q.M==='function'?q.M():q.M,v=p[q.id];return q.k==='time'?v:q.k==='multi'?(v||[]).map(z=>ne(M[z])).filter(Boolean).join(', '):q.k==='one'?ne(M[v]):q.k==='lunch'?ne(M[p.lunch]||'')+', '+(p.lt||''):q.k==='hours'?(p.start||'')+' – '+(p.end||''):q.k==='map'?x(v?'plOk':'plNo'):q.k==='foot'?(p.ft||[]).map(t=>t.n).concat((p.ft||[]).length?[]:(p.fl||[]).map(c=>FT()?.league(c).n||c)).concat(p.teamTx||[]).join(', '):q.k==='bud'?(p.bud?money(p.bud):''):''};
+    const BODY={p:()=>`<section class="og-card og-cs${cBig?' big':''}">${homeP()||S.p.work?`<label class="og-sw"><input type="checkbox" role="switch" data-i="map"${S.p.map?' checked':''}><span>${esc(x('chk'))}</span></label>`:''}
+        ${S.p.map?`<div class="og-mb">${[['all','mzA'],['home','mzH'],...(S.p.work&&works(cur)?[['work','mzW']]:[])].map(z=>`<button type="button" class="qb${cZone===z[0]?' on':''}" data-a="mz" data-n="${z[0]}">${esc(ne(x(z[1])))}</button>`).join('')}<button type="button" class="qb" data-a="mbig">${esc(x(cBig?'mzS':'mzB'))}</button></div><div id="og-carte"></div>`:''}<div id="og-plan">${planHtml()}</div></section>
+        ${S.p.pray!=='no'&&(S.p.prayW==='mosque'||S.p.prayW==='fri')?`<section class="og-card"><details data-d="mos"${openI.has('mos')?' open':''}><summary>${esc(x('mosT'))}</summary><div id="og-mos">${mosHtml()}</div></details></section>`:''}`,
+      i:()=>`<section class="og-card"><div id="og-info">${infoHtml()}</div></section>`,d:()=>`<section class="og-card">${spendHtml()}</section>`,
+      r:()=>`<section class="og-card"><ul class="og-se">${pfl().map(q=>`<li><button type="button" data-a="pedit" data-q="${q.id}"><small>${esc(x(q.t))}</small><b>${esc(valOf(q)||'–')}</b></button></li>`).join('')}</ul></section>
+        <section class="og-card"><p class="og-quiet">${esc(x('icsS'))}</p><div class="og-set">${'Notification'in window?`<button type="button" class="qb" data-a="notif">${esc(x(Notification.permission==='granted'?'notOk':'notOn'))}</button>`:''}<button type="button" class="qb" data-a="ics">${esc(x('ics'))}</button></div><p class="og-quiet" style="margin-top:14px">${esc(x('priv'))}</p><div class="og-set"><button type="button" class="qb" data-a="redo">${esc(x('redo'))}</button><button type="button" class="qb red" data-a="wipe">${esc(x('wipe'))}</button></div></section>`};
+    root.innerHTML=`<section class="og-top"><div class="og-nav"><button type="button" data-a="prev" aria-label="${esc(x('prev'))}"><span class="og-fl">‹</span></button><h2>${esc(dayT)}${nm?`<small>${esc(nm)}</small>`:''}</h2><button type="button" data-a="nextd" aria-label="${esc(x('nextd'))}"${cur>T0?' disabled':''}><span class="og-fl">›</span></button></div>
+      <div id="og-nx">${nextHtml()}</div>
+      <div class="og-st">${b?`<div><small>${esc(x('spent'))}</small><b class="${s>b?'bad':''}">${esc(money(s))}</b><span>${esc(x(s>b?'overN':'leftN',{a:money(Math.abs(b-s))}))}</span></div>`:`<div><small>${esc(x('spent'))}</small><b>${esc(money(s))}</b></div>`}${P.length?`<div><small>${esc(x('pr'))}</small><b>${esc(x('ofn',{a:dn,b:P.length}))}</b><span class="og-dots" aria-hidden="true">${P.map(q=>`<i class="${day(cur).a['p'+q.id]?.v==='yes'?'on':''}"></i>`).join('')}</span></div>`:''}</div>${warn()}</section>
+      <section class="${qp?'og-card':'og-flat'}" id="og-q" aria-live="polite">${qHtml()}${ansHtml()}</section>
+      <div class="og-tabs" role="tablist">${[['p','tP'],['i','tI'],['d','tD'],['r','tR']].map(z=>`<button type="button" role="tab" aria-selected="${tab===z[0]}" data-a="tab" data-n="${z[0]}">${esc(x(z[1]))}</button>`).join('')}</div>${BODY[tab]()}`;
+    carte();
+  }
+  function put(id,v){mut(cur).a[id]=v;ed=null;dr={};save();draw()}
+  const top=()=>{const q=$('og-q');if(q&&q.getBoundingClientRect().top<0)q.scrollIntoView({block:'center',behavior:'smooth'})};
+  function editQ(id){ed=id;dr={};draw();$('og-q')?.scrollIntoView({block:'center',behavior:'smooth'})}
+
+  /* ----- rappels : toutes les 20 s tant qu'Alami est ouvert ----- */
+  let al=null,ax=null;
+  addEventListener('pointerdown',()=>{if(S.p?.ok&&!ax)try{ax=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}},{passive:true});
+  function ding(){try{if(ax?.state!=='running')return;const t=ax.currentTime;[660,880,990].forEach((f,i)=>{const o=ax.createOscillator(),g=ax.createGain();o.frequency.value=f;o.connect(g);g.connect(ax.destination);g.gain.setValueAtTime(.0001,t+i*.22);g.gain.exponentialRampToValueAtTime(.2,t+i*.22+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.22+.5);o.start(t+i*.22);o.stop(t+i*.22+.55)})}catch(e){}}
+  async function alertMe(r){
+    ding();try{navigator.vibrate?.([200,100,200])}catch(e){}
+    al?.remove();const d=al=document.createElement('div');d.className='og-al';d.dir=L==='ar'?'rtl':'ltr';d.dataset.notr='';d.setAttribute('role','alert');
+    d.innerHTML=`<b>${esc(r.t)}</b><p>${esc(r.s||'')}</p><div class="og-set">${r.pr&&r.now?`<button class="g" data-z="pr">${esc(x('mark'))}</button>`:''}${r.q?`<button class="g" data-z="q">${esc(x('answer'))}</button>`:''}<button data-z="later">${esc(x('later'))}</button><button data-z="x">${esc(x('close'))}</button></div>`;
+    d.onclick=e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(!z)return;d.remove();if(al===d)al=null;
+      if(z==='pr'){mut(r.k).a['p'+r.pr]={v:'yes'};save();if(!busy())draw()}
+      if(z==='later')setTimeout(()=>{if(!(r.pr&&day(r.k).a['p'+r.pr]))alertMe({...r,now:1,t:r.t2||r.t})},6e5);
+      if(z==='q'){cur=r.k;ed=null;$('cats').querySelector('[data-c=org]')?.click();editQ(r.q)}};
+    document.body.appendChild(d);
+    if('Notification'in window&&Notification.permission==='granted'){const o={body:r.s||'',tag:'alami-org-'+r.id,renotify:true,icon:'icons/apple-touch-icon.png',badge:'icons/favicon-64.png',data:{url:location.href.split('#')[0]}};
+      try{const g=await navigator.serviceWorker?.getRegistration?.();if(g){await g.showNotification(r.ic+' '+r.t,o);return}}catch(e){}
+      try{const n=new Notification(r.ic+' '+r.t,o);n.onclick=()=>{window.focus();n.close()}}catch(e){}}
+  }
+  function rems(k){const o=[];plan(k).forEach(e=>{if(!e.rem||e.done||e.q&&day(k).a[e.q])return;const b={k,id:e.id,ic:e.ic,t:e.t,s:e.sub.filter(Boolean)[0]||'',m:e.m};if(e.go!=null&&!e.pr){b.m=e.go;b.g=1}
+    if(e.pr){const t1=x('rp1',{n:e.t});if(S.p.pray==='ten')o.push({...b,id:e.id+'-',pr:e.pr,m:e.m-10,at:e.m,n:e.t,t:x('rp0',{n:e.t,m:10}),t2:t1,s:e.at?e.sub.filter(Boolean).slice(0,2).join('. '):x('rp0S',{t:hm(e.m)})});o.push({...b,pr:e.pr,now:1,t:t1})}
+    else if(e.mt)o.push({...b,m:e.m-15,at:e.m,mt:1,t:x('m15',{m:15}),s:e.t+' · '+b.s});
+    else if(e.id==='read')o.push({...b,s:e.links?.[0]?.t||b.s});
+    else o.push({...b,t:e.id==='leave'?x('rl'):b.g?x('goT',{n:e.t}):e.t,q:e.q&&e.q,s:e.at?e.sub.filter(Boolean).slice(0,e.at.dish?2:1).join('. '):e.q?x('rmeal'):b.s})});return o}
+  function tick(){
+    const T0=TODAY();if(seenDay!==T0){if(cur===seenDay)cur=T0;seenDay=T0;if(!busy())draw()}
+    if(!S.p?.ok)return;loadMatch();const n=nowM(),R=rems(T0).concat(rems(shift(T0,-1)).filter(r=>r.m>=1440).map(r=>({...r,m:r.m-1440})));
+    S.f=S.f||{};let hit=null;for(const r of R){const id=r.k+r.id;if(n>=r.m&&n-r.m<6&&!S.f[id]){if(!r.pr&&n-r.m<3&&Object.keys(run).length)continue;   // les lieux se chargent encore : on attend pour donner le nom du lieu
+      S.f[id]=1;hit=!hit||r.pr?r:hit}}
+    if(hit){for(const f in S.f)if(f.slice(0,10)<shift(T0,-2))delete S.f[f];save();alertMe(hit.at?{...hit,t:hit.mt?x('m15',{m:hit.at-n}):x('rp0',{n:hit.n,m:hit.at-n})}:hit)}
+    if(cur===T0&&n!==tick.n&&!busy()){tick.n=n;draw()}
+  }
+  // on ne redessine jamais pendant que la personne répond, écrit ou place son travail sur la carte
+  function busy(){if(!root||$('orgView').hidden||pi>=0||ed)return true;const e=document.activeElement;if(e&&root.contains(e)&&/INPUT|SELECT/.test(e.tagName)&&e.type!=='checkbox')return true;
+    if(dr.id&&(dr.tx||dr.c||(Array.isArray(dr.v)&&dr.v.length)||dr.touch))return true;const f=root.querySelector('[data-f=exp]');return !!f&&!!(f.l.value||f.c.value)}
+
+  /* ----- calendrier du téléphone : les rappels des 30 prochains jours ----- */
+  function ics(){
+    const e1=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alami//Ma journee//FR','CALSCALE:GREGORIAN'];
+    for(let i=0;i<30;i++){const k=shift(TODAY(),i);plan(k).filter(e=>e.rem).forEach(e=>{const d=dk(k);d.setHours(0,e.pr?e.m:e.go??e.m,0,0);if(d<new Date())return;const u=t=>t.toISOString().replace(/[-:]|\.\d+/g,'');
+      o.push('BEGIN:VEVENT','UID:alami-'+k+'-'+e.id+'@kieda.online','DTSTAMP:'+st,'DTSTART:'+u(d),'DTEND:'+u(new Date(+d+9e5)),'SUMMARY:'+e1(e.ic+' '+e.t+(e.at?' · '+e.at.n:'')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e1(e.t),'TRIGGER:'+(e.mt?'-PT15M':e.pr&&S.p.pray==='ten'?'-PT10M':'PT0M'),'END:VALARM','END:VEVENT')})}
+    o.push('END:VCALENDAR','');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='alami-ma-journee.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+
+  function eatOk(q){const c=amt(dr.c),v=q.one?dr.v:dr.v.filter(z=>z!=='none'||dr.v.length===1),tx=dr.tx.trim();if(q.one?!v:!v.length&&!tx&&!c)return;put(q.id,{v,...(tx?{tx}:{}),...(c?{c}:{})});top()}
+  const curQ=()=>QS(cur).find(q=>q.id===dr.id);
+  function build(){
+    built=true;const v=$('orgView');v.innerHTML=`<div class="org" data-notr dir="${L==='ar'?'rtl':'ltr'}"></div>`;root=v.firstChild;
+    root.addEventListener('toggle',e=>{const D=e.target.dataset;if(D?.d==='ans')openD=e.target.open;if(D?.d==='i'||D?.d==='mos'){const id=D.d==='mos'?'mos':cur+D.id;e.target.open?openI.add(id):openI.delete(id)}},true);
+    root.addEventListener('change',e=>{if(e.target.dataset.i!=='map')return;S.p.map=e.target.checked?1:0;save();cBig=false;cSig='';draw();root.querySelector('[data-i=map]')?.focus()});
+    root.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i||i==='q'||i==='map')return;dr[i]=e.target.value;dr.touch=1;
+      if(pi>=0||i==='c'||i==='v')e.target.closest('section').querySelectorAll('.og-o').forEach(b=>{if(i==='c'&&b.dataset.c!=null)b.classList.toggle('on',dr.c!==''&&+b.dataset.c===amt(dr.c));if(i==='v'&&b.dataset.v!=null){const s=b.dataset.v===dr.v;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)}})});
+    root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.dataset.f==='find'){find(f.querySelector('input').value);return}
+      const c=amt(f.c.value);if(!c){f.c.focus();return}mut(cur).x.push({k:f.k.value,l:f.l.value.trim(),c});save();f.c.value=f.l.value='';draw()});
+    root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const A=t.dataset.a,V=t.dataset.v;
+      if(t.dataset.c!=null){dr.c=num(+t.dataset.c);draw();return}
+      if(V!=null){
+        if(pi>=0){const q=pfl()[pi];
+          if(q.k==='hours'){const d=+V;dr.days=dr.days.includes(d)?dr.days.filter(z=>z!==d):[...dr.days,d]}
+          else if(q.k==='foot'){const[a,c,id]=V.split(':');if(a==='L'){if(dr.fl.includes(c)){dr.fl=dr.fl.filter(z=>z!==c);dr.ft=dr.ft.filter(z=>z.lg!==c)}else dr.fl.push(c)}
+            else{const i=dr.ft.findIndex(z=>String(z.id)===id);if(i>=0)dr.ft.splice(i,1);else{const t=FT().clubs(c).find(z=>String(z.id)===id);if(t)dr.ft.push({id:t.id,n:t.n,f:t.f,c:t.c,lg:c})}}}
+          else if(q.k==='multi')dr.v=V==='none'?['none']:dr.v.includes(V)?dr.v.filter(z=>z!==V):[...dr.v.filter(z=>z!=='none'),V];
+          else{dr.v=V;if(q.k==='one'){pOk();return}}
+          drawProfile();return}
+        const q=curQ();if(!q)return;
+        if(q.k==='yn'){put(q.id,{v:V});return}
+        if(q.k==='pray'){if(V==='later'){snooze[cur+q.id]=Date.now()+9e5;delete mut(cur).a[q.id];ed=null;dr={};save();draw()}else put(q.id,{v:'yes'});return}
+        if(q.k==='done'){put(q.id,{v:'ok'});return}
+        if(q.k==='time'||q.one)dr.v=V;else dr.v=V==='none'?['none']:dr.v.includes(V)?dr.v.filter(z=>z!==V):[...dr.v.filter(z=>z!=='none'),V];
+        dr.touch=1;draw();return}
+      if(A==='ok'){if(pi>=0){pOk();return}const q=curQ();if(!q)return;if(q.k==='time'){if(mn(dr.v)!=null)put(q.id,{v:dr.v})}else eatOk(q);return}
+      if(A==='same'){const q=curQ(),l=last(q.id,cur);put(q.id,{v:l.v,...(l.tx?{tx:l.tx}:{}),...(l.c?{c:l.c}:{})});return}
+      if(A==='skip'){const q=curQ();if(q)put(q.id,{s:1});return}
+      if(A==='back'){pi--;dr={};draw();return}
+      if(A==='pskip'){pNext();return}
+      if(A==='cancel'){if(pi>=0){pi=-1;single=false}ed=null;dr={};draw();return}
+      if(A==='me'){if(!navigator.geolocation){toast(x('noPos'));return}navigator.geolocation.getCurrentPosition(p=>moveTo(p.coords.latitude,p.coords.longitude),()=>toast(x('noPos')),{enableHighAccuracy:true,timeout:15000});return}
+      if(A==='prev'||A==='nextd'||A==='goto'){cur=A==='goto'?t.dataset.k:shift(cur,A==='prev'?-1:1);ed=null;dr={};draw();return}
+      if(A==='edit'){editQ(t.dataset.q);return}
+      if(A==='prayed'){put('p'+t.dataset.q,{v:'yes'});return}
+      if(A==='near'||A==='serv'){const q=A==='serv'?t.dataset.q:t.dataset.n==='food'?'resto':'cafe';if(SV())SV().open(q);else $('cats').querySelector('[data-c=serv]')?.click();return}
+      if(A==='pmenu'||A==='pstreet'){const e=plan(cur).find(e=>e.id===t.dataset.q),z=e?.at;if(!z||!SV())return;if(A==='pmenu')SV().menu(z.n,z.m);else SV().street({n:z.n,lat:z.lat,lon:z.lng,d:z.d*1000},e.pr?'mosquee':{lunch:'resto',dinner:'resto',shop:'marche'}[e.id]||'cafe',ll(e.from)).then(o=>{if(!o)toast(x('seeN'))}).catch(()=>toast(x('seeN')));return}
+      if(A==='dout'){const d=mut(cur);(d.pl=d.pl||{}).dout=+t.dataset.n;save();paint();return}
+      if(A==='tstep'){const k=t.dataset.t,v=hm((mn(dr[k])??420)+ +t.dataset.n);dr[k]=v;dr.touch=1;t.parentNode.querySelector('input').value=v;return}
+      if(A==='tab'){tab=t.dataset.n;draw();return}
+      if(A==='servs'){if(SV())SV().open('cafe');return}
+      if(A==='unpray'){delete mut(cur).a['p'+t.dataset.q];save();draw();return}
+      if(A==='mgo'){const e=plan(cur).find(e=>e.id===t.dataset.q);if(e?.at&&cM){cM.setView([e.at.lat,e.at.lng],17);if(!cBig)$('og-carte').scrollIntoView({block:'center',behavior:'smooth'})}return}
+      if(A==='mz'){zoomTo(t.dataset.n);return}
+      if(A==='mbig'){cBig=!cBig;t.closest('section').classList.toggle('big',cBig);t.textContent=x(cBig?'mzS':'mzB');document.body.style.overflow=cBig?'hidden':'';if(cM){cM.invalidateSize();if(cBig)cM.dragging.enable();else if(window.L.Browser.mobile)cM.dragging.disable();zoomTo(cZone)}return}
+      if(A==='all'){const e=plan(cur).find(e=>e.id===t.dataset.q);if(e)openAll(kindFor(e.id),e.from||homeP()||S.p.work,e.id);return}
+      if(A==='allm'){const c=t.dataset.n==='w'?S.p.work:homeP();if(c)openAll('mosq',c,'');return}
+      if(A==='swap'){const d=mut(cur);if(d.pl)delete d.pl[t.dataset.q+'_p'];(d.pl=d.pl||{})[t.dataset.q]=(d.pl[t.dataset.q]||0)+1;save();paint();return}
+      if(A==='menus'){$('cats').querySelector('[data-c=faim]')?.click();return}
+      if(A==='delx'){mut(cur).x.splice(+t.dataset.n,1);save();draw();return}
+      if(A==='ics'){ics();return}
+      if(A==='notif'){Notification.requestPermission().then(r=>{toast(x(r==='granted'?'notOk':'notNo'));draw()});return}
+      if(A==='fmatch'){const e=FM[+t.dataset.n];if(e)FT().openMatch(e.m,e.lg);return}
+      if(A==='fteam'){FT().openTeam(S.p.ft[+t.dataset.n]);return}
+      if(A==='fopen'){FT().open(S.p.fl[0]);return}
+      if(A==='likes'){single=true;dr={};pi=pfl().findIndex(q=>q.id==='topics');draw();root.scrollIntoView({block:'start'});return}
+      if(A==='pedit'){single=true;dr={};pi=pfl().findIndex(q=>q.id===t.dataset.q);draw();root.scrollIntoView({block:'start'});return}
+      if(A==='redo'){single=false;dr={};pi=0;draw();root.scrollIntoView({block:'start'});return}
+      if(A==='wipe'&&confirm(x('wipeQ'))){S={p:null,d:{},f:{}};PL={};try{localStorage.removeItem(PK);localStorage.removeItem('alami-org-rt');RT={};INF=null}catch(z){}pi=-1;dr={};ed=null;cur=TODAY();save();draw();root.scrollIntoView({block:'start'})}});
+  }
+  addEventListener('alami-foot',()=>{ftT=0;if(pi>=0&&dr.id==='teams')drawProfile();else paint()});
+  setTimeout(()=>{tick();setInterval(tick,20000)},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+  return{show(){if(!built)build();if(!busy()||!root.innerHTML)draw()}};
+})();
 function compose(){
   const v=VIEW();
   $('qtTravel').hidden=!(cat==='travel'&&!v);
@@ -4944,6 +5659,7 @@ function compose(){
   if(v==='antan')ANTAN.show();
   if(v==='contes')CONTES.show();else CONTES.stop();
   if(v==='coran')CORAN.show();
+  if(v==='org')ORG.show();
   if(v==='faim')FAIM.show();
   if(v==='apps')APPS.show();
   if(v==='music')MUSIC.show();else MUSIC.leave?.();
@@ -5580,7 +6296,10 @@ async function loadTN(){
   nx.map(tnRow).forEach(function(m){if(!seen[m.h.id+"|"+m.a.id+"|"+m.d.slice(0,10)])all.push(m)});
   if(!all.length)throw new Error("tn");
   return compactRows("TN",all)}
-function loadLeague(code){
+/* un seul chargement à la fois par championnat, même si « Ma journée » le demande aussi */
+var RUN={};
+function loadLeague(code){return RUN[code]||(RUN[code]=loadLeague0(code).then(function(d){RUN[code]=null;return d},function(e){RUN[code]=null;throw e}))}
+function loadLeague0(code){
   var c=ls("alami-foot-"+code);
   if(c&&Date.now()-c.at<(c.live&&c.live.length?3:20)*6e4){D[code]=c;return Promise.resolve(c)}
   return(code==="TN"?loadTN():get(API+"/matches/"+code).then(function(j){return compact(code,(j&&j.matches)||[])})).then(function(d){
@@ -5871,7 +6590,7 @@ async function h2h(code,a,b){
     .sort(function(x,z){return x[0]<z[0]?1:-1});
 }
 async function openMatch(i){
-  var e=MREG[i];if(!e)return;var m=e.m,L=e.L,dl=teamDlg();stopSound();dl.dir=lg()==="ar"?"rtl":"ltr";
+  var e=typeof i==="object"?i:MREG[i];if(!e)return;var m=e.m,L=e.L,dl=teamDlg();stopSound();dl.dir=lg()==="ar"?"rtl":"ltr";
   var head='<div class="tdb"><button type="button" class="tdx" data-cl aria-label="✖">✕</button>'+
     '<div class="td-name" style="font-size:18px">'+L.f+" "+esc(L.n[lg()])+'</div><span class="td-found">'+esc(ht("when",{d:fmtDay(m.d)}))+'</span>'+
     '<div class="fmwt" style="margin:10px 0"><div'+tAttr(m.h)+'>'+img(m.h.c)+'<span>'+esc(m.h.n)+'</span></div><b>vs</b><div'+tAttr(m.a)+'>'+img(m.a.c)+'<span>'+esc(m.a.n)+'</span></div></div>'+
@@ -6060,7 +6779,23 @@ function start(){
   var m=null;try{m=localStorage.getItem("alami-wxmode")}catch(e){}
   setMode(m==="foot");
   setInterval(function(){if(on)loadAll()},5*6e4);
+  try{dispatchEvent(new Event("alami-foot"))}catch(e){}
 }
+/* pour « Ma journée » : elle lit cette section au lieu d'avoir ses propres données */
+function lgOf(c){return LG.filter(function(L){return L.c===c})[0]}
+window.AlamiFoot={
+  leagues:function(){return LG.map(function(L){return{c:L.c,f:L.f,n:L.n[lg()]}})},
+  league:function(c){var L=lgOf(c);return L?{c:c,f:L.f,n:L.n[lg()]}:{c:c,f:"⚽",n:c}},
+  tv:function(c){return(CH[c]||{}).tn||""},
+  data:function(c){var d=D[c];return d&&!d.err?{table:tableOf(c),next:d.next||[],live:d.live||[],fin:d.fin||[]}:null},
+  bad:function(c){return!!(D[c]&&D[c].err)},
+  clubs:function(c){var d=D[c],o={};if(!d||d.err)return[];tableOf(c).forEach(function(r){o[r.t.id]=r.t});d.next.concat(d.res||[]).forEach(function(m){[m.h,m.a].forEach(function(x){if(!o[x.id])o[x.id]=x})});
+    return Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return a.n.localeCompare(b.n)})},
+  load:async function(codes,cb){for(var i=0;i<codes.length;i++){var c=codes[i],o=D[c];if(!lgOf(c)||(o&&!o.err&&Date.now()-o.at<(o.live&&o.live.length?3:20)*6e4)||(o&&o.err&&Date.now()-(o.t0||0)<12e4))continue;
+    try{await loadLeague(c)}catch(e){}if(D[c]&&D[c].err)D[c].t0=Date.now();loadStandings(c);if(cb)cb()}},
+  openTeam:openTeam,
+  openMatch:function(m,c){return openMatch({m:m,L:lgOf(c)})},
+  open:function(c){var i=Math.max(0,LG.map(function(L){return L.c}).indexOf(c));if(!on)setMode(true);touched=Date.now();HOST.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){go(i,false)},60)}};
 start();
 })();
 </script>
