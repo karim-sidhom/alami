@@ -2134,6 +2134,7 @@ T.addDict({
  "📷 Photos d’antan":{ar:"📷 صور من الزمن الجميل",en:"📷 Photos of yesteryear",zh:"📷 老照片"},
  "🎙️ Le conteur":{ar:"🎙️ الحكواتي",en:"🎙️ The Storyteller",zh:"🎙️ 说书人"},
  "📜 Savants arabes":{ar:"📜 علماء العرب",en:"📜 Arab scholars",zh:"📜 阿拉伯学者"},
+ "🛍️ Matjar":{ar:"🛍️ متجر",en:"🛍️ Matjar",zh:"🛍️ Matjar"},
  "🌍 Première mondiale":{ar:"🌍 الأول عالميًا",en:"🌍 World first",zh:"🌍 全球首创"},
  "Radio":{ar:"راديو",en:"Radio",zh:"电台"},
  "Télé":{ar:"تلفزيون",en:"TV",zh:"电视"},
@@ -2526,6 +2527,7 @@ const CATS=[
   {id:'coran',name:'Coran',view:'coran',feeds:[]},
   {id:'org',name:'🧞 Farhoum organise ma journée',view:'org',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
+  {id:'matjar',name:'🛍️ Matjar',href:'matjar.html',feeds:[]},   // ouvre la page Matjar Alami
   {id:'prem',name:'🌍 Première mondiale',view:'prem',gold:true,feeds:[]},
   {id:'heros',name:'💪 Les héros',view:'heros',feeds:[]},
   {id:'eco',name:'Économie & Bourse',feeds:[
@@ -2855,10 +2857,11 @@ function renderSources(){
 $('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();compose()});
 
 /* rubriques */
-function renderCats(){const b=c=>`<button class="cat${c.mine||c.gold?' mine':''}${c.gold?' blink':''}${c.id===cat?' on':''}" data-c="${c.id}">${esc(c.name)}</button>`;
+function renderCats(){const b=c=>`<button class="cat${c.mine||c.gold||c.href?' mine':''}${c.gold?' blink':''}${c.id===cat?' on':''}" data-c="${c.id}">${esc(c.name)}</button>`;
   // « Mes applications » et « Mes activités » : à part, sous un trait doré
   $('cats').innerHTML=CATS.filter(c=>!c.mine).map(b).join('')+'<span class="cat-sep" aria-hidden="true"></span>'+CATS.filter(c=>c.mine).map(b).join('')}
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===cat)return;
+  const pg=CATS.find(c=>c.id===b.dataset.c);if(pg&&pg.href){location.href=pg.href;return}
   cat=b.dataset.c;try{localStorage.setItem('aalami-cat',cat)}catch(x){}
   filter='all';renderCats();renderSources();compose();loadNews()});
 /* vidéos YouTube : lecture dans le fil, sous-titres dans la langue choisie */
