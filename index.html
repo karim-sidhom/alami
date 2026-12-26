@@ -305,6 +305,7 @@ aside h3{font:700 15px 'Schibsted Grotesk',sans-serif;color:var(--mute);margin:4
 .cats{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px}
 .cat{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;white-space:nowrap}
 .cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cat.plaque{display:inline-flex;align-items:center;gap:9px;direction:ltr;background:#0c0c0e;color:#fff;border:2px solid #fff;outline:2px solid #0c0c0e;outline-offset:0;border-radius:7px;margin:0 2px;padding:0 13px;font:800 17px/1.1 "Arial Narrow","Roboto Condensed",Arial,sans-serif;letter-spacing:.06em}.cat.plaque i{font:700 16px/1.2 Cairo,Tahoma,sans-serif;letter-spacing:0}.cat.plaque:focus-visible{outline:3px solid #d9b45a}
 .cat-sep{flex-basis:100%;height:2px;margin:4px 8%;background:linear-gradient(90deg,transparent,#d9b45a 30%,#f3d68c 50%,#d9b45a 70%,transparent);box-shadow:0 0 8px rgba(240,200,110,.5)}
 .cat.mine{border:1.5px solid #d9b45a;box-shadow:0 0 0 2px rgba(217,180,90,.18),0 0 10px rgba(240,200,110,.45);animation:catGlow 3s ease-in-out infinite}
 .cat.mine.on{background:linear-gradient(90deg,#b8860b,#d9b45a);border-color:#f3d68c;color:#1b1404}
@@ -2527,6 +2528,7 @@ const CATS=[
   {id:'coran',name:'Coran',view:'coran',feeds:[]},
   {id:'org',name:'🧞 Farhoum organise ma journée',view:'org',feeds:[]},
   {id:'une',name:'Actualités',feeds:FEEDS},
+  {id:'auto-tn',name:'Alami Auto',href:'https://alamiauto.kieda.online/',plaque:true,feeds:[]},   // plaque ALAMI تونس AUTO, ouvre Alami Auto
   {id:'matjar',name:'🛍️ Matjar',href:'matjar.html',feeds:[]},   // ouvre la page Matjar Alami
   {id:'prem',name:'🌍 Première mondiale',view:'prem',gold:true,feeds:[]},
   {id:'heros',name:'💪 Les héros',view:'heros',feeds:[]},
@@ -2857,7 +2859,7 @@ function renderSources(){
 $('srcs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;filter=b.dataset.s;renderSources();compose()});
 
 /* rubriques */
-function renderCats(){const b=c=>`<button class="cat${c.mine||c.gold||c.href?' mine':''}${c.gold?' blink':''}${c.id===cat?' on':''}" data-c="${c.id}">${esc(c.name)}</button>`;
+function renderCats(){const b=c=>c.plaque?`<button class="cat plaque" data-c="${c.id}" data-notr aria-label="${esc(c.name)}"><span>ALAMI</span><i lang="ar">تونس</i><span>AUTO</span></button>`:`<button class="cat${c.mine||c.gold||c.href?' mine':''}${c.gold?' blink':''}${c.id===cat?' on':''}" data-c="${c.id}">${esc(c.name)}</button>`;
   // « Mes applications » et « Mes activités » : à part, sous un trait doré
   $('cats').innerHTML=CATS.filter(c=>!c.mine).map(b).join('')+'<span class="cat-sep" aria-hidden="true"></span>'+CATS.filter(c=>c.mine).map(b).join('')}
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===cat)return;
