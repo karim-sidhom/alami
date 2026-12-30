@@ -690,7 +690,8 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-inline:max(16px,
 .og-mk{overflow:visible!important}.og-mk span{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#0c1c50;border:2px solid #0c1c50;display:grid;place-items:center;box-shadow:0 2px 6px #0005}
 .og-mk b{position:absolute;transform:translate(-50%,20px);background:#0c1c50;color:#fff;font:600 12.5px/1.6 Inter,sans-serif;border-radius:8px;padding:1px 8px;white-space:nowrap}
 .og-mk i{position:absolute;transform:translate(6px,-27px);background:#b3125f;color:#fff;border:2px solid #fff;border-radius:50%;width:23px;height:23px;font:700 12.5px/19px Inter,sans-serif;text-align:center}
-.og-cs.big{position:fixed;inset:0;z-index:9500;border-radius:0;margin:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}.og-cs.big .og-sw{display:none}.og-cs.big #og-carte{flex:0 0 46%;min-height:0}.og-cs.big #og-plan{flex:1;overflow:auto;min-height:0}.og-cs.big .og-cm{height:100%}
+.og-cs.big{position:fixed;inset:0;z-index:9500;border-radius:0;margin:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}.og-sw small{display:block;font-weight:400;font-size:14px;color:var(--m);line-height:1.4}.og-sw input{flex:none;margin-inline-start:12px}.og-gps{margin:0 0 10px;font-size:15px;font-weight:600}.og-gps.no{color:#ffd9a0}.og-tl small.gp{color:#17713d;font-weight:600}
+.og-cs.big .og-sw{display:none}.og-cs.big #og-carte{flex:0 0 46%;min-height:0}.og-cs.big #og-plan{flex:1;overflow:auto;min-height:0}.og-cs.big .og-cm{height:100%}
 .og-al{position:fixed;z-index:9600;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin:auto;max-width:460px;background:#fffdf8;color:#17203f;border-radius:20px;padding:18px;box-shadow:0 18px 50px #0c1c5080}
 .og-al b{display:block;font:700 19px/1.3 'Schibsted Grotesk',Inter,sans-serif}.og-al p{margin:4px 0 14px;font-size:15px;color:#5f6579}
 .og-al .og-set{display:flex;flex-wrap:wrap;gap:9px}.og-al button{min-height:46px;border-radius:12px;border:1px solid #d5ccb4;background:#fff;color:#17203f;font:600 15px Inter,sans-serif;padding:0 15px;cursor:pointer}.og-al button.g{background:#0c1c50;border-color:#0c1c50;color:#fff}
@@ -7225,6 +7226,13 @@ const ORG=(()=>{
     homeW:['À la maison','في البيت','At home','在家'],cafeW:['Au café','في المقهى','At a café','咖啡馆'],workW:['Au travail','في العمل','At work','在单位'],
     jw:['💼 Je travaille','💼 أعمل','💼 I work','💼 工作'],js:['🎓 J’étudie','🎓 أدرس','🎓 I study','🎓 上学'],jn:['🏠 Ni l’un ni l’autre','🏠 لا هذا ولا ذاك','🏠 Neither','🏠 都没有'],
     lh:['🏠 À la maison','🏠 في البيت','🏠 At home','🏠 在家'],lb:['🥡 Repas emporté','🥡 أكل من البيت','🥡 Packed lunch','🥡 自带'],lr:['🍽️ Au restaurant','🍽️ في المطعم','🍽️ Restaurant','🍽️ 餐馆'],lc:['🏢 À la cantine','🏢 في المقصف','🏢 Canteen','🏢 食堂'],
+    gSw:['📍 Suivre ma journée par GPS','📍 متابعة يومي عبر GPS','📍 Follow my day by GPS','📍 用 GPS 跟随我的一天'],gSwS:['Farhoum note tout seul le départ, l’arrivée et le retour, quand Alami est ouvert à l’écran. Ta journée reste sur ce téléphone.','يسجّل فرحوم وحده الخروج والوصول والرجوع عندما يكون عالمي مفتوحًا على الشاشة. يومك يبقى في هذا الهاتف.','Farhoum notes your departure, arrival and return by himself while Alami is open on screen. Your day stays on this phone.','Alami 在屏幕上打开时，Farhoum 会自动记录出门、到达和回家。记录只保存在这部手机上。'],
+    gW:['Tu es au travail','أنت في العمل','You are at work','你在单位'],gWs:['Tu es en cours','أنت في مكان الدراسة','You are at school','你在学校'],gH:['Tu es à la maison','أنت في البيت','You are at home','你在家'],gX:['Tu es dehors','أنت في الخارج','You are out','你在外面'],gSi:['depuis {t}','منذ {t}','since {t}','从 {t} 起'],gLast:['vu à {t}','آخر تحديد {t}','seen at {t}','{t} 定位'],
+    gGo:['Tu es en route : arrivée vers {t}','أنت في الطريق: الوصول حوالي {t}','You are on your way: arriving around {t}','你在路上：约 {t} 到达'],gBk:['Tu es sur le retour : arrivée vers {t}','أنت في طريق العودة: الوصول حوالي {t}','You are heading back: arriving around {t}','你在回家路上：约 {t} 到达'],
+    gWait:['Je cherche ta position…','أبحث عن موقعك…','Finding your position…','正在定位…'],gLow:['GPS trop imprécis ici, je réessaie.','GPS غير دقيق هنا، سأعيد المحاولة.','GPS is too inaccurate here, trying again.','此处 GPS 精度不足，正在重试。'],gNo:['Position bloquée : autorise-la dans le navigateur, sinon je dois te poser les questions.','الموقع محظور: اسمح به في المتصفح، وإلا سأضطر إلى سؤالك.','Location is blocked: allow it in the browser, otherwise I have to ask you.','定位被阻止：请在浏览器中允许，否则我只能向你提问。'],
+    gLv:['Départ à {t}','الخروج {t}','Left at {t}','{t} 出发'],gAr:['Arrivée à {t}','الوصول {t}','Arrived at {t}','{t} 到达'],gSn:['Sur place, vu à {t}','في المكان، {t}','There, seen at {t}','{t} 已在该处'],gHere:['Tu y es','أنت هناك','You are there','你已到达'],
+    gTw:['📍 Arrivée au travail notée','📍 سجّلت وصولك إلى العمل','📍 Arrival at work noted','📍 已记录到达单位'],gTh:['📍 Retour à la maison noté','📍 سجّلت رجوعك إلى البيت','📍 Return home noted','📍 已记录回家'],gTp:['📍 {n} à la mosquée : noté','📍 {n} في المسجد: سجّلتها','📍 {n} at the mosque: noted','📍 {n}（清真寺）：已记录'],
+    gLate:['Tu es encore à la maison. Pars maintenant : arrivée vers {t}.','ما زلت في البيت. اخرج الآن: الوصول حوالي {t}.','You are still at home. Leave now: you’ll arrive around {t}.','你还在家。现在出发：约 {t} 到达。'],gOff:['Je n’y vais pas aujourd’hui','لن أذهب في هذا اليوم','I’m not going today','今天不去'],
     juma:['Joumoua','الجمعة','Jumuah','聚礼'],p10:['Oui, 10 min avant','نعم، قبلها بـ10 د','Yes, 10 min before','是，提前10分钟'],p0:['Oui, à l’heure','نعم، في وقتها','Yes, on time','是，准时']};
   const x=(k,o)=>{const v=TX[k];return String(v?v[li]:k).replace(/ (?=[?!:;])/g,'\u00a0').replace(/\{(\w+)\}/g,(_,a)=>{const v=o?.[a]??'';return v!==''&&(L==='ar'||/[\u0590-\u06ff]/.test(v))?'\u2068'+v+'\u2069':v})};   // en arabe, chaque nom ou nombre inséré garde son sens de lecture
   const W=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v[0]+' '+v[1+li]]));
@@ -7458,6 +7466,66 @@ const ORG=(()=>{
     dr.lr=(l||[]).map((c,i)=>({n:String(c.name||'').trim().slice(0,50),u:c.url_resolved||c.url||'',h:c.hls||/\.m3u8/.test(c.url_resolved||''),i})).filter(c=>c.n&&/^https?:/.test(c.u)&&(hls||!c.h)&&!vu.has(c.n.toLowerCase())&&vu.add(c.n.toLowerCase()))
       .map(c=>{const z=c.n.toLowerCase();return{...c,r:!Q?0:z===Q?0:z.startsWith(Q+' ')?1:z.split(/[^\p{L}\p{N}]+/u).includes(Q)?2:3}}).sort((a,b)=>a.r-b.r||a.i-b.i).map(c=>({n:c.n,u:c.u}));
     dr.lm=l?dr.lr.length?'':x('lsN'):x('lsE');drawProfile()}
+  /* ----- 📍 le suivi GPS : Farhoum regarde lui-même où est la personne, au lieu d'attendre ses réponses -----
+     S.d[jour].g = {v:[{z,a,b,g}], m:[…], x:{…}, l} : les passages (h maison, w travail, x ailleurs), de la minute a à la minute b ;
+     g=1 : Alami était fermé juste avant, l'heure exacte est donc inconnue. Aucune coordonnée n'est gardée.
+     Un site ne reçoit le GPS que s'il est ouvert à l'écran : à la réouverture, la position est relue tout de suite. */
+  const GP={p:null,t:0,q:0,err:0,run:0,c:null,h:null,s:null,A:null,low:0};
+  const gCan=()=>!!S.p?.ok&&S.p.gps!==0&&!!navigator.geolocation,gOn=()=>gCan()&&GP.err!==1;
+  const gV=k=>S.d[k]?.g?.v||[],gL=k=>k===TODAY()&&gOn()&&gV(k).length>0,gNow=k=>{const v=gV(k);return v[v.length-1]||null},gFresh=()=>!!GP.p&&Date.now()-GP.t<9e5;
+  const gHomes=()=>[S.p.home,S.p.home2].filter(Boolean);
+  // dans quel endroit est ce point ? on sort d'un endroit un peu plus loin qu'on y entre, pour ne pas hésiter au bord
+  function gZone(p,acc,old){let b='x',D=9;const e=Math.min(acc,150)/2000;[...gHomes().map(h=>['h',h]),...(S.p.work&&S.p.job!=='none'?[['w',S.p.work]]:[])].forEach(([z,c])=>{const d=dist(p,c);if(d<=(z===old?.25:.17)+e&&d<D){b=z;D=d;if(z==='h')GP.h=c}});return b}
+  // ce que les passages du jour racontent : départ, arrivée au travail, départ du travail, retour
+  function gSee(k){const v=gV(k),o={},n=v.length-1;if(n<0)return o;const f=z=>z&&{t:z.a,b:z.b,g:z.g},iw=v.findIndex(z=>z.z==='w');let lw=-1;v.forEach((z,i)=>{if(z.z==='w')lw=i});
+    if(iw>=0){o.w=f(v[iw]);let i=iw;while(i>0&&v[i-1].z!=='h')i--;if(i>0){o.left=f(v[i]);o.tr=v.slice(i,iw)}
+      if(n>lw){o.off=f(v[lw+1]);const j=v.findIndex((z,i)=>i>lw&&z.z==='h'&&!v.slice(i).some(q=>q.z==='x'&&q.d>=.5));if(j>0){o.home=f(v[j]);o.tb=v.slice(lw+1,j)}}}
+    else if(v[n].z==='x'&&v[n].d>=.5)o.way=f(v[n]);
+    return o}
+  // où la personne se trouve vraiment, sous la forme d'un lieu connu (maison, travail, ou l'endroit où elle s'est arrêtée)
+  function gPos(k){if(!gL(k)||!gFresh())return null;const z=gNow(k).z;return z==='w'?S.p.work:z==='h'?GP.h:GP.A}
+  // à pied ou non : d'après la vitesse mesurée en chemin ; bus et voiture se ressemblent, on garde alors l'habitude
+  function gMode(b,T){const x=(T||[]).filter(z=>z.z==='x'),c=x.reduce((s,z)=>s+(z.c||0),0),s=Math.max(0,...x.map(z=>z.s||0));if(c>=3&&s<2.4)return'walk';if(b==='walk'&&c>=2&&s>5)return null;return b}
+  // note tout seul ce que le GPS montre ; ne touche jamais à une réponse donnée par la personne
+  function gAuto(k){const D=mut(k),a=D.a,s=gSee(k),st=mn(S.p.start)??480,en=mn(S.p.end)??1020,o=[],cost=(q,v)=>{const l=last(q,k);return l&&l.v===v&&l.c?{c:l.c}:{}};
+    if(s.w&&!a.work&&(works(k)||gNow(k).z==='w'&&gNow(k).b-gNow(k).a>=20)){a.work={v:'yes',g:1};o.push(x('gTw'))}
+    if(s.w&&works(k)&&!a.go){const v=gMode(goMode(k),s.tr);if(v)a.go={v,...cost('go',v),g:1}}
+    if(s.home&&en>st&&s.home.t>=en-60&&works(k)&&!a.ret){const v=gMode(retMode(k),s.tb);if(v){a.ret={v,...cost('ret',v),g:1};o.push(x('gTh'))}}
+    if(S.p.pray!=='no'){const P=prs(k);(D.g.m||[]).forEach(m=>{if(m.b-m.a<8)return;const q=P.filter(q=>q.m+5<=m.b&&m.a<=q.m+60).pop();if(q&&!a['p'+q.id]&&!D.g.x?.[q.id]){a['p'+q.id]={v:'yes',g:1};o.push(x('gTp',{n:q.n}))}})}
+    return o}
+  function gFix(c){
+    const acc=c.accuracy||50,T=Date.now(),n=nowM(),k=TODAY();if(!S.p?.ok)return;GP.err=0;GP.low=acc>250;if(GP.low){gUI();return}
+    const p={lat:c.latitude,lng:c.longitude},D=mut(k),g=D.g=D.g||{v:[],m:[]},L0=g.v[g.v.length-1],gap=!g.l||T-g.l>36e4,z=gZone(p,acc,L0?.z),H=gHomes();
+    const dt=(T-GP.t)/1000,sp=c.speed>=0&&c.speed!=null?c.speed:GP.p&&dt>=10&&dt<120&&acc<60?dist(GP.p,p)*1000/dt:null;
+    GP.p=p;GP.t=T;g.l=T;let V=null;
+    if(L0?.z===z){V=L0;V.b=n;GP.c=null}
+    else if(!L0||(gap&&acc<=120)||GP.c?.z===z){V={z,a:GP.c?.z===z?GP.c.n:n,b:n,g:(GP.c?.z===z?GP.c.g:gap)?1:0};g.v.push(V);if(g.v.length>60)g.v.splice(1,1);GP.c=null}
+    else GP.c={z,n,g:gap};   // un seul point ailleurs peut être une erreur : on attend le suivant, 20 secondes après
+    if(V&&z==='x'){V.d=Math.max(V.d||0,H.length?+Math.min(...H.map(h=>dist(h,p))).toFixed(2):0);if(sp!=null){V.s=Math.max(V.s||0,+sp.toFixed(1));V.c=(V.c||0)+1}}
+    // arrêté depuis 4 minutes loin de la maison et du travail : les lieux proposés sont ceux d'ici
+    if(!GP.s||dist(GP.s,p)>.25)GP.s={...p,t:T};
+    if(z!=='x'||(GP.A&&dist(GP.A,p)>.5))GP.A=null;
+    if(z==='x'&&!GP.A&&T-GP.s.t>24e4&&H.concat(S.p.work||[]).every(q=>dist(q,p)>1))GP.A={lat:GP.s.lat,lng:GP.s.lng};
+    // dans une mosquée : plus près d'elle que de tout café ou restaurant, et pas chez soi
+    if(acc<=60&&S.p.pray!=='no'){const E=[...H,S.p.work,GP.A].filter(Boolean),S0=E.map(setOf).filter(Boolean),md=w=>Math.min(9,...S0.flatMap(s=>s[w]||[]).map(q=>dist(q,p))),d=md('mosq');
+      if(d<.06&&d<md('cafe')&&d<md('resto')&&!E.some(q=>dist(q,p)<.1)){const m=(g.m=g.m||[])[g.m.length-1];if(m&&n-m.b<60&&!m.e)m.b=n;else g.m.push({a:n,b:n})}else{const m=g.m?.[g.m.length-1];if(m)m.e=1}}
+    const o=gAuto(k);save();if(o.length)toast(o[o.length-1]);if(cur===k&&o.length&&!busy())draw();else gUI()}
+  const gUI=()=>{if(cur===TODAY()&&!busy())paint()};
+  // une lecture par minute à l'arrêt, toutes les 20 secondes en chemin
+  function gTick(now){if(!gCan()||document.hidden||GP.run)return;const T=Date.now(),z=gNow(TODAY()),w=GP.err===1?3e5:now?1e4:GP.c||z?.z==='x'&&!GP.A||GP.low?18e3:55e3;if(T-GP.q<w)return;GP.q=T;GP.run=1;
+    navigator.geolocation.getCurrentPosition(p=>{GP.run=0;gFix(p.coords)},e=>{GP.run=0;const o=GP.err;GP.err=e.code;if(o!==e.code)gUI()},{enableHighAccuracy:true,timeout:17000,maximumAge:5000})}
+  function gHtml(){if(!gCan()||cur!==TODAY())return'';const k=cur,z=gNow(k),n=nowM();let t='';
+    if(GP.err===1)t=x('gNo');else if(GP.low&&!gFresh())t=x('gLow');else if(!z||!GP.p)t=x('gWait');
+    else{const s=gSee(k),W=works(k),st=mn(S.p.start)??480,eta=(A,B,m)=>{const q=trip(m,A,B),d=dist(A,B);return q&&d>.1?hm(n+Math.max(1,Math.round(q.min*dist(GP.p,B)/d))):''},Hm=homeM(k),He=homeE(k),W0=S.p.work,near=s.off&&z.z==='x'&&n>=(mn(S.p.end)??1020)-60;
+      const e=z.z==='x'&&W&&W0?near&&He?x('gBk',{t:eta(W0,He,retMode(k))}):s.way&&Hm&&!GP.A&&n<st+90&&n>st-180?x('gGo',{t:eta(Hm,W0,goMode(k))}):'':'';
+      t=e||x({w:S.p.job==='study'?'gWs':'gW',h:'gH',x:'gX'}[z.z])+(L==='zh'?'，':L==='ar'?'، ':', ')+(gFresh()?z.g||z.z==='x'?x('gLast',{t:hm(z.b)}):x('gSi',{t:hm(z.a)}):x('gLast',{t:hm(z.b)}))}
+    return`<p class="og-gps${GP.err===1?' no':''}">📍 ${esc(t)}</p>`}
+  const gSw=()=>navigator.geolocation?`<label class="og-sw"><input type="checkbox" role="switch" data-i="gps"${S.p.gps!==0?' checked':''}><span>${esc(x('gSw'))}<small>${esc(x('gSwS'))}</small></span></label>`:'';
+  // le plan suit la réalité : ce qui est déjà fait est coché, et ne sonne plus
+  function gPlan(k,o,Q){if(!gL(k))return;const s=gSee(k),z=gNow(k).z,n=nowM(),E=i=>o.find(e=>e.id===i),D=(e,t)=>{if(e){e.done=1;e.gp=t||''}},lv=q=>q?q.g?'':x('gLv',{t:hm(q.t)}):'',ar=q=>x(q.g?'gSn':'gAr',{t:hm(q.t)});
+    if(Q.W){if(s.w){D(E('leave'),lv(s.left));D(E('start'),ar(s.w))}else if(s.way&&n>=Q.leave-30&&s.way.t>=Q.leave-60)D(E('leave'),lv(s.way));
+      if(s.off&&s.off.t>=Q.en-60)D(E('back'),lv(s.off));if(z==='h'&&n>=Q.en-(s.w?60:0)){D(E('back'),s.off?lv(s.off):'');if(!s.w||s.home)D(E('home'),s.home?ar(s.home):x('gHere'))}}
+    if(gFresh())o.forEach(e=>{if(e.at&&!e.done&&dist(e.at,GP.p)<.07&&Math.abs(n-e.m)<90){e.here=1;e.gp=x('gHere')}})}
   /* ----- le plan du jour ----- */
   function plan(k){
     const p=S.p,a=day(k).a,o=[],add=(m,ic,t,q)=>{const e={m,ic,t,sub:[],...q};o.push(e);return e};
@@ -7466,7 +7534,9 @@ const ORG=(()=>{
     const n1=hNo(shift(k,-1)),n2=hNo(k),Hm=homeM(k),He=homeE(k),tr0=trip(mode,Hm),mr=retMode(k),tb0=trip(mr,He),wo=!F&&W&&p.bfw!=='home'&&!(p.bf||[]).includes('none'),RB=W&&tb0?routes(k,'back',mr,p.work,He,{at:en}):null;let RG=W&&tr0?routes(k,'go',mode,Hm,p.work,{by:st-5-(wo?20:0)}):null;
     const ON=RG?.s;if(RG?.s&&RG.s.dep<wake+15&&wake<st+60)RG=routes(k,'go',mode,Hm,p.work,{at:wake+10});   // levé en retard : le premier départ possible
     const G=RG?.s,B=RB?.s,tr=G?{km:tr0.km,min:G.arr-G.dep}:tr0,tb=B?{km:tb0.km,min:Math.max(1,B.arr-en)}:tb0,mv=!W&&n1!==n2?wake+75:0,tm=tr?tr.min:30,early=G?G.dep+(wo?20:0):st-tm-10,out=!F&&W&&p.bfw!=='home'&&!(p.bf||[]).includes('none')&&early<wake+240&&wake<st,leave0=early-(out?20:0),tight=W&&leave0<wake+15&&wake<st+60,leave=G?G.dep:tight?wake+(out?10:15):leave0,home=en+(tb?tb.min:30);   // levé en retard : on ne part pas avant de se lever
-    const Hp=He||homeP(),H0=Hm||Hp,Wp=W?p.work:null,at=m=>W&&m>=st-30&&m<en?Wp:m<(W?en:mv)?H0:Hp,spots=[];
+    const Hp=He||homeP(),H0=Hm||Hp,Wp=W?p.work:null,at0=m=>W&&m>=st-30&&m<en?Wp:m<(W?en:mv)?H0:Hp,spots=[];
+    // le GPS dit que la personne n'est pas là où le programme la croit : les lieux de l'heure qui vient partent de sa vraie position
+    const gn=nowM(),gz=gPos(k),gd=!!gz&&gz!==at0(gn)&&!!setOf(gz),at=m=>gd&&m>gn-30&&m<gn+60?gz:at0(m);
     // va à pied depuis c : écrit le lieu, la distance, le temps, l'heure de départ et de retour
     const goTo=(e,z,c,stay)=>{if(!z)return;const f=foot(c,z),w=f.min;
       const V0=w>25?road(c,z,1):null,tv=w>25?(V0?Math.max(1,Math.round(V0.t/60*1.25)):Math.round(f.km/25*60+3)):w,m0=e.m,am=()=>e.arr??e.m;
@@ -7487,7 +7557,7 @@ const ORG=(()=>{
       if(tr){e.it=RG;if(G&&G.arr>st)e.sub.push(ON?x('itW',{a:hm(G.arr),s:hm(st),d:hm(ON.dep)}):x('itW2',{a:hm(G.arr),s:hm(st)}));if(G)e.sub.push(x('itM',{m:G.n,n:dur(tr.min)}),...G.l);else e.sub.push(x('trip',{m:MODE[mode].replace(/^\S+ /,''),n:tr.min,d:kmT(tr.km)}));const w=trip('walk',Hm);if(mode!=='walk'&&mode!=='bike'&&w.min<=20)e.sub.push(x('walk',{n:w.min,c:CU()}));e.dir=[Hm,p.work,mode]}
       else e.sub.push(x('trip0'));
       if(!(G&&G.arr>st)&&!F&&!a.wake&&(p.bfw==='home'||tight)&&!(p.bf||[]).includes('none')&&leave-wake<35)e.sub.push(x('late',{t:hm(out?leave0-10:early-40)}));
-      add(st,p.job==='study'?'🎓':'💼',x('istart'+sc));{const r=add(en,(MODE[mr]||'🚗').split(' ')[0],n2?x('ibackN'+sc,{n:n2}):x('iback'+sc),{id:'back',rem:1});if(tb){r.it=RB;if(B)r.sub.push(x('itM',{m:B.n,n:dur(B.arr-B.dep)}),...B.l);else r.sub.push(x('trip',{m:MODE[mr].replace(/^\S+ /,''),n:tb.min,d:kmT(tb.km)}));r.dir=[p.work,He,mr]}else r.sub.push(x('trip0'));o.mr=mr}add(home,'🏠',n2?x('ihomeN',{n:n2}):x('ihome'),{id:'home',hs:1})}
+      add(st,p.job==='study'?'🎓':'💼',x('istart'+sc),{id:'start'});{const r=add(en,(MODE[mr]||'🚗').split(' ')[0],n2?x('ibackN'+sc,{n:n2}):x('iback'+sc),{id:'back',rem:1});if(tb){r.it=RB;if(B)r.sub.push(x('itM',{m:B.n,n:dur(B.arr-B.dep)}),...B.l);else r.sub.push(x('trip',{m:MODE[mr].replace(/^\S+ /,''),n:tb.min,d:kmT(tb.km)}));r.dir=[p.work,He,mr]}else r.sub.push(x('trip0'));o.mr=mr}add(home,'🏠',n2?x('ihomeN',{n:n2}):x('ihome'),{id:'home',hs:1})}
     else if(mv){const t=trip(mode,Hm,He),e=add(mv,(MODE[mode]||'🚗').split(' ')[0],x('imv',{n:n2}),{id:'mv',rem:1});if(t){e.sub.push(x('trip',{m:MODE[mode].replace(/^\S+ /,''),n:t.min,d:kmT(t.km)}));e.dir=[Hm,He,mode];o.km=t.km;o.tm=t.min}}
     P.forEach(q=>{const e=q.e=add(q.m,'🕌',q.n,{id:'p'+q.id,pr:q.id,rem:2}),fri=q.id==='Dhuhr'&&dk(k).getDay()===5,trj=m=>W&&((m>=leave&&m<st)||(m>=en&&m<home));
       if(a['p'+q.id]?.v==='yes'){e.done=1;e.sub.push(x('prayed'));return}
@@ -7558,6 +7628,7 @@ const ORG=(()=>{
     if(W&&tr&&tb){o.km=(o.km||0)+tr.km+tb.km;o.tm=(o.tm||0)+tr.min+tb.min}o.forEach(e=>{o.km=(o.km||0)+(e.km||0);o.tm=(o.tm||0)+(e.tm||0)});
     // dépense prévue : déjà payé + prix du plat choisi, sinon le prix habituel
     o.cost=total(k);['bf','go','ret','cafe','lunch','dinner'].forEach(q=>{if(a[q]||((q==='go'||q==='ret')&&!W)||(F&&['bf','cafe','lunch'].includes(q)))return;const e=o.find(e=>e.q===q);o.cost+=e?.at?.c??usual(q,k)??0});
+    gPlan(k,o,{W,leave,st,en});
     return o.sort((a,b)=>a.m-b.m);
   }
 
@@ -7575,6 +7646,10 @@ const ORG=(()=>{
     o.push({id:'dinner',m:mg?mg.m+30:dt+20,t:x(F?'qiftar':'qdinner'),k:'eat',M:FOOD});
     if(p.pray!=='no')prs(k).forEach(q=>o.push({id:'p'+q.id,m:Math.max(q.m+10,back[q.id]||0,q.id==='Fajr'?w:0),t:x('qpr',{n:q.n}),k:'pray'}));
     MQ.forEach(e=>{if(a['w'+e.pr]||nowM()<(e.iq??e.m))o.push({id:'w'+e.pr,m:e.qw,t:x('qwu',{n:e.t}),s:x('qwuS',{t:hm(e.go0),u:hm(e.go0-WU),n:WU}),k:'yn',wu:1})});
+    // le GPS répond à la place de la personne : on ne demande que ce qu'il ne peut pas savoir
+    if(gL(k)){const s=gSee(k),z=gNow(k).z,st=mn(p.start)??480,en=mn(p.end)??1020;for(let i=o.length-1;i>=0;i--){const q=o[i];if(a[q.id]||ed===q.id)continue;
+      if(q.id==='wake'&&(s.w||s.way)||q.id==='work'&&!W||q.id==='ret'&&z==='w')o.splice(i,1);
+      else if(q.id==='work')q.m=st+45;else if(q.id==='go'&&!s.w)q.m=Math.max(en,st)+10}}
     o.push({id:'extra',m:Math.max(dt+40,1230),t:x('qx'),s:x('qxS'),k:'done'});
     return o.sort((a,b)=>a.m-b.m);
   }
@@ -7698,8 +7773,8 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
   }
   function ansHtml(){const a=day(cur).a,Q=QS(cur).filter(q=>a[q.id]);if(!Q.length)return'';
     const v=(q,r)=>r.s?x('nothing'):q.k==='time'?r.v:q.k==='eat'?names(r,q.M)+(r.c?' · '+money(r.c):''):q.k==='done'?'✓':x(r.v);
-    return`<details data-d="ans"${openD?' open':''}><summary>${esc(x('ans',{n:Q.length}))}</summary><ul class="og-an">${Q.map(q=>`<li><span><small>${esc(q.t)}</small>${esc(v(q,a[q.id])||'✓')}</span><button type="button" class="og-x" data-a="edit" data-q="${q.id}" aria-label="${esc(x('edit')+' : '+q.t)}">✎</button></li>`).join('')}</ul></details>`}
-  function nearHtml(e){let h=(e.id==='back'?retBtns():e.id==='leave'?retBtns('go'):'')+itHtml(e)+`<div class="og-ln">${trBtn(e)}${e.at?`<a class="qb" href="https://www.google.com/maps/dir/?api=1&origin=${e.from.lat},${e.from.lng}&destination=${e.at.lat},${e.at.lng}&travelmode=${e.car?'driving':'walking'}" target="_blank" rel="noopener">${esc(x('route'))}</a>${e.at.m&&SV()?`<button type="button" class="qb" data-a="pmenu" data-q="${e.id}">${esc(x('mnu'))}</button>`:''}${SV()?`<button type="button" class="qb" data-a="pstreet" data-q="${e.id}">${esc(x('seeS'))}</button>`:''}${String(e.at.tel||'').replace(/[^\d+]/g,'').length>5?`<a class="qb" href="tel:${esc(String(e.at.tel).split(/[;,]/)[0].replace(/[^\d+]/g,''))}">${esc(x('callB'))}</a>`:''}${e.at.many?`<button type="button" class="qb" data-a="swap" data-q="${e.id}">${esc(x('swap'))}</button>`:''}`:''}${e.id==='dinner'&&e.out!=null&&!day(cur).a.dinner&&cur>=TODAY()?`<button type="button" class="qb" data-a="dout" data-n="${e.out?0:1}">${esc(x(e.out?'dinH':'dinO'))}</button>`:''}${e.dir?`<a class="qb" href="${esc(gmDir(e.dir))}" target="_blank" rel="noopener">${esc(x('route'))}</a>`:''}${e.hs&&hNo(cur)?`<button type="button" class="qb" data-a="hsw" data-n="${3-hNo(cur)}">🏠 ${esc(x('hsw',{n:3-hNo(cur)}))}</button>`:e.hs&&S.p.home?`<button type="button" class="qb" data-a="hadd">🏠 ${esc(x('hadd'))}</button>`:''}${e.near&&!e.at?`<button type="button" class="qb" data-a="near" data-q="${e.id}" data-n="${e.near}">${esc(x(e.near==='cafe'?'cafes':'eat'))}</button>`:''}${kindFor(e.id)&&(e.at||e.near)&&setOf(e.from||homeP()||S.p.work||{lat:0,lng:0})?`<button type="button" class="qb" data-a="all" data-q="${e.id}">${esc(x('seeAll'))}</button>`:''}${e.near==='food'?`<button type="button" class="qb" data-a="menus">${esc(x('menus'))}</button>`:''}</div>`;
+    return`<details data-d="ans"${openD?' open':''}><summary>${esc(x('ans',{n:Q.length}))}</summary><ul class="og-an">${Q.map(q=>`<li><span><small>${esc(q.t)}</small>${a[q.id].g?'📍 ':''}${esc(v(q,a[q.id])||'✓')}</span><button type="button" class="og-x" data-a="edit" data-q="${q.id}" aria-label="${esc(x('edit')+' : '+q.t)}">✎</button></li>`).join('')}</ul></details>`}
+  function nearHtml(e){let h=(e.id==='back'?retBtns():e.id==='leave'?(cur>=TODAY()&&!day(cur).a.work?`<div class="og-ln"><button type="button" class="qb" data-a="nowork">${esc(x('gOff'))}</button></div>`:'')+retBtns('go'):'')+itHtml(e)+`<div class="og-ln">${trBtn(e)}${e.at?`<a class="qb" href="https://www.google.com/maps/dir/?api=1&origin=${e.from.lat},${e.from.lng}&destination=${e.at.lat},${e.at.lng}&travelmode=${e.car?'driving':'walking'}" target="_blank" rel="noopener">${esc(x('route'))}</a>${e.at.m&&SV()?`<button type="button" class="qb" data-a="pmenu" data-q="${e.id}">${esc(x('mnu'))}</button>`:''}${SV()?`<button type="button" class="qb" data-a="pstreet" data-q="${e.id}">${esc(x('seeS'))}</button>`:''}${String(e.at.tel||'').replace(/[^\d+]/g,'').length>5?`<a class="qb" href="tel:${esc(String(e.at.tel).split(/[;,]/)[0].replace(/[^\d+]/g,''))}">${esc(x('callB'))}</a>`:''}${e.at.many?`<button type="button" class="qb" data-a="swap" data-q="${e.id}">${esc(x('swap'))}</button>`:''}`:''}${e.id==='dinner'&&e.out!=null&&!day(cur).a.dinner&&cur>=TODAY()?`<button type="button" class="qb" data-a="dout" data-n="${e.out?0:1}">${esc(x(e.out?'dinH':'dinO'))}</button>`:''}${e.dir?`<a class="qb" href="${esc(gmDir(e.dir))}" target="_blank" rel="noopener">${esc(x('route'))}</a>`:''}${e.hs&&hNo(cur)?`<button type="button" class="qb" data-a="hsw" data-n="${3-hNo(cur)}">🏠 ${esc(x('hsw',{n:3-hNo(cur)}))}</button>`:e.hs&&S.p.home?`<button type="button" class="qb" data-a="hadd">🏠 ${esc(x('hadd'))}</button>`:''}${e.near&&!e.at?`<button type="button" class="qb" data-a="near" data-q="${e.id}" data-n="${e.near}">${esc(x(e.near==='cafe'?'cafes':'eat'))}</button>`:''}${kindFor(e.id)&&(e.at||e.near)&&setOf(e.from||homeP()||S.p.work||{lat:0,lng:0})?`<button type="button" class="qb" data-a="all" data-q="${e.id}">${esc(x('seeAll'))}</button>`:''}${e.near==='food'?`<button type="button" class="qb" data-a="menus">${esc(x('menus'))}</button>`:''}</div>`;
     if(e.ls?.many)h+=`<div class="og-ln"><button type="button" class="qb" data-a="lswap" data-q="${e.id}">🎧 ${esc(x('swap'))}</button></div>`;
     if(e.links)h+=`<div class="og-pl">${e.links.map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener" dir="auto">${esc(i.t)}</a>`).join('')}</div><div class="og-ln"><button type="button" class="qb" data-a="tab" data-n="i">${esc(x('seeAll'))}</button></div>`;
     return h.replace('<div class="og-ln"></div>','')}
@@ -7707,12 +7782,12 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
     if(P.km)s=x('sum',{k:num(Math.round(P.km*10)/10),t:dur(P.tm)});if(P.cost)s+=(s?', ':'')+x('sumc',{c:money(Math.round(P.cost*10)/10)});
     const w=!c.length?x('needp'):k.some(z=>run[z])?x('wait'):k.some(z=>!PL[z]&&bad[z])?x('nopl'):'';
     return(s?`<p class="og-sum">${esc(s)}</p>`:'')+(w?`<p class="qc-note" style="margin:0 0 10px">${esc(w)}</p>`:'')}
-  function lateHtml(){const k=TODAY(),a=day(k).a;if(cur!==k||!works(k)||a.go)return'';const st=mn(S.p.start)??480,n=nowM(),m=goMode(k),tr=trip(m),L=NETM[m]&&routes(k,'go',m,homeM(k),S.p.work,{at:n})?.own[0],tm=L?L.arr-n:tr?tr.min:30;return n>st-tm+1&&n<st+15?`<p class="og-late" role="alert">${esc(x('lateN',{t:hm(n+tm)}))}</p>`:''}
-  function nextHtml(){return lateHtml()+nextStep()}
+  function lateHtml(){const k=TODAY(),a=day(k).a;if(cur!==k||!works(k)||a.go)return'';const gl=gL(k)&&gFresh(),gs=gl?gSee(k):{};if(gs.w||gs.way)return'';const st=mn(S.p.start)??480,n=nowM(),m=goMode(k),tr=trip(m),L=NETM[m]&&routes(k,'go',m,homeM(k),S.p.work,{at:n})?.own[0],tm=L?L.arr-n:tr?tr.min:30;return n>st-tm+1&&n<st+15?`<p class="og-late" role="alert">${esc(x(gl&&gNow(k).z==='h'?'gLate':'lateN',{t:hm(n+tm)}))}</p>`:''}
+  function nextHtml(){return gHtml()+lateHtml()+nextStep()}
   const G0=e=>e.id==='back'||e.id==='leave'?`<div class="og-rt">${e.it?.s?`<ul class="og-il">${e.it.s.l.map(t=>`<li dir="auto">${esc(t)}</li>`).join('')}</ul>`:''}${retBtns(e.id==='leave'?'go':'back')}${itHtml(e)}${trBtn(e)}</div>`:trBtn(e)?`<div class="og-rt">${trBtn(e)}</div>`:'';
   function nextStep(){if(cur!==TODAY())return'';const n=nowM(),T0=e=>e.go??e.m,e=plan(cur).filter(e=>!e.done&&T0(e)>=n&&!(e.q&&day(cur).a[e.q])).sort((a,b)=>T0(a)-T0(b))[0];if(!e)return'';
     const L0=e.sub.filter(Boolean),d=e.at?.dish?x('dish',{x:e.at.dish,p:money(e.at.c)}):'';
-    return`<div class="og-nx"><p>${esc(x('nx')+(L==='zh'?'，':L==='ar'?'، ':', ')+(T0(e)-n<1?x('now'):x('inm',{m:dur(T0(e)-n)})))}</p><div class="h"><time>${hm(T0(e))}</time><div><b>${esc(e.t)}</b>${L0[0]?`<span>${esc(L0[0])}</span>`:''}${e.rd?`<span>${esc(x('rdW'))}</span>`:''}${e.pr&&e.at&&L0[1]?`<span>${esc(L0[1])}</span>`:''}${d?`<span>${esc(d)}</span>`:''}</div></div>${e.at||e.dir?`<div class="b"><a class="og-go" href="${esc(e.at?dirOf(e):gmDir(e.dir))}" target="_blank" rel="noopener">${esc(x('route'))}</a>${e.at?.many?`<button type="button" class="og-alt" data-a="swap" data-q="${e.id}">${esc(x('swap'))}</button>`:''}</div>`:''}${G0(e)}${e.ls?`<div class="b" style="margin-top:10px">${lsBtn(e,1)}</div>`:''}</div>`}
+    return`<div class="og-nx"><p>${esc(x('nx')+(L==='zh'?'，':L==='ar'?'، ':', ')+(T0(e)-n<1?x('now'):x('inm',{m:dur(T0(e)-n)})))}</p><div class="h"><time>${hm(T0(e))}</time><div><b>${esc(e.t)}</b>${L0[0]?`<span>${esc(L0[0])}</span>`:''}${e.rd?`<span>${esc(x('rdW'))}</span>`:''}${e.pr&&e.at&&L0[1]?`<span>${esc(L0[1])}</span>`:''}${d?`<span>${esc(d)}</span>`:''}</div></div>${e.at||e.dir?`<div class="b"><a class="og-go" href="${esc((e.at?dirOf(e):gmDir(e.dir)).replace(gL(cur)?/&origin=[^&]+/:/^$/,''))}" target="_blank" rel="noopener">${esc(x('route'))}</a>${e.at?.many?`<button type="button" class="og-alt" data-a="swap" data-q="${e.id}">${esc(x('swap'))}</button>`:''}</div>`:''}${G0(e)}${e.ls?`<div class="b" style="margin-top:10px">${lsBtn(e,1)}</div>`:''}</div>`}
   const dirOf=e=>`https://www.google.com/maps/dir/?api=1&origin=${e.from.lat},${e.from.lng}&destination=${e.at.lat},${e.at.lng}&travelmode=${e.car?'driving':'walking'}`;
   function paint(){if(!root||pi>=0||$('orgView').hidden)return;const a=$('og-plan'),b=$('og-nx');if(a)a.innerHTML=planHtml();if(b)b.innerHTML=nextHtml();const c=$('og-info');if(c)c.innerHTML=infoHtml();const m=$('og-mos');if(m)m.innerHTML=mosHtml();carte()}
   function mosHtml(){const c=[[x('mosH')+(hNo(cur)?' '+hNo(cur):''),homeP(),'h'],[x('mosW'),S.p.job!=='none'?S.p.work:null,'w']].filter(z=>z[1]),nw=nowM();
@@ -7738,11 +7813,11 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
   function zoomTo(k){cZone=k;if(!cM)return;const D=mapPts().o,c=k==='home'?homeP():k==='work'?S.p.work:null;let l=c?D.filter(z=>dist(z,c)<1.6):D;if(l.length<2)l=c?[c]:D;cM.fitBounds(l.map(z=>[z.lat,z.lng]),{padding:[46,46],maxZoom:17,animate:false});document.querySelectorAll('[data-a=mz]').forEach(b=>b.classList.toggle('on',b.dataset.n===k))}
   const openI=new Set();let tab='p';
   const noOf=(e,O)=>e.at?O.find(z=>dist(z,e.at)<.012)?.no:0;
-  function planHtml(){[S.p.work&&works(cur)?S.p.work:null,...new Set([homeP(),...homesP()])].filter(Boolean).forEach(loadPl);const n=cur===TODAY()?nowM():cur<TODAY()?9999:-1,Pn=plan(cur),nx=n>=0&&n<9999?Pn.findIndex(e=>(e.arr??e.m)>n):-1;
+  function planHtml(){[S.p.work&&works(cur)?S.p.work:null,...new Set([homeP(),...homesP()])].concat(gPos(cur)||[]).filter(Boolean).forEach(loadPl);const n=cur===TODAY()?nowM():cur<TODAY()?9999:-1,Pn=plan(cur),nx=n>=0&&n<9999?Pn.findIndex(e=>(e.arr??e.m)>n):-1;
     if(likes())loadInfo();const O=S.p.map?mapPts().o:[];
     const row=(e,i)=>{const no=noOf(e,O),wn=e.sub.filter(z=>typeof z==='string'&&z.startsWith('⚠️')),L0=e.sub.filter(z=>z&&!wn.includes(z)),sum=e.at?e.at.n:L0[0]||'',rest=e.at?L0:L0.slice(1),act=nearHtml(e),chkP=e.pr&&cur<=TODAY()&&(e.done||cur<TODAY()||e.m<=n),more=rest.length||act;
       const right=chkP?`<button type="button" class="og-ck${e.done?' on':''}" data-a="${e.done?'unpray':'prayed'}" data-q="${e.pr}" aria-pressed="${!!e.done}" aria-label="${esc(x('mark')+' : '+e.t)}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button>`:e.ls&&cur===TODAY()?lsBtn(e):'';
-      const line=`<time>${hm(e.m)}</time><span class="ic">${no?`<i>${no}</i>`:svg(e.ic)}</span><span class="tx"><b>${esc(e.t)}</b>${sum&&!(e.done&&!e.at)?`<small dir="auto">${esc(sum)}</small>`:''}${e.rd?`<small dir="auto">${esc(x('rdW'))}</small>`:''}${e.ls?`<small dir="auto">${esc(lsLine(e))}</small>`:''}${e.iq!=null?`<small dir="auto">${esc(x(e.pru?'iqaP':e.est?'iqaE':'iqa',{t:hm(e.iq)})+' · '+x('lv',{a:hm(e.go)}))}</small>`:''}${e.at?.dish?`<small class="pl" dir="auto">${esc(x('dishL',{x:e.at.dish,p:money(e.at.c)}))}</small>`:''}${wn.map(z=>`<small class="wn" dir="auto">${esc(z)}</small>`).join('')}</span>${e.at?`<span class="mi">${esc(dur(e.car?Math.round(e.tm/2):e.w))}</span>`:''}`;
+      const line=`<time>${hm(e.m)}</time><span class="ic">${no?`<i>${no}</i>`:svg(e.ic)}</span><span class="tx"><b>${esc(e.t)}</b>${sum&&!(e.done&&!e.at)?`<small dir="auto">${esc(sum)}</small>`:''}${e.rd?`<small dir="auto">${esc(x('rdW'))}</small>`:''}${e.ls?`<small dir="auto">${esc(lsLine(e))}</small>`:''}${e.iq!=null?`<small dir="auto">${esc(x(e.pru?'iqaP':e.est?'iqaE':'iqa',{t:hm(e.iq)})+' · '+x('lv',{a:hm(e.go)}))}</small>`:''}${e.at?.dish?`<small class="pl" dir="auto">${esc(x('dishL',{x:e.at.dish,p:money(e.at.c)}))}</small>`:''}${e.gp?`<small class="gp" dir="auto">📍 ${esc(e.gp)}</small>`:''}${(e.done?[]:wn).map(z=>`<small class="wn" dir="auto">${esc(z)}</small>`).join('')}</span>${e.at?`<span class="mi">${esc(dur(e.car?Math.round(e.tm/2):e.w))}</span>`:''}`;
       return`<li class="${i===nx?'next':(e.arr??e.m)<=n?'past':''}">${more?`<details data-d="i" data-id="${e.id||i}"${openI.has(cur+(e.id||i))?' open':''}><summary>${line}</summary><div class="mo">${rest.map(s=>`<p>${esc(s)}</p>`).join('')}${act}</div></details>`:`<div class="ro">${line}</div>`}${right}</li>`};
     return`<ol class="og-tl">${Pn.map(row).join('')}</ol>`+sumHtml(Pn)+adHtml()+(S.p.cor?'':`<button type="button" class="og-link" data-a="addcor">${esc(x('corC'))}</button><br>`)+(S.p.lis?'':`<button type="button" class="og-link" data-a="hear">🎧 ${esc(x('lsC'))}</button><br>`)+(SV()?`<button type="button" class="og-link" data-a="servs">${esc(x('allS'))}</button>`:'')}
   function spendHtml(){
@@ -7764,7 +7839,7 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
     const dt=dd.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
     const dayT=dd.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}),qp=cur<=T0&&(ed||pending(cur).due.length);
     const valOf=q=>{const p=S.p,M=typeof q.M==='function'?q.M():q.M,v=p[q.id];return q.k==='time'?v:q.k==='multi'?(v||[]).map(z=>ne(M[z])).filter(Boolean).join(SEP):q.k==='one'?ne(M[v]):q.k==='lis'?(v||[]).map(z=>z==='none'?x('lsNo'):lsNm(lsOf(z)||{n:''})).filter(Boolean).join(SEP):q.k==='lunch'?ne(M[p.lunch]||'')+', '+(p.lt||''):q.k==='hours'?(p.start||'')+' – '+(p.end||''):q.k==='map'?x(v?'plOk':'plNo'):q.k==='foot'?(p.ft||[]).map(t=>clubN(t.n)).concat((p.ft||[]).length?[]:(p.fl||[]).map(c=>FT()?.league(c).n||c)).concat(p.teamTx||[]).join(SEP):q.k==='bud'?(p.bud?money(p.bud):''):''};
-    const BODY={p:()=>`<section class="og-card og-cs${cBig?' big':''}">${homeP()||S.p.work?`<label class="og-sw"><input type="checkbox" role="switch" data-i="map"${S.p.map?' checked':''}><span>${esc(x('chk'))}</span></label>`:''}
+    const BODY={p:()=>`<section class="og-card og-cs${cBig?' big':''}">${gSw()}${homeP()||S.p.work?`<label class="og-sw"><input type="checkbox" role="switch" data-i="map"${S.p.map?' checked':''}><span>${esc(x('chk'))}</span></label>`:''}
         ${S.p.map?`<div class="og-mb">${[['all','mzA'],['home','mzH'],...(S.p.work&&works(cur)?[['work','mzW']]:[])].map(z=>`<button type="button" class="qb${cZone===z[0]?' on':''}" data-a="mz" data-n="${z[0]}">${esc(ne(x(z[1])))}</button>`).join('')}<button type="button" class="qb" data-a="mbig">${esc(x(cBig?'mzS':'mzB'))}</button></div><div id="og-carte"></div>`:''}<div id="og-plan">${planHtml()}</div></section>
         ${S.p.pray!=='no'&&(S.p.prayW==='mosque'||S.p.prayW==='fri')?`<section class="og-card"><details data-d="mos"${openI.has('mos')?' open':''}><summary>${esc(x('mosT'))}</summary><div id="og-mos">${mosHtml()}</div></details></section>`:''}`,
       i:()=>`<section class="og-card"><div id="og-info">${infoHtml()}</div></section>`,d:()=>`<section class="og-card">${spendHtml()}</section>`,
@@ -7819,15 +7894,15 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
       try{const g=await navigator.serviceWorker?.getRegistration?.();if(g){await g.showNotification(r.ic+' '+r.t,o);return}}catch(e){}
       try{const n=new Notification(r.ic+' '+r.t,o);n.onclick=()=>{window.focus();n.close()}}catch(e){}}
   }
-  function rems(k){const o=[];plan(k).forEach(e=>{if(!e.rem||e.done||e.q&&day(k).a[e.q])return;const b={k,id:e.id,ic:e.ic,t:e.t,s:e.sub.filter(Boolean)[0]||'',m:e.m};if(e.go!=null&&!e.pr){b.m=e.go;b.g=1}
-    if(e.pr){const t1=x('rp1',{n:e.t}),ten=S.p.pray==='ten';if(e.at){if(k===TODAY()&&!day(k).a['w'+e.pr])o.push({...b,id:'w'+e.pr+'?',m:e.qw,wu:e.pr,t:x('qwu',{n:e.t}),s:x('qwuS',{t:hm(e.go0),u:hm(e.go0-WU),n:WU})});b.s=e.sub.filter(Boolean).slice(0,3).join(DOT);if((e.iq!=null||e.wu!=null)&&e.go!==e.m&&!(ten&&e.go===e.m-10))o.push({...b,id:e.id+'g',m:e.go,t:x('goT',{n:e.t})})}   // à l'adhan, puis à l'heure de partir pour l'iqama
+  function rems(k){const o=[];plan(k).forEach(e=>{if(!e.rem||e.done||e.here&&!e.pr||e.q&&day(k).a[e.q])return;const b={k,id:e.id,ic:e.ic,t:e.t,s:e.sub.filter(Boolean)[0]||'',m:e.m};if(e.go!=null&&!e.pr){b.m=e.go;b.g=1}
+    if(e.pr){const t1=x('rp1',{n:e.t}),ten=S.p.pray==='ten';if(e.at){if(k===TODAY()&&!e.here&&!day(k).a['w'+e.pr])o.push({...b,id:'w'+e.pr+'?',m:e.qw,wu:e.pr,t:x('qwu',{n:e.t}),s:x('qwuS',{t:hm(e.go0),u:hm(e.go0-WU),n:WU})});b.s=e.sub.filter(Boolean).slice(0,3).join(DOT);if((e.iq!=null||e.wu!=null)&&e.go!==e.m&&!(ten&&e.go===e.m-10))o.push({...b,id:e.id+'g',m:e.go,t:x('goT',{n:e.t})})}   // à l'adhan, puis à l'heure de partir pour l'iqama
       if(S.p.pray==='ten')o.push({...b,id:e.id+'-',pr:e.pr,m:e.m-10,at:e.m,n:e.t,t:x('rp0',{n:e.t,m:10}),t2:t1,s:e.at?b.s:x('rp0S',{t:hm(e.m)})});o.push({...b,pr:e.pr,now:1,t:t1})}
     else if(e.mt)o.push({...b,m:e.m-15,at:e.m,mt:1,t:x('m15',{m:15}),s:e.t+' · '+b.s});
     else if(e.id==='read')o.push({...b,s:e.links?.[0]?.t||b.s});
     else o.push({...b,t:e.id==='leave'?x('rl'):e.id==='back'?x('rlb'):b.g?x('goT',{n:e.t}):e.t,q:e.q&&e.q,s:e.at?e.sub.filter(Boolean).slice(0,e.at.dish?2:1).join(DOT):e.q?x('rmeal'):b.s});if(e.rd){const z=o[o.length-1];z.s=[x('rdW')+(e.links?' : '+e.links[0].t:''),z.s].filter(Boolean).join(DOT)}  if(e.ls&&!e.mt){const z=o[o.length-1];z.ls=e.id;z.s=[String(z.s||'').replace(/[.。]\s*$/,''),lsLine(e)].filter(Boolean).join(DOT)}});return o}
   function tick(){
     const T0=TODAY();if(seenDay!==T0){if(cur===seenDay)cur=T0;seenDay=T0;if(!busy())draw()}
-    if(!S.p?.ok)return;loadMatch();const n=nowM(),R=rems(T0).concat(rems(shift(T0,-1)).filter(r=>r.m>=1440).map(r=>({...r,m:r.m-1440})));
+    if(!S.p?.ok)return;gTick();loadMatch();const n=nowM(),R=rems(T0).concat(rems(shift(T0,-1)).filter(r=>r.m>=1440).map(r=>({...r,m:r.m-1440})));
     S.f=S.f||{};let hit=null,wq=null;const hold=al?.isConnected&&al.dataset.wu&&Date.now()-al.dataset.wu<12e4;   // la question de l'oudou reste affichée 2 minutes, les autres rappels attendent
     for(const r of R){const id=r.k+r.id;if(n>=r.m&&n-r.m<6&&!S.f[id]){if(!r.pr&&n-r.m<3&&Object.keys(run).length)continue;   // les lieux se chargent encore : on attend pour donner le nom du lieu
       if(hold)continue;if(r.wu){wq=[id,r];continue}
@@ -7852,8 +7927,9 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
   function build(){
     built=true;const v=$('orgView');v.innerHTML=`<div class="org" data-notr dir="${L==='ar'?'rtl':'ltr'}"></div>`;root=v.firstChild;
     root.addEventListener('toggle',e=>{const D=e.target.dataset;if(D?.d==='ans')openD=e.target.open;if(D?.d==='i'||D?.d==='mos'){const id=D.d==='mos'?'mos':cur+D.id;e.target.open?openI.add(id):openI.delete(id)}},true);
+    root.addEventListener('change',e=>{if(e.target.dataset.i!=='gps')return;S.p.gps=e.target.checked?1:0;GP.err=0;GP.q=0;save();gTick(1);draw();root.querySelector('[data-i=gps]')?.focus()});
     root.addEventListener('change',e=>{if(e.target.dataset.i!=='map')return;S.p.map=e.target.checked?1:0;save();cBig=false;cSig='';draw();root.querySelector('[data-i=map]')?.focus()});
-    root.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i||i==='q'||i==='map')return;dr[i]=e.target.value;dr.touch=1;if(i==='lc'){if(dr.lc)lsFind('',dr.lc);return}
+    root.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i||i==='q'||i==='map'||i==='gps')return;dr[i]=e.target.value;dr.touch=1;if(i==='lc'){if(dr.lc)lsFind('',dr.lc);return}
       if(pi>=0||i==='c'||i==='v')e.target.closest('section').querySelectorAll('.og-o').forEach(b=>{if(i==='c'&&b.dataset.c!=null)b.classList.toggle('on',dr.c!==''&&+b.dataset.c===amt(dr.c));if(i==='v'&&b.dataset.v!=null){const s=b.dataset.v===dr.v;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)}})});
     root.addEventListener('change',e=>{if(!e.target.hasAttribute('data-adh'))return;S.p.adh=e.target.checked?1:0;save();if(S.p.adh)adUnlock();else adStop()});
     root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.dataset.f==='lsf'){lsFind(f.querySelector('input').value,dr.lc);return}if(f.dataset.f==='find'){find(f.querySelector('input').value);return}
@@ -7870,7 +7946,7 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
           drawProfile();return}
         const q=curQ();if(!q)return;
         if(q.k==='yn'){put(q.id,{v:V});return}
-        if(q.k==='pray'){if(V==='later'){snooze[cur+q.id]=Date.now()+9e5;delete mut(cur).a[q.id];ed=null;dr={};save();draw()}else put(q.id,{v:'yes'});return}
+        if(q.k==='pray'){if(V==='later'){const g=S.d[cur]?.g;if(g)(g.x=g.x||{})[q.id.slice(1)]=1;snooze[cur+q.id]=Date.now()+9e5;delete mut(cur).a[q.id];ed=null;dr={};save();draw()}else put(q.id,{v:'yes'});return}
         if(q.k==='done'){put(q.id,{v:'ok'});return}
         if(q.k==='time'||q.one)dr.v=V;else dr.v=V==='none'?['none']:dr.v.includes(V)?dr.v.filter(z=>z!==V):[...dr.v.filter(z=>z!=='none'),V];
         dr.touch=1;draw();return}
@@ -7896,7 +7972,8 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
       if(A==='tstep'){const k=t.dataset.t,v=hm((mn(dr[k])??420)+ +t.dataset.n);dr[k]=v;dr.touch=1;t.parentNode.querySelector('input').value=v;return}
       if(A==='tab'){tab=t.dataset.n;draw();return}
       if(A==='servs'){if(SV())SV().open('cafe');return}
-      if(A==='unpray'){delete mut(cur).a['p'+t.dataset.q];save();draw();return}
+      if(A==='nowork'){put('work',{v:'no'});return}
+      if(A==='unpray'){const g=S.d[cur]?.g;if(g)(g.x=g.x||{})[t.dataset.q]=1;delete mut(cur).a['p'+t.dataset.q];save();draw();return}
       if(A==='mgo'){const e=plan(cur).find(e=>e.id===t.dataset.q);if(e?.at&&cM){cM.setView([e.at.lat,e.at.lng],17);if(!cBig)$('og-carte').scrollIntoView({block:'center',behavior:'smooth'})}return}
       if(A==='mz'){zoomTo(t.dataset.n);return}
       if(A==='mbig'){cBig=!cBig;t.closest('section').classList.toggle('big',cBig);t.textContent=x(cBig?'mzS':'mzB');document.body.style.overflow=cBig?'hidden':'';if(cM){cM.invalidateSize();if(cBig)cM.dragging.enable();else if(window.L.Browser.mobile)cM.dragging.disable();zoomTo(cZone)}return}
@@ -7921,8 +7998,8 @@ const say=(t,s)=>`<div class="og-say"><b>${esc(t)}</b>${s?`<small>${esc(s)}</sma
   }
   addEventListener('alami-foot',()=>{ftT=0;if(pi>=0&&dr.id==='teams')drawProfile();else paint()});
   window.AlamiAdhan={on:()=>adOn,check:tick};
-  setTimeout(()=>{tick();setInterval(tick,20000)},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-  return{show(){if(!built)build();if(!busy()||!root.innerHTML)draw()}};
+  setTimeout(()=>{tick();setInterval(tick,20000)},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){gTick(1);tick()}});
+  return{show(){gTick(1);if(!built)build();if(!busy()||!root.innerHTML)draw()}};
 })();
 function compose(){
   const v=VIEW();
