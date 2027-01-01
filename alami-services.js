@@ -43,6 +43,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     + '#svRueDlg{width:min(900px,96vw);max-width:none;height:min(700px,86vh);max-height:none;padding:0;overflow:hidden;border:1.5px solid #d9b45a;border-radius:14px;background:#0a1740;color:#fff}#svRueDlg[open]{display:flex;flex-direction:column}#svRueDlg::backdrop{background:#000b}#svRueDlg .rv-h{display:flex;align-items:center;gap:10px;padding:5px 12px;min-height:66px}#svRueDlg b{flex:1;min-width:0;font:800 17px system-ui,sans-serif;color:#f6dc97;overflow-wrap:anywhere}#svRueDlg button{width:44px;min-height:44px;border:0;border-radius:10px;background:#d9b45a;color:#1b1404;font-size:18px;cursor:pointer}#svRueDlg iframe{flex:1;width:100%;min-height:0;border:0;background:#000}'
     + '#svRueDlg .rv-c{flex:none;width:auto;min-height:0;padding:0;border:0;background:none;color:#fff;display:flex;flex-direction:row-reverse;align-items:center;direction:ltr;-webkit-tap-highlight-color:transparent}#svRueDlg .rv-m{position:relative;display:block;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid #d9b45a;box-sizing:border-box;background:#dfe3ea;box-shadow:0 3px 12px #0009}#svRueDlg .rv-m img,#svRueDlg .rv-m svg{position:absolute;max-width:none}#svRueDlg .rv-m svg{left:0;top:0}#svRueDlg .rv-m i{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:400 5px system-ui,sans-serif;color:#222}'
     + '#svRueDlg .rv-p{display:flex;align-items:center;gap:4px;margin-right:-8px;position:relative;padding:2px 13px 2px 8px;border-radius:99px;background:#0a1740;border:1.5px solid #d9b45a;font:800 13px system-ui,sans-serif;white-space:nowrap}#svRueDlg .rv-p svg{width:17px;height:17px;fill:none;stroke:#f6dc97;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#svRueDlg .rv-c.gd{position:absolute;z-index:2;flex-direction:column;left:8px;right:8px;width:auto;top:74px;height:min(62%,460px)}#svRueDlg .gd .rv-m{flex:1;width:100%;height:auto;border-radius:14px}#svRueDlg .gd .rv-m i{font-size:10px;left:auto;right:6px;bottom:auto;top:5px;background:#fffc;padding:1px 4px;border-radius:4px}#svRueDlg .gd .rv-p{font-size:16px;gap:9px;margin:-18px 0 0;padding:6px 15px}'
+    + '#svInfo small.ouv{display:block;font-weight:800;color:#ffb27a}#svInfo small.ouv.oui{color:#6dffb0}'
     + '@media(prefers-reduced-motion:reduce){#svRue .ens{animation:none!important}}';
   document.head.appendChild(st);
   box.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -169,7 +170,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     if (choisi && choisi.k === s.k && pos) { f = choisi.f; f.d = dist(pos, f); }
     if (!f) { info.innerHTML = '<div><b>' + esc(s.n) + '</b><small>' + esc(done ? t.none : msg.textContent) + '</small></div>'; return; }
     var w = t.dir[Math.round(brg(pos, f) / 45) % 8], tel = String(f.tel || '').split(/[;,]/)[0].replace(/[^\d+]/g, ''), menu = eat && /^[\w-]+@[a-z-]+$/.test(f.m || '') ? f.m : '';
-    info.innerHTML = '<div><b><bdi>' + esc(f.n || s.n) + '</bdi></b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
+    info.innerHTML = '<div><b><bdi>' + esc(f.n || s.n) + '</bdi></b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.o ? '<small class="ouv' + (f.v ? ' oui' : '') + '">' + esc(f.o) + '</small>' : '') + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
       + '<span>' + (menu ? '<button type="button" class="menu">📖 ' + esc(t.menu) + '</button>' : '')
       + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') // vue de la rue devant le lieu, ou la plus proche, tournée vers lui
       + '<button type="button" class="vue" style="display:none"></button>'
@@ -211,7 +212,36 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     throw new Error('osm');
   }
   function add(k, p) { if (!isFinite(p.lat) || !isFinite(p.lon)) return; (cand[k] = cand[k] || []).push({ lat: +p.lat, lon: +p.lon, n: String(p.n || '').slice(0, 80), tel: p.tel || '', x: p.x || 0, m: p.m || '', f: p.f || '' }); }
-  function near() { found = {}; Object.keys(cand).forEach(function (k) { cand[k].forEach(function (p) { var d = dist(pos, p); var c = d + (p.x ? 300 : 0); if (!found[k] || c < found[k].c) found[k] = { lat: p.lat, lon: p.lon, n: p.n, tel: p.tel, d: d, c: c, x: p.x, m: p.m, f: p.f }; }); }); }   // x : position moins sûre, on préfère un lieu bien placé tout proche
+  function near() { found = {}; Object.keys(cand).forEach(function (k) { cand[k].forEach(function (p) { var d = dist(pos, p); var c = d + (p.x ? 300 : 0); if (!found[k] || c < found[k].c) found[k] = { lat: p.lat, lon: p.lon, n: p.n, tel: p.tel, d: d, c: c, x: p.x, m: p.m, f: p.f }; }); }); ouvNear(); }   // x : position moins sûre, on préfère un lieu bien placé tout proche
+  /* ----- en Tunisie : la pharmacie OUVERTE la plus proche, pas seulement la plus proche -----
+     Mêmes listes que Saydaliati, mises à jour par son robot : nuits.json (toutes les nuits), gardes.json (samedi après-midi, dimanche, jours fériés).
+     En journée normale, rien ne change : toutes les pharmacies comptent. */
+  var OU = { fr: ['Ouverte maintenant, jusqu’à {h}', 'Peut-être fermée : appelle avant d’y aller', 'Pharmacie de nuit'], ar: ['مفتوحة الآن حتى {h}', 'قد تكون مغلقة الآن: اتصل قبل الذهاب', 'صيدلية ليلية'], en: ['Open now, until {h}', 'May be closed: call before going', 'Night pharmacy'], zh: ['营业中，至 {h}', '可能已关门：请先致电', '夜间药店'] }[L];
+  var SY = 'https://saydaliati.kieda.online/', FER = ['01-01', '03-20', '04-09', '05-01', '07-25', '08-13', '10-15', '12-17'], ouv = { k: '', at: 0, nuit: null, garde: null };
+  function tn() { return new Date(Date.now() + 36e5); }   // heure de Tunis : UTC + 1 toute l'année
+  function periode() {   // → 'nuit', 'garde' ou '' (journée normale), et l'heure de fin
+    var d = tn(), iso = d.toISOString().slice(0, 10), m = d.getUTCHours() * 60 + d.getUTCMinutes(), j = d.getUTCDay(), ete = d.getUTCMonth() > 4 && d.getUTCMonth() < 8, a = ete ? 480 : 510, b = ete ? 1200 : 1170;
+    if (m < a || m >= b) return { p: 'nuit', h: ete ? '08:00' : '08:30', iso: iso };
+    var fete = ouv.garde && ouv.garde.date === iso && j !== 6;   // liste publiée un jour de semaine : fête religieuse
+    return { p: j === 0 || FER.indexOf(iso.slice(5)) >= 0 || fete || (j === 6 && m >= (ete ? 810 : 780)) ? 'garde' : '', h: ete ? '20:00' : '19:30', iso: iso };
+  }
+  function ouvLoad() {   // au plus une fois toutes les 10 minutes, et à chaque changement de période
+    if (!pos || pos.lat < 30.2 || pos.lat > 37.6 || pos.lon < 7.5 || pos.lon > 11.7) return;
+    var P = periode(), k = P.p + P.iso; if (ouv.k === k && Date.now() - ouv.at < 6e5) return; ouv.k = k; ouv.at = Date.now();
+    var v = '?v=' + tn().toISOString().slice(0, 13), get = function (f) { return fetch(SY + f + v, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { return Array.isArray(j.pharmacies) ? j : null; }).catch(function () { return null; }); };
+    Promise.all([ouv.nuit || get('nuits.json'), get('gardes.json')]).then(function (r) { ouv.nuit = r[0]; if (r[1]) ouv.garde = r[1]; if (!r[0]) ouv.at = Date.now() - 54e4; if (Object.keys(cand).length || r[0]) { near(); if (open) paint(false); } });
+  }
+  function propre(n) { return String(n || '').toLowerCase().replace(/(^|[\s('’.-])([a-zà-ÿ])/g, function (_, a, b) { return a + b.toUpperCase(); }); }
+  function ouvNear() {
+    if (!pos || pos.lat < 30.2 || pos.lat > 37.6 || pos.lon < 7.5 || pos.lon > 11.7) return; var P = periode(); if (!P.p) return;
+    if (!ouv.nuit) { if (found.pharmacie) found.pharmacie.o = OU[1]; return; }   // listes injoignables : on prévient
+    var proche = function (l) { var b = null; l.forEach(function (p) { if (p.lat == null) return; var d = dist(pos, p); if (!b || d < b.d) b = { lat: p.lat, lon: p.lon, n: p.nom, tel: p.tel || '', d: d, c: d, g: p.gouvernorat }; }); return b; };
+    var ici = proche(ouv.nuit.pharmacies); if (!ici || ici.d > 60000) return;   // hors de Tunisie
+    var G = ouv.garde, ok = P.p === 'nuit' || (G && G.date === P.iso && !(G.erreurs || []).some(function (e) { return e.gouvernorat === ici.g; }));
+    if (!ok) { if (found.pharmacie) found.pharmacie.o = OU[1]; return; }   // liste du jour pas encore arrivée : on ne promet rien
+    var f = P.p === 'nuit' ? ici : proche(G.pharmacies); if (!f) return;
+    f.n = P.p === 'nuit' ? OU[2] + ' ' + propre(f.n).replace(/^(صيدلية|pharmacie)\s*(de\s+nuit\s*)?/i, '') : propre(f.n); f.o = OU[0].replace('{h}', P.h); f.v = 1; found.pharmacie = f;
+  }
   function app(name) {   // pont « ?bridge=1 » des applications de Kieda, comme dans Farhoum
     return new Promise(function (ok) { var o = 'https://' + name + '.kieda.online', f = document.createElement('iframe'), tm, sent = false;
       function end(v) { clearTimeout(tm); window.removeEventListener('message', h); f.remove(); ok(v); }
@@ -285,7 +315,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     return o; }).catch(function () { lst = null; return {}; })); }
   function moved(p) { if (!open) return; pos = { lat: p.coords.latitude, lon: p.coords.longitude }; check(); planMaj(); }
   function check() {
-    if (!open || !pos) return;
+    if (!open || !pos) return; ouvLoad();
     if (!mid || dist(mid, pos) > 400) { if (!busy && (!at || Date.now() - at > (mid ? 45000 : 8000))) search(); }
     if (Object.keys(cand).length && (!drawn || dist(drawn, pos) > 15)) { drawn = pos; near(); paint(false); }
   }
