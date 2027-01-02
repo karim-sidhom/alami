@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Alami — carte du monde : on touche un endroit, Alami s'ouvre comme si on y était.
+     Page à part : elle ouvre le vrai index.html sans le modifier, et ne change ni la position enregistrée ni les statistiques du vrai Alami. -->
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Alami · carte du monde</title>
+<meta name="theme-color" content="#0d1a4a"><meta name="robots" content="noindex"><link rel="icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#0d1a4a;color:#fff;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column}
+header{padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(#173a96,#0d1a4a);border-bottom:2px solid #d9b45a;z-index:1000}
+h1{margin:0 0 8px;font-size:18px;color:#f6dc97}form{display:flex;gap:8px}input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid #d9b45a;padding:0 14px;font:inherit;color:#0d1a4a;background:#fff}
+button,a.b{min-height:46px;border-radius:12px;border:1px solid #d9b45a;padding:0 16px;font:700 16px system-ui,sans-serif;color:#f6dc97;background:#14276b;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.or{background:linear-gradient(#f0cf7a,#d9b45a)!important;color:#1b1300!important}#m{flex:1;min-height:0;background:#aad3df}
+#bas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0d1a4a;border-top:2px solid #d9b45a;z-index:1000}#bas p{flex:1 1 100%;margin:0;min-height:22px;overflow-wrap:anywhere}#bas small{color:#cdd6f5}#go{flex:1}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#r{list-style:none;margin:8px 0 0;padding:0;max-height:38vh;overflow:auto;border-radius:12px;background:#fff;color:#0d1a4a}#r:empty{display:none}#r button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid #d9deee;border-radius:0;background:none;color:#0d1a4a;font-weight:600;padding:8px 14px}
+.att{display:flex;width:100%;height:100%;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:20px;flex-direction:column;gap:16px}.ep{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}.leaflet-tooltip{font-weight:700}
+</style></head><body>
+<script>
+(function(){
+"use strict";
+/* posée sur le site d'Alami : elle prend les fichiers à côté d'elle ; ouverte ailleurs (ordinateur, autre site) : elle prend Alami en ligne */
+var SITE="https://alami.kieda.online/",ICI=/(^|\.)alami\.kieda\.online$|^127\.0\.0\.1$|^localhost$/.test(location.hostname),BASE=ICI?"":SITE,MOI=location.href.split(/[?#]/)[0];
+var u=new URLSearchParams(location.search),la=parseFloat(u.get("la")),lo=parseFloat(u.get("lo")),la0=Math.abs(la)<=90&&Math.abs(lo)<=180;
+if(la0)ouvrir();else carte();
+
+/* ---------- 1. la carte ---------- */
+function carte(){
+  var V=[["Amsterdam","أمستردام",52.367,4.891],["Atlanta","أتلانتا",33.766,-84.386],["Auckland","أوكلاند",-36.851,174.767],["Bangkok","بانكوك",13.749,100.514],["Barcelone","برشلونة",41.385,2.174],["Berlin","برلين",52.514,13.379],["Bilbao","بلباو",43.266,-2.928],["Bordeaux","بوردو",44.841,-0.573],["Boston","بوسطن",42.36,-71.061],["Bruxelles","بروكسل",50.843,4.358],["Bucarest","بوخارست",44.437,26.096],["Budapest","بودابست",47.503,19.054],["Le Caire","القاهرة",30.043,31.25],["Calgary","كالغاري",51.046,-114.063],["Casablanca","الدار البيضاء",33.59,-7.62],["Chicago","شيكاغو",41.884,-87.623],["Copenhague","كوبنهاغن",55.68,12.579],["Denver","دنفر",39.744,-104.994],["Dublin","دبلن",53.346,-6.261],["Édimbourg","إدنبرة",55.951,-3.193],["Gdańsk","غدانسك",54.351,18.653],["Gênes","جنوة",44.409,8.932],["Grenoble","غرونوبل",45.192,5.728],["Helsinki","هلسنكي",60.172,24.941],["Cracovie","كراكوف",50.062,19.939],["Kuala Lumpur","كوالالمبور",3.147,101.694],["Lille","ليل",50.637,3.068],["Lisbonne","لشبونة",38.712,-9.15],["Londres","لندن",51.508,-0.127],["Los Angeles","لوس أنجلوس",34.057,-118.322],["Madrid","مدريد",40.418,-3.702],["Malaga","مالقة",36.721,-4.418],["Marseille","مرسيليا",43.291,5.368],["Melbourne","ملبورن",-37.818,144.969],["Miami","ميامي",25.778,-80.19],["Milan","ميلانو",45.467,9.186],["Montréal","مونتريال",45.508,-73.554],["Naples","نابولي",40.843,14.249],["New York","نيويورك",40.754,-73.984],["Nice","نيس",43.698,7.273],["Oslo","أوسلو",59.912,10.729],["Ottawa","أوتاوا",45.426,-75.697],["Palerme","باليرمو",38.115,13.357],["Paris","باريس",48.861,2.332],["Philadelphie","فيلادلفيا",39.953,-75.166],["Portland","بورتلاند",45.519,-122.679],["Prague","براغ",50.087,14.416],["Rabat","الرباط",34.02,-6.833],["Rennes","رين",48.112,-1.678],["Rome","روما",41.899,12.483],["San Diego","سان دييغو",32.731,-117.173],["San Francisco","سان فرانسيسكو",37.795,-122.419],["Santiago","سانتياغو",-33.438,-70.646],["Seattle","سياتل",47.617,-122.338],["Sofia","صوفيا",42.696,23.325],["Strasbourg","ستراسبورغ",48.581,7.751],["Tallinn","تالين",59.437,24.744],["Tokyo","طوكيو",35.682,139.752],["Toronto","تورونتو",43.652,-79.384],["Toulouse","تولوز",43.601,1.441],["Turin","تورينو",45.069,7.686],["Valence","فالنسيا",39.475,-0.376],["Vancouver","فانكوفر",49.285,-123.115],["Venise","البندقية",45.434,12.339],["Vienne","فيينا",48.205,16.368],["Vilnius","فيلنيوس",54.684,25.289],["Varsovie","وارسو",52.242,21.014],["Wellington","ويلينغتون",-41.284,174.778],["Zurich","زيورخ",47.371,8.541],["Tunis","تونس",36.806,10.181],["Sfax","صفاقس",34.74,10.76],["Sousse","سوسة",35.83,10.64]],P=null,mk=null,map=null,ar=/^ar/.test(navigator.language||"");
+  document.body.innerHTML='<header><h1>🌍 Touche un endroit : Alami s’y met</h1><form id="f"><input id="q" type="search" autocomplete="off" placeholder="Ville, rue, monument…" aria-label="Chercher un endroit"><button>🔎</button></form><ul id="r"></ul></header><div id="m" role="application" aria-label="Carte du monde"></div><div id="bas"><p id="p">Touche la carte, ou un point doré : une ville avec les menus des restaurants.</p><a class="b" href="'+(BASE||"./")+'">📍 Ma vraie position</a><button id="go" class="or" disabled>Mettre Alami ici</button></div>';
+  var $=function(i){return document.getElementById(i)};
+  function choisir(a,o,nom,zoom){o=((o+180)%360+360)%360-180;a=Math.max(-85,Math.min(85,a));P={a:a,o:o,n:nom||""};if(map){if(!mk)mk=L.marker([a,o],{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:"ep",html:'<svg viewBox="0 0 24 32" width="36" height="48" aria-hidden="true"><path d="M12 1C6 1 1.500 5.600 1.500 11.500 1.500 19 12 31 12 31s10.500-12 10.500-19.500C22.500 5.600 18 1 12 1z" fill="#e1251b" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="11.500" r="4" fill="#fff"/></svg>',iconSize:[36,48],iconAnchor:[18,47]})}).addTo(map);else mk.setLatLng([a,o]);if(zoom)map.setView([a,o],zoom)}$("go").disabled=false;dire();if(!nom)lieu(P)}
+  function dire(){$("p").innerHTML="";var b=document.createElement("b"),s=document.createElement("small");b.textContent="📍 "+(P.n||"Point choisi")+" ";s.textContent=P.a.toFixed(5)+", "+P.o.toFixed(5);$("p").append(b,s)}
+  function lieu(p){fetch("https://photon.komoot.io/reverse?lang=fr&lat="+p.a+"&lon="+p.o).then(function(r){return r.json()}).then(function(j){var x=j.features&&j.features[0]&&j.features[0].properties;if(!x||P!==p)return;p.n=nomDe(x);dire()}).catch(function(){})}
+  function nomDe(x){var a=[x.name||x.street,x.city||x.county||x.state,x.country].filter(Boolean);return a.filter(function(v,i){return a.indexOf(v)===i}).slice(0,3).join(", ")}
+  $("go").onclick=function(){if(P)location.href=MOI+"?la="+P.a.toFixed(6)+"&lo="+P.o.toFixed(6)+"&n="+encodeURIComponent(P.n)};
+  $("f").onsubmit=function(e){e.preventDefault();var q=$("q").value.trim(),c=q.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);$("r").innerHTML="";if(!q)return;if(c&&Math.abs(c[1])<=90&&Math.abs(c[2])<=180)return choisir(+c[1],+c[2],"",14);
+    fetch("https://photon.komoot.io/api/?limit=6&lang=fr&q="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=fr&q="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){return{features:l.map(function(x){return{geometry:{coordinates:[+x.lon,+x.lat]},properties:{name:x.display_name.split(", ").slice(0,3).join(", "),osm_value:x.type}}})}})}).then(function(j){var L0=(j.features||[]).filter(function(f){return f.geometry});if(!L0.length){$("p").textContent="Aucun endroit trouvé pour « "+q+" ».";return}
+      L0.forEach(function(f){var l=document.createElement("li"),b=document.createElement("button"),g=f.geometry.coordinates;b.type="button";b.textContent=nomDe(f.properties);b.onclick=function(){$("r").innerHTML="";$("q").blur();choisir(g[1],g[0],b.textContent,/city|town|village|state|country/.test(f.properties.osm_value||"")?12:16)};l.append(b);$("r").append(l)})}).catch(function(){$("p").textContent="Recherche impossible : vérifie ta connexion, ou touche la carte."})};
+  var B="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=B+".css";document.head.append(c);s.src=B+".js";
+  s.onerror=function(){$("p").textContent="La carte ne se charge pas : vérifie ta connexion, puis recharge la page."};
+  s.onload=function(){map=L.map("m",{worldCopyJump:true,minZoom:2,zoomControl:true}).setView([35,10],3);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+    map.on("click",function(e){$("r").innerHTML="";choisir(e.latlng.lat,e.latlng.lng)});
+    V.forEach(function(v){L.circleMarker([v[2],v[3]],{radius:8,color:"#5a3d00",weight:1.5,fillColor:"#f6c93f",fillOpacity:1}).addTo(map).bindTooltip(ar?v[1]:v[0]).on("click",function(e){L.DomEvent.stopPropagation(e);choisir(v[2],v[3],ar?v[1]:v[0],Math.max(map.getZoom(),14))})});
+    if(P)choisir(P.a,P.o,P.n,14)};document.head.append(s);
+}
+
+/* ---------- 2. Alami à cet endroit ---------- */
+function ouvrir(){
+  var nom=(u.get("n")||"").slice(0,80)||la.toFixed(3)+", "+lo.toFixed(3);
+  document.body.innerHTML='<div class="att"><div id="t"></div><a class="b" href="'+MOI+'">🌍 Revenir à la carte</a></div>';var t=document.getElementById("t");setTimeout(function(){if(t.isConnected&&/^✨/.test(t.textContent))t.textContent+=" Encore quelques secondes, Alami est lourd (2 Mo)."},6000);t.textContent="✨ Alami se met à : "+nom+"…";
+  var fuseau=fetch("https://api.open-meteo.com/v1/forecast?timezone=auto&current=temperature_2m&latitude="+la.toFixed(3)+"&longitude="+lo.toFixed(3),{signal:AbortSignal.timeout?AbortSignal.timeout(7000):undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!isFinite(j.utc_offset_seconds))throw 0;return{o:j.utc_offset_seconds/60,z:j.timezone}}).catch(function(){return null});
+  Promise.all([fetch(BASE+"index.html",{cache:"no-cache",signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined}).then(function(r){if(!r.ok)throw 0;return r.text()}),fuseau]).then(function(r){
+    var z=r[1];position();memoire();if(z)heure(z);
+    var h=BASE?r[0].replace(/<head[^>]*>/i,function(m){return m+'<base href="'+BASE+'">'}):r[0],b='<a href="'+MOI+'" id="pointeur" data-notr dir="auto" style="position:fixed;z-index:2147483000;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:min(70vw,300px);display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:99px;background:#0d1a4a;border:2px solid #f6c93f;color:#fff;font:700 14px/1.25 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.45)">🌍&nbsp;<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+nom.replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})+'</span></a>',i=h.lastIndexOf("</body>");
+    h=i>0?h.slice(0,i)+b+h.slice(i):h+b;document.open();document.write(h);document.close();
+  }).catch(function(e){console.error(e);t.textContent="Alami ne se charge pas d’ici. Vérifie ta connexion, ou ouvre cette page dans Chrome, hors de l’aperçu."});
+
+  function position(){   // le GPS répond toujours : le point choisi
+    var n=0,T={},p=function(){return{coords:{latitude:la,longitude:lo,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:Date.now()}};
+    Object.defineProperty(navigator,"geolocation",{configurable:true,value:{getCurrentPosition:function(ok){setTimeout(function(){ok(p())},60)},watchPosition:function(ok){var i=++n;setTimeout(function(){if(T[i])ok(p())},60);T[i]=setInterval(function(){ok(p())},15000);return i},clearWatch:function(i){clearInterval(T[i]);delete T[i]}}});
+  }
+  function memoire(){   // la vraie position enregistrée et la ville choisie ne bougent pas ; cette visite n'est pas comptée
+    var F={"alami-pos":JSON.stringify({lat:la,lng:lo,gps:true,name:{fr:nom,ar:nom,en:nom,zh:nom}}),"alami-faim-city":"","alami-stv-off":"true"},S=Storage.prototype,g=S.getItem,s=S.setItem,d=S.removeItem,moi=function(x,k){return x===localStorage&&Object.prototype.hasOwnProperty.call(F,k)};
+    S.getItem=function(k){return moi(this,k)?F[k]:g.call(this,k)};S.setItem=function(k,v){if(moi(this,k)){if(k!=="alami-pos"&&k!=="alami-stv-off")F[k]=String(v);return}return s.call(this,k,v)};S.removeItem=function(k){if(moi(this,k))return;return d.call(this,k)};
+  }
+  function heure(z){   // l'heure et la date de cet endroit (horloge, prières, journée)
+    var O=Date,Q=O.prototype,o=z.o,G={},dec=function(x){return new O(G.getTime.call(x)+o*6e4)},U={};["getTime","setTime"].forEach(function(k){G[k]=Q[k]});
+    ["FullYear","Month","Date","Day","Hours","Minutes"].forEach(function(k){U["g"+k]=Q["getUTC"+k];U["s"+k]=Q["setUTC"+k]});
+    ["FullYear","Month","Date","Day","Hours","Minutes"].forEach(function(k){Q["get"+k]=function(){return U["g"+k].call(dec(this))};if(k!=="Day")Q["set"+k]=function(){var x=dec(this);U["s"+k].apply(x,arguments);return G.setTime.call(this,G.getTime.call(x)-o*6e4)}});
+    Q.getTimezoneOffset=function(){return-o};
+    function N(a){if(!new.target)return new N().toString();var n=arguments.length,x;if(n>1)x=new O(O.UTC.apply(O,arguments)-o*6e4);else if(n===1)x=typeof a==="string"?new O(lire(a)):new O(a);else x=new O();return Object.setPrototypeOf(x,new.target.prototype)}
+    function lire(a){var v=O.parse(a);return/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?$/.test(a)?O.parse(a+"Z")-o*6e4:v}
+    N.prototype=Q;N.now=O.now;N.UTC=O.UTC;N.parse=lire;Q.constructor=N;
+    var D=Intl.DateTimeFormat;function avec(op){return op&&op.timeZone?op:Object.assign({},op,{timeZone:z.z})}
+    function I(l,op){return new D(l,avec(op))}I.prototype=D.prototype;I.supportedLocalesOf=D.supportedLocalesOf;Intl.DateTimeFormat=I;
+    ["toLocaleString","toLocaleDateString","toLocaleTimeString"].forEach(function(k){var f=Q[k];Q[k]=function(l,op){return f.call(this,l,avec(op))}});
+    window.Date=N;
+  }
+}
+})();
+</script></body></html>
